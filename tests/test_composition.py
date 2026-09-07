@@ -19,7 +19,8 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(len(signatures), 10)
         for piece in pieces:
             notes = piece["notes"]
-            self.assertGreater(len(notes), 95)
+            self.assertGreater(len(notes), 2 * len(piece["bars"]))
+            self.assertGreaterEqual(len({n["bar"] for n in notes}), len(piece["bars"]) * 0.6)
             self.assertGreaterEqual(len({n["pitch"] for n in notes}), 12)
             self.assertGreaterEqual(len({n["role"] for n in notes}), 3)
             self.assertIn("development", {b["section"] for b in piece["bars"]})
@@ -117,23 +118,17 @@ class CompositionTests(unittest.TestCase):
             piece = compose(seed, 16)
             self.assertGreaterEqual(len({bar['root'] for bar in piece['bars']}), 4)
 
-    def test_seeded_character_changes_pacing_and_development_material(self):
-        pieces = [compose(seed, 24) for seed in range(10)]
-        self.assertEqual({piece["character"] for piece in pieces},
-                         {"flowing", "lyrical", "cinematic"})
-        for seed, piece in enumerate(pieces):
-            self.assertEqual(piece, compose(seed, 24))
-            self.assertEqual(piece["story"]["character"], piece["character"])
-            if piece["character"] == "flowing":
-                self.assertTrue(any(note["role"] == "flowing-pulse" for note in piece["notes"]))
-                self.assertGreaterEqual(piece["bpm"], 72)
-                self.assertLessEqual(piece["bpm"], 88)
-            elif piece["character"] == "lyrical":
-                self.assertGreaterEqual(piece["bpm"], 68)
-                self.assertLessEqual(piece["bpm"], 76)
-            else:
-                self.assertGreaterEqual(piece["bpm"], 80)
-                self.assertLessEqual(piece["bpm"], 94)
+    def test_profiles_have_materially_different_pace(self):
+        slow = compose(41, 48, style="spacious")
+        fast = compose(41, 48, style="driving")
+        evolving = compose(41, 48, style="unfolding")
+        self.assertGreater(slow["duration"], fast["duration"] * 1.7)
+        self.assertGreater(len(fast["notes"]) / fast["duration"],
+                           2 * len(slow["notes"]) / slow["duration"])
+        tempi = [event["bpm"] for event in evolving["tempo_map"]]
+        self.assertGreater(max(tempi) / min(tempi), 1.8)
+        self.assertEqual({compose(seed, 24)["character"] for seed in range(10)},
+                         {"spacious", "lyrical", "flowing", "driving", "unfolding"})
 
 
 if __name__ == "__main__":

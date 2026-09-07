@@ -1,0 +1,562 @@
+{
+  "renders/styles/spacious/piece-310.wav": {
+    "duration": 214.56049886621315,
+    "detected_onsets": 132,
+    "onsets_per_second": 0.6152110975576505,
+    "median_onset_interval": 0.9752380952380948,
+    "onset_interval_p10": 0.35990929705212693,
+    "onset_interval_p90": 3.0766439909297034,
+    "onset_interval_cv": 1.3712577028874169,
+    "pulse_candidates": [
+      {
+        "bpm": 62.26468373493976,
+        "relative_strength": 1.0
+      },
+      {
+        "bpm": 87.5926906779661,
+        "relative_strength": 0.8128833676798448
+      },
+      {
+        "bpm": 161.4990234375,
+        "relative_strength": 0.7578418845731332
+      },
+      {
+        "bpm": 191.40625,
+        "relative_strength": 0.7543448650773155
+      },
+      {
+        "bpm": 123.046875,
+        "relative_strength": 0.7283649730335335
+      }
+    ],
+    "rms_dynamic_spread_db": 22.18056297302246,
+    "windows": [
+      {
+        "start": 0.0,
+        "rms": 0.018306421115994453,
+        "onsets_per_second": 0.8
+      },
+      {
+        "start": 10.0,
+        "rms": 0.01997831091284752,
+        "onsets_per_second": 0.7
+      },
+      {
+        "start": 20.0,
+        "rms": 0.016328850761055946,
+        "onsets_per_second": 0.7
+      },
+      {
+        "start": 30.0,
+        "rms": 0.021322201937437057,
+        "onsets_per_second": 0.7
+      },
+      {
+        "start": 40.0,
+        "rms": 0.017073659226298332,
+        "onsets_per_second": 0.7
+      },
+      {
+        "start": 50.0,
+        "rms": 0.025325262919068336,
+        "onsets_per_second": 1.2
+      },
+      {
+        "start": 60.0,
+        "rms": 0.019355423748493195,
+        "onsets_per_second": 0.8
+      },
+      {
+        "start": 70.0,
+        "rms": 0.01768975891172886,
+        "onsets_per_second": 0.5
+      },
+      {
+        "start": 80.0,
+        "rms": 0.0016578646609559655,
+        "onsets_per_second": 0.0
+      },
+      {
+        "start": 90.0,
+        "rms": 0.01656152307987213,
+        "onsets_per_second": 0.5
+      },
+      {
+        "start": 100.0,
+        "rms": 0.010130993090569973,
+        "onsets_per_second": 0.1
+      },
+      {
+        "start": 110.0,
+        "rms": 0.02357117086648941,
+        "onsets_per_second": 0.5
+      },
+      {
+        "start": 120.0,
+        "rms": 0.03204740211367607,
+        "onsets_per_second": 0.4
+      },
+      {
+        "start": 130.0,
+        "rms": 0.05889863893389702,
+        "onsets_per_second": 1.7
+      },
+      {
+        "start": 140.0,
+        "rms": 0.017534567043185234,
+        "onsets_per_second": 0.4
+      },
+      {
+        "start": 150.0,
+        "rms": 0.027049293741583824,
+        "onsets_per_second": 0.8
+      },
+      {
+        "start": 160.0,
+        "rms": 0.019958624616265297,
+        "onsets_per_second": 0.7
+      },
+      {
+        "start": 170.0,
+        "rms": 0.028169279918074608,
+        "onsets_per_second": 1.5
+      },
+      {
+        "start": 180.0,
+        "rms": 0.006646942347288132,
+        "onsets_per_second": 0.1
+      },
+      {
+        "start": 190.0,
+        "rms": 0.012245497666299343,
+        "onsets_per_second": 0.2
+      },
+      {
+        "start": 200.0,
+        "rms": 0.009912318550050259,
+        "onsets_per_second": 0.2
+      },
+      {
+        "start": 210.0,
+        "rms": 0.0,
+        "onsets_per_second": 0.0
+      }
+    ]
+  },
+  "renders/styles/lyrical/piece-310.wav": {
+    "duration": 162.19918367346938,
+    "detected_onsets": 301,
+    "onsets_per_second": 1.8557430018017655,
+    "median_onset_interval": 0.46439909297052395,
+    "onset_interval_p10": 0.1973696145124677,
+    "onset_interval_p90": 0.7314285714285663,
+    "onset_interval_cv": 1.29697657674827,
+    "pulse_candidates": [
+      {
+        "bpm": 107.666015625,
+        "relative_strength": 1.0
+      },
+      {
+        "bpm": 55.569556451612904,
+        "relative_strength": 0.8001345115041191
+      },
+      {
+        "bpm": 83.35433467741936,
+        "relative_strength": 0.6031389216474488
+      },
+      {
+        "bpm": 73.828125,
+        "relative_strength": 0.5786840584407968
+      },
+      {
+        "bpm": 46.558277027027025,
+        "relative_strength": 0.539476967237412
+      }
+    ],
+    "rms_dynamic_spread_db": 13.670913696289062,
+    "windows": [
+      {
+        "start": 0.0,
+        "rms": 0.034087952226400375,
+        "onsets_per_second": 2.4
+      },
+      {
+        "start": 10.0,
+        "rms": 0.03702182695269585,
+        "onsets_per_second": 2.2
+      },
+      {
+        "start": 20.0,
+        "rms": 0.03929971531033516,
+        "onsets_per_second": 2.3
+      },
+      {
+        "start": 30.0,
+        "rms": 0.038274165242910385,
+        "onsets_per_second": 2.3
+      },
+      {
+        "start": 40.0,
+        "rms": 0.04562206566333771,
+        "onsets_per_second": 2.8
+      },
+      {
+        "start": 50.0,
+        "rms": 0.044964905828237534,
+        "onsets_per_second": 2.6
+      },
+      {
+        "start": 60.0,
+        "rms": 0.015814203768968582,
+        "onsets_per_second": 0.4
+      },
+      {
+        "start": 70.0,
+        "rms": 0.036155082285404205,
+        "onsets_per_second": 1.6
+      },
+      {
+        "start": 80.0,
+        "rms": 0.03574203699827194,
+        "onsets_per_second": 2.1
+      },
+      {
+        "start": 90.0,
+        "rms": 0.05150899291038513,
+        "onsets_per_second": 1.9
+      },
+      {
+        "start": 100.0,
+        "rms": 0.07267697900533676,
+        "onsets_per_second": 2.9
+      },
+      {
+        "start": 110.0,
+        "rms": 0.04201596975326538,
+        "onsets_per_second": 2.3
+      },
+      {
+        "start": 120.0,
+        "rms": 0.04404275119304657,
+        "onsets_per_second": 2.1
+      },
+      {
+        "start": 130.0,
+        "rms": 0.0344071127474308,
+        "onsets_per_second": 1.7
+      },
+      {
+        "start": 140.0,
+        "rms": 0.01569964550435543,
+        "onsets_per_second": 0.3
+      },
+      {
+        "start": 150.0,
+        "rms": 0.010051648132503033,
+        "onsets_per_second": 0.2
+      },
+      {
+        "start": 160.0,
+        "rms": 0.0,
+        "onsets_per_second": 0.0
+      }
+    ]
+  },
+  "renders/styles/flowing/piece-310.wav": {
+    "duration": 118.05578231292517,
+    "detected_onsets": 311,
+    "onsets_per_second": 2.6343478812045498,
+    "median_onset_interval": 0.2902494331065739,
+    "onset_interval_p10": 0.16253968253968715,
+    "onset_interval_p90": 0.4318911564625827,
+    "onset_interval_cv": 1.3202329239221215,
+    "pulse_candidates": [
+      {
+        "bpm": 151.99908088235293,
+        "relative_strength": 1.0
+      },
+      {
+        "bpm": 75.99954044117646,
+        "relative_strength": 0.8591392485115921
+      },
+      {
+        "bpm": 51.16800742574257,
+        "relative_strength": 0.8085443703033591
+      },
+      {
+        "bpm": 58.067064606741575,
+        "relative_strength": 0.6443294598406286
+      },
+      {
+        "bpm": 114.84375,
+        "relative_strength": 0.6410005473823613
+      }
+    ],
+    "rms_dynamic_spread_db": 10.275945663452148,
+    "windows": [
+      {
+        "start": 0.0,
+        "rms": 0.0477994829416275,
+        "onsets_per_second": 3.3
+      },
+      {
+        "start": 10.0,
+        "rms": 0.051138099282979965,
+        "onsets_per_second": 3.2
+      },
+      {
+        "start": 20.0,
+        "rms": 0.049529675394296646,
+        "onsets_per_second": 3.3
+      },
+      {
+        "start": 30.0,
+        "rms": 0.048201315104961395,
+        "onsets_per_second": 2.3
+      },
+      {
+        "start": 40.0,
+        "rms": 0.03606323525309563,
+        "onsets_per_second": 2.0
+      },
+      {
+        "start": 50.0,
+        "rms": 0.052545204758644104,
+        "onsets_per_second": 2.9
+      },
+      {
+        "start": 60.0,
+        "rms": 0.06154970824718475,
+        "onsets_per_second": 3.5
+      },
+      {
+        "start": 70.0,
+        "rms": 0.0861317589879036,
+        "onsets_per_second": 3.8
+      },
+      {
+        "start": 80.0,
+        "rms": 0.05447138100862503,
+        "onsets_per_second": 2.6
+      },
+      {
+        "start": 90.0,
+        "rms": 0.056539956480264664,
+        "onsets_per_second": 3.4
+      },
+      {
+        "start": 100.0,
+        "rms": 0.022971339523792267,
+        "onsets_per_second": 0.8
+      },
+      {
+        "start": 110.0,
+        "rms": 0.0009553818381391466,
+        "onsets_per_second": 0.0
+      }
+    ]
+  },
+  "renders/styles/driving/piece-310.wav": {
+    "duration": 95.72589569160998,
+    "detected_onsets": 313,
+    "onsets_per_second": 3.2697526383911737,
+    "median_onset_interval": 0.2205895691610067,
+    "onset_interval_p10": 0.12770975056689338,
+    "onset_interval_p90": 0.41795918367347085,
+    "onset_interval_cv": 1.1250374881693606,
+    "pulse_candidates": [
+      {
+        "bpm": 64.599609375,
+        "relative_strength": 1.0
+      },
+      {
+        "bpm": 184.5703125,
+        "relative_strength": 0.9870579509244609
+      },
+      {
+        "bpm": 52.734375,
+        "relative_strength": 0.948545543048864
+      },
+      {
+        "bpm": 95.703125,
+        "relative_strength": 0.9108597738962155
+      },
+      {
+        "bpm": 132.51201923076923,
+        "relative_strength": 0.8584432975432662
+      }
+    ],
+    "rms_dynamic_spread_db": 10.308149337768555,
+    "windows": [
+      {
+        "start": 0.0,
+        "rms": 0.05813093110918999,
+        "onsets_per_second": 4.0
+      },
+      {
+        "start": 10.0,
+        "rms": 0.06574283540248871,
+        "onsets_per_second": 3.5
+      },
+      {
+        "start": 20.0,
+        "rms": 0.06493137031793594,
+        "onsets_per_second": 3.0
+      },
+      {
+        "start": 30.0,
+        "rms": 0.05180766433477402,
+        "onsets_per_second": 3.3
+      },
+      {
+        "start": 40.0,
+        "rms": 0.0695490688085556,
+        "onsets_per_second": 3.7
+      },
+      {
+        "start": 50.0,
+        "rms": 0.09109875559806824,
+        "onsets_per_second": 4.8
+      },
+      {
+        "start": 60.0,
+        "rms": 0.06980409473180771,
+        "onsets_per_second": 4.0
+      },
+      {
+        "start": 70.0,
+        "rms": 0.06941582262516022,
+        "onsets_per_second": 4.5
+      },
+      {
+        "start": 80.0,
+        "rms": 0.024890022352337837,
+        "onsets_per_second": 0.5
+      },
+      {
+        "start": 90.0,
+        "rms": 7.770683623675723e-06,
+        "onsets_per_second": 0.0
+      }
+    ]
+  },
+  "renders/styles/unfolding/piece-310.wav": {
+    "duration": 162.87215419501135,
+    "detected_onsets": 252,
+    "onsets_per_second": 1.5472258056971078,
+    "median_onset_interval": 0.4063492063492049,
+    "onset_interval_p10": 0.15092970521541815,
+    "onset_interval_p90": 1.2770975056689338,
+    "onset_interval_cv": 1.3267781875724598,
+    "pulse_candidates": [
+      {
+        "bpm": 114.84375,
+        "relative_strength": 1.0
+      },
+      {
+        "bpm": 58.067064606741575,
+        "relative_strength": 0.9859378313264733
+      },
+      {
+        "bpm": 86.1328125,
+        "relative_strength": 0.9412105597362487
+      },
+      {
+        "bpm": 48.75442216981132,
+        "relative_strength": 0.9379967617080606
+      },
+      {
+        "bpm": 67.99958881578948,
+        "relative_strength": 0.9123670394643812
+      }
+    ],
+    "rms_dynamic_spread_db": 19.465003967285156,
+    "windows": [
+      {
+        "start": 0.0,
+        "rms": 0.02802564762532711,
+        "onsets_per_second": 1.2
+      },
+      {
+        "start": 10.0,
+        "rms": 0.024249305948615074,
+        "onsets_per_second": 1.0
+      },
+      {
+        "start": 20.0,
+        "rms": 0.030578894540667534,
+        "onsets_per_second": 1.2
+      },
+      {
+        "start": 30.0,
+        "rms": 0.030130386352539062,
+        "onsets_per_second": 1.3
+      },
+      {
+        "start": 40.0,
+        "rms": 0.03751525282859802,
+        "onsets_per_second": 1.7
+      },
+      {
+        "start": 50.0,
+        "rms": 0.034241773188114166,
+        "onsets_per_second": 1.3
+      },
+      {
+        "start": 60.0,
+        "rms": 0.037108104676008224,
+        "onsets_per_second": 1.4
+      },
+      {
+        "start": 70.0,
+        "rms": 0.025655973702669144,
+        "onsets_per_second": 1.3
+      },
+      {
+        "start": 80.0,
+        "rms": 0.043801598250865936,
+        "onsets_per_second": 2.7
+      },
+      {
+        "start": 90.0,
+        "rms": 0.05840977281332016,
+        "onsets_per_second": 3.0
+      },
+      {
+        "start": 100.0,
+        "rms": 0.06934048235416412,
+        "onsets_per_second": 4.0
+      },
+      {
+        "start": 110.0,
+        "rms": 0.06894059479236603,
+        "onsets_per_second": 2.2
+      },
+      {
+        "start": 120.0,
+        "rms": 0.03915351629257202,
+        "onsets_per_second": 1.5
+      },
+      {
+        "start": 130.0,
+        "rms": 0.025140319019556046,
+        "onsets_per_second": 1.0
+      },
+      {
+        "start": 140.0,
+        "rms": 0.012756534852087498,
+        "onsets_per_second": 0.2
+      },
+      {
+        "start": 150.0,
+        "rms": 0.009718832559883595,
+        "onsets_per_second": 0.2
+      },
+      {
+        "start": 160.0,
+        "rms": 0.0,
+        "onsets_per_second": 0.0
+      }
+    ]
+  }
+}

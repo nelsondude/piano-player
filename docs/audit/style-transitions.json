@@ -1,0 +1,29 @@
+[
+  {
+    "from": "spacious",
+    "to": "driving",
+    "seconds": 32.0,
+    "peak": 0.2553718388080597,
+    "boundary_delta": 9.373005013912916e-06,
+    "path": "renders/listening/transition-spacious-to-driving.wav",
+    "scope": "actual rendered audio joined by production function; musical listening pending"
+  },
+  {
+    "from": "driving",
+    "to": "lyrical",
+    "seconds": 32.0,
+    "peak": 0.2246277630329132,
+    "boundary_delta": 0.00120896240696311,
+    "path": "renders/listening/transition-driving-to-lyrical.wav",
+    "scope": "actual rendered audio joined by production function; musical listening pending"
+  },
+  {
+    "from": "unfolding",
+    "to": "flowing",
+    "seconds": 32.0,
+    "peak": 0.2085903435945511,
+    "boundary_delta": 9.913835674524307e-05,
+    "path": "renders/listening/transition-unfolding-to-flowing.wav",
+    "scope": "actual rendered audio joined by production function; musical listening pending"
+  }
+]

@@ -1,0 +1,902 @@
+[
+  {
+    "style": "spacious",
+    "seed": 310,
+    "sections": [
+      {
+        "section": "question",
+        "seconds": 34.448247,
+        "notes_per_second": 0.812813493818713,
+        "lead_notes": 20,
+        "mean_lead_velocity": 51.25,
+        "max_lead_onset_gap": 3.089176000000002,
+        "register": [
+          38,
+          77
+        ],
+        "chords": [
+          "i",
+          "i",
+          "i",
+          "i",
+          "iv",
+          "iv",
+          "V7",
+          "V7"
+        ]
+      },
+      {
+        "section": "partial_answer",
+        "seconds": 25.736399999999996,
+        "notes_per_second": 1.0879532490946677,
+        "lead_notes": 20,
+        "mean_lead_velocity": 56.4,
+        "max_lead_onset_gap": 3.0673440000000056,
+        "register": [
+          34,
+          79
+        ],
+        "chords": [
+          "VI",
+          "iv",
+          "iv",
+          "i",
+          "i",
+          "i"
+        ]
+      },
+      {
+        "section": "opening_out",
+        "seconds": 17.012918999999997,
+        "notes_per_second": 0.8229040530904781,
+        "lead_notes": 10,
+        "mean_lead_velocity": 60.1,
+        "max_lead_onset_gap": 1.922148000000007,
+        "register": [
+          38,
+          81
+        ],
+        "chords": [
+          "i",
+          "VI",
+          "iv",
+          "i"
+        ]
+      },
+      {
+        "section": "retreat",
+        "seconds": 17.197708000000006,
+        "notes_per_second": 0.058147283347292536,
+        "lead_notes": 0,
+        "mean_lead_velocity": null,
+        "max_lead_onset_gap": null,
+        "register": [
+          38,
+          38
+        ],
+        "chords": [
+          "i",
+          "i",
+          "i",
+          "i"
+        ]
+      },
+      {
+        "section": "development",
+        "seconds": 38.204773999999986,
+        "notes_per_second": 0.6020190042218286,
+        "lead_notes": 6,
+        "mean_lead_velocity": 66.0,
+        "max_lead_onset_gap": 15.57736100000001,
+        "register": [
+          38,
+          76
+        ],
+        "chords": [
+          "i",
+          "iv",
+          "VI",
+          "ii\u00b0",
+          "III",
+          "III",
+          "iv",
+          "V7",
+          "V7"
+        ]
+      },
+      {
+        "section": "apex",
+        "seconds": 4.214058000000023,
+        "notes_per_second": 4.508718199891861,
+        "lead_notes": 11,
+        "mean_lead_velocity": 80.45454545454545,
+        "max_lead_onset_gap": 0.3852070000000083,
+        "register": [
+          45,
+          82
+        ],
+        "chords": [
+          "V7"
+        ]
+      },
+      {
+        "section": "release",
+        "seconds": 21.325615,
+        "notes_per_second": 0.7971634112310477,
+        "lead_notes": 10,
+        "mean_lead_velocity": 60.7,
+        "max_lead_onset_gap": 4.995289000000014,
+        "register": [
+          38,
+          77
+        ],
+        "chords": [
+          "i",
+          "VI",
+          "III",
+          "iv",
+          "i"
+        ]
+      },
+      {
+        "section": "changed_return",
+        "seconds": 21.411198999999982,
+        "notes_per_second": 1.2610223276146293,
+        "lead_notes": 20,
+        "mean_lead_velocity": 57.05,
+        "max_lead_onset_gap": 3.0691950000000077,
+        "register": [
+          38,
+          70
+        ],
+        "chords": [
+          "i",
+          "i",
+          "iv",
+          "iv",
+          "i"
+        ]
+      },
+      {
+        "section": "coda",
+        "seconds": 27.00958,
+        "notes_per_second": 0.2591673028606887,
+        "lead_notes": 2,
+        "mean_lead_velocity": 54.0,
+        "max_lead_onset_gap": 1.504127000000011,
+        "register": [
+          38,
+          74
+        ],
+        "chords": [
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "lyrical",
+    "seed": 310,
+    "sections": [
+      {
+        "section": "question",
+        "seconds": 22.691881,
+        "notes_per_second": 3.305146893728202,
+        "lead_notes": 40,
+        "mean_lead_velocity": 54.9,
+        "max_lead_onset_gap": 1.1650469999999995,
+        "register": [
+          38,
+          77
+        ],
+        "chords": [
+          "i",
+          "i",
+          "i",
+          "iv",
+          "iv",
+          "iv",
+          "V7"
+        ]
+      },
+      {
+        "section": "partial_answer",
+        "seconds": 22.500308999999998,
+        "notes_per_second": 3.599950560678967,
+        "lead_notes": 40,
+        "mean_lead_velocity": 59.05,
+        "max_lead_onset_gap": 1.1538259999999987,
+        "register": [
+          38,
+          79
+        ],
+        "chords": [
+          "VI",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "i"
+        ]
+      },
+      {
+        "section": "opening_out",
+        "seconds": 15.917300000000004,
+        "notes_per_second": 3.769483517933317,
+        "lead_notes": 30,
+        "mean_lead_velocity": 64.33333333333333,
+        "max_lead_onset_gap": 1.1420600000000007,
+        "register": [
+          34,
+          81
+        ],
+        "chords": [
+          "i",
+          "III",
+          "VI",
+          "V7",
+          "i"
+        ]
+      },
+      {
+        "section": "retreat",
+        "seconds": 9.714030999999999,
+        "notes_per_second": 0.10294387571956484,
+        "lead_notes": 0,
+        "mean_lead_velocity": null,
+        "max_lead_onset_gap": null,
+        "register": [
+          38,
+          38
+        ],
+        "chords": [
+          "i",
+          "i",
+          "i"
+        ]
+      },
+      {
+        "section": "development",
+        "seconds": 34.803985999999995,
+        "notes_per_second": 2.7870370939696394,
+        "lead_notes": 12,
+        "mean_lead_velocity": 69.0,
+        "max_lead_onset_gap": 5.8505600000000015,
+        "register": [
+          36,
+          76
+        ],
+        "chords": [
+          "i",
+          "iv",
+          "iv",
+          "VI",
+          "ii\u00b0",
+          "III",
+          "III",
+          "iv",
+          "V7",
+          "V7",
+          "V7"
+        ]
+      },
+      {
+        "section": "apex",
+        "seconds": 3.083192000000011,
+        "notes_per_second": 6.811123017963177,
+        "lead_notes": 11,
+        "mean_lead_velocity": 83.18181818181819,
+        "max_lead_onset_gap": 0.287391999999997,
+        "register": [
+          45,
+          82
+        ],
+        "chords": [
+          "V7"
+        ]
+      },
+      {
+        "section": "release",
+        "seconds": 15.906278999999998,
+        "notes_per_second": 2.766203208179613,
+        "lead_notes": 15,
+        "mean_lead_velocity": 64.2,
+        "max_lead_onset_gap": 1.8520280000000042,
+        "register": [
+          38,
+          77
+        ],
+        "chords": [
+          "i",
+          "VI",
+          "III",
+          "iv",
+          "i"
+        ]
+      },
+      {
+        "section": "changed_return",
+        "seconds": 12.785488,
+        "notes_per_second": 3.1285469901500824,
+        "lead_notes": 20,
+        "mean_lead_velocity": 61.6,
+        "max_lead_onset_gap": 1.140357999999992,
+        "register": [
+          38,
+          70
+        ],
+        "chords": [
+          "i",
+          "i",
+          "iv",
+          "i"
+        ]
+      },
+      {
+        "section": "coda",
+        "seconds": 16.796705000000003,
+        "notes_per_second": 0.4762838902034654,
+        "lead_notes": 2,
+        "mean_lead_velocity": 57.0,
+        "max_lead_onset_gap": 0.5779189999999801,
+        "register": [
+          38,
+          74
+        ],
+        "chords": [
+          "i",
+          "i",
+          "i",
+          "i",
+          "i"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "flowing",
+    "seed": 310,
+    "sections": [
+      {
+        "section": "question",
+        "seconds": 11.604709,
+        "notes_per_second": 5.601174488735564,
+        "lead_notes": 30,
+        "mean_lead_velocity": 57.0,
+        "max_lead_onset_gap": 0.8184500000000003,
+        "register": [
+          38,
+          77
+        ],
+        "chords": [
+          "i",
+          "i",
+          "iv",
+          "iv",
+          "V7"
+        ]
+      },
+      {
+        "section": "partial_answer",
+        "seconds": 9.203239,
+        "notes_per_second": 5.541527281862397,
+        "lead_notes": 20,
+        "mean_lead_velocity": 60.7,
+        "max_lead_onset_gap": 0.8104660000000017,
+        "register": [
+          34,
+          79
+        ],
+        "chords": [
+          "VI",
+          "iv",
+          "i",
+          "i"
+        ]
+      },
+      {
+        "section": "opening_out",
+        "seconds": 15.959813,
+        "notes_per_second": 5.952450696007528,
+        "lead_notes": 40,
+        "mean_lead_velocity": 66.25,
+        "max_lead_onset_gap": 0.8049120000000016,
+        "register": [
+          34,
+          81
+        ],
+        "chords": [
+          "i",
+          "III",
+          "VI",
+          "VI",
+          "iv",
+          "V7",
+          "i"
+        ]
+      },
+      {
+        "section": "retreat",
+        "seconds": 6.949992999999999,
+        "notes_per_second": 0.14388503700651212,
+        "lead_notes": 0,
+        "mean_lead_velocity": null,
+        "max_lead_onset_gap": null,
+        "register": [
+          38,
+          38
+        ],
+        "chords": [
+          "i",
+          "i",
+          "i"
+        ]
+      },
+      {
+        "section": "development",
+        "seconds": 29.479302000000004,
+        "notes_per_second": 4.749094805569005,
+        "lead_notes": 14,
+        "mean_lead_velocity": 71.0,
+        "max_lead_onset_gap": 4.187921000000003,
+        "register": [
+          34,
+          76
+        ],
+        "chords": [
+          "i",
+          "iv",
+          "iv",
+          "VI",
+          "VI",
+          "ii\u00b0",
+          "III",
+          "III",
+          "iv",
+          "iv",
+          "V7",
+          "V7",
+          "V7"
+        ]
+      },
+      {
+        "section": "apex",
+        "seconds": 2.206914999999995,
+        "notes_per_second": 11.328030304746697,
+        "lead_notes": 11,
+        "mean_lead_velocity": 85.0,
+        "max_lead_onset_gap": 0.20938200000000506,
+        "register": [
+          45,
+          82
+        ],
+        "chords": [
+          "V7"
+        ]
+      },
+      {
+        "section": "release",
+        "seconds": 13.664017000000001,
+        "notes_per_second": 4.610650001386854,
+        "lead_notes": 15,
+        "mean_lead_velocity": 66.86666666666666,
+        "max_lead_onset_gap": 1.310582999999994,
+        "register": [
+          34,
+          77
+        ],
+        "chords": [
+          "i",
+          "VI",
+          "III",
+          "III",
+          "iv",
+          "i"
+        ]
+      },
+      {
+        "section": "changed_return",
+        "seconds": 11.459081999999995,
+        "notes_per_second": 5.672356651257058,
+        "lead_notes": 30,
+        "mean_lead_velocity": 62.8,
+        "max_lead_onset_gap": 0.8089269999999971,
+        "register": [
+          38,
+          70
+        ],
+        "chords": [
+          "i",
+          "i",
+          "iv",
+          "iv",
+          "i"
+        ]
+      },
+      {
+        "section": "coda",
+        "seconds": 9.528698000000006,
+        "notes_per_second": 0.7346229253986217,
+        "lead_notes": 2,
+        "mean_lead_velocity": 59.0,
+        "max_lead_onset_gap": 0.4186989999999895,
+        "register": [
+          38,
+          74
+        ],
+        "chords": [
+          "i",
+          "i",
+          "i",
+          "i"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "driving",
+    "seed": 310,
+    "sections": [
+      {
+        "section": "question",
+        "seconds": 7.353191,
+        "notes_per_second": 7.6157412475753725,
+        "lead_notes": 20,
+        "mean_lead_velocity": 59.4,
+        "max_lead_onset_gap": 0.6399890000000004,
+        "register": [
+          38,
+          77
+        ],
+        "chords": [
+          "i",
+          "i",
+          "iv",
+          "V7"
+        ]
+      },
+      {
+        "section": "partial_answer",
+        "seconds": 7.3237309999999995,
+        "notes_per_second": 8.192545575472392,
+        "lead_notes": 20,
+        "mean_lead_velocity": 63.7,
+        "max_lead_onset_gap": 0.6372169999999997,
+        "register": [
+          34,
+          79
+        ],
+        "chords": [
+          "VI",
+          "iv",
+          "i",
+          "i"
+        ]
+      },
+      {
+        "section": "opening_out",
+        "seconds": 12.758602000000002,
+        "notes_per_second": 8.543255757958434,
+        "lead_notes": 40,
+        "mean_lead_velocity": 69.25,
+        "max_lead_onset_gap": 0.6350410000000011,
+        "register": [
+          34,
+          81
+        ],
+        "chords": [
+          "i",
+          "III",
+          "VI",
+          "VI",
+          "iv",
+          "V7",
+          "i"
+        ]
+      },
+      {
+        "section": "retreat",
+        "seconds": 3.672452,
+        "notes_per_second": 0.27229763656543365,
+        "lead_notes": 0,
+        "mean_lead_velocity": null,
+        "max_lead_onset_gap": null,
+        "register": [
+          38,
+          38
+        ],
+        "chords": [
+          "i",
+          "i"
+        ]
+      },
+      {
+        "section": "development",
+        "seconds": 27.26468,
+        "notes_per_second": 6.051785680228046,
+        "lead_notes": 16,
+        "mean_lead_velocity": 74.0,
+        "max_lead_onset_gap": 3.3285599999999995,
+        "register": [
+          34,
+          76
+        ],
+        "chords": [
+          "i",
+          "i",
+          "iv",
+          "VI",
+          "VI",
+          "VI",
+          "ii\u00b0",
+          "III",
+          "III",
+          "III",
+          "iv",
+          "V7",
+          "V7",
+          "V7",
+          "V7"
+        ]
+      },
+      {
+        "section": "apex",
+        "seconds": 1.7930750000000018,
+        "notes_per_second": 13.942528895891122,
+        "lead_notes": 11,
+        "mean_lead_velocity": 87.72727272727273,
+        "max_lead_onset_gap": 0.1720200000000034,
+        "register": [
+          45,
+          82
+        ],
+        "chords": [
+          "V7"
+        ]
+      },
+      {
+        "section": "release",
+        "seconds": 10.929443,
+        "notes_per_second": 6.862197826549807,
+        "lead_notes": 15,
+        "mean_lead_velocity": 69.86666666666666,
+        "max_lead_onset_gap": 1.0404079999999993,
+        "register": [
+          34,
+          77
+        ],
+        "chords": [
+          "i",
+          "VI",
+          "III",
+          "III",
+          "iv",
+          "i"
+        ]
+      },
+      {
+        "section": "changed_return",
+        "seconds": 9.136781999999997,
+        "notes_per_second": 8.20857934445629,
+        "lead_notes": 30,
+        "mean_lead_velocity": 65.8,
+        "max_lead_onset_gap": 0.6366160000000036,
+        "register": [
+          38,
+          70
+        ],
+        "chords": [
+          "i",
+          "i",
+          "iv",
+          "iv",
+          "i"
+        ]
+      },
+      {
+        "section": "coda",
+        "seconds": 7.493926999999999,
+        "notes_per_second": 0.9340896968972343,
+        "lead_notes": 2,
+        "mean_lead_velocity": 62.0,
+        "max_lead_onset_gap": 0.33570499999999015,
+        "register": [
+          38,
+          74
+        ],
+        "chords": [
+          "i",
+          "i",
+          "i",
+          "i"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "unfolding",
+    "seed": 310,
+    "sections": [
+      {
+        "section": "question",
+        "seconds": 28.041472,
+        "notes_per_second": 1.462120105535116,
+        "lead_notes": 20,
+        "mean_lead_velocity": 56.6,
+        "max_lead_onset_gap": 2.8650269999999995,
+        "register": [
+          38,
+          77
+        ],
+        "chords": [
+          "i",
+          "i",
+          "i",
+          "iv",
+          "iv",
+          "iv",
+          "V7"
+        ]
+      },
+      {
+        "section": "partial_answer",
+        "seconds": 18.687789000000002,
+        "notes_per_second": 1.9799024914076242,
+        "lead_notes": 20,
+        "mean_lead_velocity": 61.7,
+        "max_lead_onset_gap": 2.562832,
+        "register": [
+          34,
+          79
+        ],
+        "chords": [
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "i"
+        ]
+      },
+      {
+        "section": "opening_out",
+        "seconds": 19.680835999999992,
+        "notes_per_second": 2.235677386875233,
+        "lead_notes": 20,
+        "mean_lead_velocity": 66.15,
+        "max_lead_onset_gap": 2.276633000000004,
+        "register": [
+          34,
+          81
+        ],
+        "chords": [
+          "i",
+          "III",
+          "VI",
+          "iv",
+          "V7",
+          "i"
+        ]
+      },
+      {
+        "section": "retreat",
+        "seconds": 9.572105000000008,
+        "notes_per_second": 0.10447022885770677,
+        "lead_notes": 0,
+        "mean_lead_velocity": null,
+        "max_lead_onset_gap": null,
+        "register": [
+          38,
+          38
+        ],
+        "chords": [
+          "i",
+          "i",
+          "i"
+        ]
+      },
+      {
+        "section": "development",
+        "seconds": 34.05937899999999,
+        "notes_per_second": 5.461050831255615,
+        "lead_notes": 8,
+        "mean_lead_velocity": 71.0,
+        "max_lead_onset_gap": 11.682822999999999,
+        "register": [
+          34,
+          76
+        ],
+        "chords": [
+          "i",
+          "iv",
+          "iv",
+          "VI",
+          "VI",
+          "ii\u00b0",
+          "III",
+          "III",
+          "iv",
+          "iv",
+          "V7",
+          "V7",
+          "V7"
+        ]
+      },
+      {
+        "section": "apex",
+        "seconds": 2.0670330000000092,
+        "notes_per_second": 10.159489471140473,
+        "lead_notes": 11,
+        "mean_lead_velocity": 85.0,
+        "max_lead_onset_gap": 0.19525500000000306,
+        "register": [
+          45,
+          82
+        ],
+        "chords": [
+          "V7"
+        ]
+      },
+      {
+        "section": "release",
+        "seconds": 13.12709199999999,
+        "notes_per_second": 2.2853500226859094,
+        "lead_notes": 10,
+        "mean_lead_velocity": 65.7,
+        "max_lead_onset_gap": 3.3053529999999967,
+        "register": [
+          34,
+          77
+        ],
+        "chords": [
+          "i",
+          "VI",
+          "III",
+          "iv",
+          "i"
+        ]
+      },
+      {
+        "section": "changed_return",
+        "seconds": 9.935897000000011,
+        "notes_per_second": 1.9122581484087424,
+        "lead_notes": 10,
+        "mean_lead_velocity": 64.4,
+        "max_lead_onset_gap": 1.208689000000021,
+        "register": [
+          38,
+          70
+        ],
+        "chords": [
+          "i",
+          "iv",
+          "i"
+        ]
+      },
+      {
+        "section": "coda",
+        "seconds": 19.700540999999987,
+        "notes_per_second": 0.40608021881226536,
+        "lead_notes": 2,
+        "mean_lead_velocity": 59.0,
+        "max_lead_onset_gap": 1.2529409999999928,
+        "register": [
+          38,
+          74
+        ],
+        "chords": [
+          "i",
+          "i",
+          "i",
+          "i",
+          "i"
+        ]
+      }
+    ]
+  }
+]

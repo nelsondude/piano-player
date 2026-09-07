@@ -11,13 +11,14 @@ import threading
 import numpy as np
 import soundfile as sf
 from .composition import compose
+from .styles import STYLES
 from .render import Renderer, DEFAULT_PLUGIN, DEFAULT_STATE, export_midi
 from .validate import validate
 from .playback import join_tail
 
 
-def generate(renderer, seed, bars, directory, tonic=None):
-    piece = compose(seed, bars, tonic)
+def generate(renderer, seed, bars, directory, tonic=None, style=None):
+    piece = compose(seed, bars, tonic, style=style)
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     stem = directory / f'piece-{seed}'
@@ -70,7 +71,7 @@ def _play(renderer, args):
     # Plugin creation/reset/render remain on the main thread (JUCE requirement).
     # The only background work is writing already-rendered PCM to one open stream.
     seed = args.seed
-    piece, path = generate(renderer, seed, args.bars, args.output)
+    piece, path = generate(renderer, seed, args.bars, args.output, **({"style": args.style} if getattr(args,"style",None) else {}))
     current, sr = sf.read(path,dtype='float32',always_2d=True)
     buffers = queue.Queue(maxsize=2)
     stop_requested = threading.Event()
@@ -120,7 +121,7 @@ def _play(renderer, args):
             next_tonic=(piece['tonic']+(0,7,5)[count%3])%12
             previous_path=path
             try:
-                piece,path=generate(renderer,seed,args.bars,args.output,next_tonic)
+                piece,path=generate(renderer,seed,args.bars,args.output,next_tonic, **({"style": args.style} if getattr(args,"style",None) else {}))
                 following,_=sf.read(path,dtype='float32',always_2d=True)
                 current=join_tail(tail,following)
             except Exception:
@@ -144,6 +145,7 @@ def main():
     parser.add_argument('command',nargs='?',choices=['play','render','verify','setup'],default='play')
     parser.add_argument('--seed',type=int,default=None)
     parser.add_argument('--bars',type=int,default=48)
+    parser.add_argument('--style',choices=['auto',*STYLES],default=None,help='Musical character; auto varies between pieces')
     parser.add_argument('--output',default='renders')
     parser.add_argument('--plugin',default=DEFAULT_PLUGIN)
     parser.add_argument('--state',default=str(DEFAULT_STATE))
@@ -163,7 +165,7 @@ def main():
         count=10 if args.command=='verify' else args.pieces
         reports=[]
         for seed in range(args.seed,args.seed+count):
-            piece,path=generate(renderer,seed,args.bars,args.output)
+            piece,path=generate(renderer,seed,args.bars,args.output,style=args.style)
             reports.append(json.loads(path.with_suffix('.report.json').read_text()))
         if args.command=='verify':
             hashes={r['audio']['sha256'] for r in reports}
