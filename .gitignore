@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+renders/
+.local/
+.DS_Store
