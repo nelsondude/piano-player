@@ -207,7 +207,7 @@
       {
         "section": "partial_answer",
         "seconds": 22.500308999999998,
-        "notes_per_second": 3.599950560678967,
+        "notes_per_second": 3.333287556184229,
         "lead_notes": 40,
         "mean_lead_velocity": 59.05,
         "max_lead_onset_gap": 1.1538259999999987,
@@ -228,7 +228,7 @@
       {
         "section": "opening_out",
         "seconds": 15.917300000000004,
-        "notes_per_second": 3.769483517933317,
+        "notes_per_second": 3.455359891438874,
         "lead_notes": 30,
         "mean_lead_velocity": 64.33333333333333,
         "max_lead_onset_gap": 1.1420600000000007,
@@ -264,7 +264,7 @@
       {
         "section": "development",
         "seconds": 34.803985999999995,
-        "notes_per_second": 2.7870370939696394,
+        "notes_per_second": 2.5571783645700816,
         "lead_notes": 12,
         "mean_lead_velocity": 69.0,
         "max_lead_onset_gap": 5.8505600000000015,
@@ -304,7 +304,7 @@
       {
         "section": "release",
         "seconds": 15.906278999999998,
-        "notes_per_second": 2.766203208179613,
+        "notes_per_second": 2.514730189254194,
         "lead_notes": 15,
         "mean_lead_velocity": 64.2,
         "max_lead_onset_gap": 1.8520280000000042,
@@ -385,7 +385,7 @@
       {
         "section": "partial_answer",
         "seconds": 9.203239,
-        "notes_per_second": 5.541527281862397,
+        "notes_per_second": 5.2155550888116675,
         "lead_notes": 20,
         "mean_lead_velocity": 60.7,
         "max_lead_onset_gap": 0.8104660000000017,
@@ -403,7 +403,7 @@
       {
         "section": "opening_out",
         "seconds": 15.959813,
-        "notes_per_second": 5.952450696007528,
+        "notes_per_second": 5.5765064415228425,
         "lead_notes": 40,
         "mean_lead_velocity": 66.25,
         "max_lead_onset_gap": 0.8049120000000016,
@@ -441,7 +441,7 @@
       {
         "section": "development",
         "seconds": 29.479302000000004,
-        "notes_per_second": 4.749094805569005,
+        "notes_per_second": 4.443795853782426,
         "lead_notes": 14,
         "mean_lead_velocity": 71.0,
         "max_lead_onset_gap": 4.187921000000003,
@@ -483,7 +483,7 @@
       {
         "section": "release",
         "seconds": 13.664017000000001,
-        "notes_per_second": 4.610650001386854,
+        "notes_per_second": 4.171540477445249,
         "lead_notes": 15,
         "mean_lead_velocity": 66.86666666666666,
         "max_lead_onset_gap": 1.310582999999994,
@@ -564,7 +564,7 @@
       {
         "section": "partial_answer",
         "seconds": 7.3237309999999995,
-        "notes_per_second": 8.192545575472392,
+        "notes_per_second": 7.6463758704409,
         "lead_notes": 20,
         "mean_lead_velocity": 63.7,
         "max_lead_onset_gap": 0.6372169999999997,
@@ -582,7 +582,7 @@
       {
         "section": "opening_out",
         "seconds": 12.758602000000002,
-        "notes_per_second": 8.543255757958434,
+        "notes_per_second": 8.07298479880476,
         "lead_notes": 40,
         "mean_lead_velocity": 69.25,
         "max_lead_onset_gap": 0.6350410000000011,
@@ -619,7 +619,7 @@
       {
         "section": "development",
         "seconds": 27.26468,
-        "notes_per_second": 6.051785680228046,
+        "notes_per_second": 5.538300834632939,
         "lead_notes": 16,
         "mean_lead_velocity": 74.0,
         "max_lead_onset_gap": 3.3285599999999995,
@@ -663,7 +663,7 @@
       {
         "section": "release",
         "seconds": 10.929443,
-        "notes_per_second": 6.862197826549807,
+        "notes_per_second": 6.313222000425823,
         "lead_notes": 15,
         "mean_lead_velocity": 69.86666666666666,
         "max_lead_onset_gap": 1.0404079999999993,
@@ -747,7 +747,7 @@
       {
         "section": "partial_answer",
         "seconds": 18.687789000000002,
-        "notes_per_second": 1.9799024914076242,
+        "notes_per_second": 1.8728807351153203,
         "lead_notes": 20,
         "mean_lead_velocity": 61.7,
         "max_lead_onset_gap": 2.562832,
@@ -766,7 +766,7 @@
       {
         "section": "opening_out",
         "seconds": 19.680835999999992,
-        "notes_per_second": 2.235677386875233,
+        "notes_per_second": 1.9308122886649741,
         "lead_notes": 20,
         "mean_lead_velocity": 66.15,
         "max_lead_onset_gap": 2.276633000000004,
@@ -803,7 +803,7 @@
       {
         "section": "development",
         "seconds": 34.05937899999999,
-        "notes_per_second": 5.461050831255615,
+        "notes_per_second": 5.196806436194859,
         "lead_notes": 8,
         "mean_lead_velocity": 71.0,
         "max_lead_onset_gap": 11.682822999999999,
@@ -845,7 +845,7 @@
       {
         "section": "release",
         "seconds": 13.12709199999999,
-        "notes_per_second": 2.2853500226859094,
+        "notes_per_second": 1.9044583522382579,
         "lead_notes": 10,
         "mean_lead_velocity": 65.7,
         "max_lead_onset_gap": 3.3053529999999967,

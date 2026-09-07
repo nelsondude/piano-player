@@ -85,3 +85,10 @@
 - Rendered busy30s attack rates for seed310: spacious1.0, lyrical2.57, flowing3.4, driving4.43, unfolding3.23. Baseline was1.9–2.3. Unfolding opening is~1.1, so pace evolves within the piece as intended. These measurements do not establish emotional quality.
 - Created15 short original excerpts and3 real rendered style-boundary transitions. Joins have no nonfinite/clipped output; maximum boundary sample delta~.00121. Full pieces/excerpts remain local and ignored.
 - Human listening remains pending because user is away and this agent cannot directly hear audio. Score-based concerns: spacious may overdo silence; driving has a strongly active opening and relatively compact default duration. No UI; broader goal is not declared complete.
+
+## Continuation: physical key-release audit
+- Previous goal turn classified as progress: it changed composition and produced reference/range evidence. Current continuation inspected the clean committed state before selecting more work.
+- Found left-hand bass keys held while accompaniment moved more than a tenth away (e.g. 98 such bass/accompaniment overlaps in the driving seed310 score). Sustain should carry this resonance after the fingers release.
+- Constrained simultaneous bass/support voicing to a generous tenth, released earlier left-hand keys before wider travel, and removed the old extra bass-answer filler that crowded the new patterns. Kept performed attack timing and pedal control. Added regression across ten seeds per profile; 26 tests pass.
+- Re-rendered all50 pieces through actual Noire. All audio/performance checks and distinct-score/audio checks pass again; maximum peak .578. Refreshed15 excerpts and3 transitions. New busy30s measurements: spacious1.0, lyrical2.5, flowing3.33, driving4.3, unfolding3.4.
+- Completion audit in docs/audit/GOAL_STATUS.md preserves the full objective. Artistic/reference-vibe acceptance remains unverified without listening; no completion claim and no UI. Avoid speculative edits simply to keep an unattended loop busy.

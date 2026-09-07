@@ -109,6 +109,20 @@ class CompositionTests(unittest.TestCase):
             self.assertTrue(any(p["value"] == 0 and 0 < bar["start"] - p["time"] < 0.12
                                 for p in pedals), "pedal must clear before each harmony")
 
+    def test_left_hand_releases_keys_before_wide_leaps(self):
+        from piano_player.styles import STYLES
+        for style in STYLES:
+            for seed in range(310, 320):
+                piece = compose(seed, 48, style=style)
+                held = []
+                for note in piece["notes"]:
+                    if note["role"] in ("motif", "appoggiatura", "resolution"):
+                        continue
+                    held = [n for n in held if n["start"] + n["duration"] > note["start"] + 1e-6]
+                    for earlier in held:
+                        self.assertLessEqual(abs(earlier["pitch"] - note["pitch"]), 16)
+                    held.append(note)
+
     def test_rejects_undersized_form(self):
         with self.assertRaises(ValueError):
             compose(1, 15)

@@ -306,9 +306,6 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             bass_length = 3.65 if (bar + 1 < bars and harmonies[min(bar + 1, bars - 1)] == harmony) else 2.45
             add(root_low, start_beat, bass_length, int(39 + tension * 28), "bass", bar,
                 -0.014 if item["phrase_end"] else -0.006)
-        if texture_density >= 2 and item["section"] not in ("coda", "apex"):
-            add(_nearest(pcs[-1], root_low + 12, 38, 58), start_beat + 2.25, 1.05,
-                int(34 + tension * 22), "bass-answer", bar, 0.008)
 
         # Each style chooses one grammar per story region.  Spacious pieces
         # only articulate at four-bar phrase starts; fast styles earn their
@@ -327,7 +324,11 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                 register = int(event["register"])
                 target = 52 + register * 6 + (int(event["tone_index"]) % 2) * 2
                 velocity = int(39 + tension * 22 + int(event["accent"]) + profile.velocity_bias)
-                add(_nearest(pc, target, 43, 68), start_beat + float(event["beat"]),
+                # A simultaneous bass and upper support must fit one hand.
+                # Later arpeggio notes can travel after the bass key releases.
+                pitch = (_nearest(pc, root_low + 12, max(29, root_low), min(68, root_low + 16))
+                         if float(event["beat"]) == 0 else _nearest(pc, target, 43, 68))
+                add(pitch, start_beat + float(event["beat"]),
                     float(event["duration"]), velocity, role, bar,
                     (pattern_index % 3 - 1) * 0.004)
 
@@ -380,6 +381,21 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                     continue
         active[note["pitch"]] = note
     notes = [note for note in notes if id(note) not in discarded]
+    # MIDI key duration describes fingers, not the resonance carried by CC64.
+    # Release earlier left-hand keys before a leap beyond a generous tenth;
+    # the already-down pedal continues their sound without impossible stretches.
+    left_hand = []
+    for note in notes:
+        if note["role"] in ("motif", "appoggiatura", "resolution"):
+            continue
+        left_hand = [held for held in left_hand
+                     if held["start"] + held["duration"] > note["start"]]
+        for held in left_hand:
+            if abs(held["pitch"] - note["pitch"]) > 16:
+                available = note["start"] - held["start"]
+                if available > 0.001:
+                    held["duration"] = round(max(0.001, available - min(0.035, available / 2)), 6)
+        left_hand.append(note)
     pedals.sort(key=lambda event: (event["time"], event["value"]))
     summary = ("An intimate unfinished question gathers confidence, opens outward, withdraws into silence, "
                "then climbs through fragments to one dominant apex before a released, altered return and tonic coda.")
