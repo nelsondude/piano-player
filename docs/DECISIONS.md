@@ -46,3 +46,22 @@
 - Real Noire render:174.27s, peak .466 at fixed gain4. Revised strong audio checks pass. Shared to user for emotional-arc feedback.
 - 16 regression tests pass, covering chord spelling, same-key collisions, bounded timing, minimum complete form, story trajectory, transition overload, and missing/truncated/nonfinite audio.
 - Correction to prior timeout decision: Pedalboard initialization_timeout is a SOUND-detection warm-up on the empty rack, not simply a constructor deadline. Source inspection proved that raising it delays empty Kontakt. Now zero for the configured host; actual restored-state audio is checked. Startup still ~30s (plugin scan/initialization), versus ~60s baseline. The 120s experiment was stopped before rendering; no user state changed.
+
+## Live pipeline regressions found and fixed
+- First two-piece live attempt failed at second plugin reset: Kontakt/Pedalboard requires reload on main thread. Previous architecture sent render work to a worker. Current architecture keeps ALL plugin work on main thread; one background writer consumes already-rendered audio through one persistent OutputStream and a bounded queue.
+- Regression tests assert plugin calls stay on main thread and render failure completes the current tail. 18 tests passed before next musical short-form fix.
+- Live retry reached second real render; validation correctly rejected its 16-bar compressed form for only3 harmonic roots. Endpoint sampling erased the internal progression in a two-bar expansion. Preserve iv→V expansion and i→VI release explicitly for compressed phrases. Default48-bar pieces unchanged.
+- Final48-bar seeds41–50 passed all strengthened checks with distinct underlying score signatures and audio hashes, 159–182s, peaks .268–.466, 27–31 unique pitches, velocity SD10.2–11.1.
+
+## Live handoff verified
+- ./play --pieces2 --bars16 --seed210 --keep --output renders/session-check completed normally (exit0) with the main-thread renderer and persistent background audio writer. Both real Noire renders passed; no device underrun was reported.
+- Transition excerpt:32s, peak .173787, boundary sample delta .0000861, no blank handoff. Files and reports under renders/session-check.
+- User accepted the revised composition as definitely nice, while asking for somewhat more pace and naming Una Mattina plus a broader screenshot reference list. Recorded in docs/REFERENCES.md. Final calibration adds seeded lyrical/flowing/cinematic character, favors flowing motion, retains the accepted story, and will be re-rendered across10 seeds.
+
+## Final calibrated checkpoint
+- Final source:20 tests pass. Ten real Noire renders seeds41–50 passed all checks with distinct score/audio hashes, including faster flowing/lyrical/cinematic variants. Evidence summary committed in docs/VERIFICATION.json; full audio/reports in renders/final/.
+- Final durations131.6–165.2s, peaks .286–.448, no clipping/full-file silence/missing passages. Noire state remains user-configured and local.
+- Seed41 flowing79BPM:144.7s; seed46 lyrical68BPM:165.2s; seed49 cinematic86BPM:134.2s. These provide contrasting original previews.
+- Default command ./play; continuous ./play --forever; deterministic render ./play render --seed41. Use normal shell spaces before option values.
+- Listening conclusion: user confirmed initial performance sounds human and story-first revision sounds nice. Final pacing follows their request and reference list. Agent cannot directly hear audio in this session; emotional judgments rely on user feedback plus explicit score analysis, not invented listening.
+- Remaining limits: native plugin startup about30s; a native plugin hang can delay generation; arbitrary VST3/AU compatibility is not guaranteed; no VST2 support. A truly stalled renderer can exhaust queued audio. No synthesized fallback. Background writer bounded, temp playback artifacts cleaned on exit; --keep opts into retention.

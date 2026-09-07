@@ -112,6 +112,29 @@ class CompositionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             compose(1, 15)
 
+    def test_compressed_form_keeps_harmonic_motion(self):
+        for seed in range(100):
+            piece = compose(seed, 16)
+            self.assertGreaterEqual(len({bar['root'] for bar in piece['bars']}), 4)
+
+    def test_seeded_character_changes_pacing_and_development_material(self):
+        pieces = [compose(seed, 24) for seed in range(10)]
+        self.assertEqual({piece["character"] for piece in pieces},
+                         {"flowing", "lyrical", "cinematic"})
+        for seed, piece in enumerate(pieces):
+            self.assertEqual(piece, compose(seed, 24))
+            self.assertEqual(piece["story"]["character"], piece["character"])
+            if piece["character"] == "flowing":
+                self.assertTrue(any(note["role"] == "flowing-pulse" for note in piece["notes"]))
+                self.assertGreaterEqual(piece["bpm"], 72)
+                self.assertLessEqual(piece["bpm"], 88)
+            elif piece["character"] == "lyrical":
+                self.assertGreaterEqual(piece["bpm"], 68)
+                self.assertLessEqual(piece["bpm"], 76)
+            else:
+                self.assertGreaterEqual(piece["bpm"], 80)
+                self.assertLessEqual(piece["bpm"], 94)
+
 
 if __name__ == "__main__":
     unittest.main()

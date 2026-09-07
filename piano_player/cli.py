@@ -6,6 +6,8 @@ import secrets
 import hashlib
 import sys
 import tempfile
+import queue
+import threading
 import numpy as np
 import soundfile as sf
 from .composition import compose
@@ -65,49 +67,76 @@ def play(renderer, args):
 
 def _play(renderer, args):
     import sounddevice as sd
-    # Render the next piece while the current one plays. Transitions overlap only
-    # the released ending and next opening; no piano engine or audio time stretch.
+    # Plugin creation/reset/render remain on the main thread (JUCE requirement).
+    # The only background work is writing already-rendered PCM to one open stream.
     seed = args.seed
     piece, path = generate(renderer, seed, args.bars, args.output)
     current, sr = sf.read(path,dtype='float32',always_2d=True)
-    count = 0
-    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as worker, sd.OutputStream(samplerate=sr,channels=2,dtype='float32') as stream:
+    buffers = queue.Queue(maxsize=2)
+    stop_requested = threading.Event()
+
+    def write_audio():
+        with sd.OutputStream(samplerate=sr,channels=2,dtype='float32') as stream:
+            while not stop_requested.is_set():
+                try:
+                    block = buffers.get(timeout=.1)
+                except queue.Empty:
+                    continue
+                if block is None:
+                    break
+                for offset in range(0,len(block),4096):
+                    if stop_requested.is_set():
+                        break
+                    underflow = stream.write(block[offset:offset+4096])
+                    if underflow:
+                        print('Audio output underrun reported by device.',file=sys.stderr,flush=True)
+
+    worker = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+    playback = worker.submit(write_audio)
+
+    def enqueue(block):
+        while True:
+            if playback.done():
+                playback.result()
+                raise RuntimeError('Audio output stopped unexpectedly')
+            try:
+                buffers.put(block,timeout=.1)
+                return
+            except queue.Full:
+                continue
+
+    try:
+        count = 0
         while True:
             count += 1
             final = not args.forever and count >= args.pieces
-            future = None
-            if not final:
-                seed += 1
-                # Closely related minor keys share several tones across the handoff.
-                next_tonic = (piece['tonic'] + (0,7,5)[count % 3]) % 12
-                future = worker.submit(generate,renderer,seed,args.bars,args.output,next_tonic)
-            # Keep 8s of decay available for the next opening.
-            overlap = min(int(8*sr),len(current)//3)
-            stop = len(current) if final else len(current)-overlap
-            for offset in range(0,stop,4096):
-                stream.write(current[offset:min(stop,offset+4096)])
             if final:
+                enqueue(current)
                 break
+            overlap=min(int(8*sr),len(current)//3)
+            enqueue(current[:-overlap])
+            tail=current[-overlap:]
+            seed += 1
+            next_tonic=(piece['tonic']+(0,7,5)[count%3])%12
             previous_path=path
-            if not future.done():
-                print('Next render missed its deadline; finishing this piece before resuming.',flush=True)
-                stream.write(current[stop:])
-                tail = None
-            else:
-                tail = current[stop:]
             try:
-                piece,path = future.result(timeout=120)
+                piece,path=generate(renderer,seed,args.bars,args.output,next_tonic)
+                following,_=sf.read(path,dtype='float32',always_2d=True)
+                current=join_tail(tail,following)
             except Exception:
-                if tail is not None:
-                    stream.write(tail)
+                # Let the complete current piece ring out before reporting failure.
+                enqueue(tail)
+                enqueue(None)
+                playback.result()
                 raise
-            following,_ = sf.read(path,dtype='float32',always_2d=True)
-            if tail is not None:
-                following=join_tail(tail,following)
-            current=following
             if not args.keep:
-                for suffix in (".wav",".json",".mid",".report.json"):
+                for suffix in ('.wav','.json','.mid','.report.json'):
                     previous_path.with_suffix(suffix).unlink(missing_ok=True)
+        enqueue(None)
+        playback.result()
+    finally:
+        stop_requested.set()
+        worker.shutdown(wait=True,cancel_futures=True)
 
 
 def main():

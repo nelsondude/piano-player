@@ -129,6 +129,12 @@ def _story_plan(bars: int, variant: int) -> list[dict[str, Any]]:
 def _harmony_for_plan(item: dict[str, Any], variant: int) -> _Harmony:
     """Harmonic motion follows the narrative, with tonic pedal points."""
     section, local, length = item["section"], item["local"], item["length"]
+    # Preserve the function of compressed phrases: sampling only the endpoints
+    # of an i...V...i expansion would erase all motion in a two-bar form.
+    if section == "opening_out" and length == 2:
+        return (_Harmony(3), _Harmony(4, True))[local]
+    if section == "release" and length == 2:
+        return (_Harmony(0), _Harmony(5))[local]
     patterns = {
         "question": ((_Harmony(0), _Harmony(0), _Harmony(3), _Harmony(4, True)),
                      (_Harmony(0), _Harmony(5), _Harmony(3), _Harmony(4, True)),
@@ -209,7 +215,13 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None) -> dict[str, An
     rng = random.Random(seed)
     tonic_pc = _normalise_tonic(tonic, rng)
     variant = rng.randrange(3)
-    bpm = 59 + rng.randrange(10) + variant * 2
+    # Most pieces move forward; the rarer lyrical and cinematic readings give
+    # the seed family a useful range without making character a cosmetic label.
+    character = ("flowing", "flowing", "flowing", "flowing", "flowing", "flowing",
+                 "lyrical", "lyrical", "cinematic", "cinematic")[seed % 10]
+    bpm_ranges = {"flowing": (72, 88), "lyrical": (68, 76), "cinematic": (80, 94)}
+    low, high = bpm_ranges[character]
+    bpm = rng.randint(low, high)
     plan = _story_plan(bars, variant)
     harmonies = [_harmony_for_plan(item, variant) for item in plan]
     total_beats = bars * 4
@@ -279,36 +291,52 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None) -> dict[str, An
         previous_harmony = harmony
 
         density, tension = item["density"], item["tension"]
+        texture_density = density
+        if character == "lyrical" and item["section"] not in ("apex", "development"):
+            texture_density = max(0, density - 1)
+        elif character == "cinematic" and item["section"] in ("development", "apex"):
+            texture_density = min(4, density + 1)
         bass_pc = pcs[1] if item["inversion"] == "first" else pcs[2] if item["inversion"] == "second" else root_pc
         root_low = _nearest(bass_pc, 40 + (bar % 2) * 2, 29, 52)
         if item["section"] != "retreat" or item["local"] == 0:
             bass_length = 3.65 if (bar + 1 < bars and harmonies[min(bar + 1, bars - 1)] == harmony) else 2.45
             add(root_low, start_beat, bass_length, int(39 + tension * 28), "bass", bar,
                 -0.014 if item["phrase_end"] else -0.006)
-        if density >= 2 and item["section"] not in ("coda", "apex"):
+        if texture_density >= 2 and item["section"] not in ("coda", "apex"):
             add(_nearest(pcs[-1], root_low + 12, 38, 58), start_beat + 2.25, 1.05,
                 int(34 + tension * 22), "bass-answer", bar, 0.008)
 
         # The accompaniment follows density and the chosen piano character.
-        if density:
+        if texture_density:
             if variant == 0:
-                offsets = ((0.42, 1.25, 2.1, 3.05) if density < 3 else (0.28, 0.82, 1.38, 1.98, 2.58, 3.16))
+                offsets = ((0.42, 1.25, 2.1, 3.05) if texture_density < 3 else (0.28, 0.82, 1.38, 1.98, 2.58, 3.16))
                 for index, offset in enumerate(offsets):
                     pc = pcs[(index + bar) % len(pcs)]
                     add(_nearest(pc, 56 + (index % 3) * 3, 50, 73), start_beat + offset, 0.66,
                         int(31 + tension * 23), "dissolved-harmony", bar, (index % 3 - 1) * 0.006)
             elif variant == 1:
-                offsets = (0.7, 2.3) if density == 1 else (0.5, 1.45, 2.5, 3.35)
+                offsets = (0.7, 2.3) if texture_density == 1 else (0.5, 1.45, 2.5, 3.35)
                 for index, offset in enumerate(offsets):
                     pc = pcs[(index + 1) % len(pcs)]
                     add(_nearest(pc, 57 + (index % 2) * 5, 51, 73), start_beat + offset, 0.95,
                         int(34 + tension * 22), "inner-answer", bar, (-1 if index % 2 else 1) * 0.01)
             else:
-                offsets = (1.05,) if density == 1 else (0.85, 2.65)
+                offsets = (1.05,) if texture_density == 1 else (0.85, 2.65)
                 for index, offset in enumerate(offsets):
                     pc = pcs[(index + 1) % len(pcs)]
                     add(_nearest(pc, 56 + index * 5, 49, 70), start_beat + offset, 1.35,
                         int(33 + tension * 20), "tolling-harmony", bar, 0.013)
+
+        # A low, original eighth-note figure carries only flowing development.
+        # It drops out at each planned breath and remains quieter than melody.
+        if (character == "flowing" and item["section"] == "development"
+                and item["local"] % 4 != 3):
+            pulse_shapes = ((0, 2, 1, 2), (0, 1, 2, 1), (0, 2, 0, 1))
+            pulse = pulse_shapes[(seed // 10) % len(pulse_shapes)]
+            for pulse_index, offset in enumerate((0.25, 0.75, 1.25, 1.75, 2.25, 2.75, 3.25, 3.75)):
+                pc = pcs[pulse[pulse_index % len(pulse)] % len(pcs)]
+                add(_nearest(pc, 51 + (pulse_index % 2) * 3, 43, 64), start_beat + offset, 0.31,
+                    int(28 + tension * 13), "flowing-pulse", bar, (pulse_index % 2) * 0.004)
 
         events = _melody_events(item, rhythm)
         for event_index, (motif_index, offset, length) in enumerate(events):
@@ -363,7 +391,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None) -> dict[str, An
     pedals.sort(key=lambda event: (event["time"], event["value"]))
     summary = ("An intimate unfinished question gathers confidence, opens outward, withdraws into silence, "
                "then climbs through fragments to one dominant apex before a released, altered return and tonic coda.")
-    return {"seed": seed, "bpm": bpm, "tonic": tonic_pc, "duration": round(end_time, 6),
+    return {"seed": seed, "bpm": bpm, "tonic": tonic_pc, "character": character,
+            "duration": round(end_time, 6),
             "notes": notes, "pedals": pedals, "bars": metadata,
-            "story": {"summary": summary, "plan": plan,
+            "story": {"summary": summary, "character": character, "plan": plan,
                       "arc": [{"section": section, "bars": length} for section, length in _allocate_story(bars, variant)]}}
