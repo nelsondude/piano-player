@@ -1,0 +1,117 @@
+import unittest
+
+from piano_player.composition import _Harmony, _chord_pcs, compose
+
+
+class CompositionTests(unittest.TestCase):
+    def test_is_deterministic_and_json_shaped(self):
+        piece = compose(741, bars=24, tonic=9)
+        self.assertEqual(piece, compose(741, bars=24, tonic=9))
+        self.assertEqual(piece["seed"], 741)
+        self.assertEqual(piece["tonic"], 9)
+        self.assertEqual(len(piece["bars"]), 24)
+        self.assertGreater(piece["duration"], 40)
+
+    def test_ten_seeds_are_distinct_and_non_degenerate(self):
+        pieces = [compose(seed, 24) for seed in range(10)]
+        signatures = {(p["tonic"], p["bpm"], tuple(n["pitch"] for n in p["notes"][:25]))
+                      for p in pieces}
+        self.assertEqual(len(signatures), 10)
+        for piece in pieces:
+            notes = piece["notes"]
+            self.assertGreater(len(notes), 95)
+            self.assertGreaterEqual(len({n["pitch"] for n in notes}), 12)
+            self.assertGreaterEqual(len({n["role"] for n in notes}), 3)
+            self.assertIn("development", {b["section"] for b in piece["bars"]})
+            self.assertIn("coda", {b["section"] for b in piece["bars"]})
+
+    def test_same_pitch_is_released_before_its_next_attack_across_seeds(self):
+        for seed in range(30):
+            active_until = {}
+            for note in compose(seed, 24)["notes"]:
+                self.assertGreaterEqual(note["start"] + 1e-6,
+                                        active_until.get(note["pitch"], 0.0))
+                active_until[note["pitch"]] = note["start"] + note["duration"]
+
+    def test_minor_harmony_uses_diatonic_triads_and_harmonic_dominant(self):
+        # C minor: i = C-Eb-G, iv = F-Ab-C, V = G-B-D.
+        self.assertEqual(set(_chord_pcs(_Harmony(0), 0)), {0, 3, 7})
+        self.assertEqual(set(_chord_pcs(_Harmony(3), 0)), {5, 8, 0})
+        self.assertEqual(set(_chord_pcs(_Harmony(4), 0)), {7, 11, 2})
+        self.assertEqual(_Harmony(4, True).label(), "V7")
+
+    def test_each_supported_length_ends_in_a_tonic_coda(self):
+        for bars in (16, 24, 48):
+            piece = compose(16 + bars, bars=bars, tonic=0)
+            self.assertEqual(len(piece["bars"]), bars)
+            self.assertEqual(piece["bars"][-1]["section"], "coda")
+            self.assertEqual(piece["bars"][-1]["root"], 0)
+            resolution = [n for n in piece["notes"] if n["role"] == "resolution"]
+            self.assertEqual(len(resolution), 1)
+            self.assertEqual(resolution[0]["pitch"] % 12, 0)
+
+    def test_story_plan_has_one_apex_and_a_deliberate_retreat(self):
+        piece = compose(41, 48)
+        plan = piece["story"]["plan"]
+        apex = [item for item in plan if item["section"] == "apex"]
+        retreat = [item for item in plan if item["section"] == "retreat"]
+        self.assertEqual(len(apex), 1)
+        self.assertGreaterEqual(apex[0]["bar"], 0.6 * len(plan))
+        self.assertLessEqual(apex[0]["bar"], 0.76 * len(plan))
+        self.assertTrue(all(item["density"] == 0 for item in retreat))
+        self.assertIn("unfinished question", piece["story"]["summary"])
+        for metadata, item in zip(piece["bars"], plan):
+            self.assertEqual(metadata["phrase"], item["phrase"])
+            self.assertEqual(metadata["tension"], item["tension"])
+
+    def test_motif_arrivals_belong_to_the_active_chord(self):
+        piece = compose(83, 24, tonic=0)
+        inspected = 0
+        for bar, metadata in enumerate(piece["bars"]):
+            arrivals = [n for n in piece["notes"] if n["bar"] == bar and n["role"] == "motif"
+                        and abs(n["beat"] - bar * 4) < 0.001]
+            if not arrivals:
+                continue  # planned silences are part of the narrative
+            inspected += 1
+            quality = {"i": (3, 7), "ii°": (3, 6), "III": (4, 7),
+                       "iv": (3, 7), "V": (4, 7), "V7": (4, 7, 10),
+                       "VI": (4, 7), "VII": (4, 7)}[metadata["chord"]]
+            tones = {(metadata["root"] + interval) % 12 for interval in (0, *quality)}
+            self.assertIn(arrivals[0]["pitch"] % 12, tones)
+        self.assertGreater(inspected, 8)
+
+    def test_pianistic_timing_and_pedal_invariants(self):
+        piece = compose(28, 32)
+        notes = piece["notes"]
+        self.assertEqual(notes, sorted(notes, key=lambda n: (n["start"], n["pitch"], n["role"])))
+        last_end = {}
+        for note in notes:
+            self.assertGreaterEqual(note["pitch"], 29)
+            self.assertLessEqual(note["pitch"], 96)
+            self.assertGreater(note["duration"], 0)
+            self.assertGreaterEqual(note["start"], 0)
+            self.assertLessEqual(note["start"] + note["duration"], piece["duration"] + 0.001)
+            self.assertGreaterEqual(note["grid_time"], 0)
+            self.assertLessEqual(note["grid_time"], piece["duration"])
+            self.assertLess(abs(note["start"] - note["grid_time"]), 0.09)
+            if note["pitch"] in last_end:
+                self.assertGreaterEqual(note["start"] + 1e-6, last_end[note["pitch"]])
+            last_end[note["pitch"]] = note["start"] + note["duration"]
+        pedals = piece["pedals"]
+        self.assertEqual(pedals, sorted(pedals, key=lambda p: (p["time"], p["value"])))
+        self.assertEqual(pedals[0]["value"], 0)
+        self.assertEqual(pedals[-1]["value"], 0)
+        self.assertGreater(sum(p["value"] == 127 for p in pedals), 4)
+        for previous, bar in zip(piece["bars"], piece["bars"][1:]):
+            if (bar["root"], bar["chord"]) == (previous["root"], previous["chord"]):
+                continue
+            self.assertTrue(any(p["value"] == 0 and 0 < bar["start"] - p["time"] < 0.12
+                                for p in pedals), "pedal must clear before each harmony")
+
+    def test_rejects_undersized_form(self):
+        with self.assertRaises(ValueError):
+            compose(1, 15)
+
+
+if __name__ == "__main__":
+    unittest.main()

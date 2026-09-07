@@ -37,14 +37,19 @@ def export_midi(piece, path):
 
 
 class Renderer:
-    def __init__(self, plugin=DEFAULT_PLUGIN, state=DEFAULT_STATE, sample_rate=44100):
+    def __init__(self, plugin=DEFAULT_PLUGIN, state=DEFAULT_STATE, sample_rate=44100, gain=4.0):
         state = Path(state)
         if not state.is_file():
             raise RuntimeError('No instrument state saved. Run setup and load Kontakt Noire first.')
         self.sample_rate = sample_rate
+        self.gain = gain
         self.plugin_path = str(plugin)
         self.state_hash = hashlib.sha256(state.read_bytes()).hexdigest()
-        self.plugin = pedalboard.load_plugin(str(plugin))
+        manifest_path = state.with_suffix('.manifest.json')
+        self.manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+        if self.manifest.get('state_sha256') != self.state_hash:
+            self.manifest = {}
+        self.plugin = pedalboard.load_plugin(str(plugin), initialization_timeout=0.0)
         if not self.plugin.is_instrument:
             raise RuntimeError(f'{plugin} is not an instrument plugin')
         self.plugin.raw_state = state.read_bytes()
@@ -57,7 +62,8 @@ class Renderer:
         duration = max(piece['duration'], max((m.time for m in events), default=0)) + 8
         cursor = 0
         started = time.monotonic()
-        with sf.SoundFile(path, 'w', samplerate=self.sample_rate, channels=2, subtype='FLOAT') as out:
+        partial = path.with_suffix('.partial.wav')
+        with sf.SoundFile(partial, 'w', samplerate=self.sample_rate, channels=2, subtype='FLOAT') as out:
             for offset in np.arange(0, duration, 4.0):
                 span = min(4.0, duration-offset)
                 block = []
@@ -68,6 +74,7 @@ class Renderer:
                                     num_channels=2, buffer_size=512, reset=offset == 0)
                 if not np.isfinite(audio).all():
                     raise RuntimeError('Plugin returned non-finite audio')
-                out.write(audio.T)
-        return {'plugin':self.plugin_path, 'state_sha256':self.state_hash,
-                'sample_rate':self.sample_rate, 'render_seconds':time.monotonic()-started}
+                out.write(audio.T * self.gain)
+        partial.replace(path)
+        return {'instrument_manifest':self.manifest, 'plugin':self.plugin_path, 'state_sha256':self.state_hash,
+                'sample_rate':self.sample_rate, 'gain':self.gain, 'render_seconds':time.monotonic()-started}
