@@ -1,0 +1,11 @@
+# Native shell and engine boundary
+
+`PianoPlayer.swift` owns the window, preferences, and a direct `Foundation.Process` child. It launches the deployed environment's Python executable without a shell or uv wrapper. The UI never imports or hosts the plugin. A single line-JSON stdin/stdout protocol connects the two; only stdout lines prefixed `PLAYER_EVENT ` are parsed, so Native Instruments diagnostics cannot become UI commands.
+
+`piano_player.desktop` owns a persistent Renderer on its main thread (required by JUCE/Kontakt). A stdin reader handles cancellation and volume immediately; a background writer sends bounded chunks to one sounddevice OutputStream. Rendering is faster than playback and happens ahead of the next piece. At most one full body is queued; memory remains bounded by a few pieces and the instrument. Stop drains a short fade, invalidates pending work, and retains the loaded instrument. Play requests carry generation tokens so rapid cancellation cannot be overwritten by initialization.
+
+The protocol accepts `{"command":"play","style":"auto"}`, `{"command":"stop"}`, `{"command":"volume","value":0.5}`, and `{"command":"quit"}`. Events have `state` (idle/loading/playing/stopping/error), plus optional style, seed, or message. A playing event follows the first successful output write of each actual piece, not lookahead rendering. Volume is a linear multiplier in [0,1]. EOF also terminates the engine.
+
+The build launcher installs its own code and dependencies into Application Support and the native app into ~/Applications. This avoids asking for Documents access to read a development checkout. No server port, web framework, Xcode project, external Swift package, or alternative piano engine is required. Add future controls through this small protocol, keeping plugin/audio concerns in the engine and view state on Swift's main actor.
+
+Known limits: first instrument initialization is synchronous inside a third-party plugin and cannot always be interrupted safely. Stop cancels subsequent work while it finishes; quitting has a two-second forced-shutdown fallback. A device error or underrun is surfaced as an error rather than hidden. Preferences are per-user; this build is local and ad-hoc signed, not an App Store distribution.

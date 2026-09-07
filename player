@@ -1,0 +1,41 @@
+#!/bin/zsh
+set -eu
+PIANO_ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$PIANO_ROOT"
+uv sync --inexact --quiet
+PIANO_ENGINE="$HOME/Library/Application Support/Piano Player/engine"
+PIANO_APP="$HOME/Applications/Piano Player.app"
+PIANO_BINARY="$PIANO_APP/Contents/MacOS/PianoPlayer"
+mkdir -p "$PIANO_APP/Contents/MacOS" "$PIANO_ENGINE"
+uv run python - "$PIANO_ROOT" "$PIANO_ENGINE" "$PIANO_APP" <<'PY'
+import plistlib,shutil,sys
+from pathlib import Path
+root,engine,app=map(Path,sys.argv[1:])
+existing=app/'Contents/Info.plist'
+if existing.exists() and plistlib.loads(existing.read_bytes()).get('CFBundleIdentifier')!='local.alex.piano-player':
+    raise SystemExit('A different Piano Player.app already exists; choose another installation path.')
+for name in ('pyproject.toml','uv.lock'):
+    shutil.copy2(root/name,engine/name)
+(engine/'.python-version').write_text(f'{sys.version_info.major}.{sys.version_info.minor}\n')
+shutil.copytree(root/'piano_player',engine/'piano_player',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
+(engine/'.local').mkdir(exist_ok=True)
+for name in ('noire.state','noire.manifest.json'):
+    source=root/'.local'/name
+    if source.exists():
+        target=engine/'.local'/name
+        shutil.copy2(source,target)
+        target.chmod(0o600)
+plist={'CFBundleExecutable':'PianoPlayer','CFBundleIdentifier':'local.alex.piano-player',
+       'CFBundleName':'Piano Player','CFBundleDisplayName':'Piano Player','CFBundlePackageType':'APPL',
+       'CFBundleShortVersionString':'0.1','CFBundleVersion':'1','LSMinimumSystemVersion':'13.0',
+       'NSHighResolutionCapable':True,'PianoEngineRoot':str(engine)}
+existing.write_bytes(plistlib.dumps(plist))
+PY
+uv sync --project "$PIANO_ENGINE" --inexact --quiet
+if [[ ! -f "$PIANO_BINARY" || macos/PianoPlayer.swift -nt "$PIANO_BINARY" ]]; then
+  swiftc -O -swift-version 5 -parse-as-library macos/PianoPlayer.swift -o "$PIANO_BINARY" -framework SwiftUI -framework AppKit
+fi
+codesign --force --sign - "$PIANO_APP" >/dev/null 2>&1
+if [[ "${1:-}" != "--build-only" ]]; then
+  open "$PIANO_APP"
+fi

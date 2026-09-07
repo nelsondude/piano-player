@@ -33,3 +33,17 @@ Composition plans the whole piece before realizing notes: question, partial answ
 Verification checks real audio duration, activity, peak, velocity spread and structural correlation, bounded timing, sustain events, pitch/harmonic movement and distinct renders across seeds. These checks catch defects; they do not prove artistic quality or that a listener will mistake it for a pianist. See `docs/DECISIONS.md` for checkpoint evidence and current limitations.
 
 Musical profiles are `spacious`, `lyrical`, `flowing`, `driving`, and `unfolding`; `auto` varies them across consecutive pieces. Profiles change phrase length, accompaniment, texture, rubato and tempo trajectory. Themes are generated from a constrained idea grammar and developed through question/answer, sequence, fragmentation and return. Reference measurements and their limits are documented in `docs/audit/REFERENCE_AUDIT.md`. To exercise all five profiles through the actual plugin: `uv run python -m scripts.verify_styles --count 10`.
+
+## Native macOS player
+
+```sh
+./player
+```
+
+Builds and opens **Piano Player.app** in `~/Applications`. After the first build, open it directly from Finder or Spotlight. Requires macOS 13 or later and Apple's Swift command-line tools to build; tested on this Mac's macOS 26.4. The app offers Play/Stop (Space), five characters or automatic variety, and live volume. It continuously composes new pieces until stopped. Character changes apply when starting a new session.
+
+The window is native SwiftUI, with no browser runtime. A separate persistent Python process owns Kontakt and the audio stream; it keeps the instrument loaded between Stop and Play. The first load is about 30 seconds on this machine; warm restarts take only the time to compose/render the next piece. Closing the window or quitting shuts down the engine. A stuck plugin is force-terminated after a short shutdown grace period.
+
+The deployed engine and its private copy of your instrument configuration live under `~/Library/Application Support/Piano Player/engine`. The app doesn't need the project in Documents at playback time. Neither your plugin nor its sample library is copied. Re-run `./player` with the app closed to deploy code/configuration changes. `./player --build-only` builds/installs without opening it. This is a local build, not a notarized distributable for other Macs.
+
+Playback now varies piece lengths and avoids adjacent automatic character repeats. `./play --bars 48` still pins a session to a fixed length. Explicit renders continue to default to 48 bars.

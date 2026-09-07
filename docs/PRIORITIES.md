@@ -9,3 +9,7 @@ User authorized September 7: proceed through these priorities and build a minima
 Keep implementation and actual evidence in docs/DECISIONS.md. Prior positive user listening feedback establishes the baseline; the driving cadence criticism drives priority 1. ML training is not required for this scope.
 
 The app goal tool cannot edit/resume an existing blocked objective. This file records the user's current authorized scope; do not mark the older goal complete merely to replace it.
+
+## Implemented checkpoint
+
+All three priorities have implementations and verification evidence: cadence revision (50 Noire renders), session planning (20 pieces / 52.6 minutes / 19 joins), and installed native macOS player (real playback, stop, warm restart, quit tested through Computer Use). See docs/audit/DESKTOP_CHECKPOINT.md and docs/DECISIONS.md. Additional listening refinements remain iterative; no ML training is needed for this delivered scope.

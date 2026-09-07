@@ -1,0 +1,222 @@
+import SwiftUI
+import AppKit
+import Foundation
+import Darwin
+
+@MainActor
+final class Player: ObservableObject {
+    @Published var state = "idle"
+    @Published var detail = "A new piece, every time."
+    @Published var character = UserDefaults.standard.string(forKey: "character") ?? "auto"
+    @Published var volume = UserDefaults.standard.object(forKey: "volume") as? Double ?? 0.65
+    private var process: Process?
+    private var input: FileHandle?
+    private var output: Pipe?
+    private var pending = Data()
+    private var engineID = UUID()
+    private var shuttingDown = false
+    private var exitReply: (() -> Void)?
+    var active: Bool { ["loading", "playing", "stopping"].contains(state) }
+
+    private func startEngine() throws {
+        if process?.isRunning == true { return }
+        guard let root = Bundle.main.object(forInfoDictionaryKey: "PianoEngineRoot") as? String else {
+            throw NSError(domain: "Player", code: 1, userInfo: [NSLocalizedDescriptionKey: "Run ./player once to configure this app."])
+        }
+        let child = Process()
+        child.executableURL = URL(fileURLWithPath: root + "/.venv/bin/python")
+        child.arguments = ["-u", "-m", "piano_player.desktop"]
+        child.currentDirectoryURL = URL(fileURLWithPath: root)
+        let incoming = Pipe(), outgoing = Pipe()
+        child.standardInput = incoming
+        child.standardOutput = outgoing
+        child.standardError = outgoing
+        let token = UUID()
+        engineID = token
+        pending.removeAll()
+        outgoing.fileHandleForReading.readabilityHandler = { [weak self] handle in
+            let data = handle.availableData
+            guard !data.isEmpty else { return }
+            Task { @MainActor [weak self] in
+                guard let self, self.engineID == token else { return }
+                self.receive(data)
+            }
+        }
+        child.terminationHandler = { [weak self] child in
+            Task { @MainActor [weak self] in
+                guard let self, self.engineID == token else { return }
+                self.output?.fileHandleForReading.readabilityHandler = nil
+                self.input = nil
+                self.process = nil
+                if self.shuttingDown {
+                    self.exitReply?()
+                    self.exitReply = nil
+                } else {
+                    self.state = child.terminationStatus == 0 ? "idle" : "error"
+                    self.detail = child.terminationStatus == 0 ? "Ready for another piece." : "Audio engine stopped. Press Play to retry."
+                }
+            }
+        }
+        try child.run()
+        process = child
+        input = incoming.fileHandleForWriting
+        output = outgoing
+    }
+
+    private func receive(_ data: Data) {
+        pending.append(data)
+        while let newline = pending.firstIndex(of: 10) {
+            let line = String(decoding: pending[..<newline], as: UTF8.self)
+            pending.removeSubrange(...newline)
+            guard line.hasPrefix("PLAYER_EVENT "),
+                  let json = line.dropFirst(13).data(using: .utf8),
+                  let event = try? JSONSerialization.jsonObject(with: json) as? [String: Any],
+                  let next = event["state"] as? String else { continue }
+            state = next
+            switch next {
+            case "loading": detail = "Preparing your piano…"
+            case "playing":
+                let style = (event["style"] as? String ?? character).capitalized
+                detail = "\(style == "Auto" ? "Original" : style) piano · continuous play"
+            case "stopping": detail = "Letting the piano settle…"
+            case "error": detail = event["message"] as? String ?? "Unable to play. Try again."
+            default: detail = "Ready for another piece."
+            }
+        }
+        if pending.count > 65536 { pending.removeAll() }
+    }
+
+    private func send(_ command: [String: Any]) {
+        guard let input else { return }
+        do {
+            var data = try JSONSerialization.data(withJSONObject: command)
+            data.append(10)
+            try input.write(contentsOf: data)
+        } catch {
+            state = "error"
+            detail = "Lost connection to the piano. Press Play to retry."
+        }
+    }
+
+    func toggle() {
+        if active {
+            send(["command": "stop"])
+            state = "stopping"
+        } else {
+            do {
+                try startEngine()
+                send(["command": "volume", "value": volume])
+                send(["command": "play", "style": character])
+                UserDefaults.standard.set(character, forKey: "character")
+                state = "loading"
+                detail = "Preparing your piano…"
+            } catch {
+                state = "error"
+                detail = error.localizedDescription
+            }
+        }
+    }
+
+    func changeVolume(_ value: Double) {
+        volume = value
+        UserDefaults.standard.set(value, forKey: "volume")
+        send(["command": "volume", "value": value])
+    }
+
+    func shutdown(completion: @escaping () -> Void) {
+        shuttingDown = true
+        guard let child = process, child.isRunning else { completion(); return }
+        exitReply = completion
+        send(["command": "quit"])
+        try? input?.close()
+        // Permit fade and temporary-file cleanup. A stuck third-party plugin
+        // cannot keep this app or an orphan audio process alive indefinitely.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self, weak child] in
+            guard let self, let child, child.isRunning else { return }
+            kill(child.processIdentifier, SIGKILL)
+            self.exitReply?()
+            self.exitReply = nil
+        }
+    }
+
+}
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    let player = Player()
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        DispatchQueue.main.async {
+            self.player.shutdown { sender.reply(toApplicationShouldTerminate: true) }
+        }
+        return .terminateLater
+    }
+}
+
+struct PlayerView: View {
+    @ObservedObject var player: Player
+    private let choices = [("auto", "A little of everything"), ("spacious", "Spacious"),
+                           ("lyrical", "Lyrical"), ("flowing", "Flowing"),
+                           ("driving", "Driving"), ("unfolding", "Unfolding")]
+    var body: some View {
+        VStack(spacing: 26) {
+            VStack(spacing: 10) {
+                Image(systemName: "pianokeys").font(.system(size: 30, weight: .light))
+                    .foregroundStyle(.secondary).accessibilityHidden(true)
+                Text("Piano Player").font(.system(size: 29, weight: .medium, design: .serif))
+                Text("Original music. Room to breathe.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }
+            Button(action: player.toggle) {
+                Image(systemName: player.active ? "stop.fill" : "play.fill")
+                    .font(.system(size: 24, weight: .medium))
+                    .frame(width: 76, height: 76)
+                    .foregroundStyle(.white)
+                    .background(Color(red: 0.22, green: 0.35, blue: 0.31), in: Circle())
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .keyboardShortcut(.space, modifiers: [])
+            .accessibilityLabel(player.active ? "Stop" : "Play")
+            .disabled(player.state == "stopping")
+            VStack(spacing: 10) {
+                HStack(spacing: 7) {
+                    if player.state == "loading" || player.state == "stopping" {
+                        ProgressView().controlSize(.small)
+                    }
+                    Text(player.state == "playing" ? "Playing" : player.state == "loading" ? "Getting ready" : player.state == "error" ? "Something needs attention" : player.state == "stopping" ? "Stopping" : "Ready when you are")
+                        .font(.subheadline.weight(.medium))
+                }
+                Text(player.detail).font(.caption).foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center).lineLimit(3).frame(height: 32)
+                    .textSelection(.enabled)
+            }
+            Divider()
+            HStack {
+                Text("Character").foregroundStyle(.secondary)
+                Spacer()
+                Picker("Character", selection: $player.character) {
+                    ForEach(choices, id: \.0) { Text($0.1).tag($0.0) }
+                }.labelsHidden().frame(width: 195).disabled(player.active)
+            }
+            HStack(spacing: 12) {
+                Image(systemName: "speaker.fill").foregroundStyle(.secondary).accessibilityHidden(true)
+                Slider(value: Binding(get: { player.volume }, set: { player.changeVolume($0) }), in: 0...1)
+                    .accessibilityLabel("Volume")
+                Image(systemName: "speaker.wave.3.fill").foregroundStyle(.secondary).accessibilityHidden(true)
+            }
+        }
+        .padding(32).frame(width: 370)
+        .background(Color(nsColor: .windowBackgroundColor))
+    }
+}
+
+@main
+struct PianoPlayerApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    var body: some Scene {
+        Window("Piano Player", id: "player") { PlayerView(player: delegate.player) }
+            .windowResizability(.contentSize)
+            .defaultPosition(.center)
+    }
+}
