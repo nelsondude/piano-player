@@ -123,6 +123,17 @@ class CompositionTests(unittest.TestCase):
                         self.assertLessEqual(abs(earlier["pitch"] - note["pitch"]), 16)
                     held.append(note)
 
+    def test_development_has_local_arrivals_and_bounded_final_dominant(self):
+        for bars in (32, 48, 80):
+            piece = compose(310, bars, style="driving")
+            development = [b for b in piece["bars"] if b["section"] == "development"]
+            self.assertTrue(any(b["cadence"] == "local-tonic" and b["chord"] == "i"
+                                for b in development))
+            run = 0
+            for bar in development:
+                run = run + 1 if bar["chord"] == "V7" else 0
+                self.assertLessEqual(run, 2)
+
     def test_rejects_undersized_form(self):
         with self.assertRaises(ValueError):
             compose(1, 15)

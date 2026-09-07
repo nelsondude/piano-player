@@ -83,34 +83,34 @@
       },
       {
         "section": "development",
-        "seconds": 38.204773999999986,
-        "notes_per_second": 0.6020190042218286,
-        "lead_notes": 6,
-        "mean_lead_velocity": 66.0,
-        "max_lead_onset_gap": 15.57736100000001,
+        "seconds": 38.232957,
+        "notes_per_second": 0.6277306774885343,
+        "lead_notes": 7,
+        "mean_lead_velocity": 64.57142857142857,
+        "max_lead_onset_gap": 15.396519999999981,
         "register": [
-          38,
+          34,
           76
         ],
         "chords": [
           "i",
           "iv",
+          "V7",
+          "i",
           "VI",
-          "ii\u00b0",
-          "III",
-          "III",
           "iv",
+          "VI",
           "V7",
           "V7"
         ]
       },
       {
         "section": "apex",
-        "seconds": 4.214058000000023,
-        "notes_per_second": 4.508718199891861,
+        "seconds": 4.214058999999992,
+        "notes_per_second": 4.508717129969001,
         "lead_notes": 11,
         "mean_lead_velocity": 80.45454545454545,
-        "max_lead_onset_gap": 0.3852070000000083,
+        "max_lead_onset_gap": 0.3852060000000108,
         "register": [
           45,
           82
@@ -125,7 +125,7 @@
         "notes_per_second": 0.7971634112310477,
         "lead_notes": 10,
         "mean_lead_velocity": 60.7,
-        "max_lead_onset_gap": 4.995289000000014,
+        "max_lead_onset_gap": 4.995288000000016,
         "register": [
           38,
           77
@@ -140,11 +140,11 @@
       },
       {
         "section": "changed_return",
-        "seconds": 21.411198999999982,
-        "notes_per_second": 1.2610223276146293,
+        "seconds": 21.41119900000001,
+        "notes_per_second": 1.2610223276146275,
         "lead_notes": 20,
         "mean_lead_velocity": 57.05,
-        "max_lead_onset_gap": 3.0691950000000077,
+        "max_lead_onset_gap": 3.06919400000001,
         "register": [
           38,
           70
@@ -159,11 +159,11 @@
       },
       {
         "section": "coda",
-        "seconds": 27.00958,
-        "notes_per_second": 0.2591673028606887,
+        "seconds": 27.009579000000002,
+        "notes_per_second": 0.25916731245607344,
         "lead_notes": 2,
         "mean_lead_velocity": 54.0,
-        "max_lead_onset_gap": 1.504127000000011,
+        "max_lead_onset_gap": 1.5041269999999827,
         "register": [
           38,
           74
@@ -263,36 +263,36 @@
       },
       {
         "section": "development",
-        "seconds": 34.803985999999995,
-        "notes_per_second": 2.5571783645700816,
-        "lead_notes": 12,
-        "mean_lead_velocity": 69.0,
+        "seconds": 34.86533300000001,
+        "notes_per_second": 2.610042473995587,
+        "lead_notes": 14,
+        "mean_lead_velocity": 67.92857142857143,
         "max_lead_onset_gap": 5.8505600000000015,
         "register": [
-          36,
+          34,
           76
         ],
         "chords": [
           "i",
           "iv",
-          "iv",
+          "V7",
+          "i",
           "VI",
-          "ii\u00b0",
-          "III",
-          "III",
           "iv",
           "V7",
+          "i",
+          "III",
           "V7",
           "V7"
         ]
       },
       {
         "section": "apex",
-        "seconds": 3.083192000000011,
-        "notes_per_second": 6.811123017963177,
+        "seconds": 3.083191999999997,
+        "notes_per_second": 6.811123017963209,
         "lead_notes": 11,
         "mean_lead_velocity": 83.18181818181819,
-        "max_lead_onset_gap": 0.287391999999997,
+        "max_lead_onset_gap": 0.28739299999999446,
         "register": [
           45,
           82
@@ -303,11 +303,11 @@
       },
       {
         "section": "release",
-        "seconds": 15.906278999999998,
-        "notes_per_second": 2.514730189254194,
+        "seconds": 15.906279999999995,
+        "notes_per_second": 2.514730031157506,
         "lead_notes": 15,
         "mean_lead_velocity": 64.2,
-        "max_lead_onset_gap": 1.8520280000000042,
+        "max_lead_onset_gap": 1.85202799999999,
         "register": [
           38,
           77
@@ -322,8 +322,8 @@
       },
       {
         "section": "changed_return",
-        "seconds": 12.785488,
-        "notes_per_second": 3.1285469901500824,
+        "seconds": 12.785488000000015,
+        "notes_per_second": 3.128546990150079,
         "lead_notes": 20,
         "mean_lead_velocity": 61.6,
         "max_lead_onset_gap": 1.140357999999992,
@@ -340,11 +340,11 @@
       },
       {
         "section": "coda",
-        "seconds": 16.796705000000003,
-        "notes_per_second": 0.4762838902034654,
+        "seconds": 16.796703999999977,
+        "notes_per_second": 0.47628391855926083,
         "lead_notes": 2,
         "mean_lead_velocity": 57.0,
-        "max_lead_onset_gap": 0.5779189999999801,
+        "max_lead_onset_gap": 0.577918000000011,
         "register": [
           38,
           74
@@ -440,27 +440,27 @@
       },
       {
         "section": "development",
-        "seconds": 29.479302000000004,
-        "notes_per_second": 4.443795853782426,
-        "lead_notes": 14,
-        "mean_lead_velocity": 71.0,
+        "seconds": 29.521286000000003,
+        "notes_per_second": 4.505223790047628,
+        "lead_notes": 16,
+        "mean_lead_velocity": 69.875,
         "max_lead_onset_gap": 4.187921000000003,
         "register": [
-          34,
+          36,
           76
         ],
         "chords": [
           "i",
           "iv",
-          "iv",
+          "V7",
+          "i",
           "VI",
-          "VI",
-          "ii\u00b0",
-          "III",
-          "III",
-          "iv",
           "iv",
           "V7",
+          "i",
+          "III",
+          "iv",
+          "III",
           "V7",
           "V7"
         ]
@@ -525,7 +525,7 @@
         "notes_per_second": 0.7346229253986217,
         "lead_notes": 2,
         "mean_lead_velocity": 59.0,
-        "max_lead_onset_gap": 0.4186989999999895,
+        "max_lead_onset_gap": 0.4186990000000037,
         "register": [
           38,
           74
@@ -618,29 +618,29 @@
       },
       {
         "section": "development",
-        "seconds": 27.26468,
-        "notes_per_second": 5.538300834632939,
-        "lead_notes": 16,
-        "mean_lead_velocity": 74.0,
+        "seconds": 27.289645999999998,
+        "notes_per_second": 5.643165909883917,
+        "lead_notes": 19,
+        "mean_lead_velocity": 72.73684210526316,
         "max_lead_onset_gap": 3.3285599999999995,
         "register": [
-          34,
+          38,
           76
         ],
         "chords": [
           "i",
+          "iv",
+          "V7",
           "i",
+          "VI",
           "iv",
-          "VI",
-          "VI",
-          "VI",
-          "ii\u00b0",
-          "III",
-          "III",
+          "V7",
+          "i",
           "III",
           "iv",
           "V7",
-          "V7",
+          "i",
+          "i",
           "V7",
           "V7"
         ]
@@ -662,8 +662,8 @@
       },
       {
         "section": "release",
-        "seconds": 10.929443,
-        "notes_per_second": 6.313222000425823,
+        "seconds": 10.929443000000006,
+        "notes_per_second": 6.313222000425819,
         "lead_notes": 15,
         "mean_lead_velocity": 69.86666666666666,
         "max_lead_onset_gap": 1.0404079999999993,
@@ -705,7 +705,7 @@
         "notes_per_second": 0.9340896968972343,
         "lead_notes": 2,
         "mean_lead_velocity": 62.0,
-        "max_lead_onset_gap": 0.33570499999999015,
+        "max_lead_onset_gap": 0.33570500000000436,
         "register": [
           38,
           74
@@ -803,26 +803,26 @@
       {
         "section": "development",
         "seconds": 34.05937899999999,
-        "notes_per_second": 5.196806436194859,
-        "lead_notes": 8,
-        "mean_lead_velocity": 71.0,
-        "max_lead_onset_gap": 11.682822999999999,
+        "notes_per_second": 5.255527412875027,
+        "lead_notes": 10,
+        "mean_lead_velocity": 69.2,
+        "max_lead_onset_gap": 8.614737000000005,
         "register": [
-          34,
+          36,
           76
         ],
         "chords": [
           "i",
           "iv",
-          "iv",
+          "V7",
+          "i",
           "VI",
-          "VI",
-          "ii\u00b0",
-          "III",
-          "III",
-          "iv",
           "iv",
           "V7",
+          "i",
+          "III",
+          "iv",
+          "III",
           "V7",
           "V7"
         ]

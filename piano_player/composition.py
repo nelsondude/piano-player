@@ -108,6 +108,9 @@ def _story_plan(bars: int, variant: int, style=None) -> list[dict[str, Any]]:
         for local in range(length):
             position = local / max(1, length - 1)
             tension = start_tension + (end_tension - start_tension) * position
+            local_arrival = section == "development" and local % 4 == 3 and local < length - 2
+            if local_arrival:
+                tension = max(0.2, tension - 0.12)
             phrase = f"{section}-{local // phrase_size + 1}"
             phrase_end = local % phrase_size == phrase_size - 1 or local == length - 1
             bar_density = density
@@ -124,7 +127,8 @@ def _story_plan(bars: int, variant: int, style=None) -> list[dict[str, Any]]:
                          "length": length, "tension": round(tension, 3),
                          "energy": round(energy + (tension - start_tension) * 0.18, 3),
                          "density": density, "phrase": phrase,
-                         "phrase_end": phrase_end, "cadence": cadence if phrase_end else "continue",
+                         "phrase_end": phrase_end, "cadence": "local-tonic" if local_arrival else cadence if phrase_end else "continue",
+                         "local_arrival": local_arrival,
                          "motif_operation": operation, "inversion": inversion,
                          "density": bar_density})
             bar += 1
@@ -159,9 +163,17 @@ def _harmony_for_plan(item: dict[str, Any], variant: int) -> _Harmony:
                            (_Harmony(0), _Harmony(0), _Harmony(5), _Harmony(0))),
     }
     if section == "development":
-        ascent = (_Harmony(0), _Harmony(3), _Harmony(5), _Harmony(1),
-                  _Harmony(2), _Harmony(3), _Harmony(4, True), _Harmony(4, True))
-        return ascent[min(len(ascent) - 1, round(local * (len(ascent) - 1) / max(1, length - 1)))]
+        # Four-bar sentences get a small V–i arrival, then renew the climb.
+        # Reserve only the final two development bars for the main dominant.
+        if local >= length - 2:
+            return _Harmony(4, True)
+        if local % 4 == 3:
+            return _Harmony(0)
+        if local % 4 == 2 and local + 1 < length - 2:
+            return _Harmony(4, True)
+        ascent = ((_Harmony(0), _Harmony(3)), (_Harmony(5), _Harmony(3)),
+                  (_Harmony(2), _Harmony(3)))
+        return ascent[(local // 4 + variant) % len(ascent)][local % 2]
     if section == "apex":
         return _Harmony(4, True)  # the unresolved leading tone is the summit
     if section == "coda":
@@ -350,6 +362,11 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             micro = -0.022 if int(event["event_index"]) == 0 else (int(event["event_index"]) % 3 - 1) * 0.006
             add(pitch, float(event["absolute_beat"]), float(event["duration"]), velocity,
                 "motif", bar, micro)
+
+        if item.get("local_arrival"):
+            # Give the harmonic arrival an audible melodic landing as well.
+            add(_nearest(tonic_pc, 72, 60, 84), start_beat, 1.7,
+                int(46 + tension * 40 + profile.velocity_bias), "motif", bar, -0.018)
 
         # A non-chord appoggiatura at the crest resolves down inside the apex.
         if item["section"] == "apex":

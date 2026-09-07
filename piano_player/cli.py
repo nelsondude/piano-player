@@ -12,6 +12,7 @@ import numpy as np
 import soundfile as sf
 from .composition import compose
 from .styles import STYLES
+from .session import SessionPlanner
 from .render import Renderer, DEFAULT_PLUGIN, DEFAULT_STATE, export_midi
 from .validate import validate
 from .playback import join_tail
@@ -71,7 +72,9 @@ def _play(renderer, args):
     # Plugin creation/reset/render remain on the main thread (JUCE requirement).
     # The only background work is writing already-rendered PCM to one open stream.
     seed = args.seed
-    piece, path = generate(renderer, seed, args.bars, args.output, **({"style": args.style} if getattr(args,"style",None) else {}))
+    planner = SessionPlanner(seed, bars=args.bars, style=getattr(args, "style", None))
+    decision = planner.next_piece(0, None, None)
+    piece, path = generate(renderer, seed, decision["bars"], args.output, decision["tonic"], decision["style"])
     current, sr = sf.read(path,dtype='float32',always_2d=True)
     buffers = queue.Queue(maxsize=2)
     stop_requested = threading.Event()
@@ -118,10 +121,10 @@ def _play(renderer, args):
             enqueue(current[:-overlap])
             tail=current[-overlap:]
             seed += 1
-            next_tonic=(piece['tonic']+(0,7,5)[count%3])%12
+            decision = planner.next_piece(count, piece['tonic'], decision['style'])
             previous_path=path
             try:
-                piece,path=generate(renderer,seed,args.bars,args.output,next_tonic, **({"style": args.style} if getattr(args,"style",None) else {}))
+                piece,path=generate(renderer,seed,decision['bars'],args.output,decision['tonic'],decision['style'])
                 following,_=sf.read(path,dtype='float32',always_2d=True)
                 current=join_tail(tail,following)
             except Exception:
@@ -144,7 +147,7 @@ def main():
     parser=argparse.ArgumentParser(description='Fresh expressive piano through your own VST3 instrument.')
     parser.add_argument('command',nargs='?',choices=['play','render','verify','setup'],default='play')
     parser.add_argument('--seed',type=int,default=None)
-    parser.add_argument('--bars',type=int,default=48)
+    parser.add_argument('--bars',type=int,default=None,help='Fixed form length; playback otherwise varies by character, render defaults to 48')
     parser.add_argument('--style',choices=['auto',*STYLES],default=None,help='Musical character; auto varies between pieces')
     parser.add_argument('--output',default='renders')
     parser.add_argument('--plugin',default=DEFAULT_PLUGIN)
@@ -165,7 +168,7 @@ def main():
         count=10 if args.command=='verify' else args.pieces
         reports=[]
         for seed in range(args.seed,args.seed+count):
-            piece,path=generate(renderer,seed,args.bars,args.output,style=args.style)
+            piece,path=generate(renderer,seed,args.bars or 48,args.output,style=args.style)
             reports.append(json.loads(path.with_suffix('.report.json').read_text()))
         if args.command=='verify':
             hashes={r['audio']['sha256'] for r in reports}

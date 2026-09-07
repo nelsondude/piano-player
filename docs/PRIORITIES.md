@@ -1,0 +1,11 @@
+# Active priorities
+
+User authorized September 7: proceed through these priorities and build a minimal, performant macOS player with a small extensible codebase.
+
+1. Refine cadences: intermediate harmonic arrivals in development, coordinated melody/phrasing, shorter prolonged dominant holds. Render complete buildup-plus-resolution samples and verify ten seeds per affected profile through Noire.
+2. Improve long-session variety and transitions: avoid fixed character/key cycles, vary sensible piece lengths, retain reproducibility and related-key transitions. Check a long session plan and actual audio joins.
+3. Build a thin native macOS player after the musical checkpoint: play/stop, character selection, volume, continuous generation, clear loading/playing/error state. Reuse Python composition/rendering in a separate process; keep UI responsive, stop cleanly, and verify actual playback. No web runtime or replacement piano.
+
+Keep implementation and actual evidence in docs/DECISIONS.md. Prior positive user listening feedback establishes the baseline; the driving cadence criticism drives priority 1. ML training is not required for this scope.
+
+The app goal tool cannot edit/resume an existing blocked objective. This file records the user's current authorized scope; do not mark the older goal complete merely to replace it.

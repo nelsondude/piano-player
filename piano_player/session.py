@@ -1,0 +1,104 @@
+"""Deterministic planning for a varied sequence of piano pieces.
+
+The planner deliberately has no mutable playback state.  Supplying the index
+and the last rendered tonic/style makes a session reproducible while allowing
+the caller to recover cleanly after an interrupted render.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import random
+from typing import Any
+
+from .styles import STYLES
+
+
+# These lengths leave room for the composer's complete 16-bar form while
+# letting each character occupy a natural span.
+_AUTO_LENGTHS = {
+    "spacious": (32, 40, 48),
+    "lyrical": (40, 48, 56),
+    "flowing": (48, 56, 64, 72),
+    "driving": (64, 72, 80, 88, 96),
+    "unfolding": (48, 56, 64),
+}
+
+# A new minor tonic moves by a closely related fifth or mediant.  The labels
+# are provenance for render metadata rather than music-theory claims about the
+# generated harmony.
+_KEY_MOVES = (
+    (3, "upward_mediant"),
+    (-3, "downward_mediant"),
+    (5, "subdominant"),
+    (7, "dominant"),
+)
+
+
+class SessionPlanner:
+    """Plan a session without relying on the simple seed/style/key cycles.
+
+    ``bars=None`` opts into character-appropriate lengths.  Passing a bar
+    count pins every planned piece to that count.  ``style`` may be a style
+    name; ``None`` and ``"auto"`` select styles that differ from the preceding
+    one.
+    """
+
+    def __init__(self, seed: int, bars: int | None = None, style: str | None = None) -> None:
+        if not isinstance(seed, int):
+            raise TypeError("seed must be an integer")
+        if bars is not None and bars < 16:
+            raise ValueError("bars must be at least 16")
+        if style not in (None, "auto") and style not in STYLES:
+            raise ValueError(f"Unknown style {style!r}; choose " + ", ".join(STYLES))
+        self.seed = seed
+        self.bars = bars
+        self.style = style
+
+    def _rng(self, index: int) -> random.Random:
+        if not isinstance(index, int):
+            raise TypeError("index must be an integer")
+        if index < 0:
+            raise ValueError("index must be non-negative")
+        payload = f"{self.seed}:{index}".encode()
+        return random.Random(int.from_bytes(hashlib.blake2b(payload, digest_size=16).digest()))
+
+    def next_piece(
+        self, index: int, previous_tonic: int | None, previous_style: str | None
+    ) -> dict[str, Any]:
+        """Return ``style``, ``bars``, ``tonic``, and planning provenance.
+
+        A first piece keeps ``tonic=None`` so composition can select its own
+        seeded opening key.  Subsequent pieces receive a related tonic that is
+        guaranteed to differ from the previous rendered tonic.
+        """
+        rng = self._rng(index)
+        explicit_style = self.style not in (None, "auto")
+        if explicit_style:
+            style = self.style
+        else:
+            candidates = [name for name in STYLES if name != previous_style]
+            style = rng.choice(candidates)
+
+        bars = self.bars if self.bars is not None else rng.choice(_AUTO_LENGTHS[style])
+        tonic: int | None = None
+        relation = "composer_selected_opening_key"
+        if previous_tonic is not None:
+            if not isinstance(previous_tonic, int):
+                raise TypeError("previous_tonic must be a MIDI note or pitch class")
+            previous_tonic %= 12
+            offset, relation = rng.choice(_KEY_MOVES)
+            tonic = (previous_tonic + offset) % 12
+
+        return {
+            "style": style,
+            "bars": bars,
+            "tonic": tonic,
+            "metadata": {
+                "session_index": index,
+                "planner_seed": self.seed,
+                "style_source": "explicit" if explicit_style else "automatic",
+                "length_source": "fixed" if self.bars is not None else "style_range",
+                "key_relation": relation,
+            },
+        }

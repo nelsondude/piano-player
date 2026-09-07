@@ -1,0 +1,798 @@
+[
+  {
+    "index": 0,
+    "plan": {
+      "style": "flowing",
+      "bars": 48,
+      "tonic": null,
+      "metadata": {
+        "session_index": 0,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "composer_selected_opening_key"
+      }
+    },
+    "seed": 9100,
+    "tonic": 0,
+    "duration": 125.725002,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "2b02718c990fe2c0d9fbb923339937b804682280640ba30e645f25533d291cec",
+    "score_sha256": "53419ecdcb3da0e8e9af6eaad1f6ff1f42db3576a3c1a93449d6bf2288a2420d",
+    "boundary": null
+  },
+  {
+    "index": 1,
+    "plan": {
+      "style": "lyrical",
+      "bars": 40,
+      "tonic": 9,
+      "metadata": {
+        "session_index": 1,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "downward_mediant"
+      }
+    },
+    "seed": 9101,
+    "tonic": 9,
+    "duration": 144.063947,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "95db30f31797ca8bd602b6519eb2e19669feb87d4c7bdbe7fcd224ac650a6507",
+    "score_sha256": "dc2f9ccbfcd53ffeef1ca4490d1b287766c1fdb65d27b2f0abb3d8fdd4b45f45",
+    "boundary": {
+      "peak": 0.1877947300672531,
+      "seconds": 32.0,
+      "sample_delta": 0.0007956670597195625
+    }
+  },
+  {
+    "index": 2,
+    "plan": {
+      "style": "flowing",
+      "bars": 72,
+      "tonic": 6,
+      "metadata": {
+        "session_index": 2,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "downward_mediant"
+      }
+    },
+    "seed": 9102,
+    "tonic": 6,
+    "duration": 195.028604,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "635e9aed47ed56ccc414b2f11656aba73fbb1f5da6f6f77aaa03a9e0b19b79ea",
+    "score_sha256": "6934abe6d7318d95be945cc12042484083c2233ab02b9f2343f2a44417d36c99",
+    "boundary": {
+      "peak": 0.1862332969903946,
+      "seconds": 32.0,
+      "sample_delta": 0.0002776770852506161
+    }
+  },
+  {
+    "index": 3,
+    "plan": {
+      "style": "lyrical",
+      "bars": 48,
+      "tonic": 3,
+      "metadata": {
+        "session_index": 3,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "downward_mediant"
+      }
+    },
+    "seed": 9103,
+    "tonic": 3,
+    "duration": 170.231289,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "756f8553d7d6df5d7d292b7b544608592ae2580bc084a3a956658b0bad65641e",
+    "score_sha256": "85c2ec0fff0f54429dfb3a22a3d4c89db0e114b4d98b9f199278ad244c3ed778",
+    "boundary": {
+      "peak": 0.16569973528385162,
+      "seconds": 32.0,
+      "sample_delta": 0.0003613494336605072
+    }
+  },
+  {
+    "index": 4,
+    "plan": {
+      "style": "spacious",
+      "bars": 32,
+      "tonic": 0,
+      "metadata": {
+        "session_index": 4,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "downward_mediant"
+      }
+    },
+    "seed": 9104,
+    "tonic": 0,
+    "duration": 164.211029,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "06d85934ad3a342511c06f665fb8582fa1a2fcfbcbc5045a02b95f5b646920f7",
+    "score_sha256": "c87ceb03b2cd28e7ee25294194fbd76effac90f183957f570c19def5b793858e",
+    "boundary": {
+      "peak": 0.10800451785326004,
+      "seconds": 32.0,
+      "sample_delta": 0.00014876513159833848
+    }
+  },
+  {
+    "index": 5,
+    "plan": {
+      "style": "unfolding",
+      "bars": 56,
+      "tonic": 9,
+      "metadata": {
+        "session_index": 5,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "downward_mediant"
+      }
+    },
+    "seed": 9105,
+    "tonic": 9,
+    "duration": 196.681298,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "a7852e77502d1fef2acce7853c4434464ed207841752bdb5bb2572b3325918b8",
+    "score_sha256": "94dd317891c22d4bd4705a8274f7ef643b5db17fe881e3dc9ddc00a24b1bcd83",
+    "boundary": {
+      "peak": 0.20607584714889526,
+      "seconds": 32.0,
+      "sample_delta": 0.00015861750580370426
+    }
+  },
+  {
+    "index": 6,
+    "plan": {
+      "style": "spacious",
+      "bars": 40,
+      "tonic": 4,
+      "metadata": {
+        "session_index": 6,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "dominant"
+      }
+    },
+    "seed": 9106,
+    "tonic": 4,
+    "duration": 163.368126,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "f6113894df038a1f955880c073e2075315668cfc9f3b1cb918b04e760bcba24b",
+    "score_sha256": "e1c073840db0070898d6a16b40d0e15088ec25310750d36f76eef0646e520be3",
+    "boundary": {
+      "peak": 0.15095868706703186,
+      "seconds": 32.0,
+      "sample_delta": 0.0003890563966706395
+    }
+  },
+  {
+    "index": 7,
+    "plan": {
+      "style": "lyrical",
+      "bars": 40,
+      "tonic": 9,
+      "metadata": {
+        "session_index": 7,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "subdominant"
+      }
+    },
+    "seed": 9107,
+    "tonic": 9,
+    "duration": 139.86173,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "81a0cb82e73b999bce3e53c2ec954e6f02d6aa167d624b9bcb2fc845c35aca6e",
+    "score_sha256": "37c5b062aee81773a42f7771c4a51f5fb1012b9dbd42328c1344312eb108db3b",
+    "boundary": {
+      "peak": 0.16321036219596863,
+      "seconds": 32.0,
+      "sample_delta": 0.0005343230441212654
+    }
+  },
+  {
+    "index": 8,
+    "plan": {
+      "style": "driving",
+      "bars": 72,
+      "tonic": 6,
+      "metadata": {
+        "session_index": 8,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "downward_mediant"
+      }
+    },
+    "seed": 9108,
+    "tonic": 6,
+    "duration": 139.046891,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "4c702865cab8a144bdf3fbe7a76fe3c18a5cf629385db05016e5c1090faac899",
+    "score_sha256": "9c35ff8fdacbae4c8e37e13658992849643e9e8da85fd2647a4140d22bbeff89",
+    "boundary": {
+      "peak": 0.25685936212539673,
+      "seconds": 32.0,
+      "sample_delta": 0.0007860371842980385
+    }
+  },
+  {
+    "index": 9,
+    "plan": {
+      "style": "lyrical",
+      "bars": 40,
+      "tonic": 1,
+      "metadata": {
+        "session_index": 9,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "dominant"
+      }
+    },
+    "seed": 9109,
+    "tonic": 1,
+    "duration": 123.63573,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "e657bef5ec28287aa6ea4e09e468b0644a941b7ab7622f39ea9e1f4f83038a0c",
+    "score_sha256": "d72a0c7f76db323edb9640cedf896e83b48fad40d128ee534dcd07a5bec46ffb",
+    "boundary": {
+      "peak": 0.16287381947040558,
+      "seconds": 32.0,
+      "sample_delta": 0.0010628290474414825
+    }
+  },
+  {
+    "index": 10,
+    "plan": {
+      "style": "spacious",
+      "bars": 32,
+      "tonic": 6,
+      "metadata": {
+        "session_index": 10,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "subdominant"
+      }
+    },
+    "seed": 9110,
+    "tonic": 6,
+    "duration": 167.805658,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "b2994a9a34b2efd301e8e46e408f16de6bda895f21f737843d19695165dd8081",
+    "score_sha256": "a77919cb8bc126e1071783467c2d11050d55f0731fe1e05e3680e9b1e6f90362",
+    "boundary": {
+      "peak": 0.13206292688846588,
+      "seconds": 32.0,
+      "sample_delta": 0.00012143608182668686
+    }
+  },
+  {
+    "index": 11,
+    "plan": {
+      "style": "lyrical",
+      "bars": 48,
+      "tonic": 3,
+      "metadata": {
+        "session_index": 11,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "downward_mediant"
+      }
+    },
+    "seed": 9111,
+    "tonic": 3,
+    "duration": 141.031314,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "4cd1d60a2e81dcbc6f6a489871667e9b7bbe1ff16c272610a070b3efaf6f9ab2",
+    "score_sha256": "e1b06e17d2307101c93898ce05f4882751f277f5890423382918023bd977af33",
+    "boundary": {
+      "peak": 0.15454287827014923,
+      "seconds": 32.0,
+      "sample_delta": 0.00018151529366150498
+    }
+  },
+  {
+    "index": 12,
+    "plan": {
+      "style": "unfolding",
+      "bars": 64,
+      "tonic": 10,
+      "metadata": {
+        "session_index": 12,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "dominant"
+      }
+    },
+    "seed": 9112,
+    "tonic": 10,
+    "duration": 217.850811,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "5652f1c704454535ed6a8874bbdb64396d12ed811102fc303c02f56c05d01d65",
+    "score_sha256": "7100a75cb218bb5e9969d5253a1e09fe606ac445f812e6b394fdfb3f99f34e50",
+    "boundary": {
+      "peak": 0.1763954907655716,
+      "seconds": 32.0,
+      "sample_delta": 0.0002675652503967285
+    }
+  },
+  {
+    "index": 13,
+    "plan": {
+      "style": "flowing",
+      "bars": 72,
+      "tonic": 7,
+      "metadata": {
+        "session_index": 13,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "downward_mediant"
+      }
+    },
+    "seed": 9113,
+    "tonic": 7,
+    "duration": 170.065047,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "4b11d7a952f4782b6f95bcf7ae1553c6cb35f6c2530a2296ce245042e7dd7701",
+    "score_sha256": "8edf0e308dc7fdb1b249f05445f3c54e5d4360d7845accb1f0ee51f879240490",
+    "boundary": {
+      "peak": 0.21353718638420105,
+      "seconds": 32.0,
+      "sample_delta": 0.000775487395003438
+    }
+  },
+  {
+    "index": 14,
+    "plan": {
+      "style": "unfolding",
+      "bars": 48,
+      "tonic": 2,
+      "metadata": {
+        "session_index": 14,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "dominant"
+      }
+    },
+    "seed": 9114,
+    "tonic": 2,
+    "duration": 157.071623,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "2e7bd583b4c60a81aaac0c2a110337cec395ca9ccd55f8f3c71480c8f12e67c9",
+    "score_sha256": "1213b8128bb275da24e9195161fb2b307d4d023ad9246bc6bb6ccc87add51f11",
+    "boundary": {
+      "peak": 0.16943415999412537,
+      "seconds": 32.0,
+      "sample_delta": 0.0006426302716135979
+    }
+  },
+  {
+    "index": 15,
+    "plan": {
+      "style": "lyrical",
+      "bars": 56,
+      "tonic": 9,
+      "metadata": {
+        "session_index": 15,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "dominant"
+      }
+    },
+    "seed": 9115,
+    "tonic": 9,
+    "duration": 182.29346,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "6f0aded4db62add88473dbda03d3f8983ad4d4f013cc48a86e4394417fb0d6eb",
+    "score_sha256": "7037714a881e8603f167c9f67aef228b11f69fec9f504089104dbf95ef2111ad",
+    "boundary": {
+      "peak": 0.1741122007369995,
+      "seconds": 32.0,
+      "sample_delta": 0.0007193239871412516
+    }
+  },
+  {
+    "index": 16,
+    "plan": {
+      "style": "flowing",
+      "bars": 48,
+      "tonic": 2,
+      "metadata": {
+        "session_index": 16,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "subdominant"
+      }
+    },
+    "seed": 9116,
+    "tonic": 2,
+    "duration": 128.531952,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "e0a015e6ab17ee9f8f8641118a65103f794103505f8340b29370d722273d564e",
+    "score_sha256": "28e190b5a6afcdbe4d55dceff0582676854a046b9f7162d9ab412c1637a31843",
+    "boundary": {
+      "peak": 0.18171490728855133,
+      "seconds": 32.0,
+      "sample_delta": 0.0007188341114670038
+    }
+  },
+  {
+    "index": 17,
+    "plan": {
+      "style": "driving",
+      "bars": 96,
+      "tonic": 11,
+      "metadata": {
+        "session_index": 17,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "downward_mediant"
+      }
+    },
+    "seed": 9117,
+    "tonic": 11,
+    "duration": 185.402777,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "2e5c86a7d88b83d128862fc2b5e3f99faa231c384b103f2a599c38a31cfc6832",
+    "score_sha256": "51baf5536b494d23a8da69aab5f17dff0bbf27a392ddd600fcd5c2716c06dcd8",
+    "boundary": {
+      "peak": 0.22860313951969147,
+      "seconds": 32.0,
+      "sample_delta": 9.049056097865105e-05
+    }
+  },
+  {
+    "index": 18,
+    "plan": {
+      "style": "flowing",
+      "bars": 56,
+      "tonic": 4,
+      "metadata": {
+        "session_index": 18,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "subdominant"
+      }
+    },
+    "seed": 9118,
+    "tonic": 4,
+    "duration": 127.28433,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "cb9498d6532a94f7bbd57b6a7f762ea946171d1c072d3958d008955e20e99f81",
+    "score_sha256": "c813faa551d98094a673cc233133244b50e87a6ea05e4e6333e5ca944c19985b",
+    "boundary": {
+      "peak": 0.1858472228050232,
+      "seconds": 32.0,
+      "sample_delta": 0.0008765575475990772
+    }
+  },
+  {
+    "index": 19,
+    "plan": {
+      "style": "lyrical",
+      "bars": 40,
+      "tonic": 1,
+      "metadata": {
+        "session_index": 19,
+        "planner_seed": 9100,
+        "style_source": "automatic",
+        "length_source": "style_range",
+        "key_relation": "downward_mediant"
+      }
+    },
+    "seed": 9119,
+    "tonic": 1,
+    "duration": 116.15072,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "879c8cb34c2d9e88d5761d10ee75dad287f1d6694382e9127a11095dc3bda1f4",
+    "score_sha256": "bcc33451a909471293d73cb27786fd01f56578c776b2e68afee2a3614e3db760",
+    "boundary": {
+      "peak": 0.20821478962898254,
+      "seconds": 32.0,
+      "sample_delta": 0.0009217849001288414
+    }
+  }
+]
