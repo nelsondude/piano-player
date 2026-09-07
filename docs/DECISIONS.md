@@ -65,3 +65,15 @@
 - Default command ./play; continuous ./play --forever; deterministic render ./play render --seed41. Use normal shell spaces before option values.
 - Listening conclusion: user confirmed initial performance sounds human and story-first revision sounds nice. Final pacing follows their request and reference list. Agent cannot directly hear audio in this session; emotional judgments rely on user feedback plus explicit score analysis, not invented listening.
 - Remaining limits: native plugin startup about30s; a native plugin hang can delay generation; arbitrary VST3/AU compatibility is not guaranteed; no VST2 support. A truly stalled renderer can exhaust queued audio. No synthesized fallback. Background writer bounded, temp playback artifacts cleaned on exit; --keep opts into retention.
+
+## New active objective — reference audit and genuine stylistic range
+- User wants genuinely faster/driving and much slower pieces, based on the full screenshot track list. UI explicitly postponed until the musical generator is good across these styles.
+- Initial audit: existing3 character labels span only68–94 nominalBPM; same narrative,4 fixed motif contours and3 rhythm arrays. This does NOT establish broad stylistic coverage. Need reference evidence and style-specific pacing/texture/form tests plus real Noire auditions.
+- User suggests a bank of musical ideas/motifs: arpeggios, left/right hand roles, question/answer, chord patterns, varied through harmony and pace. Treat as a helpful approach, not instruction to overengineer or abandon whole-piece planning. Use role-aware musical grammar and development rather than arbitrary concatenation.
+- Previous goal completion covered basic rebuilt player. Current broader reference-informed style audit remains active; earlier green tests are not proof of new scope.
+
+## Reference evidence and idea-bank implementation checkpoint
+- Resolved all 14 named references to catalog recordings and measured public ~30-second excerpts with one onset/pulse extractor. Kept half/double pulse alternatives; ensemble attacks are not piano note counts. Breathtaker and No6 Sol retain explicit version-equivalence gaps. No reference audio is committed or redistributed.
+- Official Butterflies score gives direct evidence of a delicate 50 BPM rubato opening and later tempo/subdivision development. This supports a slow-to-moving grammar, not copying its notes. Other references have less complete public score evidence; detailed form claims remain provisional.
+- Baseline busiest 30-second passages measured only ~1.9–2.3 detected attacks/s. New profiles must change audible articulation and texture, not merely relabel BPM. Introduced spacious, lyrical, flowing, driving and unfolding profiles, plus a constrained original theme generator and role-based accompaniment patterns.
+- New acceptance work: real Kontakt/Noire renders across ten seeds per profile; fixed-gain audio features; opening/build/return samples; explicit score evidence. User is away, so progress autonomously with these checks and leave human emotional acceptance pending. UI remains deferred.

@@ -1,0 +1,824 @@
+[
+  {
+    "id": "una-mattina",
+    "track_id": 1440762058,
+    "title": "Una Mattina",
+    "artist": "Ludovico Einaudi",
+    "album": "Una Mattina",
+    "full_track_seconds": 203.8,
+    "source_url": "https://music.apple.com/us/album/una-mattina/1440762051?i=1440762058&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.975510204081633,
+      "detected_onsets": 98,
+      "onsets_per_second": 3.269335511982571,
+      "median_onset_interval": 0.2438095238095226,
+      "onset_interval_p10": 0.20897959183673365,
+      "onset_interval_p90": 0.4690430839002265,
+      "onset_interval_cv": 0.8911046670122035,
+      "pulse_candidates": [
+        {
+          "bpm": 87.5926906779661,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 129.19921875,
+          "relative_strength": 0.8739975811416493
+        },
+        {
+          "bpm": 64.599609375,
+          "relative_strength": 0.7689283648377856
+        },
+        {
+          "bpm": 52.20170454545455,
+          "relative_strength": 0.7369582253021509
+        }
+      ],
+      "rms_dynamic_spread_db": 13.281856536865234,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.020197751000523567,
+          "onsets_per_second": 2.8
+        },
+        {
+          "start": 10.0,
+          "rms": 0.029947195202112198,
+          "onsets_per_second": 3.4
+        },
+        {
+          "start": 20.0,
+          "rms": 0.023188503459095955,
+          "onsets_per_second": 3.608837970540098
+        }
+      ]
+    }
+  },
+  {
+    "id": "icarus",
+    "track_id": 1771634886,
+    "title": "ICARUS",
+    "artist": "Tony Ann",
+    "album": "EMOTIONS (Deluxe)",
+    "full_track_seconds": 199.467,
+    "source_url": "https://music.apple.com/us/album/icarus/1771634468?i=1771634886&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.952290249433105,
+      "detected_onsets": 57,
+      "onsets_per_second": 1.9030264305441156,
+      "median_onset_interval": 0.6037188208616797,
+      "onset_interval_p10": 0.1509297052154217,
+      "onset_interval_p90": 1.062312925170069,
+      "onset_interval_cv": 0.5840971372439557,
+      "pulse_candidates": [
+        {
+          "bpm": 97.50884433962264,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 48.75442216981132,
+          "relative_strength": 0.9462414659560565
+        },
+        {
+          "bpm": 198.76802884615384,
+          "relative_strength": 0.5973321691052506
+        },
+        {
+          "bpm": 129.19921875,
+          "relative_strength": 0.5927027094634101
+        },
+        {
+          "bpm": 65.41732594936708,
+          "relative_strength": 0.5861569253261006
+        }
+      ],
+      "rms_dynamic_spread_db": 8.670774459838867,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.18416179716587067,
+          "onsets_per_second": 1.4
+        },
+        {
+          "start": 10.0,
+          "rms": 0.2349097728729248,
+          "onsets_per_second": 1.3
+        },
+        {
+          "start": 20.0,
+          "rms": 0.2970486581325531,
+          "onsets_per_second": 3.014381539134556
+        }
+      ]
+    }
+  },
+  {
+    "id": "breathtaker",
+    "track_id": 1711648947,
+    "title": "Breathtaker",
+    "artist": "SYML",
+    "album": "How I Got Home - EP",
+    "full_track_seconds": 216.28,
+    "source_url": "https://music.apple.com/us/album/breathtaker/1711648358?i=1711648947&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.952290249433105,
+      "detected_onsets": 63,
+      "onsets_per_second": 2.103345002180338,
+      "median_onset_interval": 0.49342403628117815,
+      "onset_interval_p10": 0.20085260770975022,
+      "onset_interval_p90": 0.6072018140589563,
+      "onset_interval_cv": 0.5171176563973517,
+      "pulse_candidates": [
+        {
+          "bpm": 117.45383522727273,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 75.99954044117646,
+          "relative_strength": 0.7666165725695505
+        },
+        {
+          "bpm": 58.72691761363637,
+          "relative_strength": 0.7476010746357423
+        },
+        {
+          "bpm": 161.4990234375,
+          "relative_strength": 0.623113316453238
+        },
+        {
+          "bpm": 49.69200721153846,
+          "relative_strength": 0.6049666784561379
+        }
+      ],
+      "rms_dynamic_spread_db": 10.116945266723633,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.19613470137119293,
+          "onsets_per_second": 2.1
+        },
+        {
+          "start": 10.0,
+          "rms": 0.21315808594226837,
+          "onsets_per_second": 2.1
+        },
+        {
+          "start": 20.0,
+          "rms": 0.21416990458965302,
+          "onsets_per_second": 2.110067077394189
+        }
+      ]
+    }
+  },
+  {
+    "id": "autumn-days",
+    "track_id": 1837729612,
+    "title": "Autumn Days",
+    "artist": "Morunas",
+    "album": "Autumn Days - Single",
+    "full_track_seconds": 156.505,
+    "source_url": "https://music.apple.com/us/album/autumn-days/1837729611?i=1837729612&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.952290249433105,
+      "detected_onsets": 63,
+      "onsets_per_second": 2.103345002180338,
+      "median_onset_interval": 0.4179591836734682,
+      "onset_interval_p10": 0.20897959183673373,
+      "onset_interval_p90": 0.8475283446712013,
+      "onset_interval_cv": 0.6857131132141188,
+      "pulse_candidates": [
+        {
+          "bpm": 70.79409246575342,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 139.6748310810811,
+          "relative_strength": 0.9096167963350387
+        },
+        {
+          "bpm": 47.41255733944954,
+          "relative_strength": 0.8207987690552547
+        },
+        {
+          "bpm": 93.96306818181819,
+          "relative_strength": 0.687310784378864
+        },
+        {
+          "bpm": 56.79086538461539,
+          "relative_strength": 0.6276885187988079
+        }
+      ],
+      "rms_dynamic_spread_db": 8.60794734954834,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.14979390799999237,
+          "onsets_per_second": 2.0
+        },
+        {
+          "start": 10.0,
+          "rms": 0.17143452167510986,
+          "onsets_per_second": 2.2
+        },
+        {
+          "start": 20.0,
+          "rms": 0.17851994931697845,
+          "onsets_per_second": 2.110067077394189
+        }
+      ]
+    }
+  },
+  {
+    "id": "space",
+    "track_id": 1847485518,
+    "title": "Space",
+    "artist": "French Fuse",
+    "album": "Fusing keys and frequencies, Vol. 1",
+    "full_track_seconds": 184.615,
+    "source_url": "https://music.apple.com/us/album/space/1847484952?i=1847485518&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.975510204081633,
+      "detected_onsets": 87,
+      "onsets_per_second": 2.9023692810457518,
+      "median_onset_interval": 0.4411791383219956,
+      "onset_interval_p10": 0.16253968253968054,
+      "onset_interval_p90": 0.47600907029478456,
+      "onset_interval_cv": 0.3761708249420699,
+      "pulse_candidates": [
+        {
+          "bpm": 65.41732594936708,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 129.19921875,
+          "relative_strength": 0.9110705363226715
+        },
+        {
+          "bpm": 86.1328125,
+          "relative_strength": 0.6482860381936597
+        },
+        {
+          "bpm": 191.40625,
+          "relative_strength": 0.6417526615180417
+        },
+        {
+          "bpm": 97.50884433962264,
+          "relative_strength": 0.6384664987870488
+        }
+      ],
+      "rms_dynamic_spread_db": 4.247705936431885,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.31897401809692383,
+          "onsets_per_second": 2.5
+        },
+        {
+          "start": 10.0,
+          "rms": 0.3151863217353821,
+          "onsets_per_second": 2.6
+        },
+        {
+          "start": 20.0,
+          "rms": 0.3293221592903137,
+          "onsets_per_second": 3.608837970540098
+        }
+      ]
+    }
+  },
+  {
+    "id": "divenire",
+    "track_id": 1452504877,
+    "title": "Divenire",
+    "artist": "Ludovico Einaudi",
+    "album": "Divenire",
+    "full_track_seconds": 402.24,
+    "source_url": "https://music.apple.com/us/album/divenire/1452504769?i=1452504877&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.975510204081633,
+      "detected_onsets": 178,
+      "onsets_per_second": 5.93818082788671,
+      "median_onset_interval": 0.16253968253968232,
+      "onset_interval_p10": 0.12770975056689338,
+      "onset_interval_p90": 0.1973696145124717,
+      "onset_interval_cv": 0.3832204074366337,
+      "pulse_candidates": [
+        {
+          "bpm": 184.5703125,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 62.26468373493976,
+          "relative_strength": 0.9954341514059787
+        },
+        {
+          "bpm": 126.04801829268293,
+          "relative_strength": 0.9899502579171924
+        },
+        {
+          "bpm": 93.96306818181819,
+          "relative_strength": 0.9859351173532992
+        },
+        {
+          "bpm": 74.89809782608695,
+          "relative_strength": 0.9710014511717154
+        }
+      ],
+      "rms_dynamic_spread_db": 12.690757751464844,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.07440510392189026,
+          "onsets_per_second": 5.2
+        },
+        {
+          "start": 10.0,
+          "rms": 0.15650196373462677,
+          "onsets_per_second": 6.3
+        },
+        {
+          "start": 20.0,
+          "rms": 0.18136627972126007,
+          "onsets_per_second": 6.3154664484451715
+        }
+      ]
+    }
+  },
+  {
+    "id": "no6-sol",
+    "track_id": 1876833928,
+    "title": "Sol",
+    "artist": "Andreas Hauschild",
+    "album": "...and you can stay as long as you need",
+    "full_track_seconds": 225.227,
+    "source_url": "https://music.apple.com/us/album/sol/1876833916?i=1876833928&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.952290249433105,
+      "detected_onsets": 82,
+      "onsets_per_second": 2.7376871456950433,
+      "median_onset_interval": 0.29024943310657747,
+      "onset_interval_p10": 0.13931972789115576,
+      "onset_interval_p90": 0.5804988662131514,
+      "onset_interval_cv": 0.5789203851387121,
+      "pulse_candidates": [
+        {
+          "bpm": 105.46875,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 69.83741554054055,
+          "relative_strength": 0.868338796075228
+        },
+        {
+          "bpm": 53.8330078125,
+          "relative_strength": 0.855947194282724
+        },
+        {
+          "bpm": 90.66611842105263,
+          "relative_strength": 0.7138244654691959
+        },
+        {
+          "bpm": 61.5234375,
+          "relative_strength": 0.7120399829120287
+        }
+      ],
+      "rms_dynamic_spread_db": 10.29813003540039,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.04181356728076935,
+          "onsets_per_second": 2.6
+        },
+        {
+          "start": 10.0,
+          "rms": 0.047691527754068375,
+          "onsets_per_second": 2.8
+        },
+        {
+          "start": 20.0,
+          "rms": 0.06477968394756317,
+          "onsets_per_second": 2.813422769858919
+        }
+      ]
+    }
+  },
+  {
+    "id": "idea-15",
+    "track_id": 1698924085,
+    "title": "Idea 15",
+    "artist": "Gibran Alcocer",
+    "album": "Idea 15 - Single",
+    "full_track_seconds": 114.0,
+    "source_url": "https://music.apple.com/us/album/idea-15/1698924084?i=1698924085&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.975510204081633,
+      "detected_onsets": 140,
+      "onsets_per_second": 4.670479302832244,
+      "median_onset_interval": 0.1741496598639447,
+      "onset_interval_p10": 0.15092970521541815,
+      "onset_interval_p90": 0.31346938775510225,
+      "onset_interval_cv": 0.7100451617293009,
+      "pulse_candidates": [
+        {
+          "bpm": 184.5703125,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 90.66611842105263,
+          "relative_strength": 0.8829592459673005
+        },
+        {
+          "bpm": 120.18531976744185,
+          "relative_strength": 0.8776566724966561
+        },
+        {
+          "bpm": 60.09265988372093,
+          "relative_strength": 0.8656809775282722
+        },
+        {
+          "bpm": 72.78829225352112,
+          "relative_strength": 0.7974288795061103
+        }
+      ],
+      "rms_dynamic_spread_db": 9.434253692626953,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.18678028881549835,
+          "onsets_per_second": 4.8
+        },
+        {
+          "start": 10.0,
+          "rms": 0.1954171359539032,
+          "onsets_per_second": 5.4
+        },
+        {
+          "start": 20.0,
+          "rms": 0.21649888157844543,
+          "onsets_per_second": 3.809328968903437
+        }
+      ]
+    }
+  },
+  {
+    "id": "arrival",
+    "track_id": 1361734298,
+    "title": "Arrival of the Birds",
+    "artist": "The Cinematic Orchestra & The London Metropolitan Orchestra",
+    "album": "The Crimson Wing: Mystery of the Flamingos (Original Soundtrack)",
+    "full_track_seconds": 157.24,
+    "source_url": "https://music.apple.com/us/album/arrival-of-the-birds/1361733750?i=1361734298&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.975510204081633,
+      "detected_onsets": 119,
+      "onsets_per_second": 3.9699074074074074,
+      "median_onset_interval": 0.2321995464852611,
+      "onset_interval_p10": 0.12422675736961414,
+      "onset_interval_p90": 0.4527891156462581,
+      "onset_interval_cv": 0.4814494824391488,
+      "pulse_candidates": [
+        {
+          "bpm": 129.19921875,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 87.5926906779661,
+          "relative_strength": 0.985609550306641
+        },
+        {
+          "bpm": 64.599609375,
+          "relative_strength": 0.9831994051660282
+        },
+        {
+          "bpm": 172.265625,
+          "relative_strength": 0.9639703107426902
+        },
+        {
+          "bpm": 52.20170454545455,
+          "relative_strength": 0.9624391189490018
+        }
+      ],
+      "rms_dynamic_spread_db": 6.413834571838379,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.1767577975988388,
+          "onsets_per_second": 3.8
+        },
+        {
+          "start": 10.0,
+          "rms": 0.19942176342010498,
+          "onsets_per_second": 3.4
+        },
+        {
+          "start": 20.0,
+          "rms": 0.22724328935146332,
+          "onsets_per_second": 4.711538461538462
+        }
+      ]
+    }
+  },
+  {
+    "id": "butterflies",
+    "track_id": 1544555656,
+    "title": "Butterflies (Piano Sonata)",
+    "artist": "Tony Anderson",
+    "album": "Butterflies (Snowfall Remixes) - Single",
+    "full_track_seconds": 240.0,
+    "source_url": "https://music.apple.com/us/album/butterflies-piano-sonata/1544555655?i=1544555656&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.92907029478458,
+      "detected_onsets": 86,
+      "onsets_per_second": 2.8734604567715656,
+      "median_onset_interval": 0.3482993197278912,
+      "onset_interval_p10": 0.10448979591836731,
+      "onset_interval_p90": 0.6153287981859411,
+      "onset_interval_cv": 0.63646877401478,
+      "pulse_candidates": [
+        {
+          "bpm": 103.359375,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 156.60511363636363,
+          "relative_strength": 0.8646538097362282
+        },
+        {
+          "bpm": 52.20170454545455,
+          "relative_strength": 0.8496955768840645
+        },
+        {
+          "bpm": 77.1338619402985,
+          "relative_strength": 0.736914726210226
+        },
+        {
+          "bpm": 63.02400914634146,
+          "relative_strength": 0.7023054377198771
+        }
+      ],
+      "rms_dynamic_spread_db": 9.64631462097168,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.15161195397377014,
+          "onsets_per_second": 2.8
+        },
+        {
+          "start": 10.0,
+          "rms": 0.1861819475889206,
+          "onsets_per_second": 3.1
+        },
+        {
+          "start": 20.0,
+          "rms": 0.18198524415493011,
+          "onsets_per_second": 2.719287828406475
+        }
+      ]
+    }
+  },
+  {
+    "id": "experience",
+    "track_id": 1696817959,
+    "title": "Experience",
+    "artist": "Ludovico Einaudi, Daniel Hope & I Virtuosi Italiani",
+    "album": "In A Time Lapse (Deluxe)",
+    "full_track_seconds": 315.437,
+    "source_url": "https://music.apple.com/us/album/experience/1696816863?i=1696817959&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.975510204081633,
+      "detected_onsets": 213,
+      "onsets_per_second": 7.1058006535947715,
+      "median_onset_interval": 0.11609977324263099,
+      "onset_interval_p10": 0.09287981859410444,
+      "onset_interval_p90": 0.20897959183673698,
+      "onset_interval_cv": 0.4044185208597918,
+      "pulse_candidates": [
+        {
+          "bpm": 92.28515625,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 46.142578125,
+          "relative_strength": 0.9687454262994211
+        },
+        {
+          "bpm": 184.5703125,
+          "relative_strength": 0.9304190408346867
+        },
+        {
+          "bpm": 61.5234375,
+          "relative_strength": 0.9050076249124386
+        },
+        {
+          "bpm": 135.99917763157896,
+          "relative_strength": 0.7782369847207659
+        }
+      ],
+      "rms_dynamic_spread_db": 4.494907379150391,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.3186659812927246,
+          "onsets_per_second": 8.1
+        },
+        {
+          "start": 10.0,
+          "rms": 0.34552308917045593,
+          "onsets_per_second": 6.7
+        },
+        {
+          "start": 20.0,
+          "rms": 0.3752542734146118,
+          "onsets_per_second": 6.51595744680851
+        }
+      ]
+    }
+  },
+  {
+    "id": "melting",
+    "track_id": 1779763620,
+    "title": "Melting",
+    "artist": "Evgeny Grinko",
+    "album": "Winter Moonlight",
+    "full_track_seconds": 164.0,
+    "source_url": "https://music.apple.com/us/album/melting/1779763613?i=1779763620&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.975510204081633,
+      "detected_onsets": 120,
+      "onsets_per_second": 4.003267973856209,
+      "median_onset_interval": 0.1973696145124717,
+      "onset_interval_p10": 0.15092970521541949,
+      "onset_interval_p90": 0.39706122448979786,
+      "onset_interval_cv": 0.5105979918160254,
+      "pulse_candidates": [
+        {
+          "bpm": 151.99908088235293,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 75.99954044117646,
+          "relative_strength": 0.8637403803222746
+        },
+        {
+          "bpm": 51.16800742574257,
+          "relative_strength": 0.8067106890940243
+        },
+        {
+          "bpm": 103.359375,
+          "relative_strength": 0.7342882382936777
+        },
+        {
+          "bpm": 61.5234375,
+          "relative_strength": 0.711966377772808
+        }
+      ],
+      "rms_dynamic_spread_db": 14.96675968170166,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.0748346745967865,
+          "onsets_per_second": 4.4
+        },
+        {
+          "start": 10.0,
+          "rms": 0.15330664813518524,
+          "onsets_per_second": 4.1
+        },
+        {
+          "start": 20.0,
+          "rms": 0.2518009841442108,
+          "onsets_per_second": 3.5085924713584284
+        }
+      ]
+    }
+  },
+  {
+    "id": "fireflies",
+    "track_id": 1579486965,
+    "title": "Fireflies",
+    "artist": "Stephan Moccio",
+    "album": "Lionheart",
+    "full_track_seconds": 214.56,
+    "source_url": "https://music.apple.com/us/album/fireflies/1579486164?i=1579486965&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.975510204081633,
+      "detected_onsets": 84,
+      "onsets_per_second": 2.802287581699346,
+      "median_onset_interval": 0.2205895691609978,
+      "onset_interval_p10": 0.153251700680271,
+      "onset_interval_p90": 0.849850340136054,
+      "onset_interval_cv": 0.987815446499022,
+      "pulse_candidates": [
+        {
+          "bpm": 139.6748310810811,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 68.90625,
+          "relative_strength": 0.8537994279700034
+        },
+        {
+          "bpm": 92.28515625,
+          "relative_strength": 0.7722312825910226
+        },
+        {
+          "bpm": 46.142578125,
+          "relative_strength": 0.7525970749528423
+        },
+        {
+          "bpm": 54.978390957446805,
+          "relative_strength": 0.7147088398737861
+        }
+      ],
+      "rms_dynamic_spread_db": 9.915068626403809,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.19910293817520142,
+          "onsets_per_second": 3.0
+        },
+        {
+          "start": 10.0,
+          "rms": 0.2146330177783966,
+          "onsets_per_second": 2.8
+        },
+        {
+          "start": 20.0,
+          "rms": 0.1412474662065506,
+          "onsets_per_second": 2.606382978723404
+        }
+      ]
+    }
+  },
+  {
+    "id": "breathing",
+    "track_id": 1826476897,
+    "title": "Breathing",
+    "artist": "Jamie Duffy",
+    "album": "Jamie Duffy",
+    "full_track_seconds": 202.935,
+    "source_url": "https://music.apple.com/us/album/breathing/1826476891?i=1826476897&uo=4",
+    "scope": "store preview excerpt, not whole recording",
+    "measurements": {
+      "duration": 29.952290249433105,
+      "detected_onsets": 146,
+      "onsets_per_second": 4.8744185764814185,
+      "median_onset_interval": 0.20897959183673365,
+      "onset_interval_p10": 0.11609977324263099,
+      "onset_interval_p90": 0.25541950113378675,
+      "onset_interval_cv": 0.3296348189252549,
+      "pulse_candidates": [
+        {
+          "bpm": 46.98153409090909,
+          "relative_strength": 1.0
+        },
+        {
+          "bpm": 143.5546875,
+          "relative_strength": 0.9782542629846186
+        },
+        {
+          "bpm": 95.703125,
+          "relative_strength": 0.9677991735898981
+        },
+        {
+          "bpm": 71.77734375,
+          "relative_strength": 0.9571362874720686
+        },
+        {
+          "bpm": 56.79086538461539,
+          "relative_strength": 0.9501842200308819
+        }
+      ],
+      "rms_dynamic_spread_db": 11.81531047821045,
+      "windows": [
+        {
+          "start": 0.0,
+          "rms": 0.0779629498720169,
+          "onsets_per_second": 5.0
+        },
+        {
+          "start": 10.0,
+          "rms": 0.12089858949184418,
+          "onsets_per_second": 5.0
+        },
+        {
+          "start": 20.0,
+          "rms": 0.1392182856798172,
+          "onsets_per_second": 4.622051693339652
+        }
+      ]
+    }
+  }
+]
