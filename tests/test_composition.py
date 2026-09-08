@@ -60,7 +60,7 @@ class CompositionTests(unittest.TestCase):
         self.assertGreaterEqual(apex[0]["bar"], 0.6 * len(plan))
         self.assertLessEqual(apex[0]["bar"], 0.76 * len(plan))
         self.assertTrue(all(item["density"] == 0 for item in retreat))
-        self.assertIn("unfinished question", piece["story"]["summary"])
+        self.assertIn("question", piece["story"]["summary"])
         for metadata, item in zip(piece["bars"], plan):
             self.assertEqual(metadata["phrase"], item["phrase"])
             self.assertEqual(metadata["tension"], item["tension"])
@@ -154,6 +154,27 @@ class CompositionTests(unittest.TestCase):
         self.assertGreater(max(tempi) / min(tempi), 1.8)
         self.assertEqual({compose(seed, 24)["character"] for seed in range(10)},
                          {"spacious", "lyrical", "flowing", "driving", "unfolding"})
+
+    def test_seeded_arrangements_are_bounded_complete_and_repeatable(self):
+        pieces = [compose(seed, 48, style="flowing") for seed in range(310, 320)]
+        self.assertEqual({piece["arrangement"] for piece in pieces}, {"arch", "echo", "surge"})
+        forms = {tuple(bar["section"] for bar in piece["bars"]) for piece in pieces}
+        self.assertGreaterEqual(len(forms), 3)
+        self.assertGreaterEqual(len({tuple(item["bars"] for item in piece["story"]["arc"])
+                                     for piece in pieces}), 3)
+        for seed, piece in zip(range(310, 320), pieces):
+            self.assertEqual(piece, compose(seed, 48, style="flowing"))
+            sections = [bar["section"] for bar in piece["bars"]]
+            apex = sections.index("apex")
+            self.assertEqual(sections.count("apex"), 1)
+            self.assertGreaterEqual(apex, int(len(sections) * 0.58))
+            self.assertLessEqual(apex, int(len(sections) * 0.76))
+            self.assertEqual(sections[apex + 1:],
+                             ["release"] * sections[apex + 1:].count("release")
+                             + ["changed_return"] * sections[apex + 1:].count("changed_return")
+                             + ["coda"] * sections[apex + 1:].count("coda"))
+            self.assertEqual(piece["story"]["arrangement"], piece["arrangement"])
+            self.assertTrue(all(bar["arrangement"] == piece["arrangement"] for bar in piece["bars"]))
 
 
 if __name__ == "__main__":

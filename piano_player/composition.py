@@ -20,6 +20,28 @@ from .impact import phrase_operation, register_shift, support_event
 
 MINOR = (0, 2, 3, 5, 7, 8, 10)
 NAMES = ("i", "ii°", "III", "iv", "V", "VI", "VII")
+_CANONICAL_SECTIONS = ("question", "partial_answer", "opening_out", "retreat",
+                       "development", "apex", "release", "changed_return", "coda")
+# These forms only vary the pre-development route.  Every route still earns a
+# single apex, then resolves through release, changed return, and coda.
+_ARRANGEMENTS = {
+    "arch": _CANONICAL_SECTIONS,
+    "echo": ("question", "partial_answer", "retreat", "opening_out",
+             "development", "apex", "release", "changed_return", "coda"),
+    "surge": ("question", "opening_out", "partial_answer", "retreat",
+              "development", "apex", "release", "changed_return", "coda"),
+}
+_FORM_WEIGHT_BIAS = {
+    "arch": {},
+    "echo": {"retreat": 3, "opening_out": -1, "partial_answer": 1},
+    "surge": {"opening_out": 3, "partial_answer": -1, "retreat": 1},
+}
+
+
+def _arrangement_for_seed(seed: int) -> str:
+    """Return a bounded, repeatable form choice without a short seed cycle."""
+    chooser = random.Random(f"arrangement:{seed}")
+    return chooser.choices(("arch", "echo", "surge"), weights=(4, 2, 1), k=1)[0]
 
 
 @dataclass(frozen=True)
@@ -58,16 +80,18 @@ def _nearest(pc: int, target: int, low: int, high: int) -> int:
                key=lambda note: abs(note - target))
 
 
-def _allocate_story(bars: int, variant: int, style=None) -> list[tuple[str, int]]:
+def _allocate_story(bars: int, variant: int, style=None, arrangement: str = "arch") -> list[tuple[str, int]]:
     """Allocate the narrative before selecting a single note or chord.
 
     The minimum form is deliberately complete at 16 bars.  Extra bars expand
     the rising-stakes development before the lone apex, rather than merely
     repeating an accompaniment pattern.
     """
-    names = ("question", "partial_answer", "opening_out", "retreat",
-             "development", "apex", "release", "changed_return", "coda")
-    minimum = [2, 2, 2, 1, 3, 1, 2, 1, 2]
+    if arrangement not in _ARRANGEMENTS:
+        raise ValueError(f"unknown arrangement {arrangement!r}")
+    names = _ARRANGEMENTS[arrangement]
+    minimum_by_section = dict(zip(_CANONICAL_SECTIONS, (2, 2, 2, 1, 3, 1, 2, 1, 2)))
+    minimum = [minimum_by_section[name] for name in names]
     # The apex is structurally one bar in every length.  Its surrounding
     # development, not a prolonged loud plateau, earns the moment.
     weights = ((3, 2, 3, 2, 10, 0, 3, 3, 2),
@@ -75,6 +99,9 @@ def _allocate_story(bars: int, variant: int, style=None) -> list[tuple[str, int]
                (3, 2, 2, 2, 9, 0, 3, 3, 2))[variant]
     if style is not None:
         weights = style.weights
+    weights_by_section = dict(zip(_CANONICAL_SECTIONS, weights))
+    weights = [max(0, weights_by_section[name] + _FORM_WEIGHT_BIAS[arrangement].get(name, 0))
+               for name in names]
     remaining = bars - sum(minimum)
     allocation = minimum[:]
     if remaining:
@@ -88,7 +115,7 @@ def _allocate_story(bars: int, variant: int, style=None) -> list[tuple[str, int]
     return list(zip(names, allocation))
 
 
-def _story_plan(bars: int, variant: int, style=None) -> list[dict[str, Any]]:
+def _story_plan(bars: int, variant: int, style=None, arrangement: str = "arch") -> list[dict[str, Any]]:
     """Build the emotional arc and harmonic pacing for every bar."""
     shapes = {
         "question": (0.18, 0.34, 0.28, "open", "question", 1),
@@ -103,7 +130,7 @@ def _story_plan(bars: int, variant: int, style=None) -> list[dict[str, Any]]:
     }
     plan: list[dict[str, Any]] = []
     bar = 0
-    for section, length in _allocate_story(bars, variant, style):
+    for section, length in _allocate_story(bars, variant, style, arrangement):
         start_tension, end_tension, energy, cadence, operation, density = shapes[section]
         phrase_size = min(length, style.phrase_bars if style else 2)
         for local in range(length):
@@ -124,7 +151,7 @@ def _story_plan(bars: int, variant: int, style=None) -> list[dict[str, Any]]:
                 inversion = "first"
             elif section == "development" and local % 4 == 2:
                 inversion = "second"
-            plan.append({"bar": bar, "section": section, "local": local,
+            plan.append({"bar": bar, "section": section, "arrangement": arrangement, "local": local,
                          "length": length, "tension": round(tension, 3),
                          "energy": round(energy + (tension - start_tension) * 0.18, 3),
                          "density": density, "phrase": phrase,
@@ -205,8 +232,9 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
     variant = rng.randrange(3)
     profile = choose_style(seed, style)
     character = profile.name
+    arrangement = _arrangement_for_seed(seed)
     bpm = rng.randint(*profile.bpm)
-    plan = _story_plan(bars, variant, profile)
+    plan = _story_plan(bars, variant, profile, arrangement)
     harmonies = [_harmony_for_plan(item, variant) for item in plan]
     total_beats = bars * 4
 
@@ -295,7 +323,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                          "motif_operation": item["motif_operation"], "density": item["density"],
                          "inversion": item["inversion"], "tempo_bpm": round(tempo[bar*4],3),
                          "theme_id": item["theme_id"], "theme_operation": item["theme_operation"],
-                         "phrase_span_beats": item["phrase_span_beats"]})
+                         "phrase_span_beats": item["phrase_span_beats"], "arrangement": arrangement})
 
         # Pedal changes with harmony, not a mechanical bar clock.  Pedal points
         # intentionally carry across repeated i bars; actual chord changes clear.
@@ -421,12 +449,22 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                     held["duration"] = round(max(0.001, available - min(0.035, available / 2)), 6)
         left_hand.append(note)
     pedals.sort(key=lambda event: (event["time"], event["value"]))
-    summary = ("An intimate unfinished question gathers confidence, opens outward, withdraws into silence, "
-               "then climbs through fragments to one dominant apex before a released, altered return and tonic coda.")
+    summaries = {
+        "arch": ("An intimate unfinished question gathers confidence, opens outward, withdraws into silence, "
+                 "then climbs through fragments to one dominant apex before a released, altered return and tonic coda."),
+        "echo": ("An intimate question finds a partial answer, withdraws into listening space, then opens outward "
+                 "and climbs through fragments to one dominant apex before release, return, and tonic coda."),
+        "surge": ("An intimate question opens outward early, receives its partial answer after the surge, then retreats "
+                  "before climbing through fragments to one dominant apex, release, return, and tonic coda."),
+    }
+    summary = summaries[arrangement]
     return {"seed": seed, "bpm": bpm, "tonic": tonic_pc, "character": character,
+            "arrangement": arrangement,
             "theme": theme,
             "tempo_map": [{"beat": i, "bpm": round(value,4)} for i,value in enumerate(tempo[:-1])],
             "duration": round(end_time, 6),
             "notes": notes, "pedals": pedals, "bars": metadata,
-            "story": {"summary": summary, "character": character, "theme_id": theme["id"], "plan": plan,
-                      "arc": [{"section": section, "bars": length} for section, length in _allocate_story(bars, variant, profile)]}}
+            "story": {"summary": summary, "character": character, "arrangement": arrangement,
+                      "theme_id": theme["id"], "plan": plan,
+                      "arc": [{"section": section, "bars": length}
+                              for section, length in _allocate_story(bars, variant, profile, arrangement)]}}
