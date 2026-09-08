@@ -1,0 +1,38 @@
+"""Small, bounded musical controls shared by CLI and desktop cache keys."""
+import math
+
+DEFAULTS = {"pace": .5, "texture": .5, "touch": .5}
+
+
+def normalize(value=None):
+    if value is None:
+        return dict(DEFAULTS)
+    if not isinstance(value, dict) or set(value) - DEFAULTS.keys():
+        raise ValueError("Customization must contain only pace, texture and touch")
+    result = dict(DEFAULTS)
+    for key, number in value.items():
+        if (isinstance(number, bool) or not isinstance(number, (int, float))
+                or not math.isfinite(number) or not 0 <= number <= 1):
+            raise ValueError(f"{key.capitalize()} must be a finite number between 0 and 1")
+        result[key] = float(number)
+    return result
+
+
+def texture_event(base, amount, section, local, length, index, beat):
+    # Keep real rests, the coda, and the breath immediately before the apex.
+    if section in ("retreat", "coda") or (section == "development" and local == length - 1):
+        return base and amount > 0
+    if amount == .5:
+        return base
+    if amount < .5:
+        # Repeat a thinning mask across bars, so support has a rhythmic identity.
+        rank = (0.15, .75, .4, .9, .25, .6, .5, .85)[index % 8]
+        return base and rank < amount * 2
+    # Additional existing-pattern events enter at half-bar anchors first.
+    # Early phrases remain restrained; only the development/apex can fill out.
+    if base:
+        return True
+    if section in ("question", "partial_answer", "opening_out") and beat < 2:
+        return False
+    rank = .25 if beat % 2 == 0 else .6 if beat % 1 == 0 else .9
+    return rank <= (amount - .5) * 2

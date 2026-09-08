@@ -53,3 +53,5 @@ For reproducible audio checks, startup measurements and local diagnostics, see [
 Adjust how literally a piece recalls its theme with [Coherence](docs/COHERENCE.md), also available as `--coherence 0…1` (default `0.7`).
 
 **Instrument…** opens the connected plugin's real editor. Change patches or layer instruments inside Kontakt, then close the window or click **Done** to save and prepare fresh audio. Kontakt layers should receive MIDI channel 1/Omni and output to st.1. Your edited setup survives app rebuilds. See [Instrument setup and layering](docs/INSTRUMENTS.md).
+
+Personalize any character with **Pace**, **Texture**, **Touch**, and **Coherence**. Open **Personalize** for visible explanations and **Reset to defaults**. Preferences are remembered. See [the customization guide](docs/PERSONALIZE.md) for combinations and reproducible comparisons.

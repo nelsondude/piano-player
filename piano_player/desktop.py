@@ -25,6 +25,7 @@ from .playback import join_tail
 from .render import DEFAULT_PLUGIN, DEFAULT_STATE, Renderer
 from .session import SessionPlanner
 from .styles import STYLES
+from .customization import normalize
 
 
 PREFIX = "PLAYER_EVENT "
@@ -57,6 +58,7 @@ class DesktopEngine:
         self._latest_command = None
         self._latest_style = None
         self._latest_coherence = None
+        self._latest_customization = None
         self._preparing_settings = None
         self._reader = None
         self._started_at = time.monotonic()
@@ -128,6 +130,11 @@ class DesktopEngine:
                     self.quit_requested.set()
                 self.commands.put(command)
             elif name in ("play", "prepare", "editor"):
+                try:
+                    customization = normalize(command.get("customization"))
+                except ValueError as exc:
+                    self.emit("error", message=str(exc))
+                    continue
                 style = command.get("style", "auto")
                 coherence = command.get("coherence", .7)
                 if style not in ("auto", *STYLES):
@@ -148,11 +155,12 @@ class DesktopEngine:
                         self._latest_command = name
                         self._latest_style = style
                         self._latest_coherence = coherence
-                        matching_prepare = self._preparing_settings == (style, coherence)
+                        self._latest_customization = customization
+                        matching_prepare = self._preparing_settings == (style, coherence, customization)
                     if active and name in ("play", "editor") and not matching_prepare:
                         self.stop_requested.set()
                     self.commands.put({"command": name, "style": style, "coherence": coherence,
-                                       "generation": generation})
+                                       "generation": generation, "customization": customization})
             else:
                 self.emit("error", message=f"Unknown command: {name}")
         self.stop_requested.set()
@@ -256,36 +264,36 @@ class DesktopEngine:
         for suffix in (".wav", ".json", ".mid", ".report.json", ".partial.wav"):
             path.with_suffix(suffix).unlink(missing_ok=True)
 
-    def _prepare_piece(self, renderer, directory, style, coherence):
+    def _prepare_piece(self, renderer, directory, style, coherence, customization=None):
         seed = secrets.randbelow(2**31)
         planner = SessionPlanner(seed, bars=None, style=style)
         plan = planner.next_piece(0, None, None)
         piece, path = self._generate(renderer, seed, plan["bars"], directory,
-                                     plan["tonic"], plan["style"], coherence)
-        return seed, planner, plan, piece, path, style, coherence
+                                     plan["tonic"], plan["style"], coherence, customization)
+        return seed, planner, plan, piece, path, style, coherence, customization
 
-    def _generate(self, renderer, seed, bars, directory, tonic, style, coherence=.7):
+    def _generate(self, renderer, seed, bars, directory, tonic, style, coherence=.7, customization=None):
         started = time.monotonic()
         try:
             piece, path = self.generate(renderer, seed, bars, directory, tonic, style=style,
-                                        coherence=coherence)
+                                        coherence=coherence, customization=customization)
         except Exception as exc:
             self.diagnose("render_error", seconds=time.monotonic() - started,
-                          message=str(exc), seed=seed, style=style, coherence=coherence,
+                          message=str(exc), seed=seed, style=style, coherence=coherence, customization=customization,
                           bars=bars, tonic=tonic)
             self._remove_artifacts(Path(directory) / f"piece-{seed}")
             raise
         self.diagnose("render", seconds=time.monotonic() - started, seed=seed,
-                      style=style, coherence=coherence, bars=bars, tonic=piece["tonic"])
+                      style=style, coherence=coherence, customization=customization, bars=bars, tonic=piece["tonic"])
         return piece, path
 
-    def _play(self, renderer, directory, style, coherence, generation, prepared=None):
+    def _play(self, renderer, directory, style, coherence, generation, prepared=None, customization=None):
         if prepared is None:
             self.emit("loading", style=style)
-            seed, planner, plan, piece, path, _, _ = self._prepare_piece(
-                renderer, directory, style, coherence)
+            seed, planner, plan, piece, path, _, _, _ = self._prepare_piece(
+                renderer, directory, style, coherence, customization)
         else:
-            seed, planner, plan, piece, path, _, _ = prepared
+            seed, planner, plan, piece, path, _, _, _ = prepared
         if self.stop_requested.is_set() or self._cancelled(generation):
             self._remove_artifacts(path)
             return
@@ -325,7 +333,7 @@ class DesktopEngine:
                 index += 1
                 plan = planner.next_piece(index, piece["tonic"], plan["style"])
                 piece, path = self._generate(renderer, seed, plan["bars"], directory,
-                                             plan["tonic"], plan["style"], coherence)
+                                             plan["tonic"], plan["style"], coherence, customization)
                 if self.stop_requested.is_set() or self._cancelled(generation):
                     self._remove_artifacts(path)
                     break
@@ -370,7 +378,7 @@ class DesktopEngine:
                     self.stop_requested.clear()
                     if command["command"] == "prepare":
                         with self._control_lock:
-                            self._preparing_settings = (command["style"], command["coherence"])
+                            self._preparing_settings = (command["style"], command["coherence"], command["customization"])
                     if renderer is None:
                         self.emit("loading", style=command["style"],
                                   preparing=command["command"] == "prepare",
@@ -383,7 +391,8 @@ class DesktopEngine:
                         matching_play = (command["command"] == "prepare" and
                                          self._latest_command == "play" and
                                          self._latest_style == command["style"] and
-                                         self._latest_coherence == command["coherence"])
+                                         self._latest_coherence == command["coherence"] and
+                                         self._latest_customization == command["customization"])
                     if self.stop_requested.is_set() or (self._cancelled(command["generation"]) and
                                                         not matching_play):
                         if command["command"] == "prepare":
@@ -407,7 +416,7 @@ class DesktopEngine:
                     if command["command"] == "prepare":
                         self.emit("loading", style=command["style"], preparing=True)
                         candidate = self._prepare_piece(renderer, directory, command["style"],
-                                                        command["coherence"])
+                                                        command["coherence"], command["customization"])
                         with self._control_lock:
                             self._preparing_settings = None
                         with self._control_lock:
@@ -415,7 +424,8 @@ class DesktopEngine:
                                       self._generation == command["generation"]) or
                                      (self._latest_command == "play" and
                                       self._latest_style == command["style"])) and
-                                    self._latest_coherence == command["coherence"])
+                                    self._latest_coherence == command["coherence"] and
+                                         self._latest_customization == command["customization"])
                             latest = self._latest_command
                         if prepared is not None:
                             self._remove_artifacts(prepared[4])
@@ -427,13 +437,13 @@ class DesktopEngine:
                         continue
                     selected = None
                     if prepared is not None:
-                        if prepared[5:] == (command["style"], command["coherence"]):
+                        if prepared[5:] == (command["style"], command["coherence"], command["customization"]):
                             selected, prepared = prepared, None
                         else:
                             self._remove_artifacts(prepared[4])
                             prepared = None
                     self._play(renderer, directory, command["style"], command["coherence"],
-                               command["generation"], selected)
+                               command["generation"], selected, command["customization"])
                     if not self.quit_requested.is_set():
                         self.emit("idle")
                 except Exception as exc:

@@ -48,6 +48,7 @@ class DesktopEngineTests(unittest.TestCase):
         self.output = io.StringIO()
         self.render_threads = []
         self.coherences = []
+        self.customizations = []
         self.renderer_instances = []
         self.editor_threads = []
         self.generated_seeds = []
@@ -63,9 +64,10 @@ class DesktopEngineTests(unittest.TestCase):
                 return True
 
         def fake_generate(renderer, seed, bars, directory, tonic=None, style=None,
-                          coherence=.7):
+                          coherence=.7, customization=None):
             self.render_threads.append(threading.current_thread())
             self.coherences.append(coherence)
+            self.customizations.append(customization)
             self.generated_seeds.append(seed)
             path = Path(directory) / f"piece-{seed}.wav"
             sf.write(path, np.ones((12000, 2), dtype="float32") * .2, 1000, subtype="FLOAT")
@@ -273,6 +275,33 @@ class DesktopEngineTests(unittest.TestCase):
         self.assertGreaterEqual(len(self.render_threads), 2)
         self.assertEqual(self.coherences[:2], [.2, .8])
 
+    def test_customization_invalidates_prepared_audio_and_persists_across_pieces(self):
+        self.input.send({"command": "prepare", "style": "flowing", "customization": {"texture": .1}})
+        self.wait_for(lambda: any(e.get("ready") for e in self.events()))
+        prepared_seed = self.generated_seeds[0]
+        self.input.send({"command": "play", "style": "flowing", "customization": {"texture": .9}})
+        self.wait_for(lambda: len([e for e in self.events() if e["state"] == "playing"]) >= 2)
+        playing = [e for e in self.events() if e["state"] == "playing"]
+        self.assertNotEqual(playing[0]["seed"], prepared_seed)
+        self.assertEqual(self.customizations[0]["texture"], .1)
+        self.assertTrue(all(c["texture"] == .9 for c in self.customizations[1:]))
+
+    def test_matching_customization_reuses_prepared_seed(self):
+        controls = {"pace": .8, "texture": .2, "touch": .3}
+        self.input.send({"command": "prepare", "style": "flowing", "customization": controls})
+        self.wait_for(lambda: any(e.get("ready") for e in self.events()))
+        prepared_seed = self.generated_seeds[0]
+        self.input.send({"command": "play", "style": "flowing", "customization": controls})
+        self.wait_state("playing")
+        self.assertEqual(next(e["seed"] for e in self.events() if e["state"] == "playing"), prepared_seed)
+
+    def test_invalid_customization_does_not_kill_command_reader(self):
+        self.input.send({"command": "prepare", "customization": {"pace": True}})
+        self.wait_state("error")
+        self.input.send({"command": "prepare", "customization": {"touch": .2}})
+        self.wait_for(lambda: any(e.get("ready") for e in self.events()))
+        self.assertEqual(self.customizations[0]["touch"], .2)
+
     def test_play_queued_during_prepare_uses_warm_renderer_without_stale_idle(self):
         entered = threading.Event()
         release = threading.Event()
@@ -319,7 +348,7 @@ class DesktopEngineTests(unittest.TestCase):
 
     def test_failed_generation_removes_partial_seed_artifacts(self):
         with tempfile.TemporaryDirectory() as directory:
-            def fail(renderer, seed, bars, output, tonic=None, style=None, coherence=.7):
+            def fail(renderer, seed, bars, output, tonic=None, style=None, coherence=.7, customization=None):
                 stem = Path(output) / f"piece-{seed}"
                 stem.with_suffix(".partial.wav").write_bytes(b"partial")
                 stem.with_suffix(".json").write_text("{}")

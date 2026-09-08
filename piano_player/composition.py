@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from .styles import choose_style, bar_tempo
+from .customization import normalize, texture_event
 from .ideas import accompaniment_pattern, create_theme, realize_phrase
 from .impact import phrase_operation, register_shift, support_event
 
@@ -222,7 +223,7 @@ def _harmony_for_bar(index: int, section: str, variant: int) -> _Harmony:
 
 
 def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | None = None,
-            coherence: float = 0.7) -> dict[str, Any]:
+            coherence: float = 0.7, customization: dict | None = None) -> dict[str, Any]:
     """Compose a seeded, minor-key piano story as JSON-serializable data."""
     if not isinstance(seed, int):
         raise TypeError("seed must be an integer")
@@ -230,6 +231,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         raise ValueError("bars must be at least 16")
     if isinstance(coherence, bool) or not isinstance(coherence, (int, float)) or not math.isfinite(coherence) or not 0 <= coherence <= 1:
         raise ValueError("coherence must be a finite number between 0 and 1")
+    customization = normalize(customization)
+    pace = .8 + .4 * customization["pace"]
     rng = random.Random(seed)
     tonic_pc = _normalise_tonic(tonic, rng)
     variant = rng.randrange(3)
@@ -286,7 +289,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         cadence_drag = -3.0 * profile.rubato if item["phrase_end"] and within >= 3 else 0.0
         arrival = 1.4 * profile.rubato * math.sin(math.pi * within / 4.0)
         planned = bar_tempo(profile,bpm,item["section"],item["local"],item["length"],item["tension"])
-        tempo.append(max(36.0, planned + arrival + cadence_drag))
+        tempo.append(max(36.0, planned + arrival + cadence_drag) * pace)
     cumulative = [0.0]
     for beat in range(total_beats):
         cumulative.append(cumulative[-1] + 60.0 / tempo[beat])
@@ -307,6 +310,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         if start >= score_time(total_beats):
             return
         duration = min(duration, score_time(total_beats) - start)
+        # Touch alters the attack and dynamic arc, not the audio gain.
+        velocity += round((customization["touch"] - .5) * 16 * (.6 + .8 * plan[bar]["tension"]))
         notes.append({"pitch": pitch, "velocity": int(max(26, min(104, velocity))),
                       "start": round(start, 6), "duration": round(duration, 6),
                       "beat": round(beat, 4), "grid_time": round(grid, 6),
@@ -410,8 +415,10 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             voicing = (pcs[0], pcs[1], pcs[2], pcs[0])
             role = "flowing-pulse" if profile.name == "flowing" and pattern_name == "eighths" else f"accompaniment-{pattern_name}"
             for pattern_index, event in enumerate(accompaniment_pattern(pattern_name)):
-                if not support_event(profile, item["section"], item["local"], item["length"],
-                                     pattern_index, float(event["beat"])):
+                base_support = support_event(profile, item["section"], item["local"], item["length"],
+                                             pattern_index, float(event["beat"]))
+                if not texture_event(base_support, customization["texture"], item["section"],
+                                     item["local"], item["length"], pattern_index, float(event["beat"])):
                     continue
                 pc = voicing[int(event["tone_index"])]
                 register = int(event["register"])
@@ -512,8 +519,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                   "before climbing through fragments to one dominant apex, release, return, and tonic coda."),
     }
     summary = summaries[arrangement]
-    return {"seed": seed, "bpm": bpm, "tonic": tonic_pc, "character": character,
-            "arrangement": arrangement, "coherence": coherence,
+    return {"seed": seed, "bpm": bpm * pace, "tonic": tonic_pc, "character": character,
+            "arrangement": arrangement, "coherence": coherence, "customization": customization,
             "theme": theme,
             "tempo_map": [{"beat": i, "bpm": round(value,4)} for i,value in enumerate(tempo[:-1])],
             "duration": round(end_time, 6),

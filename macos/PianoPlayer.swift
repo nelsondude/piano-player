@@ -10,6 +10,9 @@ final class Player: ObservableObject {
     @Published var character = UserDefaults.standard.string(forKey: "character") ?? "auto"
     @Published var volume = UserDefaults.standard.object(forKey: "volume") as? Double ?? 0.65
     @Published var coherence = UserDefaults.standard.object(forKey: "coherence") as? Double ?? 0.7
+    @Published var pace = UserDefaults.standard.object(forKey: "pace") as? Double ?? 0.5
+    @Published var texture = UserDefaults.standard.object(forKey: "texture") as? Double ?? 0.5
+    @Published var touch = UserDefaults.standard.object(forKey: "touch") as? Double ?? 0.5
     private var process: Process?
     private var input: FileHandle?
     private var output: Pipe?
@@ -19,10 +22,13 @@ final class Player: ObservableObject {
     private var wantsPlayback = false
     private var wantsEditor = false
     private var prepareAfterStop = false
-    private var coherencePreparation: DispatchWorkItem?
+    private var customizationPreparation: DispatchWorkItem?
     private var exitReply: (() -> Void)?
     var active: Bool { ["loading", "playing", "stopping"].contains(state) }
     var editorOpen: Bool { state == "openingEditor" || state == "editing" }
+    private var customization: [String: Double] {
+        ["pace": pace, "texture": texture, "touch": touch]
+    }
 
     private func startEngine() throws {
         if process?.isRunning == true { return }
@@ -151,14 +157,15 @@ final class Player: ObservableObject {
     }
 
     func prepare() {
-        coherencePreparation?.cancel()
-        coherencePreparation = nil
+        customizationPreparation?.cancel()
+        customizationPreparation = nil
         guard !active && !wantsEditor && !shuttingDown else { return }
         UserDefaults.standard.set(character, forKey: "character")
         do {
             try startEngine()
             send(["command": "volume", "value": volume])
-            guard send(["command": "prepare", "style": character, "coherence": coherence]) else { return }
+            guard send(["command": "prepare", "style": character, "coherence": coherence,
+                        "customization": customization]) else { return }
             state = "preparing"
             detail = "Warming your piano… Play whenever you’re ready."
         } catch {
@@ -186,7 +193,8 @@ final class Player: ObservableObject {
                 wantsPlayback = true
                 try startEngine()
                 send(["command": "volume", "value": volume])
-                guard send(["command": "play", "style": character, "coherence": coherence]) else { return }
+                guard send(["command": "play", "style": character, "coherence": coherence,
+                            "customization": customization]) else { return }
                 UserDefaults.standard.set(character, forKey: "character")
                 state = "loading"
                 detail = "Preparing your piano…"
@@ -203,8 +211,8 @@ final class Player: ObservableObject {
             send(["command": "close_editor"])
             return
         }
-        coherencePreparation?.cancel()
-        coherencePreparation = nil
+        customizationPreparation?.cancel()
+        customizationPreparation = nil
         prepareAfterStop = false
         wantsPlayback = false
         wantsEditor = true
@@ -213,7 +221,8 @@ final class Player: ObservableObject {
         do {
             try startEngine()
             send(["command": "volume", "value": volume])
-            guard send(["command": "editor", "style": character, "coherence": coherence]) else { return }
+            guard send(["command": "editor", "style": character, "coherence": coherence,
+                        "customization": customization]) else { return }
             state = "openingEditor"
             detail = "Opening the instrument…"
         } catch {
@@ -232,14 +241,48 @@ final class Player: ObservableObject {
     func changeCoherence(_ value: Double) {
         coherence = value
         UserDefaults.standard.set(value, forKey: "coherence")
-        coherencePreparation?.cancel()
+        scheduleCustomizationPreparation()
+    }
+
+    func changePace(_ value: Double) {
+        pace = value
+        UserDefaults.standard.set(value, forKey: "pace")
+        scheduleCustomizationPreparation()
+    }
+
+    func changeTexture(_ value: Double) {
+        texture = value
+        UserDefaults.standard.set(value, forKey: "texture")
+        scheduleCustomizationPreparation()
+    }
+
+    func changeTouch(_ value: Double) {
+        touch = value
+        UserDefaults.standard.set(value, forKey: "touch")
+        scheduleCustomizationPreparation()
+    }
+
+    func resetCustomization() {
+        pace = 0.5
+        texture = 0.5
+        touch = 0.5
+        coherence = 0.7
+        UserDefaults.standard.set(pace, forKey: "pace")
+        UserDefaults.standard.set(texture, forKey: "texture")
+        UserDefaults.standard.set(touch, forKey: "touch")
+        UserDefaults.standard.set(coherence, forKey: "coherence")
+        scheduleCustomizationPreparation()
+    }
+
+    private func scheduleCustomizationPreparation() {
+        customizationPreparation?.cancel()
         let work = DispatchWorkItem { [weak self] in self?.prepare() }
-        coherencePreparation = work
+        customizationPreparation = work
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: work)
     }
 
     func shutdown(completion: @escaping () -> Void) {
-        coherencePreparation?.cancel()
+        customizationPreparation?.cancel()
         wantsEditor = false
         shuttingDown = true
         guard let child = process, child.isRunning else { completion(); return }
@@ -273,22 +316,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 struct PlayerView: View {
     @ObservedObject var player: Player
+    @State private var personalizationExpanded = false
     private let choices = [("auto", "A little of everything"), ("spacious", "Spacious"),
                            ("lyrical", "Lyrical"), ("flowing", "Flowing"),
                            ("driving", "Driving"), ("unfolding", "Unfolding")]
+    private let characterDescriptions = [
+        "auto": "Varies the character naturally from piece to piece.",
+        "spacious": "Leaves more silence and room between gestures.",
+        "lyrical": "Favors singing melodies and expressive phrasing.",
+        "flowing": "Keeps a smooth, gently moving pulse.",
+        "driving": "Builds stronger momentum and rhythmic energy.",
+        "unfolding": "Develops ideas gradually over a broader arc."
+    ]
     var body: some View {
-        VStack(spacing: 26) {
+        VStack(spacing: personalizationExpanded ? 18 : 26) {
             VStack(spacing: 10) {
-                Image(systemName: "pianokeys").font(.system(size: 30, weight: .light))
-                    .foregroundStyle(.secondary).accessibilityHidden(true)
+                if !personalizationExpanded {
+                    Image(systemName: "pianokeys").font(.system(size: 30, weight: .light))
+                        .foregroundStyle(.secondary).accessibilityHidden(true)
+                }
                 Text("Piano Player").font(.system(size: 29, weight: .medium, design: .serif))
-                Text("Original music. Room to breathe.")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                if !personalizationExpanded {
+                    Text("Original music. Room to breathe.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
             }
             Button(action: player.toggle) {
                 Image(systemName: player.active ? "stop.fill" : "play.fill")
                     .font(.system(size: 24, weight: .medium))
-                    .frame(width: 76, height: 76)
+                    .frame(width: personalizationExpanded ? 60 : 76, height: personalizationExpanded ? 60 : 76)
                     .foregroundStyle(.white)
                     .background(Color(red: 0.22, green: 0.35, blue: 0.31), in: Circle())
                     .contentShape(Circle())
@@ -317,17 +373,40 @@ struct PlayerView: View {
                     ForEach(choices, id: \.0) { Text($0.1).tag($0.0) }
                 }.labelsHidden().frame(width: 195).disabled(player.active || player.editorOpen)
             }
-            HStack(spacing: 12) {
-                Text("Coherence").foregroundStyle(.secondary)
-                Slider(value: Binding(get: { player.coherence }, set: { player.changeCoherence($0) }),
-                       in: 0...1)
-                    .accessibilityLabel("Coherence")
-                    .help("Higher: more recognizable phrase returns. Lower: more exploration. Applies when you next press Play.")
-                    .disabled(player.active || player.editorOpen)
+            Text(characterDescriptions[player.character] ?? characterDescriptions["auto"]!)
+                .font(.caption).foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            DisclosureGroup("Personalize", isExpanded: $personalizationExpanded) {
+                VStack(spacing: 8) {
+                    personalizationSlider("Pace", low: "Slower", high: "Quicker",
+                        value: Binding(get: { player.pace }, set: { player.changePace($0) }),
+                        description: "Keeps natural breathing while changing how quickly the music moves.")
+                    personalizationSlider("Texture", low: "Bare", high: "Layered",
+                        value: Binding(get: { player.texture }, set: { player.changeTexture($0) }),
+                        description: "Changes the accompaniment while leaving the melody intact.")
+                    personalizationSlider("Touch", low: "Gentle", high: "Emphatic",
+                        value: Binding(get: { player.touch }, set: { player.changeTouch($0) }),
+                        description: "Changes how firmly the keys are struck, separate from speaker volume.")
+                    personalizationSlider("Coherence", low: "Exploring", high: "Returning",
+                        value: Binding(get: { player.coherence }, set: { player.changeCoherence($0) }),
+                        description: "Changes how often the main musical idea returns.")
+                    Text(player.active ? "Stop playback to adjust. Changes are saved automatically."
+                                       : "Changes apply to the next Play and are saved automatically.")
+                        .font(.caption2).foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    HStack {
+                        Spacer()
+                        Button("Reset to defaults", action: player.resetCustomization)
+                            .help("Restore personalization defaults.")
+                    }
+                }
+                .padding(.top, 8)
+                .disabled(player.active || player.editorOpen)
             }
             VStack(spacing: 6) {
                 Button(player.state == "editing" ? "Done" : "Instrument…", action: player.toggleEditor)
                     .disabled(player.state == "openingEditor")
+                    .help("Open the piano instrument to adjust its sound.")
                 if player.state == "editing" {
                     Text("Close the instrument window to apply edits.")
                         .font(.caption).foregroundStyle(.secondary)
@@ -341,8 +420,25 @@ struct PlayerView: View {
                 Image(systemName: "speaker.wave.3.fill").foregroundStyle(.secondary).accessibilityHidden(true)
             }
         }
-        .padding(32).frame(width: 370)
+        .padding(personalizationExpanded ? 24 : 32).frame(width: 370)
         .background(Color(nsColor: .windowBackgroundColor))
+    }
+
+    private func personalizationSlider(
+        _ title: String, low: String, high: String, value: Binding<Double>, description: String
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(title).font(.caption).foregroundStyle(.secondary)
+            HStack(spacing: 7) {
+                Text(low).frame(width: 52, alignment: .trailing)
+                Slider(value: value, in: 0...1).accessibilityLabel(title)
+                Text(high).frame(width: 58, alignment: .leading)
+            }
+            .font(.caption2)
+            .help(description)
+            Text(description)
+                .font(.caption2).foregroundStyle(.secondary)
+        }
     }
 }
 

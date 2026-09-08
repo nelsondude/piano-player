@@ -1,0 +1,482 @@
+[
+  {
+    "seed": 473731812,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "peak": 0.9000000357627869,
+    "render": {
+      "instrument_manifest": {
+        "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "source": "plugin editor",
+        "saved_at": 1788833551.871552
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 2.548915606882944,
+      "pre_headroom_peak": 1.4123653173446655,
+      "render_seconds": 2.518863999983296
+    },
+    "performance": {
+      "notes": 854,
+      "unique_pitches": 35,
+      "velocity_range": [
+        44,
+        98
+      ],
+      "velocity_std": 9.92297170961747,
+      "energy_velocity_correlation": 0.5962053986683279,
+      "microtiming_std_ms": 6.73268220305976,
+      "microtiming_max_ms": 22.00000000001978,
+      "pedal_events": 87,
+      "audio_energy_correlation": 0.1771022177394617
+    }
+  },
+  {
+    "seed": 810,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "peak": 0.8999999761581421,
+    "render": {
+      "instrument_manifest": {
+        "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "source": "plugin editor",
+        "saved_at": 1788833551.871552
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 2.3316772825877483,
+      "pre_headroom_peak": 1.5439529418945312,
+      "render_seconds": 1.506229875027202
+    },
+    "performance": {
+      "notes": 454,
+      "unique_pitches": 34,
+      "velocity_range": [
+        44,
+        98
+      ],
+      "velocity_std": 10.658027684105463,
+      "energy_velocity_correlation": 0.6363451649519365,
+      "microtiming_std_ms": 6.734247851227008,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 57,
+      "audio_energy_correlation": 0.35133164642639997
+    }
+  },
+  {
+    "seed": 811,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "peak": 0.8999999761581421,
+    "render": {
+      "instrument_manifest": {
+        "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "source": "plugin editor",
+        "saved_at": 1788833551.871552
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 2.5055589844513246,
+      "pre_headroom_peak": 1.4368051290512085,
+      "render_seconds": 1.4378386660246179
+    },
+    "performance": {
+      "notes": 375,
+      "unique_pitches": 30,
+      "velocity_range": [
+        44,
+        99
+      ],
+      "velocity_std": 10.188971467010571,
+      "energy_velocity_correlation": 0.5999986640110911,
+      "microtiming_std_ms": 6.985233440782045,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 59,
+      "audio_energy_correlation": 0.4388777413828997
+    }
+  },
+  {
+    "seed": 812,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "peak": 0.9000000357627869,
+    "render": {
+      "instrument_manifest": {
+        "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "source": "plugin editor",
+        "saved_at": 1788833551.871552
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 2.7265452422584966,
+      "pre_headroom_peak": 1.3203521966934204,
+      "render_seconds": 1.383644917048514
+    },
+    "performance": {
+      "notes": 360,
+      "unique_pitches": 32,
+      "velocity_range": [
+        44,
+        99
+      ],
+      "velocity_std": 10.103066091263802,
+      "energy_velocity_correlation": 0.6041516782413245,
+      "microtiming_std_ms": 6.971015831885327,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 71,
+      "audio_energy_correlation": 0.06432763397161959
+    }
+  },
+  {
+    "seed": 813,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "peak": 0.9000000357627869,
+    "render": {
+      "instrument_manifest": {
+        "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "source": "plugin editor",
+        "saved_at": 1788833551.871552
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 2.5637914141523477,
+      "pre_headroom_peak": 1.4041703939437866,
+      "render_seconds": 1.377435499918647
+    },
+    "performance": {
+      "notes": 393,
+      "unique_pitches": 37,
+      "velocity_range": [
+        44,
+        98
+      ],
+      "velocity_std": 10.30373059347226,
+      "energy_velocity_correlation": 0.6212535725893764,
+      "microtiming_std_ms": 6.84864387874084,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 65,
+      "audio_energy_correlation": 0.400269254187549
+    }
+  },
+  {
+    "seed": 814,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "peak": 0.9000000357627869,
+    "render": {
+      "instrument_manifest": {
+        "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "source": "plugin editor",
+        "saved_at": 1788833551.871552
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 2.5851613447226915,
+      "pre_headroom_peak": 1.392562985420227,
+      "render_seconds": 1.4540825000731274
+    },
+    "performance": {
+      "notes": 405,
+      "unique_pitches": 38,
+      "velocity_range": [
+        44,
+        98
+      ],
+      "velocity_std": 10.578577161988203,
+      "energy_velocity_correlation": 0.6457278960528647,
+      "microtiming_std_ms": 6.759651490959,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 57,
+      "audio_energy_correlation": 0.5304656708725253
+    }
+  },
+  {
+    "seed": 815,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "peak": 0.9000000357627869,
+    "render": {
+      "instrument_manifest": {
+        "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "source": "plugin editor",
+        "saved_at": 1788833551.871552
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 2.71735704243754,
+      "pre_headroom_peak": 1.3248167037963867,
+      "render_seconds": 1.4975966250058264
+    },
+    "performance": {
+      "notes": 360,
+      "unique_pitches": 33,
+      "velocity_range": [
+        44,
+        99
+      ],
+      "velocity_std": 10.103066091263802,
+      "energy_velocity_correlation": 0.6041516782413245,
+      "microtiming_std_ms": 6.971015831884995,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 71,
+      "audio_energy_correlation": 0.2282755956610373
+    }
+  },
+  {
+    "seed": 816,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "peak": 0.8999999761581421,
+    "render": {
+      "instrument_manifest": {
+        "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "source": "plugin editor",
+        "saved_at": 1788833551.871552
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 2.7267542555946385,
+      "pre_headroom_peak": 1.3202509880065918,
+      "render_seconds": 1.5044174999929965
+    },
+    "performance": {
+      "notes": 383,
+      "unique_pitches": 34,
+      "velocity_range": [
+        44,
+        98
+      ],
+      "velocity_std": 10.267694315887107,
+      "energy_velocity_correlation": 0.6209004144975816,
+      "microtiming_std_ms": 6.822949404435607,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 57,
+      "audio_energy_correlation": 0.4857598836428697
+    }
+  },
+  {
+    "seed": 817,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "peak": 0.9000000357627869,
+    "render": {
+      "instrument_manifest": {
+        "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "source": "plugin editor",
+        "saved_at": 1788833551.871552
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 2.6164238249481073,
+      "pre_headroom_peak": 1.3759238719940186,
+      "render_seconds": 1.5180095409741625
+    },
+    "performance": {
+      "notes": 401,
+      "unique_pitches": 37,
+      "velocity_range": [
+        44,
+        98
+      ],
+      "velocity_std": 10.443338272931284,
+      "energy_velocity_correlation": 0.6275213116534546,
+      "microtiming_std_ms": 6.83639353136523,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 59,
+      "audio_energy_correlation": 0.4158098277519303
+    }
+  },
+  {
+    "seed": 818,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "peak": 0.8999999761581421,
+    "render": {
+      "instrument_manifest": {
+        "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "source": "plugin editor",
+        "saved_at": 1788833551.871552
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "state_sha256": "c4cab98dae024ae09e98720e3b97b0d8ce87ae0787489b05d1ef5771ff5b9c55",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 2.3753817885493325,
+      "pre_headroom_peak": 1.5155458450317383,
+      "render_seconds": 1.449331833049655
+    },
+    "performance": {
+      "notes": 417,
+      "unique_pitches": 35,
+      "velocity_range": [
+        44,
+        98
+      ],
+      "velocity_std": 10.435906407720779,
+      "energy_velocity_correlation": 0.626637709753269,
+      "microtiming_std_ms": 6.827711687650806,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 59,
+      "audio_energy_correlation": 0.33270420163873443
+    }
+  }
+]

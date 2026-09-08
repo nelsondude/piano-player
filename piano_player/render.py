@@ -116,6 +116,7 @@ class Renderer:
         cursor = 0
         started = time.monotonic()
         partial = path.with_suffix('.partial.wav')
+        peak = 0.0
         with sf.SoundFile(partial, 'w', samplerate=self.sample_rate, channels=2, subtype='FLOAT') as out:
             for offset in np.arange(0, duration, 4.0):
                 span = min(4.0, duration-offset)
@@ -127,7 +128,21 @@ class Renderer:
                                     num_channels=2, buffer_size=512, reset=offset == 0)
                 if not np.isfinite(audio).all():
                     raise RuntimeError('Plugin returned non-finite audio')
-                out.write(audio.T * self.gain)
+                scaled = audio.T * self.gain
+                peak = max(peak, float(np.max(np.abs(scaled), initial=0)))
+                out.write(scaled)
+        # A louder patch/rack must not fail merely because Noire's host gain
+        # is too large. FLOAT retains over-range samples. Scale the whole
+        # piece uniformly, downward only, preserving all dynamic relationships.
+        headroom = min(1.0, .9 / peak) if peak else 1.0
+        if headroom < 1:
+            with sf.SoundFile(partial, 'r+') as audio_file:
+                for frame in range(0, len(audio_file), self.sample_rate * 4):
+                    audio_file.seek(frame)
+                    block = audio_file.read(self.sample_rate * 4, dtype='float32', always_2d=True)
+                    audio_file.seek(frame)
+                    audio_file.write(block * headroom)
         partial.replace(path)
         return {'instrument_manifest':self.manifest, 'plugin':self.plugin_path, 'state_sha256':self.state_hash,
-                'sample_rate':self.sample_rate, 'gain':self.gain, 'render_seconds':time.monotonic()-started}
+                'sample_rate':self.sample_rate, 'gain':self.gain,
+                'effective_gain':self.gain * headroom, 'pre_headroom_peak':peak, 'render_seconds':time.monotonic()-started}

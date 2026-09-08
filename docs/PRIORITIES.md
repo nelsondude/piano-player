@@ -21,3 +21,7 @@ Preserve the minimal native player architecture. Improve theme identity, develop
 ## Per-piece identity checkpoint
 
 Diagnosed the existing identity weakness before proposing changes. Implemented a single persisted Coherence control through the native player and CLI, protected realized phrase returns and cadence harmony, and removed accidental phrase compression. Completed 56 tests, 170 real Noire renders, independent score review and native playback/preparation checks. See docs/COHERENCE.md and docs/audit/COHERENCE_REVIEW.md. The full objective is satisfied at the implementation and score/audio-verification level; artistic preference remains adjustable by ear.
+
+## Personalization checkpoint
+
+Implemented native Personalize disclosure with Pace, Texture, Touch and existing Coherence, visible control/character explanations, automatic persistence and reset. Preserved neutral score behavior, validated 100 Noire endpoint renders and three listening comparisons, and fixed host-gain overload for louder edited instruments (ten additional real renders/nine joins). Details and evidence: docs/PERSONALIZE.md and docs/DECISIONS.md. Further characters should add genuinely different musical grammar, rather than duplicate combinations of these controls.
