@@ -31,10 +31,18 @@ def export_midi(piece, path):
     mid = mido.MidiFile(ticks_per_beat=960)
     track = mido.MidiTrack()
     mid.tracks.append(track)
-    track.append(mido.MetaMessage('set_tempo', tempo=500000, time=0))
-    previous = 0
+    track.append(mido.MetaMessage('time_signature', numerator=4, denominator=4, time=0))
+    # Preserve musical bar positions in DAWs, while retaining performed timing.
+    tempos = piece['tempo_map']
+    clock = np.concatenate(([0.0], np.cumsum([60 / t['bpm'] for t in tempos])))
+    events = [(t['beat'] * 960, mido.MetaMessage('set_tempo',
+               tempo=round(60_000_000 / t['bpm']))) for t in tempos]
     for msg in messages(piece):
-        tick = round(msg.time * 1920)
+        index = min(len(tempos) - 1, max(0, int(np.searchsorted(clock, msg.time, side='right')) - 1))
+        beat = index + (msg.time - clock[index]) * tempos[index]['bpm'] / 60
+        events.append((max(0, round(beat * 960)), msg))
+    previous = 0
+    for tick, msg in sorted(events, key=lambda item: item[0]):
         track.append(msg.copy(time=tick-previous))
         previous = tick
     mid.save(path)

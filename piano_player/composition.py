@@ -113,6 +113,23 @@ def _allocate_story(bars: int, variant: int, style=None, arrangement: str = "arc
             allocation[index] += value
         for _, index in sorted(((shares[i] - whole[i], i) for i in range(len(names))), reverse=True)[:remaining - sum(whole)]:
             allocation[index] += 1
+    if bars >= 18 and bars % 2 == 0:
+        # Allocate complete two-bar units, with the one-bar apex completing
+        # the development's final four-bar sentence (3 + 1).
+        targets = allocation[:]
+        allocation = [3 if name == "development" else 1 if name == "apex" else 2
+                      for name in names]
+        while sum(allocation) < bars:
+            candidates = [i for i, name in enumerate(names) if name != "apex"]
+            index = max(candidates, key=lambda i: targets[i] - allocation[i])
+            allocation[index] += 2
+        development = names.index("development")
+        if allocation[development] % 4 != 3:
+            allocation[development] -= 2
+            candidates = [i for i, name in enumerate(names)
+                          if name not in ("development", "apex")]
+            index = max(candidates, key=lambda i: targets[i] - allocation[i])
+            allocation[index] += 2
     return list(zip(names, allocation))
 
 
@@ -206,7 +223,7 @@ def _harmony_for_plan(item: dict[str, Any], variant: int) -> _Harmony:
     if section == "apex":
         return _Harmony(4, True)  # the unresolved leading tone is the summit
     if section == "coda":
-        return _Harmony(0)
+        return _Harmony(4, True) if local == length - 2 else _Harmony(0)
     pattern = patterns[section][variant]
     return pattern[min(len(pattern) - 1, round(local * (len(pattern) - 1) / max(1, length - 1)))]
 
@@ -579,9 +596,9 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             add(target, start_beat + 3.0, 0.9, int(56 + tension * 35), "motif", bar, 0.008)
         if bar == bars - 1:
             if final_neighbor:
-                add(_nearest((tonic_pc + 2) % 12, 74, 66, 82), start_beat + 3.08,
+                add(_nearest((tonic_pc + 2) % 12, 74, 66, 82), start_beat + 1.75,
                     .16, 43, "final-neighbor", bar, .004)
-            add(_nearest(tonic_pc, 72, 66, 84), start_beat + 3.35, 0.65, 47, "resolution", bar, -0.006)
+            add(_nearest(tonic_pc, 72, 66, 84), start_beat + 2.0, 2.0, 47, "resolution", bar, -0.006)
 
     end_time = score_time(total_beats)
     pedals.append({"time": round(max(0.0, end_time - 0.16), 6), "value": 0})
@@ -639,7 +656,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
     summary = summaries[arrangement]
     return {"seed": seed, "bpm": bpm * pace, "tonic": tonic_pc, "character": character,
             "arrangement": arrangement, "coherence": coherence, "customization": customization,
-            "theme": theme,
+            "theme": theme, "meter": {"numerator": 4, "denominator": 4},
             "tempo_map": [{"beat": i, "bpm": round(value,4)} for i,value in enumerate(tempo[:-1])],
             "duration": round(end_time, 6),
             "notes": notes, "pedals": pedals, "bars": metadata,

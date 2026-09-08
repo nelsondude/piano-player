@@ -45,7 +45,7 @@ def _onsets(rng: random.Random, count: int) -> list[float]:
     scale = rng.uniform(0.82, 0.98) * 28 / max(total, 1)
     positions = [0.0]
     for gap in gaps:
-        positions.append(positions[-1] + round(gap * scale / 4, 3))
+        positions.append(positions[-1] + max(0.25, round(gap * scale) / 4))
     return positions
 
 
@@ -212,9 +212,9 @@ def accompaniment_pattern(name: str, beats: float = 4) -> list[dict[str, float |
     if beats <= 0:
         raise ValueError("beats must be positive")
     patterns: dict[str, tuple[tuple[float, int, float, int, int], ...]] = {
-        "tolling": ((0.0, 0, 1.35, 3, 0), (2.25, 2, 1.15, 1, 1)),
-        "broken": ((0.0, 0, .52, 2, 0), (.75, 2, .45, -1, 0), (1.45, 1, .50, 0, 1),
-                   (2.10, 3, .55, 1, 1), (2.85, 2, .45, -1, 0), (3.45, 1, .42, 0, 1)),
+        "tolling": ((0.0, 0, 1.35, 3, 0), (2.0, 2, 1.15, 1, 1)),
+        "broken": ((0.0, 0, .52, 2, 0), (.5, 2, .45, -1, 0), (1.5, 1, .50, 0, 1),
+                   (2.0, 3, .55, 1, 1), (2.5, 2, .45, -1, 0), (3.5, 1, .42, 0, 1)),
         "pendulum": ((0.0, 0, .85, 3, 0), (1.0, 2, .65, -1, 1),
                      (2.0, 0, .85, 2, 0), (3.0, 3, .60, -1, 1)),
         "eighths": tuple((index * .5, (0, 2, 1, 3)[index % 4], .34,

@@ -5,6 +5,24 @@ import numpy as np
 import soundfile as sf
 
 
+
+def meter_checks(piece):
+    """Verify score beats independently of expressive wall-clock timing."""
+    bars, tempo = piece['bars'], piece['tempo_map']
+    clock = np.concatenate(([0.0], np.cumsum([60 / t['bpm'] for t in tempo])))
+    complete = len(tempo) == len(bars) * 4 and all(t['beat'] == i for i, t in enumerate(tempo))
+    boundaries = complete and all(
+        abs(bar['start'] - clock[i * 4]) < .002 and
+        abs(bar['end'] - clock[(i + 1) * 4]) < .002
+        for i, bar in enumerate(bars))
+    positions = all(0 <= n['beat'] < len(bars) * 4 and int(n['beat'] // 4) == n['bar']
+                    for n in piece['notes'])
+    lead = [n for n in piece['notes'] if n['role'] in ('motif', 'resolution')]
+    subdivisions = all(abs(n['beat'] * 8 - round(n['beat'] * 8)) < .001 for n in lead)
+    return {'four_beats_per_bar': complete and boundaries,
+            'notes_in_assigned_bars': positions, 'regular_melody_subdivisions': subdivisions}
+
+
 def validate(piece, audio_path):
     notes = piece['notes']
     velocity = np.array([n['velocity'] for n in notes])
@@ -93,6 +111,8 @@ def validate(piece, audio_path):
         'pitch_movement': len({n['pitch'] for n in notes})>=12,
         'harmonic_movement': len({b['root'] for b in piece['bars']})>=4,
     }
+    if 'meter' in piece:
+        checks.update(meter_checks(piece))
     return {'passed':all(checks.values()), 'checks':{k:bool(v) for k,v in checks.items()},
             'audio':{'seconds':frames/sr,'peak':peak,'rms':overall_rms,
                      'active_seconds':active,'rms_per_second':windows,
