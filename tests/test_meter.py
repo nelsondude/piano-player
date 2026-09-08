@@ -57,3 +57,22 @@ class MeterTests(unittest.TestCase):
             expected = [m.time for m in messages(piece)]
             self.assertEqual(len(actual), len(expected))
             self.assertLess(max(abs(a-b) for a,b in zip(actual, expected)), .002)
+
+    def test_all_voices_obey_declared_subdivisions(self):
+        from piano_player.validate import meter_checks
+        for seed in range(30):
+            for style in STYLES:
+                self.assertTrue(all(meter_checks(compose(seed, 48, style=style)).values()))
+        piece = compose(1013, 48, style='driving')
+        accompaniment = next(n for n in piece['notes'] if n['role'].startswith('accompaniment'))
+        accompaniment['beat'] += .07
+        self.assertFalse(meter_checks(piece)['intentional_subdivisions'])
+
+    def test_incorrect_meter_label_and_performance_clock_are_rejected(self):
+        from piano_player.validate import meter_checks
+        piece = compose(1013, 48, style='driving')
+        piece['meter'] = {'numerator': 3, 'denominator': 4}
+        self.assertFalse(meter_checks(piece)['declared_meter_matches_score'])
+        piece = compose(1013, 48, style='driving')
+        piece['notes'][10]['grid_time'] += .15
+        self.assertFalse(meter_checks(piece)['performance_follows_score_clock'])

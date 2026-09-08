@@ -4,9 +4,31 @@ from pathlib import Path
 from piano_player.cli import generate
 from piano_player.render import Renderer
 from piano_player.styles import STYLES
+from piano_player.composition import compose
+from piano_player.session import _AUTO_LENGTHS
+from piano_player.validate import meter_checks
 
 
 def main():
+    count = 0
+    for style in STYLES:
+        for seed in range(100):
+            for bars in _AUTO_LENGTHS[style]:
+                controls = {k: (seed % 3) / 2 for k in ('pace', 'texture', 'touch')}
+                piece = compose(seed, bars, style=style, customization=controls)
+                checks = meter_checks(piece)
+                assert all(checks.values()), (style, seed, bars, checks)
+                arc = {s['section']: s['bars'] for s in piece['story']['arc']}
+                assert (arc['development'] + arc['apex']) % 4 == 0
+                assert all(v % 2 == 0 for k, v in arc.items() if k not in ('development', 'apex'))
+                assert piece['bars'][-2]['chord'] == 'V7' and piece['bars'][-1]['chord'] == 'i'
+                count += 1
+    Path('docs/audit/meter-score-audit.json').write_text(json.dumps({
+        'scores': count, 'seeds_per_character': 100, 'lengths': _AUTO_LENGTHS,
+        'controls': 'pace, texture, touch together at 0 / 0.5 / 1',
+        'checks': list(checks), 'regular_section_units': True, 'closing_V7_i': True,
+        'passed': True}, indent=2))
+    print(f'PASS {count} scores across all automatic lengths and characters', flush=True)
     renderer = Renderer()
     records = []
     for seed in range(1010, 1020):

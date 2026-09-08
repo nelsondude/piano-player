@@ -357,6 +357,10 @@ struct PlayerView: View {
             Text(characterDescriptions[player.character] ?? characterDescriptions["auto"]!)
                 .font(.caption).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
+            Text("4/4 · Four beats per bar")
+                .font(.caption).foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .help("The meter stays in 4/4. Rubato stretches the pulse; triplets divide a beat into three. Neither adds or removes beats.")
             DisclosureGroup("Personalize", isExpanded: $personalizationExpanded) {
                 VStack(spacing: 8) {
                     personalizationSlider("Pace", low: "Slower", high: "Quicker",

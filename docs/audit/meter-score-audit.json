@@ -1,0 +1,47 @@
+{
+  "scores": 1800,
+  "seeds_per_character": 100,
+  "lengths": {
+    "spacious": [
+      32,
+      40,
+      48
+    ],
+    "lyrical": [
+      40,
+      48,
+      56
+    ],
+    "flowing": [
+      48,
+      56,
+      64,
+      72
+    ],
+    "driving": [
+      64,
+      72,
+      80,
+      88,
+      96
+    ],
+    "unfolding": [
+      48,
+      56,
+      64
+    ]
+  },
+  "controls": "pace, texture, touch together at 0 / 0.5 / 1",
+  "checks": [
+    "declared_meter_matches_score",
+    "four_beats_per_bar",
+    "notes_in_assigned_bars",
+    "regular_melody_subdivisions",
+    "intentional_subdivisions",
+    "performance_follows_score_clock",
+    "bass_marks_downbeats"
+  ],
+  "regular_section_units": true,
+  "closing_V7_i": true,
+  "passed": true
+}

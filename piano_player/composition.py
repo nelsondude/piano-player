@@ -537,18 +537,19 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         if bar in inner_answer_bars:
             events = sorted(phrase_events[bar], key=lambda event: float(event["absolute_beat"]))
             last = events[-1]
-            answer_beat = max(start_beat + 2.35,
+            answer_beat = max(start_beat + 2.5,
                               float(last["absolute_beat"]) + float(last["duration"]) + .18)
+            answer_beat = math.ceil(answer_beat * 4) / 4
             upper = _nearest(pcs[2], 64, 55, 69)
             lower = _nearest(pcs[1], upper - 3, 53, 67)
             add(upper, answer_beat, .28, int(39 + tension * 24), "inner-answer", bar, .008)
-            add(lower, answer_beat + .42, .44, int(37 + tension * 22), "inner-answer", bar, .014)
+            add(lower, answer_beat + .5, .44, int(37 + tension * 22), "inner-answer", bar, .014)
 
         if suspension_bar is not None and bar == suspension_bar:
-            preparation_beat = start_beat - .82
+            preparation_beat = start_beat - .75
             moments = (score_time(preparation_beat) + .006,
                        score_time(start_beat) + .006,
-                       score_time(start_beat + .58) + .012)
+                       score_time(start_beat + .5) + .012)
             sounding = [[note["pitch"] for note in notes
                          if note["role"] in ("motif", "appoggiatura", "resolution")
                          and note["start"] <= moment < note["start"] + note["duration"]]
@@ -578,7 +579,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                 add(held, preparation_beat, .68, int(41 + plan[bar - 1]["tension"] * 25),
                     "suspension-preparation", bar - 1, .006)
                 add(held, start_beat, .52, int(44 + tension * 25), "suspension", bar, .006)
-                add(resolved, start_beat + .58, .74, int(40 + tension * 23),
+                add(resolved, start_beat + .5, .74, int(40 + tension * 23),
                     "suspension-resolution", bar, .012)
             else:
                 metadata[-2]["devices"].remove("suspension-preparation")
@@ -592,7 +593,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         # A non-chord appoggiatura at the crest resolves down inside the apex.
         if item["section"] == "apex":
             target = _nearest((tonic_pc + 7) % 12, 78, 70, 89)
-            add(target + 1, start_beat + 2.7, 0.28, int(53 + tension * 35), "appoggiatura", bar, -0.006)
+            add(target + 1, start_beat + 2.75, 0.20, int(53 + tension * 35), "appoggiatura", bar, -0.006)
             add(target, start_beat + 3.0, 0.9, int(56 + tension * 35), "motif", bar, 0.008)
         if bar == bars - 1:
             if final_neighbor:

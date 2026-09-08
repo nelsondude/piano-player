@@ -19,8 +19,27 @@ def meter_checks(piece):
                     for n in piece['notes'])
     lead = [n for n in piece['notes'] if n['role'] in ('motif', 'resolution')]
     subdivisions = all(abs(n['beat'] * 8 - round(n['beat'] * 8)) < .001 for n in lead)
-    return {'four_beats_per_bar': complete and boundaries,
-            'notes_in_assigned_bars': positions, 'regular_melody_subdivisions': subdivisions}
+    # Each role has a notated rhythmic vocabulary. Triplets are a deliberate
+    # subdivision of the quarter-note pulse, not an unannounced meter change.
+    duple_roles = {'motif', 'resolution', 'bass', 'flowing-pulse',
+                   'accompaniment-tolling', 'accompaniment-broken',
+                   'accompaniment-pendulum', 'accompaniment-eighths',
+                   'accompaniment-driving', 'inner-answer', 'suspension-preparation',
+                   'suspension', 'suspension-resolution', 'appoggiatura', 'final-neighbor'}
+    def notated(note):
+        division = 3 if note['role'] == 'accompaniment-triplets' else 8
+        known = note['role'] in duple_roles or note['role'] == 'accompaniment-triplets'
+        return known and abs(note['beat'] * division - round(note['beat'] * division)) < .001
+    score_times = np.interp([n['beat'] for n in piece['notes']], np.arange(len(clock)), clock)
+    follows = all(abs(n['grid_time'] - t) < .002 and abs(n['start'] - t) < .09
+                  for n, t in zip(piece['notes'], score_times))
+    bass_on_pulse = all(abs(n['beat'] % 4) < .001 for n in piece['notes'] if n['role'] == 'bass')
+    return {'declared_meter_matches_score': piece.get('meter') == {'numerator': 4, 'denominator': 4},
+            'four_beats_per_bar': complete and boundaries,
+            'notes_in_assigned_bars': positions, 'regular_melody_subdivisions': subdivisions,
+            'intentional_subdivisions': all(notated(n) for n in piece['notes']),
+            'performance_follows_score_clock': follows, 'bass_marks_downbeats': bass_on_pulse}
+
 
 
 def validate(piece, audio_path):
