@@ -53,6 +53,23 @@ def realize_meter(piece, meter):
         beat = float(np.interp(seconds, old_clock, old_beats))
         return time_at(beat * width / 4)
 
+    melodic_positions = {}
+    if piece.get('character') == 'reverie':
+        # Quantization must not collapse a single melodic line into a chord.
+        division = 8 if meter == '3/4' else 2
+        for bar in range(count):
+            lead = sorted((n for n in piece['notes'] if n['bar'] == bar and n['role'] == 'motif'),
+                          key=lambda n: n['beat'])
+            previous = -1
+            for i, note in enumerate(lead):
+                desired = round((position(note['beat']) - bar * width) * division)
+                if (meter == '3/4' and piece['bars'][bar]['section'] == 'partial_answer'
+                        and note['beat'] % 4 == 2 and note['pitch'] % 12 == piece['tonic']):
+                    desired = 2 * division
+                slot = min(width * division - len(lead) + i, max(previous + 1, desired))
+                melodic_positions[id(note)] = bar * width + slot / division
+                previous = slot
+
     for note in piece['notes']:
         support = note['role'].startswith('accompaniment') or note['role'] == 'flowing-pulse'
         beat = position(note['beat'], support)
@@ -64,6 +81,8 @@ def realize_meter(piece, meter):
                 beat = note['bar'] * 3 + 2  # a clear third-beat arrival
             elif note['role'] == 'final-neighbor':
                 beat = note['bar'] * 3 + 1.75
+        if id(note) in melodic_positions:
+            beat = melodic_positions[id(note)]
         micro = note['start'] - note['grid_time']
         old_end = note['start'] + note['duration']
         grid = time_at(beat)

@@ -8,18 +8,18 @@
         "denominator": 8
       },
       "section_rms_db": {
-        "question": -29.702076477416824,
-        "partial_answer": -28.525334394836026,
-        "opening_out": -27.736584429515148,
-        "retreat": -43.78681520960264,
-        "development": -26.856991732214848,
-        "apex": -21.240230534585358,
-        "release": -28.45180675443878,
-        "changed_return": -27.765029722670644,
-        "coda": -36.75061493968701
+        "question": -29.70406603718976,
+        "partial_answer": -28.591732954837923,
+        "opening_out": -27.709794355855042,
+        "retreat": -43.76999623405749,
+        "development": -27.143302751004864,
+        "apex": -26.07445603965428,
+        "release": -28.474745926329405,
+        "changed_return": -27.64469206981847,
+        "coda": -36.73811876394879
       },
-      "climax_above_opening_db": 8.461845942831467,
-      "climax_above_return_db": 6.524799188085286,
+      "climax_above_opening_db": 3.629609997535482,
+      "climax_above_return_db": 1.570236030164189,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991310543859335,
         0.7991307830215302,
@@ -55,18 +55,18 @@
         "denominator": 8
       },
       "section_rms_db": {
-        "question": -30.370924514347507,
-        "partial_answer": -28.682321058096072,
-        "opening_out": -28.41889813291774,
-        "retreat": -42.98663922829625,
-        "development": -27.24436616021315,
-        "apex": -22.381589455834416,
-        "release": -28.848958831200008,
-        "changed_return": -28.54628655571332,
-        "coda": -37.357371983549676
+        "question": -30.310673665418626,
+        "partial_answer": -28.691172851336976,
+        "opening_out": -28.38828460227586,
+        "retreat": -42.97704171861845,
+        "development": -27.424915679245988,
+        "apex": -25.182028827517996,
+        "release": -28.82250500458554,
+        "changed_return": -28.362478550405132,
+        "coda": -37.35052092376794
       },
-      "climax_above_opening_db": 7.989335058513092,
-      "climax_above_return_db": 6.164697099878904,
+      "climax_above_opening_db": 5.12864483790063,
+      "climax_above_return_db": 3.1804497228871362,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991309456057063,
         0.7991306844880697,
@@ -102,18 +102,18 @@
         "denominator": 8
       },
       "section_rms_db": {
-        "question": -29.69108693442683,
-        "partial_answer": -28.458779665595806,
-        "opening_out": -27.792461590647306,
-        "retreat": -43.57377658824804,
-        "development": -26.41953377195389,
-        "apex": -21.358351276703115,
-        "release": -27.80115217693606,
-        "changed_return": -28.160538252663187,
-        "coda": -36.4007190665586
+        "question": -29.68836867193876,
+        "partial_answer": -28.524408246205894,
+        "opening_out": -27.80836644189206,
+        "retreat": -43.53992545454901,
+        "development": -26.733248172782428,
+        "apex": -25.444960278326626,
+        "release": -27.917434300760423,
+        "changed_return": -27.78796104162471,
+        "coda": -36.403250904637424
       },
-      "climax_above_opening_db": 8.332735657723717,
-      "climax_above_return_db": 6.802186975960073,
+      "climax_above_opening_db": 4.243408393612135,
+      "climax_above_return_db": 2.3430007632980825,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991302980133956,
         0.7991309704253378,
@@ -149,18 +149,18 @@
         "denominator": 8
       },
       "section_rms_db": {
-        "question": -30.118697740417858,
-        "partial_answer": -29.542461554725612,
-        "opening_out": -29.00182641848341,
-        "retreat": -42.591479600497905,
-        "development": -27.593315938979682,
-        "apex": -22.63251587020275,
-        "release": -29.41873956817378,
-        "changed_return": -28.98857041295382,
-        "coda": -36.06810498535438
+        "question": -30.13354653833281,
+        "partial_answer": -29.542060502790157,
+        "opening_out": -29.00298884666534,
+        "retreat": -42.59250495364412,
+        "development": -27.735427932918263,
+        "apex": -25.261019720927536,
+        "release": -29.274044129994547,
+        "changed_return": -28.831132119379316,
+        "coda": -36.06930627530731
       },
-      "climax_above_opening_db": 7.486181870215109,
-      "climax_above_return_db": 6.356054542751071,
+      "climax_above_opening_db": 4.872526817405273,
+      "climax_above_return_db": 3.57011239845178,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.799130457451215,
         0.7991302160357366,
@@ -196,18 +196,18 @@
         "denominator": 8
       },
       "section_rms_db": {
-        "question": -30.744196392026616,
-        "partial_answer": -29.879166292549947,
-        "retreat": -45.4275865548007,
-        "opening_out": -29.341879234115087,
-        "development": -27.906093886903975,
-        "apex": -23.304339409088822,
-        "release": -29.12863803560211,
-        "changed_return": -29.12900613580954,
-        "coda": -37.60647383573209
+        "question": -30.752426420213688,
+        "partial_answer": -29.858851864430072,
+        "retreat": -45.428744167391926,
+        "opening_out": -29.34369441041829,
+        "development": -27.959249227876654,
+        "apex": -25.108270179373548,
+        "release": -29.13516704411021,
+        "changed_return": -28.93276795443372,
+        "coda": -37.6084513951582
       },
-      "climax_above_opening_db": 7.439856982937794,
-      "climax_above_return_db": 5.824666726720718,
+      "climax_above_opening_db": 5.64415624084014,
+      "climax_above_return_db": 3.8244977750601734,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991306991065633,
         0.7991312430015685,
@@ -243,18 +243,18 @@
         "denominator": 8
       },
       "section_rms_db": {
-        "question": -30.507723845554455,
-        "partial_answer": -29.678662652612942,
-        "opening_out": -28.98402736455854,
-        "retreat": -43.27278716745098,
-        "development": -27.442360911365753,
-        "apex": -23.355896926151893,
-        "release": -29.137337576420204,
-        "changed_return": -28.598558244456385,
-        "coda": -37.395838124251924
+        "question": -30.525298646012466,
+        "partial_answer": -29.682490564887804,
+        "opening_out": -28.974826947249657,
+        "retreat": -43.27158501896886,
+        "development": -27.45886551986223,
+        "apex": -26.072733308191047,
+        "release": -29.144862152590896,
+        "changed_return": -28.548613849082187,
+        "coda": -37.39621531860297
       },
-      "climax_above_opening_db": 7.151826919402563,
-      "climax_above_return_db": 5.242661318304492,
+      "climax_above_opening_db": 4.452565337821419,
+      "climax_above_return_db": 2.47588054089114,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991303753358487,
         0.7991301421285628,
@@ -290,18 +290,18 @@
         "denominator": 8
       },
       "section_rms_db": {
-        "question": -29.77519872573492,
-        "partial_answer": -28.270270955469368,
-        "opening_out": -27.76319030491178,
-        "retreat": -39.56486935085725,
-        "development": -27.018910386825876,
-        "apex": -21.59348516703679,
-        "release": -28.20560199798149,
-        "changed_return": -27.946752498800095,
-        "coda": -34.46951149459818
+        "question": -29.7681916913894,
+        "partial_answer": -28.225545720789555,
+        "opening_out": -27.771471717061964,
+        "retreat": -39.5658158560313,
+        "development": -27.21504476124491,
+        "apex": -24.04753501060135,
+        "release": -28.191495077284607,
+        "changed_return": -27.891066568929087,
+        "coda": -34.456871814479825
       },
-      "climax_above_opening_db": 8.181713558698132,
-      "climax_above_return_db": 6.3532673317633055,
+      "climax_above_opening_db": 5.72065668078805,
+      "climax_above_return_db": 3.8435315583277365,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.799131246619808,
         0.7991309841693686,
@@ -337,18 +337,18 @@
         "denominator": 8
       },
       "section_rms_db": {
-        "question": -30.37404313908119,
-        "partial_answer": -28.55395061531683,
-        "opening_out": -28.142694784780673,
-        "retreat": -40.50801305517302,
-        "development": -27.35606696356659,
-        "apex": -23.5762589962998,
-        "release": -28.38210125598232,
-        "changed_return": -28.04691079688828,
-        "coda": -35.30037331329379
+        "question": -30.251492600911014,
+        "partial_answer": -28.556650846175543,
+        "opening_out": -28.147946972603705,
+        "retreat": -40.508026412711345,
+        "development": -27.52674703469555,
+        "apex": -23.791192287457182,
+        "release": -28.413678994772305,
+        "changed_return": -27.83089884520312,
+        "coda": -35.29823068368787
       },
-      "climax_above_opening_db": 6.797784142781392,
-      "climax_above_return_db": 4.470651800588481,
+      "climax_above_opening_db": 6.460300313453832,
+      "climax_above_return_db": 4.039706557745937,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.799131246619808,
         0.7991309841693686,
@@ -384,18 +384,18 @@
         "denominator": 8
       },
       "section_rms_db": {
-        "question": -29.612197491739984,
-        "opening_out": -27.2270383728816,
-        "partial_answer": -28.49936480412936,
-        "retreat": -43.094542742352495,
-        "development": -26.380697991578998,
-        "apex": -21.405202126945003,
-        "release": -28.355707215067877,
-        "changed_return": -27.395387342775777,
-        "coda": -36.3923672118183
+        "question": -29.62477882435534,
+        "opening_out": -27.23543314188545,
+        "partial_answer": -28.472437243683938,
+        "retreat": -43.1097616718499,
+        "development": -26.70540685921263,
+        "apex": -26.20507832259144,
+        "release": -28.23569898444832,
+        "changed_return": -27.226160739234793,
+        "coda": -36.36873443897011
       },
-      "climax_above_opening_db": 8.206995364794981,
-      "climax_above_return_db": 5.990185215830774,
+      "climax_above_opening_db": 3.4197005017638986,
+      "climax_above_return_db": 1.0210824166433525,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.799130227330867,
         0.7991307472493626,
@@ -431,18 +431,18 @@
         "denominator": 8
       },
       "section_rms_db": {
-        "question": -29.530493914821733,
-        "partial_answer": -28.146607810342385,
-        "retreat": -41.312663699588946,
-        "opening_out": -27.10974129626466,
-        "development": -27.064296475706353,
-        "apex": -21.53732841432855,
-        "release": -28.105004995611115,
-        "changed_return": -27.56848918221384,
-        "coda": -34.41075636666476
+        "question": -29.565454941971527,
+        "partial_answer": -28.143943112674954,
+        "retreat": -41.309843244348784,
+        "opening_out": -27.115024879473246,
+        "development": -27.28384885114679,
+        "apex": -24.783378808510108,
+        "release": -28.160238085932022,
+        "changed_return": -27.578749483285392,
+        "coda": -34.41641011113807
       },
-      "climax_above_opening_db": 7.993165500493184,
-      "climax_above_return_db": 6.031160767885289,
+      "climax_above_opening_db": 4.78207613346142,
+      "climax_above_return_db": 2.7953706747752847,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.799130802979192,
         0.7991313081247473,
@@ -478,18 +478,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -28.610449623632846,
-        "partial_answer": -27.32372160487628,
-        "opening_out": -26.321402206448212,
-        "retreat": -42.56255476812748,
-        "development": -26.060913314513016,
-        "apex": -20.447508297107508,
-        "release": -27.22794574980549,
-        "changed_return": -26.9199902308748,
-        "coda": -35.33908891398879
+        "question": -28.608779374929956,
+        "partial_answer": -27.32372160671206,
+        "opening_out": -26.321402205521174,
+        "retreat": -42.5625547762926,
+        "development": -26.331827891788254,
+        "apex": -25.320829739447063,
+        "release": -27.264473383302935,
+        "changed_return": -26.91998959784703,
+        "coda": -35.33908891701259
       },
-      "climax_above_opening_db": 8.162941326525338,
-      "climax_above_return_db": 6.472481933767291,
+      "climax_above_opening_db": 3.2879496354828923,
+      "climax_above_return_db": 1.5991598583999682,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.9239704162750482,
         0.9239699706180177,
@@ -525,18 +525,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -28.746814127917695,
-        "partial_answer": -27.14300081182889,
-        "opening_out": -27.311440745781677,
-        "retreat": -42.315632425452534,
-        "development": -26.26848995872871,
-        "apex": -21.41633720909878,
-        "release": -27.880320082424742,
-        "changed_return": -26.921692853509608,
-        "coda": -35.953434317400344
+        "question": -28.69099452761136,
+        "partial_answer": -27.149348293204355,
+        "opening_out": -27.310485291578974,
+        "retreat": -42.315692956153086,
+        "development": -26.457879349804205,
+        "apex": -25.360516224446474,
+        "release": -27.95681656722015,
+        "changed_return": -26.899473955508046,
+        "coda": -35.952194788727816
       },
-      "climax_above_opening_db": 7.330476918818913,
-      "climax_above_return_db": 5.505355644410827,
+      "climax_above_opening_db": 3.3304783031648846,
+      "climax_above_return_db": 1.538957731061572,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.9239699577588252,
         0.9239705368510255,
@@ -572,18 +572,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -28.329321184252166,
-        "partial_answer": -27.388672982597836,
-        "opening_out": -26.491170108267017,
-        "retreat": -41.75773541233342,
-        "development": -25.363984964053405,
-        "apex": -20.664682153590693,
-        "release": -26.619657666952588,
-        "changed_return": -26.60544306957213,
-        "coda": -35.03130320342417
+        "question": -28.223891944294834,
+        "partial_answer": -27.407975824331707,
+        "opening_out": -26.490027125663097,
+        "retreat": -41.75700350406637,
+        "development": -25.675604916497548,
+        "apex": -25.221019681731875,
+        "release": -26.777330928486954,
+        "changed_return": -26.571600233161703,
+        "coda": -35.02754691483286
       },
-      "climax_above_opening_db": 7.664639030661473,
-      "climax_above_return_db": 5.940760915981436,
+      "climax_above_opening_db": 3.00287226256296,
+      "climax_above_return_db": 1.3505805514298288,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.9239706268745732,
         0.9239702385655894,
@@ -619,18 +619,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -29.454915066287466,
-        "partial_answer": -28.120943423881656,
-        "opening_out": -27.964778818629977,
-        "retreat": -41.49359845170825,
-        "development": -26.268137932087505,
-        "apex": -21.65757189397064,
-        "release": -28.424794989418558,
-        "changed_return": -27.056808619770653,
-        "coda": -34.791587305747676
+        "question": -28.849134087928576,
+        "partial_answer": -27.53595449216503,
+        "opening_out": -28.11157140206024,
+        "retreat": -41.49343242414449,
+        "development": -26.57505801144125,
+        "apex": -25.01646316511446,
+        "release": -28.283492786346834,
+        "changed_return": -27.107073534385645,
+        "coda": -34.79098377157383
       },
-      "climax_above_opening_db": 7.797343172316825,
-      "climax_above_return_db": 5.399236725800012,
+      "climax_above_opening_db": 3.832670922814117,
+      "climax_above_return_db": 2.090610369271186,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.9239705440771947,
         0.9239701330975286,
@@ -666,18 +666,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -29.698545878423555,
-        "partial_answer": -28.355407850623862,
-        "retreat": -44.14454975008866,
-        "opening_out": -28.517829360523784,
-        "development": -26.572932624131006,
-        "apex": -22.90335394442956,
-        "release": -28.052614618992415,
-        "changed_return": -27.38456280503588,
-        "coda": -36.3122253887173
+        "question": -29.706936418131992,
+        "partial_answer": -28.355407848858313,
+        "retreat": -44.14454974430332,
+        "opening_out": -28.517829361737817,
+        "development": -26.612821286438283,
+        "apex": -24.553632506094942,
+        "release": -28.063190454470156,
+        "changed_return": -27.210436528399132,
+        "coda": -36.312221157101455
       },
-      "climax_above_opening_db": 6.795191933993994,
-      "climax_above_return_db": 4.481208860606319,
+      "climax_above_opening_db": 5.15330391203705,
+      "climax_above_return_db": 2.6568040223041898,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.9239705075937594,
         0.9239702415172499,
@@ -713,18 +713,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -29.675177016506787,
-        "partial_answer": -28.391982317591804,
-        "opening_out": -27.776524769147905,
-        "retreat": -42.065181930727306,
-        "development": -26.306176800342985,
-        "apex": -23.055417311070073,
-        "release": -27.988855622961783,
-        "changed_return": -27.32505516541281,
-        "coda": -36.11857066990096
+        "question": -29.802427828196905,
+        "partial_answer": -28.091793134725535,
+        "opening_out": -27.778278338488498,
+        "retreat": -42.065412047391355,
+        "development": -26.367661790587388,
+        "apex": -24.986278299246525,
+        "release": -27.99658738351873,
+        "changed_return": -27.402990680157657,
+        "coda": -36.11979125460203
       },
-      "climax_above_opening_db": 6.619759705436714,
-      "climax_above_return_db": 4.2696378543427365,
+      "climax_above_opening_db": 4.81614952895038,
+      "climax_above_return_db": 2.4167123809111324,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.9239701184753567,
         0.9239706496935894,
@@ -760,18 +760,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -28.574039879553936,
-        "partial_answer": -27.634629305492318,
-        "opening_out": -26.435886875113447,
-        "retreat": -38.3610396521926,
-        "development": -26.022787574875863,
-        "apex": -21.332185759428963,
-        "release": -27.402273806344233,
-        "changed_return": -26.93050553393269,
-        "coda": -33.38501926106091
+        "question": -28.564031039191807,
+        "partial_answer": -27.63462930579585,
+        "opening_out": -26.435886872740085,
+        "retreat": -38.36103965251616,
+        "development": -26.242217415372238,
+        "apex": -24.717367069679852,
+        "release": -27.443873546866733,
+        "changed_return": -26.93049834759109,
+        "coda": -33.38501926011915
       },
-      "climax_above_opening_db": 7.241854120124973,
-      "climax_above_return_db": 5.598319774503725,
+      "climax_above_opening_db": 3.8466639695119547,
+      "climax_above_return_db": 2.2131312779112378,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.9239704829305974,
         0.9239700553118444,
@@ -807,18 +807,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -29.195039494470016,
-        "partial_answer": -27.20601018357017,
-        "opening_out": -27.144485154653882,
-        "retreat": -38.89245164380975,
-        "development": -26.13040350516847,
-        "apex": -22.763553766653,
-        "release": -27.879497406841182,
-        "changed_return": -26.703889363162446,
-        "coda": -33.930720655193085
+        "question": -29.192384633307313,
+        "partial_answer": -27.191360001260712,
+        "opening_out": -27.150093038828608,
+        "retreat": -38.89245427507814,
+        "development": -26.296087457504616,
+        "apex": -23.55658082994406,
+        "release": -27.945519150034976,
+        "changed_return": -26.680272004459297,
+        "coda": -33.93070549590155
       },
-      "climax_above_opening_db": 6.431485727817016,
-      "climax_above_return_db": 3.9403355965094455,
+      "climax_above_opening_db": 5.6358038033632525,
+      "climax_above_return_db": 3.123691174515237,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.9239704829305974,
         0.9239700553118444,
@@ -854,18 +854,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -27.854017524413898,
-        "opening_out": -26.17853230545007,
-        "partial_answer": -27.105267197091347,
-        "retreat": -41.53598115149728,
-        "development": -25.66608047698041,
-        "apex": -20.274457963899295,
-        "release": -27.263624867431698,
-        "changed_return": -26.493594887274085,
-        "coda": -35.24440417590963
+        "question": -27.860862062861113,
+        "opening_out": -26.178532306631965,
+        "partial_answer": -27.105267196575152,
+        "retreat": -41.53598115448756,
+        "development": -26.026203678348445,
+        "apex": -24.933092999536022,
+        "release": -27.185390350163814,
+        "changed_return": -26.493582354542685,
+        "coda": -35.24440417476165
       },
-      "climax_above_opening_db": 7.579559560514603,
-      "climax_above_return_db": 6.219136923374791,
+      "climax_above_opening_db": 2.9277690633250906,
+      "climax_above_return_db": 1.5604893550066627,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.923970103121428,
         0.9239708043629948,
@@ -901,18 +901,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -28.483123174914148,
-        "partial_answer": -27.23222022346617,
-        "retreat": -40.073557824503126,
-        "opening_out": -25.512323830866812,
-        "development": -25.917802279842515,
-        "apex": -21.20696905616086,
-        "release": -27.26116748274557,
-        "changed_return": -26.945791774903093,
-        "coda": -32.95682198433069
+        "question": -28.362968122780586,
+        "partial_answer": -27.14824928523629,
+        "retreat": -40.073317954637545,
+        "opening_out": -25.72807468969902,
+        "development": -25.81489169190853,
+        "apex": -23.768554824200912,
+        "release": -27.164402346829995,
+        "changed_return": -26.799490470242592,
+        "coda": -32.95674001020665
       },
-      "climax_above_opening_db": 7.276154118753286,
-      "climax_above_return_db": 5.738822718742231,
+      "climax_above_opening_db": 4.594413298579674,
+      "climax_above_return_db": 3.03093564604168,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.9239701404816917,
         0.9239708274560297,
@@ -948,18 +948,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -29.83993545554864,
-        "partial_answer": -28.7583876915401,
-        "opening_out": -27.908554335655463,
-        "retreat": -43.70631264882678,
-        "development": -27.037018032196343,
-        "apex": -21.79320042068408,
-        "release": -28.275454306107378,
-        "changed_return": -27.603461475735536,
-        "coda": -36.75974200060907
+        "question": -29.839935458604057,
+        "partial_answer": -28.758387693761904,
+        "opening_out": -27.9085543359988,
+        "retreat": -43.70631264856136,
+        "development": -27.303105737327012,
+        "apex": -26.203471247092804,
+        "release": -28.30795645828067,
+        "changed_return": -27.60346365262329,
+        "coda": -36.75974200380826
       },
-      "climax_above_opening_db": 8.046735034864561,
-      "climax_above_return_db": 5.8102610550514555,
+      "climax_above_opening_db": 3.636464211511253,
+      "climax_above_return_db": 1.3999924055304866,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991310543859335,
         0.7991307830215302,
@@ -995,18 +995,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -30.42325252730062,
-        "partial_answer": -28.77976962226661,
-        "opening_out": -28.364146190722302,
-        "retreat": -42.9811946616421,
-        "development": -27.23647189420503,
-        "apex": -22.393887622816045,
-        "release": -29.003039155278625,
-        "changed_return": -28.44428568218866,
-        "coda": -37.377694813492354
+        "question": -30.44416063180186,
+        "partial_answer": -28.779769624821917,
+        "opening_out": -28.3641461912449,
+        "retreat": -42.98119465473987,
+        "development": -27.421569705032518,
+        "apex": -26.327822792054533,
+        "release": -28.920631129306443,
+        "changed_return": -28.444285681802754,
+        "coda": -37.37769481322464
       },
-      "climax_above_opening_db": 8.029364904484574,
-      "climax_above_return_db": 6.050398059372615,
+      "climax_above_opening_db": 4.116337839747327,
+      "climax_above_return_db": 2.1164628897482203,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991309456057063,
         0.7991306844880697,
@@ -1042,18 +1042,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -29.79423647972137,
-        "partial_answer": -28.67793921397338,
-        "opening_out": -27.799972743098667,
-        "retreat": -42.81734132461402,
-        "development": -26.5327102163381,
-        "apex": -21.6745739141597,
-        "release": -27.857796545178605,
-        "changed_return": -27.822888836599333,
-        "coda": -36.50658198542041
+        "question": -29.773075243084502,
+        "partial_answer": -28.677939213644322,
+        "opening_out": -27.799972741120666,
+        "retreat": -42.81734131760163,
+        "development": -26.85270421387886,
+        "apex": -25.365448782724105,
+        "release": -27.99908616555105,
+        "changed_return": -27.822888839230092,
+        "coda": -36.50658198568757
       },
-      "climax_above_opening_db": 8.119662565561669,
-      "climax_above_return_db": 6.148314922439631,
+      "climax_above_opening_db": 4.407626460360397,
+      "climax_above_return_db": 2.4574400565059875,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991302980133956,
         0.7991309704253378,
@@ -1089,18 +1089,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -30.8060610821425,
-        "partial_answer": -29.605611082666933,
-        "opening_out": -29.016540796522605,
-        "retreat": -42.52404515054961,
-        "development": -27.186241284365806,
-        "apex": -22.48424300557116,
-        "release": -29.32702770205681,
-        "changed_return": -28.89032793119871,
-        "coda": -36.118874556686734
+        "question": -30.80480528485574,
+        "partial_answer": -29.60561108328749,
+        "opening_out": -29.016540794941513,
+        "retreat": -42.524045147584594,
+        "development": -27.318494583731372,
+        "apex": -25.00825637912093,
+        "release": -29.19574953877654,
+        "changed_return": -28.890328381250296,
+        "coda": -36.11887455708585
       },
-      "climax_above_opening_db": 8.32181807657134,
-      "climax_above_return_db": 6.40608492562755,
+      "climax_above_opening_db": 5.796548905734809,
+      "climax_above_return_db": 3.882072002129366,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991304574512149,
         0.7991302160357366,
@@ -1136,18 +1136,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -31.03781880461556,
-        "partial_answer": -30.00482138209069,
-        "retreat": -45.36410895535283,
-        "opening_out": -29.197550879313553,
-        "development": -27.670760465862045,
-        "apex": -23.752029669010444,
-        "release": -29.024989741403033,
-        "changed_return": -29.159053977618537,
-        "coda": -37.633153799334224
+        "question": -31.030653822544405,
+        "partial_answer": -30.004821382192244,
+        "retreat": -45.36410896709977,
+        "opening_out": -29.197550878563078,
+        "development": -27.722913584448992,
+        "apex": -25.661151283478084,
+        "release": -29.034030577591466,
+        "changed_return": -28.975232088671277,
+        "coda": -37.63315375075108
       },
-      "climax_above_opening_db": 7.285789135605118,
-      "climax_above_return_db": 5.407024308608094,
+      "climax_above_opening_db": 5.369502539066321,
+      "climax_above_return_db": 3.3140808051931927,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991306991065632,
         0.7991312430015685,
@@ -1183,18 +1183,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -30.962750104793095,
-        "partial_answer": -29.826170685304632,
-        "opening_out": -28.87014461419906,
-        "retreat": -43.22945922474484,
-        "development": -27.265039443133475,
-        "apex": -23.513465859372623,
-        "release": -29.04505116782199,
-        "changed_return": -28.616504203194353,
-        "coda": -37.40137448436885
+        "question": -30.95532395861194,
+        "partial_answer": -29.82617068756224,
+        "opening_out": -28.870144614465445,
+        "retreat": -43.229459233963674,
+        "development": -27.277094573879765,
+        "apex": -25.292483544811443,
+        "release": -29.052890242031676,
+        "changed_return": -28.616504384373197,
+        "coda": -37.401374485559444
       },
-      "climax_above_opening_db": 7.449284245420472,
-      "climax_above_return_db": 5.10303834382173,
+      "climax_above_opening_db": 5.662840413800499,
+      "climax_above_return_db": 3.3240208395617543,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991303753358487,
         0.7991301421285629,
@@ -1230,18 +1230,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -29.630341170014155,
-        "partial_answer": -28.210727993585426,
-        "opening_out": -27.817069995950646,
-        "retreat": -39.851932153319275,
-        "development": -26.93785349224857,
-        "apex": -22.144744551042272,
-        "release": -28.274027989533682,
-        "changed_return": -28.003214033505508,
-        "coda": -34.48713416047711
+        "question": -29.630341169044918,
+        "partial_answer": -28.2107279929096,
+        "opening_out": -27.817069995699093,
+        "retreat": -39.85193215325921,
+        "development": -27.139310918367748,
+        "apex": -25.309101327290303,
+        "release": -28.308438486200455,
+        "changed_return": -28.00321403465449,
+        "coda": -34.48713415921528
       },
-      "climax_above_opening_db": 7.485596618971883,
-      "climax_above_return_db": 5.858469482463235,
+      "climax_above_opening_db": 4.321239841754615,
+      "climax_above_return_db": 2.6941127073641873,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991312466198081,
         0.7991309841693687,
@@ -1277,18 +1277,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -30.377432296812437,
-        "partial_answer": -28.48441314621666,
-        "opening_out": -28.405988884838422,
-        "retreat": -40.44091770753967,
-        "development": -27.176573696820206,
-        "apex": -23.85118144776699,
-        "release": -28.64221166634049,
-        "changed_return": -27.962153257430252,
-        "coda": -35.19135060613951
+        "question": -30.369895952391136,
+        "partial_answer": -28.48441314603975,
+        "opening_out": -28.40598888228501,
+        "retreat": -40.44091770469288,
+        "development": -27.349285421553084,
+        "apex": -24.163911811300295,
+        "release": -28.674825580628507,
+        "changed_return": -27.962154319430507,
+        "coda": -35.19135060612727
       },
-      "climax_above_opening_db": 6.5262508490454465,
-      "climax_above_return_db": 4.110971809663262,
+      "climax_above_opening_db": 6.205984141090841,
+      "climax_above_return_db": 3.798242508130212,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991312466198081,
         0.7991309841693687,
@@ -1324,18 +1324,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -29.56486762800999,
-        "opening_out": -27.188387762912015,
-        "partial_answer": -28.156559269389838,
-        "retreat": -43.13557780875069,
-        "development": -26.585927131689992,
-        "apex": -20.960490268281223,
-        "release": -28.506058541186114,
-        "changed_return": -27.309113308095498,
-        "coda": -36.44256995991527
+        "question": -29.566477110622685,
+        "opening_out": -27.188387760937136,
+        "partial_answer": -28.15655926947158,
+        "retreat": -43.13557780633107,
+        "development": -26.897084263151644,
+        "apex": -25.319103969513414,
+        "release": -28.362072101002134,
+        "changed_return": -27.309112157983897,
+        "coda": -36.44256996238848
       },
-      "climax_above_opening_db": 8.604377359728765,
-      "climax_above_return_db": 6.3486230398142744,
+      "climax_above_opening_db": 4.247373141109271,
+      "climax_above_return_db": 1.9900081884704832,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.799130227330867,
         0.7991307472493626,
@@ -1371,18 +1371,18 @@
         "denominator": 4
       },
       "section_rms_db": {
-        "question": -29.82024695225542,
-        "partial_answer": -28.09372805443963,
-        "retreat": -40.90033699553027,
-        "opening_out": -26.789957947340298,
-        "development": -26.899473027082518,
-        "apex": -22.01451261655729,
-        "release": -28.251759779189886,
-        "changed_return": -27.901389585999862,
-        "coda": -34.26851629278936
+        "question": -29.82010739956124,
+        "partial_answer": -28.093728056683105,
+        "retreat": -40.900336990109366,
+        "opening_out": -26.789957949747517,
+        "development": -27.115975731186648,
+        "apex": -24.94090885525906,
+        "release": -28.25200160267029,
+        "changed_return": -27.901389586410673,
+        "coda": -34.268516291284406
       },
-      "climax_above_opening_db": 7.80573433569813,
-      "climax_above_return_db": 5.8868769694425715,
+      "climax_above_opening_db": 4.879198544302181,
+      "climax_above_return_db": 2.9604807311516126,
       "phrase_last_pulse_to_peak_tempo_ratio": [
         0.7991308029791919,
         0.7991313081247473,

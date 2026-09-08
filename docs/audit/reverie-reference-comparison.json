@@ -220,42 +220,42 @@
       "title": "Reverie 4/4, seed 2102",
       "path": "renders/reverie/4-4/piece-2102.wav",
       "source_url": null,
-      "sha256": "d201895e623f582f1f906cc2c57ee8701dd836f65271106847885365beabbe1c",
+      "sha256": "e01fae720cbf7d17b40c185363a82e1ab4ef482bc10014493f176f29669c9a5c",
       "measurements": {
         "duration": 119.60766439909297,
-        "detected_onsets": 249,
-        "onsets_per_second": 2.0818063896738734,
-        "median_onset_interval": 0.3018594104308385,
+        "detected_onsets": 247,
+        "onsets_per_second": 2.0650850532106295,
+        "median_onset_interval": 0.3018594104308372,
         "onset_interval_p10": 0.12770975056689338,
-        "onset_interval_p90": 0.6617687074829917,
-        "onset_interval_cv": 1.5583137759889627,
+        "onset_interval_p90": 0.6501587301587337,
+        "onset_interval_cv": 1.5548169425265914,
         "pulse_candidates": [
           {
-            "bpm": 90.66611842105263,
+            "bpm": 89.10290948275862,
             "relative_strength": 1.0
           },
           {
             "bpm": 64.599609375,
-            "relative_strength": 0.8891265919601666
+            "relative_strength": 0.9216505089824272
           },
           {
             "bpm": 77.1338619402985,
-            "relative_strength": 0.8814732552953221
+            "relative_strength": 0.9151489051285658
           },
           {
             "bpm": 72.78829225352112,
-            "relative_strength": 0.8599091447155317
+            "relative_strength": 0.8692092343240868
           },
           {
             "bpm": 54.978390957446805,
-            "relative_strength": 0.830275409320807
+            "relative_strength": 0.8485283401323208
           }
         ],
-        "rms_dynamic_spread_db": 13.029876708984375,
+        "rms_dynamic_spread_db": 13.42561149597168,
         "windows": [
           {
             "start": 0.0,
-            "rms": 0.04110768064856529,
+            "rms": 0.04123096168041229,
             "onsets_per_second": 2.7
           },
           {
@@ -285,13 +285,13 @@
           },
           {
             "start": 60.0,
-            "rms": 0.0691867470741272,
-            "onsets_per_second": 2.9
+            "rms": 0.06801413744688034,
+            "onsets_per_second": 2.8
           },
           {
             "start": 70.0,
-            "rms": 0.0674687922000885,
-            "onsets_per_second": 2.8
+            "rms": 0.05493437498807907,
+            "onsets_per_second": 2.5
           },
           {
             "start": 80.0,
@@ -301,7 +301,7 @@
           {
             "start": 90.0,
             "rms": 0.051801443099975586,
-            "onsets_per_second": 2.9
+            "onsets_per_second": 3.1
           },
           {
             "start": 100.0,
@@ -320,78 +320,78 @@
       "title": "Reverie 3/4, seed 2102",
       "path": "renders/reverie/3-4/piece-2102.wav",
       "source_url": null,
-      "sha256": "2744be3c4ed926582a011fca17c2788ed044455c15edfe7b6f003b4ab8c39c84",
+      "sha256": "5d51913680d69e905f4aed2f271c26cbd774dcbcdab152f04c64e69f71087fff",
       "measurements": {
         "duration": 90.31206349206349,
-        "detected_onsets": 153,
-        "onsets_per_second": 1.6941258352871702,
-        "median_onset_interval": 0.5340589569161001,
-        "onset_interval_p10": 0.13931972789115576,
-        "onset_interval_p90": 0.812698412698413,
-        "onset_interval_cv": 1.179300048284642,
+        "detected_onsets": 163,
+        "onsets_per_second": 1.8048530140641095,
+        "median_onset_interval": 0.5282539682539706,
+        "onset_interval_p10": 0.1044897959183686,
+        "onset_interval_p90": 0.6373877551020414,
+        "onset_interval_cv": 1.221886917657672,
         "pulse_candidates": [
           {
-            "bpm": 54.39967105263158,
+            "bpm": 109.95678191489361,
             "relative_strength": 1.0
           },
           {
-            "bpm": 109.95678191489361,
-            "relative_strength": 0.9776128264784342
+            "bpm": 53.8330078125,
+            "relative_strength": 0.9784125355414508
           },
           {
             "bpm": 95.703125,
-            "relative_strength": 0.7122966256608195
+            "relative_strength": 0.8604909100549845
           },
           {
             "bpm": 72.78829225352112,
-            "relative_strength": 0.49478940087372075
+            "relative_strength": 0.5178237684086368
           },
           {
-            "bpm": 62.26468373493976,
-            "relative_strength": 0.3750147423999187
+            "bpm": 86.1328125,
+            "relative_strength": 0.4487839180106427
           }
         ],
-        "rms_dynamic_spread_db": 11.561552047729492,
+        "rms_dynamic_spread_db": 11.784652709960938,
         "windows": [
           {
             "start": 0.0,
-            "rms": 0.049564022570848465,
-            "onsets_per_second": 2.0
+            "rms": 0.05001170188188553,
+            "onsets_per_second": 2.1
           },
           {
             "start": 10.0,
-            "rms": 0.053034622222185135,
+            "rms": 0.05288534238934517,
             "onsets_per_second": 2.1
           },
           {
             "start": 20.0,
-            "rms": 0.05272330716252327,
-            "onsets_per_second": 1.5
+            "rms": 0.05275600776076317,
+            "onsets_per_second": 1.7
           },
           {
             "start": 30.0,
-            "rms": 0.041833486407995224,
-            "onsets_per_second": 1.3
+            "rms": 0.04180416837334633,
+            "onsets_per_second": 1.5
           },
           {
             "start": 40.0,
-            "rms": 0.06885872781276703,
-            "onsets_per_second": 2.0
+            "rms": 0.06893674284219742,
+            "onsets_per_second": 2.3
           },
           {
             "start": 50.0,
-            "rms": 0.0789041593670845,
+            "rms": 0.06610353291034698,
             "onsets_per_second": 2.4
           },
           {
             "start": 60.0,
-            "rms": 0.05383187159895897,
-            "onsets_per_second": 2.2
+            "rms": 0.05386655032634735,
+            "onsets_per_second": 2.3
           },
           {
             "start": 70.0,
-            "rms": 0.04160798713564873,
-            "onsets_per_second": 1.5
+            "rms": 0.04192487522959709,
+            "onsets_per_second": 1.6
           },
           {
             "start": 80.0,
@@ -410,92 +410,92 @@
       "title": "Reverie 12/8, seed 2102",
       "path": "renders/reverie/12-8/piece-2102.wav",
       "source_url": null,
-      "sha256": "dfd68b57fe7f847108832541489c452cd8d2d9eb60198428cc19340e0e3594f6",
+      "sha256": "4627f2aec9cfb5c11ab9be80340f328ff79211f4da31f2cd11a0f0c480cf9867",
       "measurements": {
         "duration": 119.2097052154195,
-        "detected_onsets": 225,
-        "onsets_per_second": 1.8874302188182641,
-        "median_onset_interval": 0.5224489795918323,
-        "onset_interval_p10": 0.16602267573696425,
-        "onset_interval_p90": 0.731428571428566,
-        "onset_interval_cv": 1.450007233296555,
+        "detected_onsets": 241,
+        "onsets_per_second": 2.0216474788231187,
+        "median_onset_interval": 0.35990929705215535,
+        "onset_interval_p10": 0.17414965986394293,
+        "onset_interval_p90": 0.6675736961451233,
+        "onset_interval_cv": 1.511030293342581,
         "pulse_candidates": [
           {
-            "bpm": 83.35433467741936,
+            "bpm": 46.98153409090909,
             "relative_strength": 1.0
           },
           {
-            "bpm": 55.569556451612904,
-            "relative_strength": 0.9524524100073162
+            "bpm": 83.35433467741936,
+            "relative_strength": 0.9387377275851444
           },
           {
-            "bpm": 49.69200721153846,
-            "relative_strength": 0.8940818845161537
+            "bpm": 161.4990234375,
+            "relative_strength": 0.9089171391466594
           },
           {
-            "bpm": 166.70866935483872,
-            "relative_strength": 0.8704949776237954
+            "bpm": 58.72691761363637,
+            "relative_strength": 0.8982924623313046
           },
           {
-            "bpm": 71.77734375,
-            "relative_strength": 0.8692591500204868
+            "bpm": 107.666015625,
+            "relative_strength": 0.8751687622567961
           }
         ],
-        "rms_dynamic_spread_db": 12.397275924682617,
+        "rms_dynamic_spread_db": 12.675390243530273,
         "windows": [
           {
             "start": 0.0,
-            "rms": 0.04156120494008064,
-            "onsets_per_second": 2.6
+            "rms": 0.04149194434285164,
+            "onsets_per_second": 2.8
           },
           {
             "start": 10.0,
-            "rms": 0.04740274325013161,
-            "onsets_per_second": 2.6
+            "rms": 0.04669851064682007,
+            "onsets_per_second": 2.8
           },
           {
             "start": 20.0,
-            "rms": 0.045071810483932495,
-            "onsets_per_second": 2.2
+            "rms": 0.04531170055270195,
+            "onsets_per_second": 2.5
           },
           {
             "start": 30.0,
-            "rms": 0.04653647914528847,
-            "onsets_per_second": 1.6
+            "rms": 0.04645112529397011,
+            "onsets_per_second": 1.8
           },
           {
             "start": 40.0,
-            "rms": 0.028185129165649414,
-            "onsets_per_second": 0.8
+            "rms": 0.028097955510020256,
+            "onsets_per_second": 0.9
           },
           {
             "start": 50.0,
-            "rms": 0.04957151412963867,
-            "onsets_per_second": 2.3
+            "rms": 0.049604739993810654,
+            "onsets_per_second": 2.5
           },
           {
             "start": 60.0,
-            "rms": 0.07298868894577026,
+            "rms": 0.07051517069339752,
             "onsets_per_second": 2.6
           },
           {
             "start": 70.0,
-            "rms": 0.06725713610649109,
-            "onsets_per_second": 2.5
+            "rms": 0.055344726890325546,
+            "onsets_per_second": 2.6
           },
           {
             "start": 80.0,
-            "rms": 0.048539839684963226,
+            "rms": 0.04853961989283562,
             "onsets_per_second": 2.3
           },
           {
             "start": 90.0,
-            "rms": 0.04768117889761925,
-            "onsets_per_second": 2.3
+            "rms": 0.05010700225830078,
+            "onsets_per_second": 2.6
           },
           {
             "start": 100.0,
-            "rms": 0.020084410905838013,
+            "rms": 0.020302951335906982,
             "onsets_per_second": 0.7
           },
           {

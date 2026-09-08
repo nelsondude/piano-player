@@ -26,8 +26,8 @@
     },
     "audio": {
       "seconds": 136.86714285714285,
-      "peak": 0.5279537439346313,
-      "rms": 0.03681375514937175,
+      "peak": 0.36723461747169495,
+      "rms": 0.03542339838506098,
       "active_seconds": 127,
       "expected_seconds": 136.867148,
       "audible_note_fraction": 1.0,
@@ -37,23 +37,23 @@
         1.0,
         1.0
       ],
-      "sha256": "3642f3fab2dc910ec8877debb21a65ed62feac2a0c4261168f2745c645a45594"
+      "sha256": "8790ba605aeddc2cf5ad8ae903740df1c246df9692dd7338a60ac6204bbb9159"
     },
     "performance": {
-      "notes": 382,
-      "unique_pitches": 29,
+      "notes": 369,
+      "unique_pitches": 25,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.446822727308207,
-      "energy_velocity_correlation": 0.6944253538418915,
-      "microtiming_std_ms": 6.996999752545658,
+      "velocity_std": 9.415778466479386,
+      "energy_velocity_correlation": 0.6918517812109766,
+      "microtiming_std_ms": 6.911582900290107,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7632648224168458
+      "audio_energy_correlation": 0.7572025425348295
     },
-    "score_sha256": "eff0c68d8e1cfa12062e9819f3575cbc727c52bc1a09f670abb315261261407e",
+    "score_sha256": "a68baf8d581bfd8c1b1f7e78211bd71de2cb6f83f0fe8d5d15635ebb451ac936",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -83,8 +83,8 @@
     },
     "audio": {
       "seconds": 132.73342403628118,
-      "peak": 0.49778181314468384,
-      "rms": 0.03499709930943268,
+      "peak": 0.27980706095695496,
+      "rms": 0.03390918159718285,
       "active_seconds": 124,
       "expected_seconds": 132.733428,
       "audible_note_fraction": 1.0,
@@ -94,23 +94,23 @@
         1.0,
         1.0
       ],
-      "sha256": "3c5e46dcc38e505b3637256542ec5323edfd08685111bcaf90fc3423750d813e"
+      "sha256": "5118dc521411716f82d93a3fec21cb2f60971b5f8179ecfbe5c73c2e55fde019"
     },
     "performance": {
-      "notes": 382,
-      "unique_pitches": 33,
+      "notes": 368,
+      "unique_pitches": 26,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.351753232625498,
-      "energy_velocity_correlation": 0.6974350595908213,
-      "microtiming_std_ms": 7.141929319809078,
+      "velocity_std": 9.266579668866598,
+      "energy_velocity_correlation": 0.6948814837500358,
+      "microtiming_std_ms": 7.0532591107358416,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7670788195989229
+      "audio_energy_correlation": 0.7619609156145466
     },
-    "score_sha256": "6a5d9503feadebad33e21b7bd1c64134074c4b33548378eb9564117642f432b4",
+    "score_sha256": "079695b882357b31f9327bd78f0b978981218a36c000a160af424a4af531df48",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -140,8 +140,8 @@
     },
     "audio": {
       "seconds": 119.60766439909297,
-      "peak": 0.5380247235298157,
-      "rms": 0.037632180581797015,
+      "peak": 0.3805634379386902,
+      "rms": 0.036184156395220976,
       "active_seconds": 110,
       "expected_seconds": 119.607684,
       "audible_note_fraction": 1.0,
@@ -151,23 +151,23 @@
         1.0,
         1.0
       ],
-      "sha256": "d201895e623f582f1f906cc2c57ee8701dd836f65271106847885365beabbe1c"
+      "sha256": "e01fae720cbf7d17b40c185363a82e1ab4ef482bc10014493f176f29669c9a5c"
     },
     "performance": {
-      "notes": 384,
-      "unique_pitches": 32,
+      "notes": 371,
+      "unique_pitches": 26,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.42472572362268,
-      "energy_velocity_correlation": 0.6909298340859633,
-      "microtiming_std_ms": 7.054567816906292,
+      "velocity_std": 9.387259060041249,
+      "energy_velocity_correlation": 0.6879470471275577,
+      "microtiming_std_ms": 6.975316292459237,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7436477233785254
+      "audio_energy_correlation": 0.7095012934865546
     },
-    "score_sha256": "8ad34e2e06bdc1928a3ed05317302c70f17f77066c6df2edda3285abe03ee699",
+    "score_sha256": "475652b8c5be5b9f3750c17967c4537024324c5fade4262b6028950242d222c6",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -197,8 +197,8 @@
     },
     "audio": {
       "seconds": 126.4036507936508,
-      "peak": 0.5255129337310791,
-      "rms": 0.03386979155722601,
+      "peak": 0.364270955324173,
+      "rms": 0.03309267810943715,
       "active_seconds": 116,
       "expected_seconds": 126.403655,
       "audible_note_fraction": 1.0,
@@ -208,23 +208,23 @@
         1.0,
         1.0
       ],
-      "sha256": "b94d0c341bd3494b6651c3a7f5e10d92d48389f6cae37cb6ba436de4c4b5817d"
+      "sha256": "4a5bf10d7e576eab65e8f1a5850cec42774a04dc1070583dbf43a0c0ff8bd299"
     },
     "performance": {
-      "notes": 383,
-      "unique_pitches": 32,
+      "notes": 369,
+      "unique_pitches": 26,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.357538792978081,
-      "energy_velocity_correlation": 0.6974350595908213,
-      "microtiming_std_ms": 7.14139263128859,
+      "velocity_std": 9.273334180904792,
+      "energy_velocity_correlation": 0.6948814837500358,
+      "microtiming_std_ms": 7.05359198297041,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7722748942760094
+      "audio_energy_correlation": 0.7787103666804172
     },
-    "score_sha256": "d7f16977155c0de190c95d0787b290af6d64a08fed7585dc2f414da6d589e1da",
+    "score_sha256": "81cf330ff4ba97f2605922c7067e83da46201b20a6b1ab324780aeabf798009b",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -254,8 +254,8 @@
     },
     "audio": {
       "seconds": 131.65090702947845,
-      "peak": 0.3816071152687073,
-      "rms": 0.03147646630466334,
+      "peak": 0.2773963212966919,
+      "rms": 0.031044726971751976,
       "active_seconds": 117,
       "expected_seconds": 131.650927,
       "audible_note_fraction": 1.0,
@@ -265,23 +265,23 @@
         1.0,
         1.0
       ],
-      "sha256": "0519d5da83e3d8847080ecccdff64ac9d0a7ef21253d5f7ca0feb11aa633704c"
+      "sha256": "038dcdd7ae1cd6ffb8d7655cfacf80a5ba1cfccfa94fbaa770a3784588e188a1"
     },
     "performance": {
-      "notes": 366,
-      "unique_pitches": 30,
+      "notes": 353,
+      "unique_pitches": 24,
       "velocity_range": [
         34,
-        89
+        83
       ],
-      "velocity_std": 10.504284825793448,
-      "energy_velocity_correlation": 0.7210551736878508,
-      "microtiming_std_ms": 7.099721387179054,
+      "velocity_std": 9.40781216202931,
+      "energy_velocity_correlation": 0.7193212897171591,
+      "microtiming_std_ms": 7.023690712100877,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7759356209999909
+      "audio_energy_correlation": 0.7631843298132843
     },
-    "score_sha256": "8c97a99e3ee17d83563e62a07c6421bc80eb0dd7215506076644b0cd0e20102b",
+    "score_sha256": "0bafb66b4a657191a6439c9090976fd01772aa59c5c7b899821580392a3cb77a",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -311,8 +311,8 @@
     },
     "audio": {
       "seconds": 122.90519274376418,
-      "peak": 0.47467321157455444,
-      "rms": 0.03355915021281786,
+      "peak": 0.30712127685546875,
+      "rms": 0.03313967637085092,
       "active_seconds": 114,
       "expected_seconds": 122.905215,
       "audible_note_fraction": 1.0,
@@ -322,23 +322,23 @@
         1.0,
         1.0
       ],
-      "sha256": "796d4cbb4624b8713ca3b0d73b7a6f47ab9585b4e3461bb18926362774ad9688"
+      "sha256": "666a567cee1354b6ec711c7fc831b9ed491c440b9f72d212b3ed5e4b548d7113"
     },
     "performance": {
-      "notes": 381,
-      "unique_pitches": 32,
+      "notes": 368,
+      "unique_pitches": 27,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.365703031634812,
-      "energy_velocity_correlation": 0.6974350595908213,
-      "microtiming_std_ms": 7.128763542055759,
+      "velocity_std": 9.297194464217796,
+      "energy_velocity_correlation": 0.6948814837500358,
+      "microtiming_std_ms": 7.053259110735985,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.8091493990869627
+      "audio_energy_correlation": 0.7878529947466837
     },
-    "score_sha256": "3d695e48a32764e6a1bdcf19218c92cb6b7deea2411fcbd591241209922a54f7",
+    "score_sha256": "60b48515820903604d92fd209de6557ead36b2f2831e21d8cb75c56bd89c07ee",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -368,8 +368,8 @@
     },
     "audio": {
       "seconds": 131.41385487528345,
-      "peak": 0.5060620903968811,
-      "rms": 0.037163765854465236,
+      "peak": 0.29157549142837524,
+      "rms": 0.03612249397758097,
       "active_seconds": 121,
       "expected_seconds": 131.41387,
       "audible_note_fraction": 1.0,
@@ -379,23 +379,23 @@
         1.0,
         1.0
       ],
-      "sha256": "28900fb8485df17c1825677c3ba9b7584bbab8d5c7bff3392c0c98247a76d379"
+      "sha256": "2be3b229860b8b15c68ba6575c01394f0ea86aa545d14ae60156b195fcc480fe"
     },
     "performance": {
-      "notes": 382,
-      "unique_pitches": 30,
+      "notes": 369,
+      "unique_pitches": 26,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.42743634307621,
-      "energy_velocity_correlation": 0.6944253538418915,
-      "microtiming_std_ms": 7.055082127212787,
+      "velocity_std": 9.397712863910545,
+      "energy_velocity_correlation": 0.6918517812109766,
+      "microtiming_std_ms": 6.973927104316683,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7657339798657284
+      "audio_energy_correlation": 0.7293837580439081
     },
-    "score_sha256": "b584c94d58c523addb7b026e6cc5fbe9ad3230d6a8974f80c9fe7f37d1096069",
+    "score_sha256": "40c09225251d20f47b685a455ddbab9fec2cca8fcbbedcf5e6f8d7109cfa6c35",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -425,8 +425,8 @@
     },
     "audio": {
       "seconds": 131.41385487528345,
-      "peak": 0.529517650604248,
-      "rms": 0.035452762882383734,
+      "peak": 0.3020296096801758,
+      "rms": 0.03515257750902052,
       "active_seconds": 123,
       "expected_seconds": 131.41387,
       "audible_note_fraction": 1.0,
@@ -436,23 +436,23 @@
         1.0,
         1.0
       ],
-      "sha256": "359692d13bf2cbcb36e1c28442c9246134021cc01c124a9420098e77cd03296c"
+      "sha256": "de967dec59a61f3fee5fe902d1a2dfff867786345f0aedeace142807c10c6f7d"
     },
     "performance": {
-      "notes": 383,
-      "unique_pitches": 33,
+      "notes": 369,
+      "unique_pitches": 27,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.359497356902233,
-      "energy_velocity_correlation": 0.6974350595908213,
-      "microtiming_std_ms": 7.141392631288355,
+      "velocity_std": 9.275462764842874,
+      "energy_velocity_correlation": 0.6948814837500358,
+      "microtiming_std_ms": 7.053591982970225,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7859023194082825
+      "audio_energy_correlation": 0.7814634328955853
     },
-    "score_sha256": "e6dfefcf1f060856e1a9f629702b4b80f3b47610f9d76b501bd5f19e52777811",
+    "score_sha256": "972947bbc36e2d752969a3079859bf67d45ca93a7480e5f901407ab140290992",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -482,8 +482,8 @@
     },
     "audio": {
       "seconds": 125.27648526077097,
-      "peak": 0.5584552884101868,
-      "rms": 0.03835936849124155,
+      "peak": 0.36848917603492737,
+      "rms": 0.03681675336314986,
       "active_seconds": 116,
       "expected_seconds": 125.276493,
       "audible_note_fraction": 1.0,
@@ -493,23 +493,23 @@
         1.0,
         1.0
       ],
-      "sha256": "37e86dca210f5004ab7a31753ef67729baa88f46d3108e0c5e8bb579e98d753e"
+      "sha256": "4e2373f89cf1a1d5db1554099d01cd3f2daaf2ad7788433c9f767fd125c55a07"
     },
     "performance": {
-      "notes": 381,
-      "unique_pitches": 30,
+      "notes": 368,
+      "unique_pitches": 26,
       "velocity_range": [
         34,
-        89
+        83
       ],
-      "velocity_std": 10.412702347713282,
-      "energy_velocity_correlation": 0.7144823514382596,
-      "microtiming_std_ms": 7.128763542055329,
+      "velocity_std": 9.34120721180689,
+      "energy_velocity_correlation": 0.7125984116835657,
+      "microtiming_std_ms": 7.053259110735579,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7510234954677836
+      "audio_energy_correlation": 0.7499136817438046
     },
-    "score_sha256": "9e06f42fe3a84b279c94ca347fc8f10742a72575477948d4e75dd5aaa1862164",
+    "score_sha256": "b878cf21d3df9077d9840f2eef43bca91f9c024030fdf1da87e255200ae36b62",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -539,8 +539,8 @@
     },
     "audio": {
       "seconds": 123.11068027210884,
-      "peak": 0.4552421271800995,
-      "rms": 0.03658808605849401,
+      "peak": 0.2894762456417084,
+      "rms": 0.03554768704231154,
       "active_seconds": 109,
       "expected_seconds": 123.110681,
       "audible_note_fraction": 1.0,
@@ -550,23 +550,23 @@
         1.0,
         1.0
       ],
-      "sha256": "e357f36236a6b58756464c1268734193f4498a9777e453c1fb19b003c97d7850"
+      "sha256": "9350c09b3cec0d9fc6191578b688717067cd07623557a453e7b29c62111936ba"
     },
     "performance": {
-      "notes": 363,
-      "unique_pitches": 28,
+      "notes": 350,
+      "unique_pitches": 24,
       "velocity_range": [
         34,
-        89
+        83
       ],
-      "velocity_std": 10.52363160178904,
-      "energy_velocity_correlation": 0.7178582804691662,
-      "microtiming_std_ms": 7.0417146172142395,
+      "velocity_std": 9.416619697673484,
+      "energy_velocity_correlation": 0.7158136557258828,
+      "microtiming_std_ms": 6.95815129095081,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7768978616487702
+      "audio_energy_correlation": 0.7322582233350591
     },
-    "score_sha256": "d67a2b78909636161328f92c6ff26bd643f52b1b41cc375c457a8fb3fedf7177",
+    "score_sha256": "ca045b21a66027325f78f5653b1ce428c9bf69e4cefc7a1e33def9987cee1b21",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -596,8 +596,8 @@
     },
     "audio": {
       "seconds": 103.03938775510204,
-      "peak": 0.6065540313720703,
-      "rms": 0.041509349773113734,
+      "peak": 0.3681080937385559,
+      "rms": 0.0397850296363123,
       "active_seconds": 95,
       "expected_seconds": 103.039399,
       "audible_note_fraction": 1.0,
@@ -607,23 +607,23 @@
         1.0,
         1.0
       ],
-      "sha256": "6e5606f1e4a65c23f29e634bda1f4ce14517f5e81daf626a7bfd05aa1166f0d9"
+      "sha256": "dad7c5a52aa9fcd3b1c0864317d829659c2020429c1dae94ad40d6b3bb2144b7"
     },
     "performance": {
-      "notes": 382,
-      "unique_pitches": 29,
+      "notes": 369,
+      "unique_pitches": 25,
       "velocity_range": [
         37,
-        89
+        83
       ],
-      "velocity_std": 10.299686905011896,
-      "energy_velocity_correlation": 0.6944253538418915,
-      "microtiming_std_ms": 7.933796198438597,
+      "velocity_std": 9.243353823004613,
+      "energy_velocity_correlation": 0.6918517812109766,
+      "microtiming_std_ms": 7.933474619338733,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7180680817560361
+      "audio_energy_correlation": 0.7217114438576772
     },
-    "score_sha256": "c7eb22a0f24397aae1be28880189d727935270d40aa06bec39abfa0248f16e0e",
+    "score_sha256": "bc3e5d5617245543e448b9066cf57834dc9a55075552639acbb1e3a515310500",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -653,8 +653,8 @@
     },
     "audio": {
       "seconds": 99.991179138322,
-      "peak": 0.472425639629364,
-      "rms": 0.03979851558980467,
+      "peak": 0.3271588981151581,
+      "rms": 0.03854945776614421,
       "active_seconds": 92,
       "expected_seconds": 99.99119300000001,
       "audible_note_fraction": 1.0,
@@ -664,23 +664,23 @@
         1.0,
         1.0
       ],
-      "sha256": "65ea912e9e875f17c1048a6fffd6476457609c1dc3ff7730ab6f184ad5d9800d"
+      "sha256": "dfe39b06f32b3f672b1be1ea3fe3634565ad7323f6482ecde91ab919eab0fba6"
     },
     "performance": {
-      "notes": 379,
-      "unique_pitches": 33,
+      "notes": 365,
+      "unique_pitches": 26,
       "velocity_range": [
         37,
-        89
+        83
       ],
-      "velocity_std": 10.208482484677655,
-      "energy_velocity_correlation": 0.6974350595908213,
-      "microtiming_std_ms": 8.03096186864237,
+      "velocity_std": 9.12038951869877,
+      "energy_velocity_correlation": 0.6948814837500358,
+      "microtiming_std_ms": 8.04827618089477,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7218055847811683
+      "audio_energy_correlation": 0.6738544940440773
     },
-    "score_sha256": "cde1d3ba9357540f635fd1e600c361b25c5294f14f3d49073de4d0f7ae9f86dc",
+    "score_sha256": "882c8dfb391ff66f1be565002a9fa4f867ac3bd00d105b40f8c3170ffb59c8f9",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -710,8 +710,8 @@
     },
     "audio": {
       "seconds": 90.31206349206349,
-      "peak": 0.57591712474823,
-      "rms": 0.042791517357811594,
+      "peak": 0.38762366771698,
+      "rms": 0.041069494100242784,
       "active_seconds": 83,
       "expected_seconds": 90.312076,
       "audible_note_fraction": 1.0,
@@ -721,23 +721,23 @@
         1.0,
         1.0
       ],
-      "sha256": "2744be3c4ed926582a011fca17c2788ed044455c15edfe7b6f003b4ab8c39c84"
+      "sha256": "5d51913680d69e905f4aed2f271c26cbd774dcbcdab152f04c64e69f71087fff"
     },
     "performance": {
-      "notes": 382,
-      "unique_pitches": 32,
+      "notes": 370,
+      "unique_pitches": 26,
       "velocity_range": [
         37,
-        89
+        83
       ],
-      "velocity_std": 10.248827505060035,
-      "energy_velocity_correlation": 0.6909298340859633,
-      "microtiming_std_ms": 7.91301113245892,
+      "velocity_std": 9.221263973927025,
+      "energy_velocity_correlation": 0.6879470471275577,
+      "microtiming_std_ms": 7.9569770827307345,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7618117692197879
+      "audio_energy_correlation": 0.6971887060605971
     },
-    "score_sha256": "050bb4e530300572f3df8baf5b5497b849111c82023f0f6a303aca7698eb8cb1",
+    "score_sha256": "03ea0fc2441f4b84350f8ac28cf44c52e57e92d745d400bf75059a0135276144",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -767,8 +767,8 @@
     },
     "audio": {
       "seconds": 95.32356009070294,
-      "peak": 0.5052132606506348,
-      "rms": 0.03822754857859011,
+      "peak": 0.35661107301712036,
+      "rms": 0.037405649970969526,
       "active_seconds": 87,
       "expected_seconds": 95.323561,
       "audible_note_fraction": 1.0,
@@ -778,23 +778,23 @@
         1.0,
         1.0
       ],
-      "sha256": "90bfdae1bd898c781b3e5520b2a9bc75f75c9d44e312a31ea462918fa424b4ca"
+      "sha256": "42ae7900eeed05ade32748ce9c139fa46f8bfc9e740076d4b7f6ade3bb28e658"
     },
     "performance": {
-      "notes": 382,
-      "unique_pitches": 32,
+      "notes": 369,
+      "unique_pitches": 26,
       "velocity_range": [
         37,
-        89
+        83
       ],
-      "velocity_std": 10.194889640740373,
-      "energy_velocity_correlation": 0.6974350595908213,
-      "microtiming_std_ms": 8.030678068941763,
+      "velocity_std": 9.097633226566666,
+      "energy_velocity_correlation": 0.6948814837500358,
+      "microtiming_std_ms": 8.037094250885957,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7541681693493748
+      "audio_energy_correlation": 0.7223535604132875
     },
-    "score_sha256": "f1b815bd3b04c0190758e192006a21d8e369941b94198b68a52b460aad31bc2b",
+    "score_sha256": "630c0d33bb5b1d0fbcd9e2e42bf02ce19e2b697eba8a8f10d1334e0e9c3e32a2",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -824,8 +824,8 @@
     },
     "audio": {
       "seconds": 99.19292517006802,
-      "peak": 0.44523724913597107,
-      "rms": 0.03572525419149014,
+      "peak": 0.2869029939174652,
+      "rms": 0.035336604378557866,
       "active_seconds": 88,
       "expected_seconds": 99.192927,
       "audible_note_fraction": 1.0,
@@ -835,23 +835,23 @@
         1.0,
         1.0
       ],
-      "sha256": "0cbf232cf75a6e10c89c381ab5db7f76d8a14623bf68a4c10bfaed8784d4f9a3"
+      "sha256": "01f142aa8ded2e94826455bd8674f34085544a78915d68f93e1243332e79f7ad"
     },
     "performance": {
-      "notes": 366,
-      "unique_pitches": 30,
+      "notes": 353,
+      "unique_pitches": 24,
       "velocity_range": [
         37,
-        89
+        83
       ],
-      "velocity_std": 10.352269726429924,
-      "energy_velocity_correlation": 0.7210551736878508,
-      "microtiming_std_ms": 8.022714029450087,
+      "velocity_std": 9.226150070943543,
+      "energy_velocity_correlation": 0.7193212897171591,
+      "microtiming_std_ms": 8.033295078588273,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7629681174624554
+      "audio_energy_correlation": 0.7462498950733791
     },
-    "score_sha256": "db732e2f8d2fe540f24b6a30b8ce0467ac91fa9ae8bef24833d70f8b3733e043",
+    "score_sha256": "f3a1354cbfa0f561d0555d49c297974849314f698f3061df4170940fd3184be1",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -881,8 +881,8 @@
     },
     "audio": {
       "seconds": 92.74374149659864,
-      "peak": 0.44775861501693726,
-      "rms": 0.03755844033017468,
+      "peak": 0.3240022361278534,
+      "rms": 0.03712520684611614,
       "active_seconds": 85,
       "expected_seconds": 92.743751,
       "audible_note_fraction": 1.0,
@@ -892,23 +892,23 @@
         1.0,
         1.0
       ],
-      "sha256": "e3ac1bc7772b49e970726dcf2625ccb5009c2c875bcd9aa9447b6d3bc7948465"
+      "sha256": "ddf2d73902206e4b2e36ced92e64ab2fd4137622ec02d0f0fafc388d09ae1759"
     },
     "performance": {
-      "notes": 380,
-      "unique_pitches": 32,
+      "notes": 368,
+      "unique_pitches": 27,
       "velocity_range": [
         37,
-        89
+        83
       ],
-      "velocity_std": 10.179408292508732,
-      "energy_velocity_correlation": 0.6974350595908213,
-      "microtiming_std_ms": 7.9958767074870885,
+      "velocity_std": 9.12137190931463,
+      "energy_velocity_correlation": 0.6948814837500358,
+      "microtiming_std_ms": 8.04233246833255,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7641915237356524
+      "audio_energy_correlation": 0.7246162554242049
     },
-    "score_sha256": "ee017db12c47734618b139cec09f1c95d0346b1e48df8246585bebdb1cd2376c",
+    "score_sha256": "36d7fb4c3f2be1286dde476272da19b3323d1a562e4ee4c5c5cf0d80d7c05fe3",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -938,8 +938,8 @@
     },
     "audio": {
       "seconds": 99.01814058956916,
-      "peak": 0.5924367904663086,
-      "rms": 0.041040236746211815,
+      "peak": 0.2912510335445404,
+      "rms": 0.03983602036181216,
       "active_seconds": 92,
       "expected_seconds": 99.018143,
       "audible_note_fraction": 1.0,
@@ -949,23 +949,23 @@
         1.0,
         1.0
       ],
-      "sha256": "e085d67b0f2fd8e0205a4d39f3b70ce8e977576d44d09334ab287ade42a6d024"
+      "sha256": "82e88dd09caff8fde3f211b11a28d9903acbc05648b90ff3b5d8f010520f491c"
     },
     "performance": {
-      "notes": 382,
-      "unique_pitches": 30,
+      "notes": 369,
+      "unique_pitches": 26,
       "velocity_range": [
         37,
-        89
+        83
       ],
-      "velocity_std": 10.280179039457613,
-      "energy_velocity_correlation": 0.6944253538418915,
-      "microtiming_std_ms": 7.978961398878973,
+      "velocity_std": 9.225136852507319,
+      "energy_velocity_correlation": 0.6918517812109766,
+      "microtiming_std_ms": 7.981305409314619,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7407919004954344
+      "audio_energy_correlation": 0.6975699963027219
     },
-    "score_sha256": "ada01ad33171dcfec426dacfd3ae23d2d54c1ea4a2f6b8f2f5384b1748afad40",
+    "score_sha256": "d1b067250fb8a6c13b1764b9daf4023b26e13d897959e17e80f70ad989c03a97",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -995,8 +995,8 @@
     },
     "audio": {
       "seconds": 99.01814058956916,
-      "peak": 0.571077287197113,
-      "rms": 0.03987323174011265,
+      "peak": 0.36115941405296326,
+      "rms": 0.03942941092088839,
       "active_seconds": 92,
       "expected_seconds": 99.018143,
       "audible_note_fraction": 1.0,
@@ -1006,23 +1006,23 @@
         1.0,
         1.0
       ],
-      "sha256": "ebe9bde4d55d4d889c7934f6188580517497d2c836164ef6c4fb57ff74dd4e71"
+      "sha256": "9e7fae4ca4cb6155607c433c2240a876ae9ee6125c0a9ad9fe297b445d96fac4"
     },
     "performance": {
-      "notes": 381,
-      "unique_pitches": 33,
+      "notes": 368,
+      "unique_pitches": 27,
       "velocity_range": [
         37,
-        89
+        83
       ],
-      "velocity_std": 10.206298551131942,
-      "energy_velocity_correlation": 0.6974350595908213,
-      "microtiming_std_ms": 8.04024020936328,
+      "velocity_std": 9.109097334066279,
+      "energy_velocity_correlation": 0.6948814837500358,
+      "microtiming_std_ms": 8.04717893717324,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7892001389412161
+      "audio_energy_correlation": 0.7414227734623242
     },
-    "score_sha256": "b1f668014ed2c5eec57fd9d22c351840fb46ebd8303a86c48f5fed6657fbc3a2",
+    "score_sha256": "83129f8bfe28673d3a9235ec2e01b1a60ca48609abd37aef2fbd2b18c3e2bf0d",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -1052,8 +1052,8 @@
     },
     "audio": {
       "seconds": 94.49233560090703,
-      "peak": 0.6195660829544067,
-      "rms": 0.04264429100882072,
+      "peak": 0.36489513516426086,
+      "rms": 0.04085349282341166,
       "active_seconds": 88,
       "expected_seconds": 94.492356,
       "audible_note_fraction": 1.0,
@@ -1063,23 +1063,23 @@
         1.0,
         1.0
       ],
-      "sha256": "70be7539d105d12b35c0ed76f329bb3ca460429415c89ddaa032847df343fff1"
+      "sha256": "23d54e6300c3fce038548a3f0d7efa78ca59f67a72b08d3aea0f6072080621dd"
     },
     "performance": {
-      "notes": 380,
-      "unique_pitches": 30,
+      "notes": 367,
+      "unique_pitches": 26,
       "velocity_range": [
         37,
-        89
+        83
       ],
-      "velocity_std": 10.255239522952655,
-      "energy_velocity_correlation": 0.7144823514382596,
-      "microtiming_std_ms": 8.045746970998378,
+      "velocity_std": 9.154795950087253,
+      "energy_velocity_correlation": 0.7125984116835657,
+      "microtiming_std_ms": 8.052464042992543,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7326375907436613
+      "audio_energy_correlation": 0.740716570722854
     },
-    "score_sha256": "dbd385c77a708896e6c4c407625e29ce78794a755e6276aaa4d21b419c09adae",
+    "score_sha256": "cfed71c91aa7d1c5122b9a8b26feb07462653c22ddabfa4a0728de70cf5a3cb7",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -1109,8 +1109,8 @@
     },
     "audio": {
       "seconds": 92.8952380952381,
-      "peak": 0.48673465847969055,
-      "rms": 0.040681519317464665,
+      "peak": 0.36233779788017273,
+      "rms": 0.04019624809655976,
       "active_seconds": 83,
       "expected_seconds": 92.895245,
       "audible_note_fraction": 1.0,
@@ -1120,23 +1120,23 @@
         1.0,
         1.0
       ],
-      "sha256": "873a45f71c48e5fdd975d0338c2f27e2fbdfcf9436b0d2f4e4043a72692bcd00"
+      "sha256": "1c0521c664f82fa1e5da8bde9b19e78763841fab9603d79a2b0b358608629603"
     },
     "performance": {
-      "notes": 361,
-      "unique_pitches": 28,
+      "notes": 349,
+      "unique_pitches": 24,
       "velocity_range": [
         37,
-        89
+        83
       ],
-      "velocity_std": 10.346742081812655,
-      "energy_velocity_correlation": 0.7178582804691662,
-      "microtiming_std_ms": 7.962080465058637,
+      "velocity_std": 9.2472143273699,
+      "energy_velocity_correlation": 0.7158136557258828,
+      "microtiming_std_ms": 8.01193271032658,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.774005058640516
+      "audio_energy_correlation": 0.7264737714790213
     },
-    "score_sha256": "a4634db86c83a0540d616c16a2941f74b2f7084b819d058817ebf88a1194ae1f",
+    "score_sha256": "55cb047223b9fea7ac5fa2fb13d124c669b3d0fb9b0e5a6308aed65daa316351",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -1166,8 +1166,8 @@
     },
     "audio": {
       "seconds": 136.40687074829933,
-      "peak": 0.543499231338501,
-      "rms": 0.037315073703637056,
+      "peak": 0.3679690957069397,
+      "rms": 0.03575210238848413,
       "active_seconds": 125,
       "expected_seconds": 136.406881,
       "audible_note_fraction": 1.0,
@@ -1177,23 +1177,23 @@
         1.0,
         1.0
       ],
-      "sha256": "d6ceb7a644905abd9bed4ae9dd70f03b70a1cc97262fe5b6b227ff3379f7aa73"
+      "sha256": "e89a5b9840cb1146839be9cfa0677508a297e87fd4f49d15470f052742392b85"
     },
     "performance": {
-      "notes": 392,
-      "unique_pitches": 29,
+      "notes": 381,
+      "unique_pitches": 25,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.652717906345307,
-      "energy_velocity_correlation": 0.6894711086068455,
-      "microtiming_std_ms": 7.009110436629414,
+      "velocity_std": 9.610334336035633,
+      "energy_velocity_correlation": 0.6918517812109766,
+      "microtiming_std_ms": 6.919833892625881,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7497330123537715
+      "audio_energy_correlation": 0.7474430006226467
     },
-    "score_sha256": "8a81d30d53c8c48f40867f4f2ea05e3eda0b0ed75a1aa955a657479a07f3b893",
+    "score_sha256": "cb3ae3358d8fc819a7dd78d109aa1524c91d1e68f933b4343d15cade157ae23a",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -1223,8 +1223,8 @@
     },
     "audio": {
       "seconds": 132.28809523809525,
-      "peak": 0.5403111577033997,
-      "rms": 0.03503518147101898,
+      "peak": 0.2563994228839874,
+      "rms": 0.034238546945170534,
       "active_seconds": 122,
       "expected_seconds": 132.288099,
       "audible_note_fraction": 1.0,
@@ -1234,23 +1234,23 @@
         1.0,
         1.0
       ],
-      "sha256": "75d4c09cd116a58192b9ec0c27af2967825a207e102cc20a2f574af15f111a96"
+      "sha256": "47d2a5f48c8166ccee88389e405841fe8dd94b1f27086880d12066ead76646c7"
     },
     "performance": {
-      "notes": 392,
-      "unique_pitches": 33,
+      "notes": 380,
+      "unique_pitches": 26,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.55944201412789,
-      "energy_velocity_correlation": 0.6929521469367425,
-      "microtiming_std_ms": 7.148299675789669,
+      "velocity_std": 9.462923713512447,
+      "energy_velocity_correlation": 0.6948814837500358,
+      "microtiming_std_ms": 7.0538019453099965,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7608719345401533
+      "audio_energy_correlation": 0.7581782420173124
     },
-    "score_sha256": "f5ac73021b3f0e580f60b84c518225a10dafa329e7a823355076b4167af110f4",
+    "score_sha256": "06de92c6d354077ebac2de11419b2ad28514f4a4b77cda1bd1389c5255860263",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -1280,8 +1280,8 @@
     },
     "audio": {
       "seconds": 119.2097052154195,
-      "peak": 0.5141717791557312,
-      "rms": 0.03787899390819467,
+      "peak": 0.38394683599472046,
+      "rms": 0.03647017605478778,
       "active_seconds": 110,
       "expected_seconds": 119.209715,
       "audible_note_fraction": 1.0,
@@ -1291,23 +1291,23 @@
         1.0,
         1.0
       ],
-      "sha256": "dfd68b57fe7f847108832541489c452cd8d2d9eb60198428cc19340e0e3594f6"
+      "sha256": "4627f2aec9cfb5c11ab9be80340f328ff79211f4da31f2cd11a0f0c480cf9867"
     },
     "performance": {
-      "notes": 394,
-      "unique_pitches": 32,
+      "notes": 383,
+      "unique_pitches": 26,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.62950465173136,
-      "energy_velocity_correlation": 0.6864521037347399,
-      "microtiming_std_ms": 7.06309381109567,
+      "velocity_std": 9.581150469948561,
+      "energy_velocity_correlation": 0.6879470471275577,
+      "microtiming_std_ms": 6.9790570825521545,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7357302743314647
+      "audio_energy_correlation": 0.6928467456159363
     },
-    "score_sha256": "05bc14af3d97ef8a7a4a4a560eaa53f62bdabe09a3167210ea07f23424e424a6",
+    "score_sha256": "a70a2acb07b259da77c136ae77ca5e757147eec24fcb775e13e5be2fbda3bb23",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -1337,8 +1337,8 @@
     },
     "audio": {
       "seconds": 125.98117913832199,
-      "peak": 0.4516177773475647,
-      "rms": 0.03339517907831017,
+      "peak": 0.3568577170372009,
+      "rms": 0.0326922481163675,
       "active_seconds": 117,
       "expected_seconds": 125.981186,
       "audible_note_fraction": 1.0,
@@ -1348,23 +1348,23 @@
         1.0,
         1.0
       ],
-      "sha256": "fade262d51c10b61b5d5d9f3f9f8e1de538f80213d7c73d3e7d49c1506206f3d"
+      "sha256": "f2b1f15020b44fbb019f3033ce93b4d1575f751d6b22949a002ff82788fe7cbd"
     },
     "performance": {
-      "notes": 393,
-      "unique_pitches": 32,
+      "notes": 381,
+      "unique_pitches": 26,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.562896016477636,
-      "energy_velocity_correlation": 0.6929521469367425,
-      "microtiming_std_ms": 7.147281496130408,
+      "velocity_std": 9.467176683995069,
+      "energy_velocity_correlation": 0.6948814837500358,
+      "microtiming_std_ms": 7.053528286063556,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7448698926803774
+      "audio_energy_correlation": 0.7527259862730242
     },
-    "score_sha256": "bad9b7176e0a57f666093377b06d1f3ee6c718c2ad22d9cdc76a6af71e32c2ce",
+    "score_sha256": "f6f7d12b33d5694372241904b749a17912ab4180f61f54bce459a5ad49c3ccda",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -1394,8 +1394,8 @@
     },
     "audio": {
       "seconds": 131.2094784580499,
-      "peak": 0.3960984945297241,
-      "rms": 0.031374639007073435,
+      "peak": 0.2751066982746124,
+      "rms": 0.030925156050636598,
       "active_seconds": 116,
       "expected_seconds": 131.209499,
       "audible_note_fraction": 1.0,
@@ -1405,23 +1405,23 @@
         1.0,
         1.0
       ],
-      "sha256": "1b364303c1b6ea259c2513830aaf32f450ff07f120d9ce45adf984b6b7c64acc"
+      "sha256": "5f7035f1d7ba7e9982d5d963be41511952cd1afe53c6dd925996c114a850217e"
     },
     "performance": {
-      "notes": 377,
-      "unique_pitches": 30,
+      "notes": 365,
+      "unique_pitches": 24,
       "velocity_range": [
         34,
-        89
+        83
       ],
-      "velocity_std": 10.689676234585749,
-      "energy_velocity_correlation": 0.7195162765622131,
-      "microtiming_std_ms": 7.0955060859051295,
+      "velocity_std": 9.592064494011263,
+      "energy_velocity_correlation": 0.7193212897171591,
+      "microtiming_std_ms": 7.021942928564837,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7559322663325497
+      "audio_energy_correlation": 0.7471621602676084
     },
-    "score_sha256": "4bf7e6410341ab6f286632118445194fbe52c7c19ee206a9c2baf089542740ba",
+    "score_sha256": "ae8b9254183955f39f964c298d19530feee6e74c4dfbd2ddd8ad7439871bf6cf",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -1451,8 +1451,8 @@
     },
     "audio": {
       "seconds": 122.49535147392291,
-      "peak": 0.4441004991531372,
-      "rms": 0.033430716444062016,
+      "peak": 0.27992239594459534,
+      "rms": 0.03285000889742112,
       "active_seconds": 113,
       "expected_seconds": 122.495362,
       "audible_note_fraction": 1.0,
@@ -1462,23 +1462,23 @@
         1.0,
         1.0
       ],
-      "sha256": "15629055d3e83d0e3b5c1f9beb55b5640e8759b6ff0586670351db9d20ce4295"
+      "sha256": "1419f13bbae8d8f457cd40afb2287885694d06c2e451494d1e52d9890d54973e"
     },
     "performance": {
-      "notes": 391,
-      "unique_pitches": 32,
+      "notes": 380,
+      "unique_pitches": 27,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.567637525938583,
-      "energy_velocity_correlation": 0.6929521469367425,
-      "microtiming_std_ms": 7.134708307768886,
+      "velocity_std": 9.488883640470164,
+      "energy_velocity_correlation": 0.6948814837500358,
+      "microtiming_std_ms": 7.053801945309306,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7725134792134324
+      "audio_energy_correlation": 0.7603862260077326
     },
-    "score_sha256": "c3a11772718db74a6a8ae6ada48873a5367f424ab309b75db311b791d362b497",
+    "score_sha256": "4455e6c0e0e97f856af04c40962cdaa9d1aa75db230e5b4c1312c0950d513eac",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -1508,8 +1508,8 @@
     },
     "audio": {
       "seconds": 130.97328798185941,
-      "peak": 0.5169299840927124,
-      "rms": 0.03728105257351924,
+      "peak": 0.3096590042114258,
+      "rms": 0.036371898167633636,
       "active_seconds": 122,
       "expected_seconds": 130.973309,
       "audible_note_fraction": 1.0,
@@ -1519,23 +1519,23 @@
         1.0,
         1.0
       ],
-      "sha256": "4e7e57c10899e02d9f44541f5c5ec82fbdcdaabea095001d408b8c0730680e1a"
+      "sha256": "0f2df89fe6b6744cc3745cd8f9286027899f43b35fa1bc92677cc2981156ef76"
     },
     "performance": {
-      "notes": 391,
-      "unique_pitches": 30,
+      "notes": 380,
+      "unique_pitches": 26,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.63278432296899,
-      "energy_velocity_correlation": 0.6894711086068455,
-      "microtiming_std_ms": 7.06531818793724,
+      "velocity_std": 9.59191430031557,
+      "energy_velocity_correlation": 0.6918517812109766,
+      "microtiming_std_ms": 6.978818368260464,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7309562730822023
+      "audio_energy_correlation": 0.7322157220610731
     },
-    "score_sha256": "cc4f50806ce99359bca7dca2ba7ef8aeeaea9b88f71ca93d6dde9cf189a88277",
+    "score_sha256": "e59c8f1e9e684cff92ac26c6e36892ff7c12b4f06e2aad16f0771ac5a167ca6a",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -1565,8 +1565,8 @@
     },
     "audio": {
       "seconds": 130.97328798185941,
-      "peak": 0.554621696472168,
-      "rms": 0.0354619874537637,
+      "peak": 0.30233731865882874,
+      "rms": 0.035345597957228,
       "active_seconds": 123,
       "expected_seconds": 130.973309,
       "audible_note_fraction": 1.0,
@@ -1576,23 +1576,23 @@
         1.0,
         1.0
       ],
-      "sha256": "3ad4a7165570f2c1b2b3d9dba93f3cb3e2a6fa383da232dd881c9353b03e19c5"
+      "sha256": "895f10989cfc7e8e54e4c7b3b76159620265f9b2fdaa67aeb79d34da903dd1cd"
     },
     "performance": {
-      "notes": 393,
-      "unique_pitches": 33,
+      "notes": 379,
+      "unique_pitches": 27,
       "velocity_range": [
         35,
-        89
+        83
       ],
-      "velocity_std": 10.561704355676842,
-      "energy_velocity_correlation": 0.6929521469367425,
-      "microtiming_std_ms": 7.147281496130375,
+      "velocity_std": 9.479501305174944,
+      "energy_velocity_correlation": 0.6948814837500358,
+      "microtiming_std_ms": 7.026083516677801,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.734003610186802
+      "audio_energy_correlation": 0.7378127611271714
     },
-    "score_sha256": "fe1f682ce0b41a9977f67571f2a6f7e130d4389b6b616905ac627b8771078804",
+    "score_sha256": "8e2cd62126544a1d9f45ff9190f1033d9c48ca023fde292d713bf25ae7743dfb",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -1622,8 +1622,8 @@
     },
     "audio": {
       "seconds": 124.85807256235827,
-      "peak": 0.49073106050491333,
-      "rms": 0.03831154551801507,
+      "peak": 0.3861590027809143,
+      "rms": 0.03687997533800151,
       "active_seconds": 116,
       "expected_seconds": 124.858081,
       "audible_note_fraction": 1.0,
@@ -1633,23 +1633,23 @@
         1.0,
         1.0
       ],
-      "sha256": "02254876cf2bb58a7a1fa52e2ede092412bdc816bb04913e0ea2984adfb90b5d"
+      "sha256": "6d2a1175f1093acfb0e19247e22207843adea3ce2695dbb7b475d651e70673d6"
     },
     "performance": {
-      "notes": 391,
-      "unique_pitches": 30,
+      "notes": 380,
+      "unique_pitches": 26,
       "velocity_range": [
         34,
-        89
+        83
       ],
-      "velocity_std": 10.605037510496038,
-      "energy_velocity_correlation": 0.7099062506021693,
-      "microtiming_std_ms": 7.134708307769658,
+      "velocity_std": 9.519934981388344,
+      "energy_velocity_correlation": 0.7125984116835657,
+      "microtiming_std_ms": 7.053801945310053,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7753524984057083
+      "audio_energy_correlation": 0.7483628139163827
     },
-    "score_sha256": "46a511f623ac5d1a6eb5ece3ef9ec2138a6d5d4d429a1a447a45d1ba7b619e4b",
+    "score_sha256": "5648c97ab0c2ee2f698c671d313f6fc1717ec8c61972f2e04e496ea770e71d6c",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   },
   {
@@ -1679,8 +1679,8 @@
     },
     "audio": {
       "seconds": 122.70006802721089,
-      "peak": 0.4896349012851715,
-      "rms": 0.03667023563891501,
+      "peak": 0.29461467266082764,
+      "rms": 0.03542583207750419,
       "active_seconds": 110,
       "expected_seconds": 122.700078,
       "audible_note_fraction": 1.0,
@@ -1690,23 +1690,23 @@
         1.0,
         1.0
       ],
-      "sha256": "1e1eecfc0676b86af3bc692365021402e4e84fc27f70ef10aa66653d849180ce"
+      "sha256": "299bc8deda9c797f83264788ea49fce0f10a775cf0bd0c0211eda196f28181d4"
     },
     "performance": {
-      "notes": 374,
-      "unique_pitches": 28,
+      "notes": 362,
+      "unique_pitches": 24,
       "velocity_range": [
         34,
-        89
+        83
       ],
-      "velocity_std": 10.711223605765943,
-      "energy_velocity_correlation": 0.716509874229984,
-      "microtiming_std_ms": 7.041895518085797,
+      "velocity_std": 9.606047653516315,
+      "energy_velocity_correlation": 0.7158136557258828,
+      "microtiming_std_ms": 6.9618345863480675,
       "microtiming_max_ms": 22.00000000000557,
       "pedal_events": 96,
-      "audio_energy_correlation": 0.7107337134571454
+      "audio_energy_correlation": 0.7193760981794585
     },
-    "score_sha256": "a234bca8e9123dedeafa19ae34bf2aebe8c0453482e36eb6af36f05e48b0f0c0",
+    "score_sha256": "6b48b4ccd9d5137f5819e888d148031d92465a7f82f40e0ac7a380fab9ba6b5f",
     "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
   }
 ]

@@ -311,6 +311,11 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         theme = reverie.theme(seed, theme)
     plan = _story_plan(bars, variant, profile, arrangement)
     harmonies = [_harmony_for_plan(item, variant) for item in plan]
+    if is_reverie:
+        for item in plan:
+            if item['section'] == 'apex':
+                harmonies[item['bar']] = _Harmony(0)
+                item['cadence'] = 'authentic'
     phrase_groups: dict[str, list[dict[str, Any]]] = {}
     for item in plan:
         phrase_groups.setdefault(item["phrase"], []).append(item)
@@ -427,6 +432,9 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         # phrase. Retain its note lengths proportionally, not clipped ornaments.
         if operation == "diminution":
             events = realize_phrase(theme, "statement", span_beats=len(group) * 4)
+        if is_reverie and first['section'] == 'apex':
+            operation = 'arrival'
+            events = [{'beat': 0., 'degree': 0, 'duration': len(group) * 4 - .15, 'accent': 4}]
         events = [event for event in events if float(event["beat"]) < len(group) * 4]
         if first['section'] == 'partial_answer' and events:
             # A shortened two-bar extension still gets an unhurried arrival;
@@ -448,6 +456,16 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             phrase_events.setdefault(target_bar, []).append({**event, "phrase": phrase,
                 "operation": operation, "recall": recalled, "event_index": event_index,
                 "event_count": len(events), "absolute_beat": absolute_beat})
+
+    if is_reverie:
+        # A short dominant preparation leads into the sustained tonic crest.
+        last_build = next(item for item in reversed(plan) if item['section'] == 'development')
+        bar = last_build['bar']
+        last_build['inversion'] = 'root'
+        phrase_events[bar] = [dict(beat=beat, degree=degree, duration=duration, accent=accent,
+                                  phrase=last_build['phrase'], operation='cadential-approach',
+                                  recall=False, event_index=i, event_count=2, absolute_beat=bar*4+beat)
+                             for i,(beat,degree,duration,accent) in enumerate(((0.,4,2.65,2),(3.,6,.8,-1)))]
 
     # Sparse secondary gestures are selected after the melody is fixed.  They
     # never alter motif events, so a literal phrase recall remains literal.
@@ -620,6 +638,9 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                 # degrees: per-note chord snapping or octave folding would
                 # otherwise erase its contour. Dynamics and rubato still grow.
                 pitch = canonical_pitches[int(event["event_index"])]
+            if is_reverie and event['operation'] in ('arrival', 'cadential-approach'):
+                arrival_pitch = _nearest(tonic_pc, tonic_anchor + register_shift(profile, 'apex', 0, 1), 48, 84)
+                pitch = arrival_pitch if event['operation'] == 'arrival' else arrival_pitch - (5 if degree == 4 else 1)
             phase = int(event["event_index"]) / max(1, int(event["event_count"]) - 1)
             phrase_shading = 4 * math.sin(math.pi * phase) - 3 * phase
             velocity = int(46 + tension * 40 + int(event["accent"]) + profile.velocity_bias + phrase_shading)
@@ -689,7 +710,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                 int(46 + tension * 40 + profile.velocity_bias), "motif", bar, -0.018)
 
         # A non-chord appoggiatura at the crest resolves down inside the apex.
-        if item["section"] == "apex":
+        if item["section"] == "apex" and not is_reverie:
             target = _nearest((tonic_pc + 7) % 12, 78, 70, 89)
             add(target + 1, start_beat + 2.75, 0.20, int(53 + tension * 35), "appoggiatura", bar, -0.006)
             add(target, start_beat + 3.0, 0.9, int(56 + tension * 35), "motif", bar, 0.008)
@@ -766,6 +787,9 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
 
     if is_reverie:
         piece["mode"] = "major"
+        piece['story']['summary'] = ('A warm question develops through repeated phrases and local arrivals; '
+                                    'a dominant preparation resolves to a sustained tonic climax, '
+                                    'followed by a quieter return and closing cadence.')
         for item, harmony in zip(plan, harmonies):
             item["harmony_degree"] = harmony.degree
         return reverie.voice(realize_meter(piece, meter))

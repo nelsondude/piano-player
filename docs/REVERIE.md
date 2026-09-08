@@ -13,7 +13,7 @@ Try Texture near the middle first. The app preserves your existing control setti
 
 ## Musical design
 
-The established story planner still supplies recognizable questions, answers, development, a climax, a quieter return and a final dominant-to-tonic cadence. Reverie adds a major scale with correctly labelled major/minor chords, original long-note/short-turn hooks, two alternating accompaniment shapes, and selective third/sixth voicings beneath the melody. Voicings avoid occupied keys and excessive hand spans.
+The established story planner still supplies recognizable questions, answers, development, a sustained tonic climax, a quieter return and a final dominant-to-tonic cadence. Reverie adds a major scale with correctly labelled major/minor chords, original long-note/short-turn hooks, two alternating accompaniment shapes, and selective third/sixth voicings beneath the melody. A root-position dominant and melodic leading tone resolve into the tonic at the main crest; the crest holds that arrival rather than packing the theme into a fast flourish. Voicings avoid occupied keys and excessive hand spans.
 
 Tempo and velocity share a two-bar phrase envelope: lean into the phrase, swell, then relax. This is performance rubato over an explicit metrical score. It does not add hidden beats. The final coda broadens further. Fresh pedaling each bar and bounded accompaniment density keep repeated figures clear; extra melody harmony is reserved for occasional phrase landmarks at normal Texture. The five earlier characters retain their existing composition output.
 
@@ -29,7 +29,7 @@ The New Home preview shows a high sustained melody, waltz chord support, rubato 
 
 Full recording measurements use the same onset/RMS feature extractor as generated audio. They measure density and dynamic range, not emotional similarity. Detected onset spacing combines written rhythm with performance timing; it must not be presented as an isolated measurement of rubato. Noire's timbre and the recordings' production also affect these measurements.
 
-Local reference assets remain in ignored `.local/references/`. Verification output is in `docs/audit/reverie-renders.json`; generated WAV/MIDI/score files remain under ignored `renders/reverie/`. The user confirmed that the first waltz draft moved toward the desired feeling, then identified muddy/busy notes. A same-score clarity revision is rendered and installed; the final listener check remains pending.
+Local reference assets remain in ignored `.local/references/`. Verification output is in `docs/audit/reverie-renders.json`; generated WAV/MIDI/score files remain under ignored `renders/reverie/`. The user confirmed the stylistic direction, then identified crowding and a jarring, unresolved crest. The clarity and cadence revisions address both. Audition samples now include the complete ending rather than cutting off at the climax; final listening feedback remains valuable.
 
 ## Reproduce
 
@@ -39,4 +39,4 @@ uv run python -m scripts.verify_reverie
 uv run python -m unittest discover -s tests
 ```
 
-Final technical checkpoint: 90 tests and 30 distinct real Kontakt renders pass (10 seeds in each meter). See `docs/audit/reverie-reference-comparison.json` for reference measurements and `docs/audit/reverie-clarity.json` for the controlled clarity experiment.
+Final technical checkpoint: 92 tests and 30 distinct real Kontakt renders pass (10 seeds in each meter). See `docs/audit/reverie-reference-comparison.json` for reference measurements and `docs/audit/reverie-clarity.json` for the controlled clarity experiment.

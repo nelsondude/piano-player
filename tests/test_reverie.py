@@ -68,3 +68,28 @@ class ReverieTests(unittest.TestCase):
                     # 3/4, eight in 4/4, twelve compound eighths in 12/8).
                     limit = {'3/4': 6, '4/4': 8, '12/8': 12}[meter]
                     self.assertLessEqual(len(support), limit, (meter,seed,i,len(support)))
+
+    def test_climax_is_a_sustained_tonic_arrival_after_a_leading_tone(self):
+        for meter in ('4/4','3/4','12/8'):
+            for seed in range(2100,2110):
+                p=compose(seed,48,style='reverie',meter=meter)
+                apex=next(i for i,b in enumerate(p['bars']) if b['section']=='apex')
+                lead=[n for n in p['notes'] if n['role']=='motif' and n['bar']==apex]
+                self.assertEqual(p['bars'][apex-1]['chord'],'V7')
+                self.assertEqual(p['bars'][apex]['chord'],'I')
+                bass = {n['bar']: n['pitch'] % 12 for n in p['notes'] if n['role'] == 'bass'}
+                self.assertEqual(bass[apex-1],(p['tonic']+7)%12)
+                self.assertEqual(bass[apex],p['tonic'])
+                self.assertEqual(len(lead),1)
+                self.assertEqual(lead[0]['pitch']%12,p['tonic'])
+                self.assertGreater(lead[0]['duration'], (p['bars'][apex]['end']-p['bars'][apex]['start'])*.75)
+                previous=[n for n in p['notes'] if n['role']=='motif' and n['bar']==apex-1][-1]
+                self.assertEqual(lead[0]['pitch']-previous['pitch'],1)
+                self.assertFalse(any(n['role']=='appoggiatura' and n['bar']==apex for n in p['notes']))
+
+    def test_meter_conversion_does_not_turn_a_melodic_line_into_note_clusters(self):
+        for meter in ('3/4','12/8'):
+            for seed in range(2100,2110):
+                p=compose(seed,48,style='reverie',meter=meter)
+                lead=[n for n in p['notes'] if n['role']=='motif']
+                self.assertEqual(len(lead),len({n['beat'] for n in lead}), (meter,seed))
