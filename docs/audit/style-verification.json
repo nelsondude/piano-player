@@ -4,7 +4,7 @@
     "seed": 310,
     "path": "renders/styles/spacious/piece-310.wav",
     "seconds": 214.58866213151927,
-    "peak": 0.3401385247707367,
+    "peak": 0.23107700049877167,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -20,9 +20,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "8dc396b10b01e3687a1bb681a9091b9d7cc9034cef735ad8cf2cd293b1fcf70f",
-    "score_sha256": "0f5ea5f304fc8c46ffca9fffe8a81229fa40efaa2306275a3bd4676cb1b60ca9",
-    "notes_per_second": 0.7986884741406672,
+    "audio_sha256": "6f6e1d06331f7e085d1ee2604fd2e48721148c14c076e313bf1a97d4622f41cf",
+    "score_sha256": "805358d25294c1f9133a1f3761dd29abd59a519c1a9aac5daa99abdaffc7f951",
+    "notes_per_second": 0.7793263293130147,
     "tempo_min": 47.2849,
     "tempo_max": 58.98,
     "render": {
@@ -36,7 +36,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.3687309580272995
+      "render_seconds": 2.3583756249863654
     }
   },
   {
@@ -44,7 +44,7 @@
     "seed": 311,
     "path": "renders/styles/spacious/piece-311.wav",
     "seconds": 210.9449433106576,
-    "peak": 0.32176291942596436,
+    "peak": 0.3209977149963379,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -60,9 +60,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "f07bf0e80925e8fbb92703affb1d533f5b0955279f5381603a7cf57d337bbd82",
-    "score_sha256": "6d5842e685e8e3429ea2730af8789b0796aff3c853b362a336ae6c663b05f87d",
-    "notes_per_second": 0.7391166805710118,
+    "audio_sha256": "a7b7ea66976688138b1e9993ca6634e59692b14ee015a39e56b5678d09fb0624",
+    "score_sha256": "e9bf75d6b2ff08df8a65ace2866e2d91fefa74f3963b00249fcefab54ed9e5c2",
+    "notes_per_second": 0.684914790662471,
     "tempo_min": 48.2849,
     "tempo_max": 59.98,
     "render": {
@@ -76,7 +76,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.0144061670289375
+      "render_seconds": 2.2020966660929844
     }
   },
   {
@@ -84,7 +84,7 @@
     "seed": 312,
     "path": "renders/styles/spacious/piece-312.wav",
     "seconds": 230.5753514739229,
-    "peak": 0.27640771865844727,
+    "peak": 0.20571079850196838,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -100,9 +100,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "929916289fc628800f63f5cb93fbe3b337328bb5eeaf418c6949595f6695d360",
-    "score_sha256": "5f219793f07d952e984470c807a992875ac83dc0c53761c71380049a78ee37f3",
-    "notes_per_second": 0.6379861863590358,
+    "audio_sha256": "f50a0b6bb80fc3175e55ef651e40f23faa54630ea1269c1071192ef808a5433d",
+    "score_sha256": "3a0afa3e247e9681bf9f2118d2ccdfa4f534489ff8f418748b0acaab5e8cc690",
+    "notes_per_second": 0.58407186075123,
     "tempo_min": 43.2849,
     "tempo_max": 54.98,
     "render": {
@@ -116,7 +116,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.321232083020732
+      "render_seconds": 2.483723041950725
     }
   },
   {
@@ -124,7 +124,7 @@
     "seed": 313,
     "path": "renders/styles/spacious/piece-313.wav",
     "seconds": 230.5753514739229,
-    "peak": 0.25823739171028137,
+    "peak": 0.20817914605140686,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -140,9 +140,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "d7ddfb98cfa7096cd17023f2d0677601554d73775ebf7b1b20ae2b38534bdac0",
-    "score_sha256": "99281af0eef5d4955a8521f0647bbd0c73fee92559250d4d74df3eafcdac1d39",
-    "notes_per_second": 0.7413219771073304,
+    "audio_sha256": "edd5a7a9aad1e447073532cd58b36debb78265ab8311b9b7044a58f3ce7490dc",
+    "score_sha256": "133611ae61d86bda2cfe899d44e453458acaff8b78042e1f6017540aed594951",
+    "notes_per_second": 0.7233505352380617,
     "tempo_min": 43.2849,
     "tempo_max": 54.98,
     "render": {
@@ -156,7 +156,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.249598790949676
+      "render_seconds": 2.3372948329197243
     }
   },
   {
@@ -164,7 +164,7 @@
     "seed": 314,
     "path": "renders/styles/spacious/piece-314.wav",
     "seconds": 254.41780045351473,
-    "peak": 0.3127879202365875,
+    "peak": 0.32011979818344116,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -180,9 +180,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "85c9c3e123d10cd011c30381644b15f979da77bebca1939a4810bb0426b265f3",
-    "score_sha256": "2ca4cbbb83165898b04a6e483c3a8cbbf173ce5350759b03be8c14069efd0b1f",
-    "notes_per_second": 0.576257067661045,
+    "audio_sha256": "46a050bbf83c084f04138200228e7f74c916d2a500695522b033623dba8fad30",
+    "score_sha256": "310df2ba974734b8e80bc4b8fbe89c202b83271d164a67c4b74fb3c33888ca3b",
+    "notes_per_second": 0.5235011389315127,
     "tempo_min": 38.2849,
     "tempo_max": 49.98,
     "render": {
@@ -196,7 +196,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.2470062500215136
+      "render_seconds": 2.337263041990809
     }
   },
   {
@@ -204,7 +204,7 @@
     "seed": 315,
     "path": "renders/styles/spacious/piece-315.wav",
     "seconds": 230.5753514739229,
-    "peak": 0.2850172221660614,
+    "peak": 0.31537294387817383,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -220,9 +220,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "da36c7114df215a810e9a90bdf89e5cef42fb4ba992464baebbec5f4b527ef58",
-    "score_sha256": "b01bda03acb30f3efcca249a24efd8443e8053917b171069f6b7b21fb70d034d",
-    "notes_per_second": 0.7188576747707446,
+    "audio_sha256": "b6aa042389185cf68709f91daef9dfa80a7ee815f0916e12bb137ea38ff6ad6e",
+    "score_sha256": "619e4a600d40954cdad9099eb98397b1761247e9eea3a73524ba68f8cf6b219e",
+    "notes_per_second": 0.6784219305648902,
     "tempo_min": 43.2849,
     "tempo_max": 54.98,
     "render": {
@@ -236,7 +236,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.31936520797899
+      "render_seconds": 2.2641331249615178
     }
   },
   {
@@ -244,7 +244,7 @@
     "seed": 316,
     "path": "renders/styles/spacious/piece-316.wav",
     "seconds": 207.42766439909298,
-    "peak": 0.3483280539512634,
+    "peak": 0.3141993582248688,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -260,8 +260,128 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "515b1bbc41263de69887f4d127c2ed9fbb38f7e4e6884dc2caf1908d02179c6b",
-    "score_sha256": "bd917d7a8ee89ba56c9790bb3dd49551018665c7089ad68bef7345b0986dca7e",
+    "audio_sha256": "e90061efbe96e29a308cfc89d1af9ca031703f70e5ef9e6132bd5e4019fd7551",
+    "score_sha256": "c3d82bb69aff53130b8d3fdfb78d36854d1cb282ac021083935971f6598edc33",
+    "notes_per_second": 0.5816644940244228,
+    "tempo_min": 49.2849,
+    "tempo_max": 60.98,
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "render_seconds": 1.984725208953023
+    }
+  },
+  {
+    "style": "spacious",
+    "seed": 317,
+    "path": "renders/styles/spacious/piece-317.wav",
+    "seconds": 210.9449433106576,
+    "peak": 0.3150579631328583,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "66575c21c75ade02abba04e685fbb1e96520e1a71f03283fad077b80c148e72b",
+    "score_sha256": "ef58769bf2ae01548527758d12cdc17cd53bf5e19d9dbf3c272450f37bb3812b",
+    "notes_per_second": 0.7440441251081519,
+    "tempo_min": 48.2849,
+    "tempo_max": 59.98,
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "render_seconds": 2.083992665982805
+    }
+  },
+  {
+    "style": "spacious",
+    "seed": 318,
+    "path": "renders/styles/spacious/piece-318.wav",
+    "seconds": 230.5753514739229,
+    "peak": 0.2969245910644531,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "c7a79d0bdd38c8ad95af346840c8de787b8212aa027867e18a2b9e1d705cd19e",
+    "score_sha256": "e964ad494bc52f73d58154349e53ec07fa45ad84221e88c78c34c15941b5aaa9",
+    "notes_per_second": 0.525664674676107,
+    "tempo_min": 43.2849,
+    "tempo_max": 54.98,
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "render_seconds": 2.016194042051211
+    }
+  },
+  {
+    "style": "spacious",
+    "seed": 319,
+    "path": "renders/styles/spacious/piece-319.wav",
+    "seconds": 207.42766439909298,
+    "peak": 0.2555903494358063,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true
+    },
+    "audio_sha256": "8ae0ffed165a9bded5c9245d6aedde0941dbb7eae2cf24374c1f282468c96574",
+    "score_sha256": "f030e36740786ffc908b56ee1239dfcd31406178234e94e815eeddc13ea1e6bd",
     "notes_per_second": 0.6468510321478494,
     "tempo_min": 49.2849,
     "tempo_max": 60.98,
@@ -276,127 +396,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.037098291039001
-    }
-  },
-  {
-    "style": "spacious",
-    "seed": 317,
-    "path": "renders/styles/spacious/piece-317.wav",
-    "seconds": 210.9449433106576,
-    "peak": 0.2874824106693268,
-    "checks": {
-      "nontrivial_duration": true,
-      "non_silent": true,
-      "expected_duration": true,
-      "prompt_first_onset": true,
-      "note_region_coverage": true,
-      "no_clipping": true,
-      "velocity_variety": true,
-      "structure_drives_dynamics": true,
-      "bounded_microtiming": true,
-      "present_microtiming": true,
-      "pedal_changes": true,
-      "pitch_movement": true,
-      "harmonic_movement": true
-    },
-    "audio_sha256": "e42706dfea686219812b9dcbf46eda6ede71096092fe9f1b0883c652887ef7ef",
-    "score_sha256": "183927fcd68f19c01a35b8a4c8b1f25c7e1b647fa6804a62b69ce715f3cd9179",
-    "notes_per_second": 0.7736087923309923,
-    "tempo_min": 48.2849,
-    "tempo_max": 59.98,
-    "render": {
-      "instrument_manifest": {
-        "instrument": "Kontakt 8 / NOIRE Felt",
-        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
-        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
-        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
-      },
-      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
-      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
-      "sample_rate": 44100,
-      "gain": 4.0,
-      "render_seconds": 2.0948312079999596
-    }
-  },
-  {
-    "style": "spacious",
-    "seed": 318,
-    "path": "renders/styles/spacious/piece-318.wav",
-    "seconds": 230.5753514739229,
-    "peak": 0.37464991211891174,
-    "checks": {
-      "nontrivial_duration": true,
-      "non_silent": true,
-      "expected_duration": true,
-      "prompt_first_onset": true,
-      "note_region_coverage": true,
-      "no_clipping": true,
-      "velocity_variety": true,
-      "structure_drives_dynamics": true,
-      "bounded_microtiming": true,
-      "present_microtiming": true,
-      "pedal_changes": true,
-      "pitch_movement": true,
-      "harmonic_movement": true
-    },
-    "audio_sha256": "2a1968fe146f148cb4457cb230d74d4990bc69bd4984ec13319a9e213b24bb97",
-    "score_sha256": "a9c278ed8cee37a4e6875d4572b783c3f1fb269bf67d26ed33afeacd103de5b0",
-    "notes_per_second": 0.5795790002839128,
-    "tempo_min": 43.2849,
-    "tempo_max": 54.98,
-    "render": {
-      "instrument_manifest": {
-        "instrument": "Kontakt 8 / NOIRE Felt",
-        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
-        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
-        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
-      },
-      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
-      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
-      "sample_rate": 44100,
-      "gain": 4.0,
-      "render_seconds": 2.0396684579900466
-    }
-  },
-  {
-    "style": "spacious",
-    "seed": 319,
-    "path": "renders/styles/spacious/piece-319.wav",
-    "seconds": 207.42766439909298,
-    "peak": 0.26009318232536316,
-    "checks": {
-      "nontrivial_duration": true,
-      "non_silent": true,
-      "expected_duration": true,
-      "prompt_first_onset": true,
-      "note_region_coverage": true,
-      "no_clipping": true,
-      "velocity_variety": true,
-      "structure_drives_dynamics": true,
-      "bounded_microtiming": true,
-      "present_microtiming": true,
-      "pedal_changes": true,
-      "pitch_movement": true,
-      "harmonic_movement": true
-    },
-    "audio_sha256": "8c59331f4fdc4c6789f0b8c6223e12e909feedfb1d699f3aeae57fd1fe67fe2f",
-    "score_sha256": "548ceadfd2b29346ce935ed8c56ef14f0b332560cd7c0509ee973634b3676024",
-    "notes_per_second": 0.6969945230120238,
-    "tempo_min": 49.2849,
-    "tempo_max": 60.98,
-    "render": {
-      "instrument_manifest": {
-        "instrument": "Kontakt 8 / NOIRE Felt",
-        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
-        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
-        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
-      },
-      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
-      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
-      "sample_rate": 44100,
-      "gain": 4.0,
-      "render_seconds": 1.9683659170405008
+      "render_seconds": 1.9302224590210244
     }
   },
   {
@@ -404,7 +404,7 @@
     "seed": 310,
     "path": "renders/styles/lyrical/piece-310.wav",
     "seconds": 162.26049886621314,
-    "peak": 0.39347296953201294,
+    "peak": 0.28337952494621277,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -420,9 +420,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "41f5a9e79b2bd045bebf5ff525c413f84539b3b616f7cfef6f48066297e12861",
-    "score_sha256": "7501601e5eee8a570b52769b1d335b6e65567409a6afb46a91dad831c5a6553a",
-    "notes_per_second": 2.6319112969658254,
+    "audio_sha256": "8ec792b75a7ff5a913189922e627aaa8c2c321698fbabcdeade75e17af82ec11",
+    "score_sha256": "c50e61ba26e6caa4c6369cb3f60d3aa0e8f1af51bd2d97aa65d3396ca0ff3b29",
+    "notes_per_second": 2.1392382463022717,
     "tempo_min": 66.1879,
     "tempo_max": 79.44,
     "render": {
@@ -436,7 +436,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.9390795410145074
+      "render_seconds": 1.7547263329615816
     }
   },
   {
@@ -444,7 +444,7 @@
     "seed": 311,
     "path": "renders/styles/lyrical/piece-311.wav",
     "seconds": 175.75002267573697,
-    "peak": 0.3379022479057312,
+    "peak": 0.3958796262741089,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -460,9 +460,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "28f8152982547013f773c5a6f6e9ff397696e62f74098359af3f78e68de7eed3",
-    "score_sha256": "bf956ed2c5c47c811ee8de8e6d68892b100db67a4296e36bbd1f63eb8238b2a3",
-    "notes_per_second": 2.2712364452638756,
+    "audio_sha256": "a09048166fd4dff31feefe428b2bd2e57c2bde200df1384b9149ff7fa7cf2fec",
+    "score_sha256": "35a326d1aa23ffccf2df8dbde514a612f2e4245e31ddb6ec7974355aee80f432",
+    "notes_per_second": 1.7466464001635578,
     "tempo_min": 60.1879,
     "tempo_max": 73.44,
     "render": {
@@ -476,7 +476,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8704507919610478
+      "render_seconds": 1.756441208999604
     }
   },
   {
@@ -484,7 +484,7 @@
     "seed": 312,
     "path": "renders/styles/lyrical/piece-312.wav",
     "seconds": 154.41231292517006,
-    "peak": 0.33509042859077454,
+    "peak": 0.28098979592323303,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -500,9 +500,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "42cb260ca90bf802efe1ff6c8e9b1e6f17f5b9d72d13e84ce3344aa9b9ae0a7c",
-    "score_sha256": "7e6679998d629d8bc1ea6b71d36955c6c007cbeb8d0c5d71879e14d7cff0f8e8",
-    "notes_per_second": 2.5066197471162175,
+    "audio_sha256": "c5add9a6701863eabeb3c24a68935bb76c67cd22633ea787feca0ceaff58a5cb",
+    "score_sha256": "6bdc14d204e8667c8338897a0c5384253fbf43abc8ae8374c03b12091e645a4e",
+    "notes_per_second": 1.8782573036974382,
     "tempo_min": 70.1879,
     "tempo_max": 83.44,
     "render": {
@@ -516,7 +516,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.7678019590093754
+      "render_seconds": 1.6502337909769267
     }
   },
   {
@@ -524,7 +524,7 @@
     "seed": 313,
     "path": "renders/styles/lyrical/piece-313.wav",
     "seconds": 152.57356009070295,
-    "peak": 0.34792137145996094,
+    "peak": 0.2658727765083313,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -540,9 +540,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "c29777dede1a4b95c2e5ed85be02243db3fa64c0831da74655a78c602cb4292f",
-    "score_sha256": "adf08a58cd7583ab23cbfbc0e0ddb0a33ae847ba8854ca2889cf2e69d74bce8f",
-    "notes_per_second": 2.808258915163771,
+    "audio_sha256": "df2152f68bc21213a3a9f016f20357a1f3696fd5e3e0b3b3cca59d872b88951d",
+    "score_sha256": "afdd64aa70f6a773bed79570afcb8fd05c950ede70857918955cf5164e222cbe",
+    "notes_per_second": 2.282574980305528,
     "tempo_min": 71.1879,
     "tempo_max": 84.44,
     "render": {
@@ -556,7 +556,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.799870082992129
+      "render_seconds": 1.663520208094269
     }
   },
   {
@@ -564,7 +564,7 @@
     "seed": 314,
     "path": "renders/styles/lyrical/piece-314.wav",
     "seconds": 173.34013605442178,
-    "peak": 0.37244221568107605,
+    "peak": 0.3773588538169861,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -580,9 +580,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "b27aed98ef15b9faefdad28e5be56d19a0f4e593bbb02269584e3d208eab61ff",
-    "score_sha256": "ac1a9376cb3561d3a6c42088a1210bb250f0988b51f5c0e9aa9398fb80f9543c",
-    "notes_per_second": 2.2196665614472137,
+    "audio_sha256": "4accf7fb26a3218d0e7245da01a53a72d5ec495ef321f9d2da128ed48b642523",
+    "score_sha256": "b15bc27093a7769f2ccc25936fc651a39fd5e7878b07b0320e7d95fc8bba81eb",
+    "notes_per_second": 1.6632378866430078,
     "tempo_min": 61.1879,
     "tempo_max": 74.44,
     "render": {
@@ -596,7 +596,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8362821659538895
+      "render_seconds": 1.746019707992673
     }
   },
   {
@@ -604,7 +604,7 @@
     "seed": 315,
     "path": "renders/styles/lyrical/piece-315.wav",
     "seconds": 152.57356009070295,
-    "peak": 0.3919317424297333,
+    "peak": 0.42357465624809265,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -620,9 +620,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "9914735734b12319ef70103f34eb93e076cead13a5f5be979deb527a27e7e0d8",
-    "score_sha256": "50feb52b2296285ac1ea1a82dc83083753c2e244176868c4ad56c5f7c133a2e8",
-    "notes_per_second": 2.752923764126061,
+    "audio_sha256": "5c28e4b7a584ec22e5d51fbfc63fe4fbb09ef12117bf17b0a35d60bc80854f5f",
+    "score_sha256": "b00a08a0b17dd7b65a153fe590249e54a514ca8b9d67056a96858a80f24aae62",
+    "notes_per_second": 2.1719046782301086,
     "tempo_min": 71.1879,
     "tempo_max": 84.44,
     "render": {
@@ -636,7 +636,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.76981666701613
+      "render_seconds": 1.6194546669721603
     }
   },
   {
@@ -644,7 +644,7 @@
     "seed": 316,
     "path": "renders/styles/lyrical/piece-316.wav",
     "seconds": 158.23390022675736,
-    "peak": 0.3769819438457489,
+    "peak": 0.3375586271286011,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -660,9 +660,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "cf07d140eaab4c5ab03fc7715fae03e987c08df82ba05b3cd11fcf09f12faf62",
-    "score_sha256": "c7c008d5e16419f2d386d383ec1e9c6cfe42b70ecb142033f141643fef3165ea",
-    "notes_per_second": 2.289762692655491,
+    "audio_sha256": "2f075ff3a46c005791f299eca897f12396f437a59c0648d7acea51b54c22813c",
+    "score_sha256": "b94fd6e51f41b92ecda1674cf985be8258fe96fb089621d2a987184f938a24f7",
+    "notes_per_second": 1.6707280112108378,
     "tempo_min": 68.1879,
     "tempo_max": 81.44,
     "render": {
@@ -676,7 +676,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.7799437079811469
+      "render_seconds": 1.6508560830261558
     }
   },
   {
@@ -684,7 +684,7 @@
     "seed": 317,
     "path": "renders/styles/lyrical/piece-317.wav",
     "seconds": 154.41231292517006,
-    "peak": 0.3674734830856323,
+    "peak": 0.36445391178131104,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -700,9 +700,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "633cb0b796d9b88df64d168bf565dffeed9652f6f194f45a9236888aeb4a8ed7",
-    "score_sha256": "f987fb4cbd3d3541852b13cdf18a56663cbf036950b68cf8da2a344ba35398db",
-    "notes_per_second": 2.6773704110887118,
+    "audio_sha256": "ad7892e4dee339cdd729922835b4a7bfeebde72c7fe004d1e0160b298441dd3a",
+    "score_sha256": "12a88d3a6f0e1003c3a27b04a356a54471a7cb08b045be29208e5dabc7c25523",
+    "notes_per_second": 2.13096828637673,
     "tempo_min": 70.1879,
     "tempo_max": 83.44,
     "render": {
@@ -716,7 +716,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8619122919626534
+      "render_seconds": 1.733034792006947
     }
   },
   {
@@ -724,7 +724,7 @@
     "seed": 318,
     "path": "renders/styles/lyrical/piece-318.wav",
     "seconds": 154.41231292517006,
-    "peak": 0.376886248588562,
+    "peak": 0.3088323175907135,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -740,9 +740,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "c620bad8bcb9d3fb619c3c87f23759a8acb00939c376a7a53fd7811f4eaaa070",
-    "score_sha256": "cf91320b9488e4a2ee7f9b098c6576f8a2d2f1f5801632b3dc1f7d0efb2b44a2",
-    "notes_per_second": 2.3495291362615225,
+    "audio_sha256": "4529661666330371d0139061be7b117bf0d7b7bef8b47aba00ae76a2b7eb58da",
+    "score_sha256": "417500f8ab59bc3be11e8ac56e235efc9337fef8322251baedaeb6856e41b925",
+    "notes_per_second": 1.7211666928427434,
     "tempo_min": 70.1879,
     "tempo_max": 83.44,
     "render": {
@@ -756,7 +756,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.6928060420323163
+      "render_seconds": 1.539353333064355
     }
   },
   {
@@ -764,7 +764,7 @@
     "seed": 319,
     "path": "renders/styles/lyrical/piece-319.wav",
     "seconds": 154.41231292517006,
-    "peak": 0.3659011423587799,
+    "peak": 0.2841414511203766,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -780,9 +780,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "646f6464f2b305d2cf8cd703f308dfa5ca9b9fdf12bdffbe32c44313ac446824",
-    "score_sha256": "45111fd00d84c7bbf01bc1bf31645e40184d8212b263fc5b1084b59326b48d89",
-    "notes_per_second": 2.4656395877628188,
+    "audio_sha256": "998cb3fd9b4fd6d5e62b49a2a349872c0ef246caa51cb75a0c225032ffa4f367",
+    "score_sha256": "9422c1ada05b726611d10137249dee42ac8b23a152cf32d815d2fab12b5d3ce3",
+    "notes_per_second": 1.8645972505796387,
     "tempo_min": 70.1879,
     "tempo_max": 83.44,
     "render": {
@@ -796,7 +796,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.7581655419780873
+      "render_seconds": 1.6367917499737814
     }
   },
   {
@@ -804,7 +804,7 @@
     "seed": 310,
     "path": "renders/styles/flowing/piece-310.wav",
     "seconds": 118.09773242630385,
-    "peak": 0.46479761600494385,
+    "peak": 0.35534340143203735,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -820,9 +820,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "886cf96304cbf703dea6846663c39649210dcd875ef1168721853a1ec98bf558",
-    "score_sha256": "997badff98799e5a501ba94213582306311da17ddadae0274c07af4274f05c3a",
-    "notes_per_second": 4.4505904171413055,
+    "audio_sha256": "2db18f100e5ba888ce2afeb7046a4afa33b492a4f8741994a33466a79b5d5fe7",
+    "score_sha256": "43794b0fa01b9810c5aed895e67beb31b216ac33b93edcb2e70630a013b14b85",
+    "notes_per_second": 3.4423954450950096,
     "tempo_min": 96.0915,
     "tempo_max": 109.87,
     "render": {
@@ -836,7 +836,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.4816259579965845
+      "render_seconds": 1.3596811669413
     }
   },
   {
@@ -844,7 +844,7 @@
     "seed": 311,
     "path": "renders/styles/flowing/piece-311.wav",
     "seconds": 142.5396598639456,
-    "peak": 0.40201249718666077,
+    "peak": 0.4074554145336151,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -860,9 +860,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "65936142f7fbe51c56dd336532fd719c9acf89847f845a04aa3b45c661321a35",
-    "score_sha256": "ee08cee31dad81be3461291be79e3c1b7db41498b7e23dc3c6d4764aff1c9839",
-    "notes_per_second": 3.478527905720834,
+    "audio_sha256": "be984c284e3c0190f818ac4fe9ec67acbbb6d8927e5e43ebd2c622bbd0c27c2d",
+    "score_sha256": "0bc320bf0843db03a63d5a98f15237b0e88757f21bf7826b1aad2c1a17171a0d",
+    "notes_per_second": 2.5420011618729172,
     "tempo_min": 77.0915,
     "tempo_max": 90.87,
     "render": {
@@ -876,7 +876,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.6388260829844512
+      "render_seconds": 1.5117900420445949
     }
   },
   {
@@ -884,7 +884,7 @@
     "seed": 312,
     "path": "renders/styles/flowing/piece-312.wav",
     "seconds": 128.46367346938774,
-    "peak": 0.44332557916641235,
+    "peak": 0.36047711968421936,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -900,9 +900,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "da4444792188ad1b464e320e47dd0d68048724d525c3d3076dcc5817eef3c6d4",
-    "score_sha256": "6357ad735a15a65d1dd7875afac58b0fde62dcf69cf46037e477a5686afcc8cc",
-    "notes_per_second": 3.7687709906639575,
+    "audio_sha256": "950215af30bdaca41c10545109773b0a2e336109821c3d776c4e10f8bff36403",
+    "score_sha256": "bbdf66b03c547e17bba6e855b4c657693f382fcc1a3a49340a14459cf9983639",
+    "notes_per_second": 2.6896074911346304,
     "tempo_min": 87.0915,
     "tempo_max": 100.87,
     "render": {
@@ -916,7 +916,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.5463681250112131
+      "render_seconds": 1.4027060000225902
     }
   },
   {
@@ -924,7 +924,7 @@
     "seed": 313,
     "path": "renders/styles/flowing/piece-313.wav",
     "seconds": 127.21646258503401,
-    "peak": 0.37649041414260864,
+    "peak": 0.32166576385498047,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -940,9 +940,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "a810c0acbc63cc1570bca2f12a6d1f7d77133330f1ee2b17e5558a79aaf75d40",
-    "score_sha256": "ff526af0ba9f6d202a8eb03e854d49c7be81dba8c26edf66bc20bb2e000c7a37",
-    "notes_per_second": 4.1101704515367,
+    "audio_sha256": "d2b24157052bf5a06c2e968863db5104babf923e8f1397fa31ad0d61dca38f46",
+    "score_sha256": "693a96596348368dc7c35320935d9c49ee3b550820f63d786d34e6da20ac09c1",
+    "notes_per_second": 3.179091022719202,
     "tempo_min": 88.0915,
     "tempo_max": 101.87,
     "render": {
@@ -956,7 +956,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.6268435830133967
+      "render_seconds": 1.472521249903366
     }
   },
   {
@@ -964,7 +964,7 @@
     "seed": 314,
     "path": "renders/styles/flowing/piece-314.wav",
     "seconds": 140.9856462585034,
-    "peak": 0.360709547996521,
+    "peak": 0.4052727222442627,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -980,9 +980,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "1f47858e508f0083391f061e3d2ffa4321fd443a8742e97a96d4b910ad1c3107",
-    "score_sha256": "08990bc3de9d2b199a734f103b9d5a69babe0bfd3b98e16bbae7a388dc459d16",
-    "notes_per_second": 3.4214213476103406,
+    "audio_sha256": "f5a8ca5e22fba2ea2e852a579aa01f0665c16b0ac4608c5822e222f550017ead",
+    "score_sha256": "87ee29b15fb0d8d449f7110b6ddb32a60702718623446b89b88d95d68baa7fd6",
+    "notes_per_second": 2.4363527837928576,
     "tempo_min": 78.0915,
     "tempo_max": 91.87,
     "render": {
@@ -996,7 +996,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.582139374979306
+      "render_seconds": 1.4779622500063851
     }
   },
   {
@@ -1004,7 +1004,7 @@
     "seed": 315,
     "path": "renders/styles/flowing/piece-315.wav",
     "seconds": 127.21646258503401,
-    "peak": 0.44686001539230347,
+    "peak": 0.4989999234676361,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1020,9 +1020,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "fec8b0f89fd9e8db2e8dab9d8f88f450f2719d4846e4f3cdcf39d971255a105f",
-    "score_sha256": "9926161a4878baa178921368b7e0ad10ec985b336b24bd613637dca3a6f81465",
-    "notes_per_second": 4.059841833762781,
+    "audio_sha256": "5c19d7aa9c1d2bda8fb308c0faea7e69f7fea83da11c82011c5bdb4754faa87c",
+    "score_sha256": "99b38cd9b6059a8aa1ce47803f4bc2ed21b22107df539ec745b5138ecdc52ab8",
+    "notes_per_second": 3.0448813753220856,
     "tempo_min": 88.0915,
     "tempo_max": 101.87,
     "render": {
@@ -1036,7 +1036,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.6191470000194386
+      "render_seconds": 1.5409627920016646
     }
   },
   {
@@ -1044,7 +1044,7 @@
     "seed": 316,
     "path": "renders/styles/flowing/piece-316.wav",
     "seconds": 131.03807256235828,
-    "peak": 0.3895779550075531,
+    "peak": 0.44165387749671936,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1060,9 +1060,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "8ec77fbb41fddca12d3a8c9a9c473906d3962df3490ff0947377b4ecad9edacc",
-    "score_sha256": "e701625d23d65aba96746e5f0951b37194265db171eee19417cd847748c9cb0e",
-    "notes_per_second": 3.5111078203505923,
+    "audio_sha256": "c1c4b12ec0703f732672ee0991b8a8982be8a6e3d56313bf008afb650a3bd431",
+    "score_sha256": "8dba1885c1ca9fa5eed516dfd7b790a25ac53b8a257450cded41f6a4ab4ce4ab",
+    "notes_per_second": 2.4382693196879113,
     "tempo_min": 85.0915,
     "tempo_max": 98.87,
     "render": {
@@ -1076,7 +1076,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.5697567909955978
+      "render_seconds": 1.5581160000292584
     }
   },
   {
@@ -1084,7 +1084,7 @@
     "seed": 317,
     "path": "renders/styles/flowing/piece-317.wav",
     "seconds": 117.05510204081632,
-    "peak": 0.5485652089118958,
+    "peak": 0.469466894865036,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1100,9 +1100,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "3359e0fe2b01b162412159b7101613f7a69fb6de5543a27b9bc6f8d5dcfe6cd3",
-    "score_sha256": "d8160a1e3e7bee649659e5da8afd27957c3712ca57b6191be233fe708ef3e0fc",
-    "notes_per_second": 4.3739355839778025,
+    "audio_sha256": "bac533be58ba29c1df372896479d6bffda24c17b3e742da7ed7694f5c76a4811",
+    "score_sha256": "79639d61634862a7f9e4e8fd67104f293de9e44df7c131a0b80a1fdfe7157d33",
+    "notes_per_second": 3.3102531358825718,
     "tempo_min": 97.0915,
     "tempo_max": 110.87,
     "render": {
@@ -1116,7 +1116,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.533481833001133
+      "render_seconds": 1.4911914590047672
     }
   },
   {
@@ -1124,7 +1124,7 @@
     "seed": 318,
     "path": "renders/styles/flowing/piece-318.wav",
     "seconds": 128.46367346938774,
-    "peak": 0.4228089153766632,
+    "peak": 0.3971887528896332,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1140,9 +1140,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "6ad8f23d9b4ae77e39bbce13787ba90dc44a11cf7dbac5450779a93b81fcfdd5",
-    "score_sha256": "3b93164a68bde33be154939ed947c787d2e4403f0df50821700da7028ad51e35",
-    "notes_per_second": 3.5861433215128407,
+    "audio_sha256": "ecaaeb482f38140dda4d1660fe0ddbfceb5093953cf2208f4ac9d0219aa043b0",
+    "score_sha256": "325e274f04bc1bfe0c05f16887b3d5c1bfd38f73f184edd9ae64134696557ad2",
+    "notes_per_second": 2.4986785642948264,
     "tempo_min": 87.0915,
     "tempo_max": 100.87,
     "render": {
@@ -1156,7 +1156,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.4787853750167415
+      "render_seconds": 1.6166561249410734
     }
   },
   {
@@ -1164,7 +1164,7 @@
     "seed": 319,
     "path": "renders/styles/flowing/piece-319.wav",
     "seconds": 117.05510204081632,
-    "peak": 0.361937016248703,
+    "peak": 0.32526665925979614,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1180,9 +1180,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "4ea525651a9fcf332d96a69aebe1cccd1a24a2ec3bff3c917937c16e9265193c",
-    "score_sha256": "8da6f28ac5cbb28f2528706b49738af76ed2ef70f6e972422d7dc69cd799e482",
-    "notes_per_second": 4.108014971953995,
+    "audio_sha256": "8faaaf0396bb678fa9ea910e7c1136caf2857af7a96d44b9da1f5421cdffca18",
+    "score_sha256": "7ad01211ab5a9d2a8ae81366ce58e32b46f152a219b9d9302bb6db2567e1f738",
+    "notes_per_second": 2.952635761091934,
     "tempo_min": 97.0915,
     "tempo_max": 110.87,
     "render": {
@@ -1196,7 +1196,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.4435033749905415
+      "render_seconds": 1.6297944999532774
     }
   },
   {
@@ -1204,7 +1204,7 @@
     "seed": 310,
     "path": "renders/styles/driving/piece-310.wav",
     "seconds": 95.75083900226757,
-    "peak": 0.4675346910953522,
+    "peak": 0.42652690410614014,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1220,9 +1220,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "1190c1eabc36538c44cd8515ba1cf6f42f32596c5e1f388b3acced9a25b781c1",
-    "score_sha256": "4f715b92376701195fec090cfe14125c8390188f1978718002fbb5056c271412",
-    "notes_per_second": 6.2221620214751425,
+    "audio_sha256": "13c27aaf7df9f3eecbeb775e74989b8e036e4b92c4c16d8fade28a2318309237",
+    "score_sha256": "cbd71a3306f211324430c4a453bab4dbe26aa91453586e52f321f43b50ef0529",
+    "notes_per_second": 4.980008797407761,
     "tempo_min": 124.3945,
     "tempo_max": 134.57,
     "render": {
@@ -1236,7 +1236,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.3914930829778314
+      "render_seconds": 1.389501125086099
     }
   },
   {
@@ -1244,7 +1244,7 @@
     "seed": 311,
     "path": "renders/styles/driving/piece-311.wav",
     "seconds": 94.43390022675737,
-    "peak": 0.4688154458999634,
+    "peak": 0.45047229528427124,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1260,9 +1260,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "8c0f2989f1bf4161c9963301d5e84de12c366982159165ff48dbf7fef01093af",
-    "score_sha256": "bbcc4c039e1cee4d9dda2283ba2de3e46f0288f3725c5b7c8fda3dcdb4811963",
-    "notes_per_second": 6.097144260758686,
+    "audio_sha256": "038d761c832a84c6ab0b3cec946a1f58e9898b3380dd326f9ec78a7c62991b1f",
+    "score_sha256": "edb03d99d8922caafe4235a0979d7e97975181ccda685eb8ebce1c901db4d0a6",
+    "notes_per_second": 4.616243946950124,
     "tempo_min": 126.3945,
     "tempo_max": 136.57,
     "render": {
@@ -1276,7 +1276,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.2375782090239227
+      "render_seconds": 1.2226754579460248
     }
   },
   {
@@ -1284,7 +1284,7 @@
     "seed": 312,
     "path": "renders/styles/driving/piece-312.wav",
     "seconds": 102.21034013605443,
-    "peak": 0.5131114721298218,
+    "peak": 0.40221160650253296,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1300,9 +1300,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "4637276de1bed83c73ffc5e78f823355cf61e60ac1c1d98ae31b1135bf02cbc7",
-    "score_sha256": "f4d3071d1f3fb5c8a2e7e7c28fc0e45603b7ca60d1aee736d9bff063459acf19",
-    "notes_per_second": 5.466490735534798,
+    "audio_sha256": "979c34b3cd59e96fe47c5b0b88a4cd19d39bd59c721b40df3f1573ddfe36fa1b",
+    "score_sha256": "3fc80bc87f8ed40c6cfc7a03740a15910b2115b9d3b03211777f227d459b8a1f",
+    "notes_per_second": 4.054756234901539,
     "tempo_min": 115.3945,
     "tempo_max": 125.57,
     "render": {
@@ -1316,7 +1316,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.3574432079913095
+      "render_seconds": 1.4299562909873202
     }
   },
   {
@@ -1324,7 +1324,7 @@
     "seed": 313,
     "path": "renders/styles/driving/piece-313.wav",
     "seconds": 101.44603174603175,
-    "peak": 0.41103121638298035,
+    "peak": 0.3272314965724945,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1340,9 +1340,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "2fd13930bba37d4cd05918a5b9df2329ecf11bb017c2e0d9e84d188a532750da",
-    "score_sha256": "bb269e59c552487076ba73253de0703e8cdda6608fc61553aee8cb0a4e9b5f74",
-    "notes_per_second": 5.842944352547081,
+    "audio_sha256": "0157ecf2b9e3e1789745f00df0746499f4a07813795d72b4ccab1ed115a8ef95",
+    "score_sha256": "4024ecd90d8868714d17b6d28d49691b7eca701ad4d7fe00ed977e293a742bc7",
+    "notes_per_second": 4.676495754694276,
     "tempo_min": 116.3945,
     "tempo_max": 126.57,
     "render": {
@@ -1356,7 +1356,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.411627832974773
+      "render_seconds": 1.4242235419806093
     }
   },
   {
@@ -1364,7 +1364,7 @@
     "seed": 314,
     "path": "renders/styles/driving/piece-314.wav",
     "seconds": 109.69657596371881,
-    "peak": 0.5100648403167725,
+    "peak": 0.5224745273590088,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1380,9 +1380,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "9ef0fc0f56b0b33c4072e2fec9964886fda43f6fe1f7fc16d3da70d3f05a5882",
-    "score_sha256": "5685897416247df9a3213443bcd955bc3d999f23efa1248723d55af3a2f46378",
-    "notes_per_second": 5.064083568431364,
+    "audio_sha256": "3d8e8d925baa46902b63bb787614b0db2fb1fbbd95b148cbe8bafde914d8fa77",
+    "score_sha256": "0fb73d64e22add4d610e3af4102ca0147fc461a4998562a8a812acccd75eb974",
+    "notes_per_second": 3.746438523441456,
     "tempo_min": 106.3945,
     "tempo_max": 116.57,
     "render": {
@@ -1396,7 +1396,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.3650103330146521
+      "render_seconds": 1.4076737920986488
     }
   },
   {
@@ -1404,7 +1404,7 @@
     "seed": 315,
     "path": "renders/styles/driving/piece-315.wav",
     "seconds": 101.44603174603175,
-    "peak": 0.5762296319007874,
+    "peak": 0.513914167881012,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1420,9 +1420,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "617c1eac9871e49d6f6ecff775dce43e39aaa0bee1ee2996f5f6706b5d8552ae",
-    "score_sha256": "82e6e2b2b93649caed760c6ac39d320085873fb7992440e6e95e43594c063200",
-    "notes_per_second": 5.800138899414868,
+    "audio_sha256": "4136cc3290f0619b859abd8db2923bfcc6169703256501f4bc06846135c4e745",
+    "score_sha256": "726a7133f77d2457b6951423709088cdb7486b5fd0670ea2db9c9e0d0c0ebbf4",
+    "notes_per_second": 4.483871215599318,
     "tempo_min": 116.3945,
     "tempo_max": 126.57,
     "render": {
@@ -1436,7 +1436,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.403269000002183
+      "render_seconds": 1.3507603750331327
     }
   },
   {
@@ -1444,7 +1444,7 @@
     "seed": 316,
     "path": "renders/styles/driving/piece-316.wav",
     "seconds": 103.77709750566893,
-    "peak": 0.5158808827400208,
+    "peak": 0.4197162985801697,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1460,9 +1460,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "8f46babf40519a6f073d671a961993458ab7f0a7115d64a7984cc81efb778f96",
-    "score_sha256": "308408e762cfd0a24573442ad69b085b893c58b5001824a1f23e588ef80eb08d",
-    "notes_per_second": 5.136926874008349,
+    "audio_sha256": "d6ede6f868ce43dbf4e205c4e1855ba014af244d54b18e96c7241ecea63771ef",
+    "score_sha256": "64e6e99e011dcb17d759bb47742316b9ec88577dddbc6e334ddfbfc7612a1f76",
+    "notes_per_second": 3.737845164420709,
     "tempo_min": 113.3945,
     "tempo_max": 123.57,
     "render": {
@@ -1476,7 +1476,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.37751866603503
+      "render_seconds": 1.2335999159840867
     }
   },
   {
@@ -1484,7 +1484,7 @@
     "seed": 317,
     "path": "renders/styles/driving/piece-317.wav",
     "seconds": 95.08739229024944,
-    "peak": 0.5057138204574585,
+    "peak": 0.5539517998695374,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1500,9 +1500,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "16b59eae4392a26532bfcba99f7a78c306d6ec47db3b6fc1ff3e154d85b6c2e1",
-    "score_sha256": "c4971a9ec92c3f52c0c1eab350d3368e344d1e325e49173b29ceb3248311375b",
-    "notes_per_second": 6.13177114176989,
+    "audio_sha256": "c1931e83ac79841aa1a9fe405d16d1ab5a8d6aeb32342691cf116e2cc6291716",
+    "score_sha256": "7a663a6b9f4417f4ec9b1ba6626281438b006850de512595d3384484bbffdd21",
+    "notes_per_second": 4.811258629965513,
     "tempo_min": 125.3945,
     "tempo_max": 135.57,
     "render": {
@@ -1516,7 +1516,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.4144026670255698
+      "render_seconds": 1.2127847080118954
     }
   },
   {
@@ -1524,7 +1524,7 @@
     "seed": 318,
     "path": "renders/styles/driving/piece-318.wav",
     "seconds": 102.21034013605443,
-    "peak": 0.44176632165908813,
+    "peak": 0.4042354226112366,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1540,9 +1540,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "2294abc790da16a32753afdb9fa85e40584ff1767e82fd85ce11a39a229b17b7",
-    "score_sha256": "b810e7726cea2389d84a10983b341224297cb2e2b6be635b064be70740d4f561",
-    "notes_per_second": 5.222356197831302,
+    "audio_sha256": "219b73e849b9f12e41d0f1d6f61845319f8f9d6f17ee6d9d1156bd83793fcf36",
+    "score_sha256": "ca8ff4591332950be323f1e580fc670626cabe33bb855bc889fea1547f8d2cfd",
+    "notes_per_second": 3.8106216971980436,
     "tempo_min": 115.3945,
     "tempo_max": 125.57,
     "render": {
@@ -1556,7 +1556,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.3240261250175536
+      "render_seconds": 1.1464612919371575
     }
   },
   {
@@ -1564,7 +1564,7 @@
     "seed": 319,
     "path": "renders/styles/driving/piece-319.wav",
     "seconds": 95.08739229024944,
-    "peak": 0.43588075041770935,
+    "peak": 0.42192542552948,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1580,9 +1580,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "79a6352ec3b19e6dc32dcbd6f9754713851a3877aad7a0cd31c37d3622a37afe",
-    "score_sha256": "f842054696bf97bce4927d073ed1275f6b004536d6a41f44e96cd207b56e7068",
-    "notes_per_second": 5.82173776943321,
+    "audio_sha256": "15900cf5eb8d67d7d8683eec126f6c066b28f80e454f491e448b28f16e868534",
+    "score_sha256": "fc62917be97a8fe5ad3f02efb0805f93cbc780689084345fa5e59308ec64ac94",
+    "notes_per_second": 4.36343264770142,
     "tempo_min": 125.3945,
     "tempo_max": 135.57,
     "render": {
@@ -1596,7 +1596,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.2846655420144089
+      "render_seconds": 1.160674582934007
     }
   },
   {
@@ -1604,7 +1604,7 @@
     "seed": 310,
     "path": "renders/styles/unfolding/piece-310.wav",
     "seconds": 162.87213151927438,
-    "peak": 0.49711620807647705,
+    "peak": 0.3594328761100769,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1620,9 +1620,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "84390aa72c961f2ffd86e52f827107a79551c3dcffe8c3b699bb871b375ff97f",
-    "score_sha256": "fc24f2d5b7b4e4db2956784f3b740e42aed9ff08d1ca190becdff47a4b8f1c5f",
-    "notes_per_second": 2.3696966447368353,
+    "audio_sha256": "ea7468b0fb096b61680e3f0ea69f8213ef468fde5547f0b6f82e29754da87c80",
+    "score_sha256": "b0255b3b3941d3100cf72cca1f072809c8150bc9148f5da855da2b400c38e4a2",
+    "notes_per_second": 1.8725123350781534,
     "tempo_min": 51.9849,
     "tempo_max": 118.1,
     "render": {
@@ -1636,7 +1636,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8339515840052627
+      "render_seconds": 1.7465293339919299
     }
   },
   {
@@ -1644,7 +1644,7 @@
     "seed": 311,
     "path": "renders/styles/unfolding/piece-311.wav",
     "seconds": 185.3170068027211,
-    "peak": 0.41975370049476624,
+    "peak": 0.39477062225341797,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1660,9 +1660,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "c033455137ffb584206b83a806c9aa4c1f23a2d238b66a6e1f877a46f0b385cb",
-    "score_sha256": "df9201e2b61924fdaf64fd8dc5dbab5ef8c97cb0c23eb61974daff03712cd9c6",
-    "notes_per_second": 1.9907846746598497,
+    "audio_sha256": "4982679d2c11a125dd558b5e11997b187859d34434bc96b03c7f6b942bbaca80",
+    "score_sha256": "152f7b4a423775b8a1d611417a7f3544b00ba3d48b440cda647dedf1637dbc05",
+    "notes_per_second": 1.500138026797507,
     "tempo_min": 42.9849,
     "tempo_max": 109.1,
     "render": {
@@ -1676,7 +1676,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.9171623750007711
+      "render_seconds": 1.8742754999548197
     }
   },
   {
@@ -1684,7 +1684,7 @@
     "seed": 312,
     "path": "renders/styles/unfolding/piece-312.wav",
     "seconds": 172.07650793650794,
-    "peak": 0.39061424136161804,
+    "peak": 0.31297919154167175,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1700,9 +1700,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "851419878c9c35209901f23d4380e7093e8148a0c30e499fdef6581cee0cb76f",
-    "score_sha256": "6ecaec89a043639584fb88fde5abab4f84cadfd78bd2703fe07357f16910023d",
-    "notes_per_second": 2.102677470869552,
+    "audio_sha256": "3d6810c059064caf4d664421a51466b4040ef80fa53cc9eb7c176d8d49c18dfe",
+    "score_sha256": "5676b3d0e8bedfdc67cd27a387edc533750ac076ffca88f542f4c84ed8f8e008",
+    "notes_per_second": 1.5602476305582764,
     "tempo_min": 47.9849,
     "tempo_max": 114.1,
     "render": {
@@ -1716,7 +1716,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.9021853749873117
+      "render_seconds": 1.77725804108195
     }
   },
   {
@@ -1724,7 +1724,7 @@
     "seed": 313,
     "path": "renders/styles/unfolding/piece-313.wav",
     "seconds": 172.07650793650794,
-    "peak": 0.3756733536720276,
+    "peak": 0.32918107509613037,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1740,9 +1740,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "cbe5397ed9231e6f3069faf74e25db2bf80a4b602f4f655a0518acc9fe9d9116",
-    "score_sha256": "58d7c80c402540695beb55a9c8f9f85355e2f4837fcf180809188d7ec9440c54",
-    "notes_per_second": 2.236761251620654,
+    "audio_sha256": "0d2bc5ddc6e24dd879a28e7b4a56af5f3d1ff0699d153b56a83485f7b71dec69",
+    "score_sha256": "38820cc38ef7835991e3b0f8ad582543c9c8bd57d20d1a5faa6acc63f9b1e6b1",
+    "notes_per_second": 1.7674680189917975,
     "tempo_min": 47.9849,
     "tempo_max": 114.1,
     "render": {
@@ -1756,7 +1756,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8917474999907427
+      "render_seconds": 1.8057606250513345
     }
   },
   {
@@ -1764,7 +1764,7 @@
     "seed": 314,
     "path": "renders/styles/unfolding/piece-314.wav",
     "seconds": 185.3170068027211,
-    "peak": 0.4440992772579193,
+    "peak": 0.4385581612586975,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1780,9 +1780,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "3e6daedf93b3d4414c77feefa94f16286b00b6f34454287e04ac9c896341e35f",
-    "score_sha256": "8c1ada012a51d858e5a718cd057366fb3d7095649c0fba7779c6876b2354d429",
-    "notes_per_second": 1.9456677415230825,
+    "audio_sha256": "73c9a5ce1d7c52bae916a5be18dee4d7e6b7c92abc608e34659eae3a756491cc",
+    "score_sha256": "7c1cd4777ba625b024d822c39959e5b283d9cb9e0559865952eef34e8691a1f2",
+    "notes_per_second": 1.4381022437344522,
     "tempo_min": 42.9849,
     "tempo_max": 109.1,
     "render": {
@@ -1796,7 +1796,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.9366990830167197
+      "render_seconds": 1.8945633750408888
     }
   },
   {
@@ -1804,7 +1804,7 @@
     "seed": 315,
     "path": "renders/styles/unfolding/piece-315.wav",
     "seconds": 172.07650793650794,
-    "peak": 0.46705785393714905,
+    "peak": 0.5026952624320984,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1820,9 +1820,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "358331c5a00e7812b42b4193f0a496bb907d2255b42040c1ce0146e55ed19af3",
-    "score_sha256": "8a6f80266e04bcc25328fc33f1270c0df704c1147444d5025f6e6d6c8dcc1eca",
-    "notes_per_second": 2.212382382393181,
+    "audio_sha256": "cc02f423039677356b7240ad648d0e48cdbf8266b979ed04dc45afd2c525d0da",
+    "score_sha256": "4944cf1c87c6eda1cf034727e2d35fb58f4a79716f53f7dedf7dc36e909bac05",
+    "notes_per_second": 1.7004261286162465,
     "tempo_min": 47.9849,
     "tempo_max": 114.1,
     "render": {
@@ -1836,7 +1836,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.880758292041719
+      "render_seconds": 1.8505870410008356
     }
   },
   {
@@ -1844,7 +1844,7 @@
     "seed": 316,
     "path": "renders/styles/unfolding/piece-316.wav",
     "seconds": 174.55789115646257,
-    "peak": 0.4559968411922455,
+    "peak": 0.3131699860095978,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1860,9 +1860,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "f0f4e3c34c74179581d1e3f8a36153672f2d457f42371c2102da6ce3ef41c325",
-    "score_sha256": "22a9d5675326087e53fd718770144e2c68b7a41f4b2f729b11889b99138cc9b2",
-    "notes_per_second": 1.9872968383740366,
+    "audio_sha256": "f72148aece838478c2621011aea7ce8f1b2bba7943bf829d9df571c20b8fac91",
+    "score_sha256": "044b0a3e913a2b3a779bd75725a448c63b82cd3c20fadd00e4669b4c575d00fa",
+    "notes_per_second": 1.4469442237104013,
     "tempo_min": 46.9849,
     "tempo_max": 113.1,
     "render": {
@@ -1876,7 +1876,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.890394499991089
+      "render_seconds": 2.1324342919979244
     }
   },
   {
@@ -1884,7 +1884,7 @@
     "seed": 317,
     "path": "renders/styles/unfolding/piece-317.wav",
     "seconds": 172.07650793650794,
-    "peak": 0.45047926902770996,
+    "peak": 0.45394325256347656,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1900,9 +1900,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "b1ace4168c44f865a28a143241669a7b8963d011c9f0feb543827350fa133c62",
-    "score_sha256": "cc6363b4942f74a28507a772f2969ec58100931b11cda57a409643b4dda7c193",
-    "notes_per_second": 2.188003513165708,
+    "audio_sha256": "bd42742ba868562c80329acbd88f5779865d35615a37064b68f30dc4019b1c40",
+    "score_sha256": "16d55bc85f7510923e627feb1f8db709ebb7117cb18abb903f2e3f6e4a0ef8a6",
+    "notes_per_second": 1.7004261286162465,
     "tempo_min": 47.9849,
     "tempo_max": 114.1,
     "render": {
@@ -1916,7 +1916,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.9112798750284128
+      "render_seconds": 2.0076299159554765
     }
   },
   {
@@ -1924,7 +1924,7 @@
     "seed": 318,
     "path": "renders/styles/unfolding/piece-318.wav",
     "seconds": 172.07650793650794,
-    "peak": 0.4214118719100952,
+    "peak": 0.35626229643821716,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1940,9 +1940,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "9d7fa6c6528c1cb79086e0b1659e2e70741799dadf9e3f892b2cc97ae6660916",
-    "score_sha256": "7232bbbbc619034a55eb889804bbd11f0dc8cec690cee00bbb77976aa5ecb896",
-    "notes_per_second": 2.0173514285733964,
+    "audio_sha256": "c6ff31aead4b60cc86c6f788aeb894151754c4afaf18f225a2cc03a8539d2c28",
+    "score_sha256": "6355ed2140b64d696da814e98ebcadd0a0e5a49c96c0ae2b4afca98dd762aeef",
+    "notes_per_second": 1.4749215882621207,
     "tempo_min": 47.9849,
     "tempo_max": 114.1,
     "render": {
@@ -1956,7 +1956,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8176183339674026
+      "render_seconds": 1.7507594580529258
     }
   },
   {
@@ -1964,7 +1964,7 @@
     "seed": 319,
     "path": "renders/styles/unfolding/piece-319.wav",
     "seconds": 167.3367573696145,
-    "peak": 0.39710259437561035,
+    "peak": 0.32389092445373535,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1980,9 +1980,9 @@
       "pitch_movement": true,
       "harmonic_movement": true
     },
-    "audio_sha256": "6f5daa79214d99cb0e5bb2c52e4a0e8927f39259b362d612e0b506f49483bd93",
-    "score_sha256": "e51c7edb4e406cb4fc8864b2081f05f753fb38ad104589c38b37f4b9aa37ced9",
-    "notes_per_second": 2.1401213111133766,
+    "audio_sha256": "6a9d1cf850eb858da7bca085078edfaca80440c9339929905a930a59378ee104",
+    "score_sha256": "56a61234add1813573c8876d703efe464e3d85c68773312754cea45ee7547d11",
+    "notes_per_second": 1.6003839716536978,
     "tempo_min": 49.9849,
     "tempo_max": 116.1,
     "render": {
@@ -1996,7 +1996,7 @@
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.815139457990881
+      "render_seconds": 1.8156904160277918
     }
   }
 ]

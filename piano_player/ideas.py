@@ -175,14 +175,16 @@ def realize_phrase(theme: dict[str, Any], operation: str, span_beats: float = 8,
 
     pivot = degrees[0]
     transformed: list[tuple[float, int, float]] = []
-    for beat, degree, duration in source:
+    for source_index, (beat, degree, duration) in enumerate(source):
         if operation == "answer":
             degree += 1 if pivot <= 0 else -1
         elif operation == "sequence":
             degree += 2
         elif operation == "inversion":
             degree = pivot - (degree - pivot)
-        elif operation == "return":
+        elif operation == "return" and source_index >= _head_length(degrees):
+            # Recall the actual opening gesture, then let the answering tail
+            # settle differently. Mere wholesale transposition loses the return.
             degree -= 1
         transformed.append((beat, degree, duration))
 

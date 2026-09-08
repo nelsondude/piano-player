@@ -77,6 +77,15 @@ class IdeaBankTests(unittest.TestCase):
                     1 if degrees[1] >= degrees[0] else -1,
                 )
 
+    def test_return_recalls_the_head_but_changes_the_answer(self):
+        for seed in range(50):
+            theme = create_theme(seed)
+            head = realize_phrase(theme, "fragment")
+            returning = realize_phrase(theme, "return", cadence="closed")
+            self.assertEqual([n["degree"] for n in head],
+                             [n["degree"] for n in returning[:len(head)]])
+            self.assertNotEqual([n["degree"] for n in returning], theme["degrees"])
+
     def test_accompaniment_patterns_have_distinct_useful_densities(self):
         names = ("tolling", "broken", "pendulum", "eighths", "triplets", "driving")
         patterns = {name: accompaniment_pattern(name) for name in names}

@@ -15,6 +15,7 @@ from typing import Any
 
 from .styles import choose_style, bar_tempo
 from .ideas import accompaniment_pattern, create_theme, realize_phrase
+from .impact import phrase_operation, register_shift, support_event
 
 
 MINOR = (0, 2, 3, 5, 7, 8, 10)
@@ -256,16 +257,18 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         phrase_groups.setdefault(item["phrase"], []).append(item)
     for phrase, group in phrase_groups.items():
         first, last = group[0], group[-1]
-        operation = operation_for_story[first["motif_operation"]]
+        operation = phrase_operation(first["section"], first["local"] // profile.phrase_bars,
+                                     operation_for_story[first["motif_operation"]])
         # The retreat is actual listening space, rather than a thin restatement.
         events = [] if first["section"] == "retreat" else realize_phrase(
             theme, operation, span_beats=len(group) * 4,
             cadence="resolve" if last["cadence"] in ("authentic", "plagal") else "open")
         if first["section"] == "coda":
             events = events[:2] if first["local"] == 0 else []
-        # Diminution is an apex gesture, not a cluster of grace-note stutters.
+        # Real rhythmic diminution: fit the whole theme into the shorter apex
+        # phrase. Retain its note lengths proportionally, not clipped ornaments.
         if operation == "diminution":
-            events = events[::2]
+            events = realize_phrase(theme, "statement", span_beats=len(group) * 4)
         for item in group:
             item["theme_id"] = theme["id"]
             item["theme_operation"] = operation
@@ -276,11 +279,11 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             target_bar = min(bars - 1, int(absolute_beat // 4))
             phrase_events.setdefault(target_bar, []).append({**event, "phrase": phrase,
                 "operation": operation, "event_index": event_index,
-                "absolute_beat": absolute_beat})
+                "event_count": len(events), "absolute_beat": absolute_beat})
     metadata: list[dict[str, Any]] = []
     pedals: list[dict[str, float | int]] = [{"time": 0.0, "value": 0}]
     previous_harmony: _Harmony | None = None
-    previous_top = 70
+    tonic_anchor = _nearest(tonic_pc, 70, 65, 76)
 
     for bar, (item, harmony) in enumerate(zip(plan, harmonies)):
         start_beat, end_beat = bar * 4.0, (bar + 1) * 4.0
@@ -332,9 +335,15 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             voicing = (pcs[0], pcs[1], pcs[2], pcs[0])
             role = "flowing-pulse" if profile.name == "flowing" and pattern_name == "eighths" else f"accompaniment-{pattern_name}"
             for pattern_index, event in enumerate(accompaniment_pattern(pattern_name)):
+                if not support_event(profile, item["section"], item["local"], item["length"],
+                                     pattern_index, float(event["beat"])):
+                    continue
                 pc = voicing[int(event["tone_index"])]
                 register = int(event["register"])
                 target = 52 + register * 6 + (int(event["tone_index"]) % 2) * 2
+                if item["section"] in ("question", "partial_answer", "opening_out"):
+                    target = min(target, tonic_anchor + register_shift(profile, item["section"],
+                                 item["local"], item["length"]) - 5)
                 velocity = int(39 + tension * 22 + int(event["accent"]) + profile.velocity_bias)
                 # A simultaneous bass and upper support must fit one hand.
                 # Later arpeggio notes can travel after the bass key releases.
@@ -347,18 +356,16 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         for event in phrase_events.get(bar, []):
             phrase_beat = float(event["absolute_beat"]) - start_beat
             degree = int(event["degree"])
-            desired = 71 + degree * 2
-            if item["section"] in ("development", "apex"):
-                desired += 3
-            if item["section"] in ("release", "changed_return", "coda"):
-                desired -= 3
+            desired = tonic_anchor + 12 * (degree // 7) + MINOR[degree % 7]
+            desired += register_shift(profile, item["section"], item["local"], item["length"])
             pc = (tonic_pc + MINOR[degree % 7]) % 12
-            # The head of every transformed phrase is an arrival on the chord.
-            if int(event["event_index"]) == 0 or abs(phrase_beat) < 0.06:
-                pc = min(pcs, key=lambda candidate: abs(_nearest(candidate, desired, 60, 90) - desired))
-            pitch = _nearest(pc, desired, 60, 90)
-            previous_top = pitch
-            velocity = int(46 + tension * 40 + int(event["accent"]) + profile.velocity_bias)
+            # Preserve harmonic theme tones; adapt only dissonant strong arrivals.
+            if pc not in pcs and (int(event["event_index"]) == 0 or abs(phrase_beat) < 0.06):
+                pc = min(pcs, key=lambda candidate: abs(_nearest(candidate, desired, 48, 96) - desired))
+            pitch = _nearest(pc, desired, 48, 96 if item["section"] == "apex" else 84)
+            phase = int(event["event_index"]) / max(1, int(event["event_count"]) - 1)
+            phrase_shading = 4 * math.sin(math.pi * phase) - 3 * phase
+            velocity = int(46 + tension * 40 + int(event["accent"]) + profile.velocity_bias + phrase_shading)
             micro = -0.022 if int(event["event_index"]) == 0 else (int(event["event_index"]) % 3 - 1) * 0.006
             add(pitch, float(event["absolute_beat"]), float(event["duration"]), velocity,
                 "motif", bar, micro)
