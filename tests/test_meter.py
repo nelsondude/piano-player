@@ -23,7 +23,7 @@ class MeterTests(unittest.TestCase):
                         self.assertEqual(length % 2, 0, (style, section, length))
                 self.assertEqual((arc['development'] + arc['apex']) % 4, 0)
                 self.assertEqual(piece['bars'][-2]['chord'], 'V7')
-                self.assertEqual(piece['bars'][-1]['chord'], 'i')
+                self.assertEqual(piece['bars'][-1]['chord'], 'I' if piece.get('mode') == 'major' else 'i')
                 final = next(n for n in piece['notes'] if n['role'] == 'resolution')
                 self.assertEqual(final['beat'] % 4, 2)
 

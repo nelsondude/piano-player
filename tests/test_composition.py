@@ -111,7 +111,7 @@ class CompositionTests(unittest.TestCase):
 
     def test_left_hand_releases_keys_before_wide_leaps(self):
         from piano_player.styles import STYLES
-        right_hand = {"motif", "appoggiatura", "resolution", "inner-answer",
+        right_hand = {"melody-harmony", "motif", "appoggiatura", "resolution", "inner-answer",
                       "suspension-preparation", "suspension",
                       "suspension-resolution", "final-neighbor"}
         for style in STYLES:
@@ -169,7 +169,7 @@ class CompositionTests(unittest.TestCase):
 
     def test_secondary_right_hand_notes_fit_with_sounding_melody(self):
         from piano_player.styles import STYLES
-        secondary = {"inner-answer", "suspension-preparation", "suspension",
+        secondary = {"melody-harmony", "inner-answer", "suspension-preparation", "suspension",
                      "suspension-resolution", "final-neighbor"}
         lead = {"motif", "appoggiatura", "resolution"}
         for style in STYLES:

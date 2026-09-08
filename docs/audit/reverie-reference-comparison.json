@@ -1,0 +1,510 @@
+{
+  "scope": "Full recordings and full generated pieces. Generated files include an eight-second release tail. Onset density and active RMS spread are descriptive proxies, not a perceptual similarity score. Onset interval variation includes written rhythm and must not be labelled measured rubato.",
+  "sources": [
+    {
+      "title": "New Home",
+      "path": ".local/references/new-home.webm",
+      "source_url": "https://www.youtube.com/watch?v=_IBj20ojJnU",
+      "sha256": "39caac6d51e4536e87edd7568228354cb0697a3a256f37f73bbcff5db91618c4",
+      "measurements": {
+        "duration": 128.69664399092972,
+        "detected_onsets": 210,
+        "onsets_per_second": 1.6317441814162643,
+        "median_onset_interval": 0.4992290249433111,
+        "onset_interval_p10": 0.1857596371882117,
+        "onset_interval_p90": 1.0820498866213173,
+        "onset_interval_cv": 0.8338859697921246,
+        "pulse_candidates": [
+          {
+            "bpm": 97.50884433962264,
+            "relative_strength": 1.0
+          },
+          {
+            "bpm": 114.84375,
+            "relative_strength": 0.9984205631632641
+          },
+          {
+            "bpm": 74.89809782608695,
+            "relative_strength": 0.958242465762949
+          },
+          {
+            "bpm": 45.333059210526315,
+            "relative_strength": 0.9542591770930221
+          },
+          {
+            "bpm": 50.17445388349515,
+            "relative_strength": 0.9411359052138089
+          }
+        ],
+        "rms_dynamic_spread_db": 10.687508583068848,
+        "windows": [
+          {
+            "start": 0.0,
+            "rms": 0.14371143281459808,
+            "onsets_per_second": 1.9
+          },
+          {
+            "start": 10.0,
+            "rms": 0.1293741762638092,
+            "onsets_per_second": 1.4
+          },
+          {
+            "start": 20.0,
+            "rms": 0.1666642427444458,
+            "onsets_per_second": 2.1
+          },
+          {
+            "start": 30.0,
+            "rms": 0.11686571687459946,
+            "onsets_per_second": 1.9
+          },
+          {
+            "start": 40.0,
+            "rms": 0.1281624138355255,
+            "onsets_per_second": 1.9
+          },
+          {
+            "start": 50.0,
+            "rms": 0.11765111237764359,
+            "onsets_per_second": 2.0
+          },
+          {
+            "start": 60.0,
+            "rms": 0.13468745350837708,
+            "onsets_per_second": 1.4
+          },
+          {
+            "start": 70.0,
+            "rms": 0.11781928688287735,
+            "onsets_per_second": 2.3
+          },
+          {
+            "start": 80.0,
+            "rms": 0.13426294922828674,
+            "onsets_per_second": 1.4
+          },
+          {
+            "start": 90.0,
+            "rms": 0.11726347357034683,
+            "onsets_per_second": 1.3
+          },
+          {
+            "start": 100.0,
+            "rms": 0.12854598462581635,
+            "onsets_per_second": 1.1
+          },
+          {
+            "start": 110.0,
+            "rms": 0.17380280792713165,
+            "onsets_per_second": 1.7
+          },
+          {
+            "start": 120.0,
+            "rms": 0.06373527646064758,
+            "onsets_per_second": 0.6899213082952217
+          }
+        ]
+      }
+    },
+    {
+      "title": "Evening Sky",
+      "path": ".local/references/evening-sky.webm",
+      "source_url": "https://www.youtube.com/watch?v=Svb7flfdDHg",
+      "sha256": "1fd8c3ae33812ff2e9e95ce2221c7ce83f22a22e7556ba5638ffd3ca980761c2",
+      "measurements": {
+        "duration": 131.94666666666666,
+        "detected_onsets": 327,
+        "onsets_per_second": 2.4782740501212612,
+        "median_onset_interval": 0.33088435374149583,
+        "onset_interval_p10": 0.17414965986394293,
+        "onset_interval_p90": 0.7198185941043125,
+        "onset_interval_cv": 0.7980393933191828,
+        "pulse_candidates": [
+          {
+            "bpm": 156.60511363636363,
+            "relative_strength": 1.0
+          },
+          {
+            "bpm": 79.50721153846153,
+            "relative_strength": 0.9413358310406873
+          },
+          {
+            "bpm": 52.734375,
+            "relative_strength": 0.902223356949484
+          },
+          {
+            "bpm": 105.46875,
+            "relative_strength": 0.8920268173619846
+          },
+          {
+            "bpm": 63.802083333333336,
+            "relative_strength": 0.8598746030245019
+          }
+        ],
+        "rms_dynamic_spread_db": 14.007928848266602,
+        "windows": [
+          {
+            "start": 0.0,
+            "rms": 0.07652222365140915,
+            "onsets_per_second": 3.0
+          },
+          {
+            "start": 10.0,
+            "rms": 0.09303117543458939,
+            "onsets_per_second": 2.5
+          },
+          {
+            "start": 20.0,
+            "rms": 0.09253773093223572,
+            "onsets_per_second": 2.9
+          },
+          {
+            "start": 30.0,
+            "rms": 0.09725227952003479,
+            "onsets_per_second": 3.2
+          },
+          {
+            "start": 40.0,
+            "rms": 0.08201377093791962,
+            "onsets_per_second": 3.1
+          },
+          {
+            "start": 50.0,
+            "rms": 0.18600274622440338,
+            "onsets_per_second": 3.7
+          },
+          {
+            "start": 60.0,
+            "rms": 0.14936472475528717,
+            "onsets_per_second": 3.1
+          },
+          {
+            "start": 70.0,
+            "rms": 0.1965954750776291,
+            "onsets_per_second": 2.5
+          },
+          {
+            "start": 80.0,
+            "rms": 0.21974080801010132,
+            "onsets_per_second": 2.7
+          },
+          {
+            "start": 90.0,
+            "rms": 0.21124212443828583,
+            "onsets_per_second": 2.2
+          },
+          {
+            "start": 100.0,
+            "rms": 0.13249471783638,
+            "onsets_per_second": 1.7
+          },
+          {
+            "start": 110.0,
+            "rms": 0.08687306940555573,
+            "onsets_per_second": 1.1
+          },
+          {
+            "start": 120.0,
+            "rms": 0.0398811437189579,
+            "onsets_per_second": 1.0
+          },
+          {
+            "start": 130.0,
+            "rms": 0.008791216649115086,
+            "onsets_per_second": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Reverie 4/4, seed 2102",
+      "path": "renders/reverie/4-4/piece-2102.wav",
+      "source_url": null,
+      "sha256": "d201895e623f582f1f906cc2c57ee8701dd836f65271106847885365beabbe1c",
+      "measurements": {
+        "duration": 119.60766439909297,
+        "detected_onsets": 249,
+        "onsets_per_second": 2.0818063896738734,
+        "median_onset_interval": 0.3018594104308385,
+        "onset_interval_p10": 0.12770975056689338,
+        "onset_interval_p90": 0.6617687074829917,
+        "onset_interval_cv": 1.5583137759889627,
+        "pulse_candidates": [
+          {
+            "bpm": 90.66611842105263,
+            "relative_strength": 1.0
+          },
+          {
+            "bpm": 64.599609375,
+            "relative_strength": 0.8891265919601666
+          },
+          {
+            "bpm": 77.1338619402985,
+            "relative_strength": 0.8814732552953221
+          },
+          {
+            "bpm": 72.78829225352112,
+            "relative_strength": 0.8599091447155317
+          },
+          {
+            "bpm": 54.978390957446805,
+            "relative_strength": 0.830275409320807
+          }
+        ],
+        "rms_dynamic_spread_db": 13.029876708984375,
+        "windows": [
+          {
+            "start": 0.0,
+            "rms": 0.04110768064856529,
+            "onsets_per_second": 2.7
+          },
+          {
+            "start": 10.0,
+            "rms": 0.04639555886387825,
+            "onsets_per_second": 2.9
+          },
+          {
+            "start": 20.0,
+            "rms": 0.04493047297000885,
+            "onsets_per_second": 2.6
+          },
+          {
+            "start": 30.0,
+            "rms": 0.046783674508333206,
+            "onsets_per_second": 1.8
+          },
+          {
+            "start": 40.0,
+            "rms": 0.028333507478237152,
+            "onsets_per_second": 0.9
+          },
+          {
+            "start": 50.0,
+            "rms": 0.05084751546382904,
+            "onsets_per_second": 2.4
+          },
+          {
+            "start": 60.0,
+            "rms": 0.0691867470741272,
+            "onsets_per_second": 2.9
+          },
+          {
+            "start": 70.0,
+            "rms": 0.0674687922000885,
+            "onsets_per_second": 2.8
+          },
+          {
+            "start": 80.0,
+            "rms": 0.047385502606630325,
+            "onsets_per_second": 2.2
+          },
+          {
+            "start": 90.0,
+            "rms": 0.051801443099975586,
+            "onsets_per_second": 2.9
+          },
+          {
+            "start": 100.0,
+            "rms": 0.02084043063223362,
+            "onsets_per_second": 0.7
+          },
+          {
+            "start": 110.0,
+            "rms": 0.006701021920889616,
+            "onsets_per_second": 0.10408356895713457
+          }
+        ]
+      }
+    },
+    {
+      "title": "Reverie 3/4, seed 2102",
+      "path": "renders/reverie/3-4/piece-2102.wav",
+      "source_url": null,
+      "sha256": "2744be3c4ed926582a011fca17c2788ed044455c15edfe7b6f003b4ab8c39c84",
+      "measurements": {
+        "duration": 90.31206349206349,
+        "detected_onsets": 153,
+        "onsets_per_second": 1.6941258352871702,
+        "median_onset_interval": 0.5340589569161001,
+        "onset_interval_p10": 0.13931972789115576,
+        "onset_interval_p90": 0.812698412698413,
+        "onset_interval_cv": 1.179300048284642,
+        "pulse_candidates": [
+          {
+            "bpm": 54.39967105263158,
+            "relative_strength": 1.0
+          },
+          {
+            "bpm": 109.95678191489361,
+            "relative_strength": 0.9776128264784342
+          },
+          {
+            "bpm": 95.703125,
+            "relative_strength": 0.7122966256608195
+          },
+          {
+            "bpm": 72.78829225352112,
+            "relative_strength": 0.49478940087372075
+          },
+          {
+            "bpm": 62.26468373493976,
+            "relative_strength": 0.3750147423999187
+          }
+        ],
+        "rms_dynamic_spread_db": 11.561552047729492,
+        "windows": [
+          {
+            "start": 0.0,
+            "rms": 0.049564022570848465,
+            "onsets_per_second": 2.0
+          },
+          {
+            "start": 10.0,
+            "rms": 0.053034622222185135,
+            "onsets_per_second": 2.1
+          },
+          {
+            "start": 20.0,
+            "rms": 0.05272330716252327,
+            "onsets_per_second": 1.5
+          },
+          {
+            "start": 30.0,
+            "rms": 0.041833486407995224,
+            "onsets_per_second": 1.3
+          },
+          {
+            "start": 40.0,
+            "rms": 0.06885872781276703,
+            "onsets_per_second": 2.0
+          },
+          {
+            "start": 50.0,
+            "rms": 0.0789041593670845,
+            "onsets_per_second": 2.4
+          },
+          {
+            "start": 60.0,
+            "rms": 0.05383187159895897,
+            "onsets_per_second": 2.2
+          },
+          {
+            "start": 70.0,
+            "rms": 0.04160798713564873,
+            "onsets_per_second": 1.5
+          },
+          {
+            "start": 80.0,
+            "rms": 0.010938506573438644,
+            "onsets_per_second": 0.3
+          },
+          {
+            "start": 90.0,
+            "rms": 0.0,
+            "onsets_per_second": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Reverie 12/8, seed 2102",
+      "path": "renders/reverie/12-8/piece-2102.wav",
+      "source_url": null,
+      "sha256": "dfd68b57fe7f847108832541489c452cd8d2d9eb60198428cc19340e0e3594f6",
+      "measurements": {
+        "duration": 119.2097052154195,
+        "detected_onsets": 225,
+        "onsets_per_second": 1.8874302188182641,
+        "median_onset_interval": 0.5224489795918323,
+        "onset_interval_p10": 0.16602267573696425,
+        "onset_interval_p90": 0.731428571428566,
+        "onset_interval_cv": 1.450007233296555,
+        "pulse_candidates": [
+          {
+            "bpm": 83.35433467741936,
+            "relative_strength": 1.0
+          },
+          {
+            "bpm": 55.569556451612904,
+            "relative_strength": 0.9524524100073162
+          },
+          {
+            "bpm": 49.69200721153846,
+            "relative_strength": 0.8940818845161537
+          },
+          {
+            "bpm": 166.70866935483872,
+            "relative_strength": 0.8704949776237954
+          },
+          {
+            "bpm": 71.77734375,
+            "relative_strength": 0.8692591500204868
+          }
+        ],
+        "rms_dynamic_spread_db": 12.397275924682617,
+        "windows": [
+          {
+            "start": 0.0,
+            "rms": 0.04156120494008064,
+            "onsets_per_second": 2.6
+          },
+          {
+            "start": 10.0,
+            "rms": 0.04740274325013161,
+            "onsets_per_second": 2.6
+          },
+          {
+            "start": 20.0,
+            "rms": 0.045071810483932495,
+            "onsets_per_second": 2.2
+          },
+          {
+            "start": 30.0,
+            "rms": 0.04653647914528847,
+            "onsets_per_second": 1.6
+          },
+          {
+            "start": 40.0,
+            "rms": 0.028185129165649414,
+            "onsets_per_second": 0.8
+          },
+          {
+            "start": 50.0,
+            "rms": 0.04957151412963867,
+            "onsets_per_second": 2.3
+          },
+          {
+            "start": 60.0,
+            "rms": 0.07298868894577026,
+            "onsets_per_second": 2.6
+          },
+          {
+            "start": 70.0,
+            "rms": 0.06725713610649109,
+            "onsets_per_second": 2.5
+          },
+          {
+            "start": 80.0,
+            "rms": 0.048539839684963226,
+            "onsets_per_second": 2.3
+          },
+          {
+            "start": 90.0,
+            "rms": 0.04768117889761925,
+            "onsets_per_second": 2.3
+          },
+          {
+            "start": 100.0,
+            "rms": 0.020084410905838013,
+            "onsets_per_second": 0.7
+          },
+          {
+            "start": 110.0,
+            "rms": 0.0026118566747754812,
+            "onsets_per_second": 0.0
+          }
+        ]
+      }
+    }
+  ]
+}

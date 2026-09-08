@@ -17,6 +17,7 @@ from .styles import STYLES
 # These lengths leave room for the composer's complete 16-bar form while
 # letting each character occupy a natural span.
 _AUTO_LENGTHS = {
+    "reverie": (40, 48, 56),
     "spacious": (32, 40, 48),
     "lyrical": (40, 48, 56),
     "flowing": (48, 56, 64, 72),

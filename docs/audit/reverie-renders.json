@@ -1,0 +1,1712 @@
+[
+  {
+    "seed": 2100,
+    "meter": "4/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 136.86714285714285,
+      "peak": 0.5279537439346313,
+      "rms": 0.03681375514937175,
+      "active_seconds": 127,
+      "expected_seconds": 136.867148,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "3642f3fab2dc910ec8877debb21a65ed62feac2a0c4261168f2745c645a45594"
+    },
+    "performance": {
+      "notes": 382,
+      "unique_pitches": 29,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.446822727308207,
+      "energy_velocity_correlation": 0.6944253538418915,
+      "microtiming_std_ms": 6.996999752545658,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7632648224168458
+    },
+    "score_sha256": "eff0c68d8e1cfa12062e9819f3575cbc727c52bc1a09f670abb315261261407e",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2101,
+    "meter": "4/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 132.73342403628118,
+      "peak": 0.49778181314468384,
+      "rms": 0.03499709930943268,
+      "active_seconds": 124,
+      "expected_seconds": 132.733428,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "3c5e46dcc38e505b3637256542ec5323edfd08685111bcaf90fc3423750d813e"
+    },
+    "performance": {
+      "notes": 382,
+      "unique_pitches": 33,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.351753232625498,
+      "energy_velocity_correlation": 0.6974350595908213,
+      "microtiming_std_ms": 7.141929319809078,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7670788195989229
+    },
+    "score_sha256": "6a5d9503feadebad33e21b7bd1c64134074c4b33548378eb9564117642f432b4",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2102,
+    "meter": "4/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 119.60766439909297,
+      "peak": 0.5380247235298157,
+      "rms": 0.037632180581797015,
+      "active_seconds": 110,
+      "expected_seconds": 119.607684,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "d201895e623f582f1f906cc2c57ee8701dd836f65271106847885365beabbe1c"
+    },
+    "performance": {
+      "notes": 384,
+      "unique_pitches": 32,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.42472572362268,
+      "energy_velocity_correlation": 0.6909298340859633,
+      "microtiming_std_ms": 7.054567816906292,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7436477233785254
+    },
+    "score_sha256": "8ad34e2e06bdc1928a3ed05317302c70f17f77066c6df2edda3285abe03ee699",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2103,
+    "meter": "4/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 126.4036507936508,
+      "peak": 0.5255129337310791,
+      "rms": 0.03386979155722601,
+      "active_seconds": 116,
+      "expected_seconds": 126.403655,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "b94d0c341bd3494b6651c3a7f5e10d92d48389f6cae37cb6ba436de4c4b5817d"
+    },
+    "performance": {
+      "notes": 383,
+      "unique_pitches": 32,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.357538792978081,
+      "energy_velocity_correlation": 0.6974350595908213,
+      "microtiming_std_ms": 7.14139263128859,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7722748942760094
+    },
+    "score_sha256": "d7f16977155c0de190c95d0787b290af6d64a08fed7585dc2f414da6d589e1da",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2104,
+    "meter": "4/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 131.65090702947845,
+      "peak": 0.3816071152687073,
+      "rms": 0.03147646630466334,
+      "active_seconds": 117,
+      "expected_seconds": 131.650927,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "0519d5da83e3d8847080ecccdff64ac9d0a7ef21253d5f7ca0feb11aa633704c"
+    },
+    "performance": {
+      "notes": 366,
+      "unique_pitches": 30,
+      "velocity_range": [
+        34,
+        89
+      ],
+      "velocity_std": 10.504284825793448,
+      "energy_velocity_correlation": 0.7210551736878508,
+      "microtiming_std_ms": 7.099721387179054,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7759356209999909
+    },
+    "score_sha256": "8c97a99e3ee17d83563e62a07c6421bc80eb0dd7215506076644b0cd0e20102b",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2105,
+    "meter": "4/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 122.90519274376418,
+      "peak": 0.47467321157455444,
+      "rms": 0.03355915021281786,
+      "active_seconds": 114,
+      "expected_seconds": 122.905215,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "796d4cbb4624b8713ca3b0d73b7a6f47ab9585b4e3461bb18926362774ad9688"
+    },
+    "performance": {
+      "notes": 381,
+      "unique_pitches": 32,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.365703031634812,
+      "energy_velocity_correlation": 0.6974350595908213,
+      "microtiming_std_ms": 7.128763542055759,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.8091493990869627
+    },
+    "score_sha256": "3d695e48a32764e6a1bdcf19218c92cb6b7deea2411fcbd591241209922a54f7",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2106,
+    "meter": "4/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 131.41385487528345,
+      "peak": 0.5060620903968811,
+      "rms": 0.037163765854465236,
+      "active_seconds": 121,
+      "expected_seconds": 131.41387,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "28900fb8485df17c1825677c3ba9b7584bbab8d5c7bff3392c0c98247a76d379"
+    },
+    "performance": {
+      "notes": 382,
+      "unique_pitches": 30,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.42743634307621,
+      "energy_velocity_correlation": 0.6944253538418915,
+      "microtiming_std_ms": 7.055082127212787,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7657339798657284
+    },
+    "score_sha256": "b584c94d58c523addb7b026e6cc5fbe9ad3230d6a8974f80c9fe7f37d1096069",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2107,
+    "meter": "4/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 131.41385487528345,
+      "peak": 0.529517650604248,
+      "rms": 0.035452762882383734,
+      "active_seconds": 123,
+      "expected_seconds": 131.41387,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "359692d13bf2cbcb36e1c28442c9246134021cc01c124a9420098e77cd03296c"
+    },
+    "performance": {
+      "notes": 383,
+      "unique_pitches": 33,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.359497356902233,
+      "energy_velocity_correlation": 0.6974350595908213,
+      "microtiming_std_ms": 7.141392631288355,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7859023194082825
+    },
+    "score_sha256": "e6dfefcf1f060856e1a9f629702b4b80f3b47610f9d76b501bd5f19e52777811",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2108,
+    "meter": "4/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 125.27648526077097,
+      "peak": 0.5584552884101868,
+      "rms": 0.03835936849124155,
+      "active_seconds": 116,
+      "expected_seconds": 125.276493,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "37e86dca210f5004ab7a31753ef67729baa88f46d3108e0c5e8bb579e98d753e"
+    },
+    "performance": {
+      "notes": 381,
+      "unique_pitches": 30,
+      "velocity_range": [
+        34,
+        89
+      ],
+      "velocity_std": 10.412702347713282,
+      "energy_velocity_correlation": 0.7144823514382596,
+      "microtiming_std_ms": 7.128763542055329,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7510234954677836
+    },
+    "score_sha256": "9e06f42fe3a84b279c94ca347fc8f10742a72575477948d4e75dd5aaa1862164",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2109,
+    "meter": "4/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 123.11068027210884,
+      "peak": 0.4552421271800995,
+      "rms": 0.03658808605849401,
+      "active_seconds": 109,
+      "expected_seconds": 123.110681,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "e357f36236a6b58756464c1268734193f4498a9777e453c1fb19b003c97d7850"
+    },
+    "performance": {
+      "notes": 363,
+      "unique_pitches": 28,
+      "velocity_range": [
+        34,
+        89
+      ],
+      "velocity_std": 10.52363160178904,
+      "energy_velocity_correlation": 0.7178582804691662,
+      "microtiming_std_ms": 7.0417146172142395,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7768978616487702
+    },
+    "score_sha256": "d67a2b78909636161328f92c6ff26bd643f52b1b41cc375c457a8fb3fedf7177",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2100,
+    "meter": "3/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 103.03938775510204,
+      "peak": 0.6065540313720703,
+      "rms": 0.041509349773113734,
+      "active_seconds": 95,
+      "expected_seconds": 103.039399,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "6e5606f1e4a65c23f29e634bda1f4ce14517f5e81daf626a7bfd05aa1166f0d9"
+    },
+    "performance": {
+      "notes": 382,
+      "unique_pitches": 29,
+      "velocity_range": [
+        37,
+        89
+      ],
+      "velocity_std": 10.299686905011896,
+      "energy_velocity_correlation": 0.6944253538418915,
+      "microtiming_std_ms": 7.933796198438597,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7180680817560361
+    },
+    "score_sha256": "c7eb22a0f24397aae1be28880189d727935270d40aa06bec39abfa0248f16e0e",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2101,
+    "meter": "3/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 99.991179138322,
+      "peak": 0.472425639629364,
+      "rms": 0.03979851558980467,
+      "active_seconds": 92,
+      "expected_seconds": 99.99119300000001,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "65ea912e9e875f17c1048a6fffd6476457609c1dc3ff7730ab6f184ad5d9800d"
+    },
+    "performance": {
+      "notes": 379,
+      "unique_pitches": 33,
+      "velocity_range": [
+        37,
+        89
+      ],
+      "velocity_std": 10.208482484677655,
+      "energy_velocity_correlation": 0.6974350595908213,
+      "microtiming_std_ms": 8.03096186864237,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7218055847811683
+    },
+    "score_sha256": "cde1d3ba9357540f635fd1e600c361b25c5294f14f3d49073de4d0f7ae9f86dc",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2102,
+    "meter": "3/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 90.31206349206349,
+      "peak": 0.57591712474823,
+      "rms": 0.042791517357811594,
+      "active_seconds": 83,
+      "expected_seconds": 90.312076,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "2744be3c4ed926582a011fca17c2788ed044455c15edfe7b6f003b4ab8c39c84"
+    },
+    "performance": {
+      "notes": 382,
+      "unique_pitches": 32,
+      "velocity_range": [
+        37,
+        89
+      ],
+      "velocity_std": 10.248827505060035,
+      "energy_velocity_correlation": 0.6909298340859633,
+      "microtiming_std_ms": 7.91301113245892,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7618117692197879
+    },
+    "score_sha256": "050bb4e530300572f3df8baf5b5497b849111c82023f0f6a303aca7698eb8cb1",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2103,
+    "meter": "3/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 95.32356009070294,
+      "peak": 0.5052132606506348,
+      "rms": 0.03822754857859011,
+      "active_seconds": 87,
+      "expected_seconds": 95.323561,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "90bfdae1bd898c781b3e5520b2a9bc75f75c9d44e312a31ea462918fa424b4ca"
+    },
+    "performance": {
+      "notes": 382,
+      "unique_pitches": 32,
+      "velocity_range": [
+        37,
+        89
+      ],
+      "velocity_std": 10.194889640740373,
+      "energy_velocity_correlation": 0.6974350595908213,
+      "microtiming_std_ms": 8.030678068941763,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7541681693493748
+    },
+    "score_sha256": "f1b815bd3b04c0190758e192006a21d8e369941b94198b68a52b460aad31bc2b",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2104,
+    "meter": "3/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 99.19292517006802,
+      "peak": 0.44523724913597107,
+      "rms": 0.03572525419149014,
+      "active_seconds": 88,
+      "expected_seconds": 99.192927,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "0cbf232cf75a6e10c89c381ab5db7f76d8a14623bf68a4c10bfaed8784d4f9a3"
+    },
+    "performance": {
+      "notes": 366,
+      "unique_pitches": 30,
+      "velocity_range": [
+        37,
+        89
+      ],
+      "velocity_std": 10.352269726429924,
+      "energy_velocity_correlation": 0.7210551736878508,
+      "microtiming_std_ms": 8.022714029450087,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7629681174624554
+    },
+    "score_sha256": "db732e2f8d2fe540f24b6a30b8ce0467ac91fa9ae8bef24833d70f8b3733e043",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2105,
+    "meter": "3/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 92.74374149659864,
+      "peak": 0.44775861501693726,
+      "rms": 0.03755844033017468,
+      "active_seconds": 85,
+      "expected_seconds": 92.743751,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "e3ac1bc7772b49e970726dcf2625ccb5009c2c875bcd9aa9447b6d3bc7948465"
+    },
+    "performance": {
+      "notes": 380,
+      "unique_pitches": 32,
+      "velocity_range": [
+        37,
+        89
+      ],
+      "velocity_std": 10.179408292508732,
+      "energy_velocity_correlation": 0.6974350595908213,
+      "microtiming_std_ms": 7.9958767074870885,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7641915237356524
+    },
+    "score_sha256": "ee017db12c47734618b139cec09f1c95d0346b1e48df8246585bebdb1cd2376c",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2106,
+    "meter": "3/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 99.01814058956916,
+      "peak": 0.5924367904663086,
+      "rms": 0.041040236746211815,
+      "active_seconds": 92,
+      "expected_seconds": 99.018143,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "e085d67b0f2fd8e0205a4d39f3b70ce8e977576d44d09334ab287ade42a6d024"
+    },
+    "performance": {
+      "notes": 382,
+      "unique_pitches": 30,
+      "velocity_range": [
+        37,
+        89
+      ],
+      "velocity_std": 10.280179039457613,
+      "energy_velocity_correlation": 0.6944253538418915,
+      "microtiming_std_ms": 7.978961398878973,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7407919004954344
+    },
+    "score_sha256": "ada01ad33171dcfec426dacfd3ae23d2d54c1ea4a2f6b8f2f5384b1748afad40",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2107,
+    "meter": "3/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 99.01814058956916,
+      "peak": 0.571077287197113,
+      "rms": 0.03987323174011265,
+      "active_seconds": 92,
+      "expected_seconds": 99.018143,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "ebe9bde4d55d4d889c7934f6188580517497d2c836164ef6c4fb57ff74dd4e71"
+    },
+    "performance": {
+      "notes": 381,
+      "unique_pitches": 33,
+      "velocity_range": [
+        37,
+        89
+      ],
+      "velocity_std": 10.206298551131942,
+      "energy_velocity_correlation": 0.6974350595908213,
+      "microtiming_std_ms": 8.04024020936328,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7892001389412161
+    },
+    "score_sha256": "b1f668014ed2c5eec57fd9d22c351840fb46ebd8303a86c48f5fed6657fbc3a2",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2108,
+    "meter": "3/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 94.49233560090703,
+      "peak": 0.6195660829544067,
+      "rms": 0.04264429100882072,
+      "active_seconds": 88,
+      "expected_seconds": 94.492356,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "70be7539d105d12b35c0ed76f329bb3ca460429415c89ddaa032847df343fff1"
+    },
+    "performance": {
+      "notes": 380,
+      "unique_pitches": 30,
+      "velocity_range": [
+        37,
+        89
+      ],
+      "velocity_std": 10.255239522952655,
+      "energy_velocity_correlation": 0.7144823514382596,
+      "microtiming_std_ms": 8.045746970998378,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7326375907436613
+    },
+    "score_sha256": "dbd385c77a708896e6c4c407625e29ce78794a755e6276aaa4d21b419c09adae",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2109,
+    "meter": "3/4",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 92.8952380952381,
+      "peak": 0.48673465847969055,
+      "rms": 0.040681519317464665,
+      "active_seconds": 83,
+      "expected_seconds": 92.895245,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "873a45f71c48e5fdd975d0338c2f27e2fbdfcf9436b0d2f4e4043a72692bcd00"
+    },
+    "performance": {
+      "notes": 361,
+      "unique_pitches": 28,
+      "velocity_range": [
+        37,
+        89
+      ],
+      "velocity_std": 10.346742081812655,
+      "energy_velocity_correlation": 0.7178582804691662,
+      "microtiming_std_ms": 7.962080465058637,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.774005058640516
+    },
+    "score_sha256": "a4634db86c83a0540d616c16a2941f74b2f7084b819d058817ebf88a1194ae1f",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2100,
+    "meter": "12/8",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 136.40687074829933,
+      "peak": 0.543499231338501,
+      "rms": 0.037315073703637056,
+      "active_seconds": 125,
+      "expected_seconds": 136.406881,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "d6ceb7a644905abd9bed4ae9dd70f03b70a1cc97262fe5b6b227ff3379f7aa73"
+    },
+    "performance": {
+      "notes": 392,
+      "unique_pitches": 29,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.652717906345307,
+      "energy_velocity_correlation": 0.6894711086068455,
+      "microtiming_std_ms": 7.009110436629414,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7497330123537715
+    },
+    "score_sha256": "8a81d30d53c8c48f40867f4f2ea05e3eda0b0ed75a1aa955a657479a07f3b893",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2101,
+    "meter": "12/8",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 132.28809523809525,
+      "peak": 0.5403111577033997,
+      "rms": 0.03503518147101898,
+      "active_seconds": 122,
+      "expected_seconds": 132.288099,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "75d4c09cd116a58192b9ec0c27af2967825a207e102cc20a2f574af15f111a96"
+    },
+    "performance": {
+      "notes": 392,
+      "unique_pitches": 33,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.55944201412789,
+      "energy_velocity_correlation": 0.6929521469367425,
+      "microtiming_std_ms": 7.148299675789669,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7608719345401533
+    },
+    "score_sha256": "f5ac73021b3f0e580f60b84c518225a10dafa329e7a823355076b4167af110f4",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2102,
+    "meter": "12/8",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 119.2097052154195,
+      "peak": 0.5141717791557312,
+      "rms": 0.03787899390819467,
+      "active_seconds": 110,
+      "expected_seconds": 119.209715,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "dfd68b57fe7f847108832541489c452cd8d2d9eb60198428cc19340e0e3594f6"
+    },
+    "performance": {
+      "notes": 394,
+      "unique_pitches": 32,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.62950465173136,
+      "energy_velocity_correlation": 0.6864521037347399,
+      "microtiming_std_ms": 7.06309381109567,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7357302743314647
+    },
+    "score_sha256": "05bc14af3d97ef8a7a4a4a560eaa53f62bdabe09a3167210ea07f23424e424a6",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2103,
+    "meter": "12/8",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 125.98117913832199,
+      "peak": 0.4516177773475647,
+      "rms": 0.03339517907831017,
+      "active_seconds": 117,
+      "expected_seconds": 125.981186,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "fade262d51c10b61b5d5d9f3f9f8e1de538f80213d7c73d3e7d49c1506206f3d"
+    },
+    "performance": {
+      "notes": 393,
+      "unique_pitches": 32,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.562896016477636,
+      "energy_velocity_correlation": 0.6929521469367425,
+      "microtiming_std_ms": 7.147281496130408,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7448698926803774
+    },
+    "score_sha256": "bad9b7176e0a57f666093377b06d1f3ee6c718c2ad22d9cdc76a6af71e32c2ce",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2104,
+    "meter": "12/8",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 131.2094784580499,
+      "peak": 0.3960984945297241,
+      "rms": 0.031374639007073435,
+      "active_seconds": 116,
+      "expected_seconds": 131.209499,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "1b364303c1b6ea259c2513830aaf32f450ff07f120d9ce45adf984b6b7c64acc"
+    },
+    "performance": {
+      "notes": 377,
+      "unique_pitches": 30,
+      "velocity_range": [
+        34,
+        89
+      ],
+      "velocity_std": 10.689676234585749,
+      "energy_velocity_correlation": 0.7195162765622131,
+      "microtiming_std_ms": 7.0955060859051295,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7559322663325497
+    },
+    "score_sha256": "4bf7e6410341ab6f286632118445194fbe52c7c19ee206a9c2baf089542740ba",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2105,
+    "meter": "12/8",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 122.49535147392291,
+      "peak": 0.4441004991531372,
+      "rms": 0.033430716444062016,
+      "active_seconds": 113,
+      "expected_seconds": 122.495362,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "15629055d3e83d0e3b5c1f9beb55b5640e8759b6ff0586670351db9d20ce4295"
+    },
+    "performance": {
+      "notes": 391,
+      "unique_pitches": 32,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.567637525938583,
+      "energy_velocity_correlation": 0.6929521469367425,
+      "microtiming_std_ms": 7.134708307768886,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7725134792134324
+    },
+    "score_sha256": "c3a11772718db74a6a8ae6ada48873a5367f424ab309b75db311b791d362b497",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2106,
+    "meter": "12/8",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 130.97328798185941,
+      "peak": 0.5169299840927124,
+      "rms": 0.03728105257351924,
+      "active_seconds": 122,
+      "expected_seconds": 130.973309,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "4e7e57c10899e02d9f44541f5c5ec82fbdcdaabea095001d408b8c0730680e1a"
+    },
+    "performance": {
+      "notes": 391,
+      "unique_pitches": 30,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.63278432296899,
+      "energy_velocity_correlation": 0.6894711086068455,
+      "microtiming_std_ms": 7.06531818793724,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7309562730822023
+    },
+    "score_sha256": "cc4f50806ce99359bca7dca2ba7ef8aeeaea9b88f71ca93d6dde9cf189a88277",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2107,
+    "meter": "12/8",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 130.97328798185941,
+      "peak": 0.554621696472168,
+      "rms": 0.0354619874537637,
+      "active_seconds": 123,
+      "expected_seconds": 130.973309,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "3ad4a7165570f2c1b2b3d9dba93f3cb3e2a6fa383da232dd881c9353b03e19c5"
+    },
+    "performance": {
+      "notes": 393,
+      "unique_pitches": 33,
+      "velocity_range": [
+        35,
+        89
+      ],
+      "velocity_std": 10.561704355676842,
+      "energy_velocity_correlation": 0.6929521469367425,
+      "microtiming_std_ms": 7.147281496130375,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.734003610186802
+    },
+    "score_sha256": "fe1f682ce0b41a9977f67571f2a6f7e130d4389b6b616905ac627b8771078804",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2108,
+    "meter": "12/8",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 124.85807256235827,
+      "peak": 0.49073106050491333,
+      "rms": 0.03831154551801507,
+      "active_seconds": 116,
+      "expected_seconds": 124.858081,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "02254876cf2bb58a7a1fa52e2ede092412bdc816bb04913e0ea2984adfb90b5d"
+    },
+    "performance": {
+      "notes": 391,
+      "unique_pitches": 30,
+      "velocity_range": [
+        34,
+        89
+      ],
+      "velocity_std": 10.605037510496038,
+      "energy_velocity_correlation": 0.7099062506021693,
+      "microtiming_std_ms": 7.134708307769658,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7753524984057083
+    },
+    "score_sha256": "46a511f623ac5d1a6eb5ece3ef9ec2138a6d5d4d429a1a447a45d1ba7b619e4b",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  },
+  {
+    "seed": 2109,
+    "meter": "12/8",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": {
+      "seconds": 122.70006802721089,
+      "peak": 0.4896349012851715,
+      "rms": 0.03667023563891501,
+      "active_seconds": 110,
+      "expected_seconds": 122.700078,
+      "audible_note_fraction": 1.0,
+      "note_section_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "1e1eecfc0676b86af3bc692365021402e4e84fc27f70ef10aa66653d849180ce"
+    },
+    "performance": {
+      "notes": 374,
+      "unique_pitches": 28,
+      "velocity_range": [
+        34,
+        89
+      ],
+      "velocity_std": 10.711223605765943,
+      "energy_velocity_correlation": 0.716509874229984,
+      "microtiming_std_ms": 7.041895518085797,
+      "microtiming_max_ms": 22.00000000000557,
+      "pedal_events": 96,
+      "audio_energy_correlation": 0.7107337134571454
+    },
+    "score_sha256": "a234bca8e9123dedeafa19ae34bf2aebe8c0453482e36eb6af36f05e48b0f0c0",
+    "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+  }
+]

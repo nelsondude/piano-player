@@ -47,7 +47,7 @@ class CoherenceTests(unittest.TestCase):
                 for bar in piece['bars']:
                     if bar['section'] != 'apex':
                         self.assertEqual(bar['phrase_span_beats'], source_span)
-                self.assertEqual(piece['bars'][-1]['chord'], 'i')
+                self.assertEqual(piece['bars'][-1]['chord'], 'I' if piece.get('mode') == 'major' else 'i')
 
     def test_mid_form_identity_and_cadences_across_form_lengths(self):
         for style in STYLES:
@@ -63,9 +63,9 @@ class CoherenceTests(unittest.TestCase):
                                             for bar, notes in realized), (style, bars, seed))
                     for bar in piece['bars']:
                         if bar['cadence'] == 'local-tonic':
-                            self.assertEqual(bar['chord'], 'i')
+                            self.assertEqual(bar['chord'], 'I' if piece.get('mode') == 'major' else 'i')
                     returning = [b for b in piece['bars'] if b['section'] == 'changed_return']
-                    self.assertEqual(returning[-1]['chord'], 'i')
+                    self.assertEqual(returning[-1]['chord'], 'I' if piece.get('mode') == 'major' else 'i')
 
     def test_rejects_invalid_values(self):
         for value in (-.1, 1.1, math.nan, math.inf, 'high', None, True, False):

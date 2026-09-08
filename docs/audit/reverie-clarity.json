@@ -1,0 +1,31 @@
+{
+  "scope": "Controlled same-score probes and final revision. Acoustic proxies, not subjective clarity scores. Low-mid share is 130\u2013500Hz power divided by 40\u20135000Hz power.",
+  "lead_pitch_timing_velocity_unchanged": true,
+  "measurements": {
+    "renders/reverie-waltz/piece-2102.wav": {
+      "low_mid_share": 0.4667314273367695,
+      "onsets_per_second": 1.8048530140641095,
+      "dynamic_spread_db": 14.880931854248047
+    },
+    "renders/clarity/pedal.wav": {
+      "low_mid_share": 0.4165611572296175,
+      "onsets_per_second": 1.849143885574885,
+      "dynamic_spread_db": 11.1043701171875
+    },
+    "renders/clarity/spacing.wav": {
+      "low_mid_share": 0.47570396551011573,
+      "onsets_per_second": 2.1591799861503147,
+      "dynamic_spread_db": 13.26577377319336
+    },
+    "renders/clarity/density.wav": {
+      "low_mid_share": 0.4085484732251802,
+      "onsets_per_second": 1.7494894246756398,
+      "dynamic_spread_db": 13.05726432800293
+    },
+    "renders/reverie/3-4/piece-2102.wav": {
+      "low_mid_share": 0.3805375397205353,
+      "onsets_per_second": 1.6941258352871702,
+      "dynamic_spread_db": 11.561552047729492
+    }
+  }
+}

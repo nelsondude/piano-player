@@ -24,8 +24,8 @@ def meter_checks(piece):
     subdivisions = all(abs(n['beat'] * 8 - round(n['beat'] * 8)) < .001 for n in lead)
     # Each role has a notated rhythmic vocabulary. Triplets are a deliberate
     # subdivision of the quarter-note pulse, not an unannounced meter change.
-    duple_roles = {'motif', 'resolution', 'bass', 'flowing-pulse',
-                   'accompaniment-tolling', 'accompaniment-broken',
+    duple_roles = {'melody-harmony', 'motif', 'resolution', 'bass', 'flowing-pulse',
+                   'accompaniment-ripple', 'accompaniment-rocking', 'accompaniment-tolling', 'accompaniment-broken',
                    'accompaniment-pendulum', 'accompaniment-eighths',
                    'accompaniment-driving', 'accompaniment-waltz', 'accompaniment-compound', 'inner-answer', 'suspension-preparation',
                    'suspension', 'suspension-resolution', 'appoggiatura', 'final-neighbor'}

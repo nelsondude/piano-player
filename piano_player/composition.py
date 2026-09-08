@@ -50,10 +50,12 @@ class _Harmony:
     degree: int
     seventh: bool = False
 
-    def root(self, tonic: int) -> int:
-        return (tonic + MINOR[self.degree]) % 12
+    def root(self, tonic: int, scale=MINOR) -> int:
+        return (tonic + scale[self.degree]) % 12
 
-    def label(self) -> str:
+    def label(self, scale=MINOR) -> str:
+        if scale != MINOR:
+            return ("I", "ii", "iii", "IV", "V", "vi", "vii°")[self.degree] + ("7" if self.seventh else "")
         return ("V" if self.degree == 4 else NAMES[self.degree]) + ("7" if self.seventh else "")
 
 
@@ -65,10 +67,10 @@ def _normalise_tonic(tonic: int | None, rng: random.Random) -> int:
     return tonic % 12
 
 
-def _chord_pcs(harmony: _Harmony, tonic: int) -> tuple[int, ...]:
+def _chord_pcs(harmony: _Harmony, tonic: int, scale=MINOR) -> tuple[int, ...]:
     third = (harmony.degree + 2) % 7
     fifth = (harmony.degree + 4) % 7
-    tones = [MINOR[harmony.degree], MINOR[third], MINOR[fifth]]
+    tones = [scale[harmony.degree], scale[third], scale[fifth]]
     if harmony.degree == 4:  # raised leading tone in harmonic minor
         tones[1] = 11
     if harmony.seventh:
@@ -302,6 +304,11 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
     arrangement = _arrangement_for_seed(seed)
     bpm = rng.randint(*profile.bpm)
     theme = create_theme(seed)
+    from . import reverie
+    is_reverie = character == "reverie"
+    scale = reverie.MAJOR if is_reverie else MINOR
+    if is_reverie:
+        theme = reverie.theme(seed, theme)
     plan = _story_plan(bars, variant, profile, arrangement)
     harmonies = [_harmony_for_plan(item, variant) for item in plan]
     phrase_groups: dict[str, list[dict[str, Any]]] = {}
@@ -363,7 +370,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         planned = item.get("development_bpm")
         if planned is None:
             planned = bar_tempo(profile,bpm,item["section"],item["local"],item["length"],item["tension"])
-        tempo.append(max(36.0, planned + arrival + cadence_drag) * pace)
+        tempo.append(max(36.0, planned * reverie.breath(item, within) if is_reverie else planned + arrival + cadence_drag) * pace)
     cumulative = [0.0]
     for beat in range(total_beats):
         cumulative.append(cumulative[-1] + 60.0 / tempo[beat])
@@ -385,6 +392,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             return
         duration = min(duration, score_time(total_beats) - start)
         # Touch alters the attack and dynamic arc, not the audio gain.
+        if is_reverie:
+            velocity += reverie.shading(plan[bar], beat % 4)
         velocity += round((customization["touch"] - .5) * 16 * (.6 + .8 * plan[bar]["tension"]))
         notes.append({"pitch": pitch, "velocity": int(max(26, min(104, velocity))),
                       "start": round(start, 6), "duration": round(duration, 6),
@@ -476,8 +485,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
     if suspension_candidates:
         suspension_bar = suspension_candidates[random.Random(f"suspension:{seed}").randrange(
             len(suspension_candidates))]
-        before = _chord_pcs(harmonies[suspension_bar - 1], tonic_pc)
-        arrival = _chord_pcs(harmonies[suspension_bar], tonic_pc)
+        before = _chord_pcs(harmonies[suspension_bar - 1], tonic_pc, scale)
+        arrival = _chord_pcs(harmonies[suspension_bar], tonic_pc, scale)
         pairs = [(held, resolved) for held in before for resolved in arrival
                  if (held - resolved) % 12 in (1, 2)]
         if pairs:
@@ -494,7 +503,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
 
     for bar, (item, harmony) in enumerate(zip(plan, harmonies)):
         start_beat, end_beat = bar * 4.0, (bar + 1) * 4.0
-        pcs, root_pc = _chord_pcs(harmony, tonic_pc), harmony.root(tonic_pc)
+        pcs, root_pc = _chord_pcs(harmony, tonic_pc, scale), harmony.root(tonic_pc, scale)
         devices = []
         if bar in inner_answer_bars:
             devices.append("inner-answer")
@@ -504,7 +513,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             devices.append("prepared-suspension")
         if final_neighbor and bar == bars - 1:
             devices.append("final-neighbor")
-        metadata.append({"root": root_pc, "chord": harmony.label(), "section": item["section"],
+        metadata.append({"root": root_pc, "chord": harmony.label(scale), "section": item["section"],
                          "energy": item["energy"], "start": round(score_time(start_beat), 6),
                          "end": round(score_time(end_beat), 6), "tension": item["tension"],
                          "phrase": item["phrase"], "cadence": item["cadence"],
@@ -546,6 +555,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         pattern_name = (profile.development_pattern if item["section"] == "development"
                         else profile.apex_pattern if item["section"] == "apex"
                         else profile.opening_pattern)
+        if is_reverie:
+            pattern_name = reverie.pattern(item, seed)
         pattern_active = texture_density > 0 and item["section"] != "coda"
         if profile.name == "spacious":
             pattern_active = pattern_active and sparse_phrase_start
@@ -591,9 +602,9 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         for event in phrase_events.get(bar, []):
             phrase_beat = float(event["absolute_beat"]) - start_beat
             degree = int(event["degree"])
-            desired = tonic_anchor + 12 * (degree // 7) + MINOR[degree % 7]
+            desired = tonic_anchor + 12 * (degree // 7) + scale[degree % 7]
             desired += register_shift(profile, item["section"], item["local"], item["length"])
-            pc = (tonic_pc + MINOR[degree % 7]) % 12
+            pc = (tonic_pc + scale[degree % 7]) % 12
             # Preserve harmonic theme tones; adapt only dissonant strong arrivals.
             if pc not in pcs and (int(event["event_index"]) == 0 or abs(phrase_beat) < 0.06):
                 pc = min(pcs, key=lambda candidate: abs(_nearest(candidate, desired, 48, 96) - desired))
@@ -753,4 +764,9 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                       "arc": [{"section": section, "bars": length}
                               for section, length in _allocate_story(bars, variant, profile, arrangement)]}}
 
+    if is_reverie:
+        piece["mode"] = "major"
+        for item, harmony in zip(plan, harmonies):
+            item["harmony_degree"] = harmony.degree
+        return reverie.voice(realize_meter(piece, meter))
     return realize_meter(piece, meter)

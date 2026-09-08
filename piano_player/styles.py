@@ -20,6 +20,7 @@ class Style:
     weights: tuple[int,...]
 
 STYLES={
+ 'reverie':Style('reverie',(84,100),2,'ripple','ripple','rocking',-2,1.0,2.0,(3,3,3,2,7,0,3,3,2)),
  'spacious':Style('spacious',(44,58),4,'tolling','pendulum','broken',-5,1.5,1.5,(5,4,2,3,5,0,3,4,4)),
  'lyrical':Style('lyrical',(64,80),2,'pendulum','broken','eighths',-2,1.15,1.2,(4,4,3,2,7,0,3,3,3)),
  'flowing':Style('flowing',(80,102),2,'broken','eighths','triplets',0,1.0,.85,(3,2,4,2,9,0,3,3,2)),
@@ -47,6 +48,6 @@ def bar_tempo(style, base_bpm, section, local, length, tension):
         lo,hi=endpoints[section]
         smooth=progress*progress*(3-2*progress)
         return lo+(hi-lo)*smooth
-    push={'spacious':3,'lyrical':6,'flowing':8,'driving':5}[style.name]
+    push={'reverie':12,'spacious':3,'lyrical':6,'flowing':8,'driving':5}[style.name]
     ending=-4*progress if section=='coda' else 0
     return base_bpm+tension*push+ending

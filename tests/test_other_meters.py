@@ -17,7 +17,7 @@ class OtherMetersTests(unittest.TestCase):
                         piece = compose(seed, bars, style=style, meter=meter)
                         self.assertTrue(all(meter_checks(piece).values()), (meter, style, seed))
                         self.assertEqual(len(piece['tempo_map']), bars * width)
-                        self.assertEqual(piece['bars'][-1]['chord'], 'i')
+                        self.assertEqual(piece['bars'][-1]['chord'], 'I' if piece.get('mode') == 'major' else 'i')
                         self.assertEqual(piece['pedals'][-1]['value'], 0)
                         self.assertTrue(all(n['duration'] > 0 for n in piece['notes']))
                         self.assertTrue(all(0 <= p['time'] <= piece['duration'] for p in piece['pedals']))

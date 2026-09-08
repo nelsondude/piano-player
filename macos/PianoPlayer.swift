@@ -301,8 +301,9 @@ struct PlayerView: View {
     @State private var personalizationExpanded = false
     private let choices = [("auto", "A little of everything"), ("spacious", "Spacious"),
                            ("lyrical", "Lyrical"), ("flowing", "Flowing"),
-                           ("driving", "Driving"), ("unfolding", "Unfolding")]
+                           ("driving", "Driving"), ("unfolding", "Unfolding"), ("reverie", "Reverie")]
     private let characterDescriptions = [
+        "reverie": "Warm melodies, rippling chords and expressive swells. Try Waltz for a gentle sway; raise Texture for fuller motion.",
         "auto": "Varies the character naturally from piece to piece.",
         "spacious": "Leaves more silence and room between gestures.",
         "lyrical": "Favors singing melodies and expressive phrasing.",
@@ -357,6 +358,7 @@ struct PlayerView: View {
             }
             Text(characterDescriptions[player.character] ?? characterDescriptions["auto"]!)
                 .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
             HStack {
                 Text("Meter").foregroundStyle(.secondary)

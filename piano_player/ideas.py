@@ -146,6 +146,10 @@ def accompaniment_pattern(name: str, beats: float = 4) -> list[dict[str, float |
     if beats <= 0:
         raise ValueError("beats must be positive")
     patterns: dict[str, tuple[tuple[float, int, float, int, int], ...]] = {
+        "ripple": tuple((index * .5, (0, 2, 1, 3, 1, 2, 3, 2)[index % 8], .34,
+                          3 if index % 4 == 0 else -2, int(index % 8 >= 3)) for index in range(8)),
+        "rocking": tuple((index * .5, (0, 1, 2, 1, 3, 1, 2, 1)[index % 8], .34,
+                           3 if index % 4 == 0 else -2, int(index % 8 >= 3)) for index in range(8)),
         "tolling": ((0.0, 0, 1.35, 3, 0), (2.0, 2, 1.15, 1, 1)),
         "broken": ((0.0, 0, .52, 2, 0), (.5, 2, .45, -1, 0), (1.5, 1, .50, 0, 1),
                    (2.0, 3, .55, 1, 1), (2.5, 2, .45, -1, 0), (3.5, 1, .42, 0, 1)),

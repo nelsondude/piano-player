@@ -8,7 +8,7 @@ an increase in activity.
 from __future__ import annotations
 
 
-_STYLES = frozenset(("spacious", "lyrical", "flowing", "driving", "unfolding"))
+_STYLES = frozenset(("reverie", "spacious", "lyrical", "flowing", "driving", "unfolding"))
 _OPENING = frozenset(("question", "partial_answer", "opening_out"))
 
 
@@ -49,6 +49,12 @@ def support_event(
     a modest rebound in release rather than sustaining a peak texture.
     """
     name = _style_name(style)
+    if name == "reverie":
+        if section in ("retreat", "coda"):
+            return False
+        if section == "development" and local == length - 1:
+            return event_index == 0
+        return event_index % (2 if section in _OPENING or section in ("release", "changed_return") else 1) == 0
     if section == "retreat" or section == "coda":
         return False
     if section in _OPENING:
@@ -76,6 +82,8 @@ def support_event(
 def register_shift(style: object, section: str, local: int, length: int) -> int:
     """Return the desired semitone offset for the profile's register arc."""
     name = _style_name(style)
+    if name == "reverie":
+        return {"question": 3, "partial_answer": 3, "opening_out": 5, "retreat": 0, "development": 5, "apex": 10, "release": 3, "changed_return": 3, "coda": 0}.get(section, 0)
     progress = _progress(local, length)
     fixed = {
         "spacious": {"question": -8, "partial_answer": -7, "opening_out": -5,

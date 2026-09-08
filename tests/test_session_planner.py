@@ -28,6 +28,7 @@ class SessionPlannerTests(unittest.TestCase):
                 "flowing": (48, 56, 64, 72),
                 "driving": (64, 72, 80, 88, 96),
                 "unfolding": (48, 56, 64),
+                "reverie": (40, 48, 56),
             }[plan["style"]])
             self.assertIn(plan["metadata"]["key_relation"], {
                 "upward_mediant", "downward_mediant", "subdominant", "dominant"
