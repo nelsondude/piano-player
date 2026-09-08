@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "imports_seconds": 0.0957,
+    "renderer_ready_seconds": 27.8539,
+    "first_verified_piece_seconds": 29.8203
+  },
+  "desktop_protocol": {
+    "preparation_seconds": 32.32742816605605,
+    "prepared_play_seconds": 0.45435837493278086,
+    "stop_to_idle_seconds": 1.6819410419557244,
+    "playing": {
+      "state": "playing",
+      "style": "driving",
+      "seed": 593648377
+    }
+  },
+  "instrument_benchmark": {
+    "renderer_seconds": 30.39363929198589,
+    "startup": {
+      "plugin_load_seconds": 16.178364292019978,
+      "state_restore_seconds": 14.213317207992077
+    },
+    "pieces": [
+      {
+        "seed": 7601,
+        "style": "driving",
+        "arrangement": "surge",
+        "verified_generation_seconds": 1.678275250014849,
+        "render_seconds": 1.559457666007802,
+        "audio_seconds": 125.00074829931972,
+        "passed": true,
+        "path": "renders/benchmark/piece-7601.wav"
+      },
+      {
+        "seed": 7602,
+        "style": "driving",
+        "arrangement": "arch",
+        "verified_generation_seconds": 1.8071373749990016,
+        "render_seconds": 1.6992217499064282,
+        "audio_seconds": 130.65417233560092,
+        "passed": true,
+        "path": "renders/benchmark/piece-7602.wav"
+      }
+    ]
+  }
+}

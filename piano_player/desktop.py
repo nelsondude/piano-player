@@ -7,12 +7,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
+from logging.handlers import RotatingFileHandler
 from pathlib import Path
 import queue
 import secrets
 import sys
 import tempfile
 import threading
+import time
 
 import numpy as np
 import soundfile as sf
@@ -31,7 +34,8 @@ _END = object()
 class DesktopEngine:
     def __init__(self, *, plugin=DEFAULT_PLUGIN, state=DEFAULT_STATE, gain=4.0,
                  stdin=sys.stdin, stdout=sys.stdout, renderer_factory=Renderer,
-                 generate_fn=generate, stream_factory=None, device_query=None):
+                 generate_fn=generate, stream_factory=None, device_query=None,
+                 diagnostics_path=Path.home() / "Library/Logs/Piano Player/engine.jsonl"):
         self.plugin = plugin
         self.plugin_state = state
         self.gain = gain
@@ -49,7 +53,35 @@ class DesktopEngine:
         self._state = "idle"
         self._volume = 1.0
         self._generation = 0
+        self._latest_command = None
+        self._latest_style = None
+        self._preparing_style = None
         self._reader = None
+        self._started_at = time.monotonic()
+        self._logger = None
+        if diagnostics_path:
+            try:
+                path = Path(diagnostics_path)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                self._logger = logging.getLogger(f"piano_player.desktop.{id(self)}")
+                self._logger.setLevel(logging.INFO)
+                self._logger.propagate = False
+                self._logger.addHandler(RotatingFileHandler(path, maxBytes=1_000_000,
+                                                            backupCount=1, encoding="utf-8"))
+            except OSError as exc:
+                self._logger = None
+                print(f"Piano Player diagnostics disabled: {exc}", file=sys.stderr, flush=True)
+
+    def diagnose(self, event, **details):
+        if self._logger:
+            self._logger.info(json.dumps({"event": event, "time": time.time(), **details},
+                                         separators=(",", ":")))
+
+    def close_diagnostics(self):
+        if self._logger:
+            for handler in list(self._logger.handlers):
+                handler.close()
+                self._logger.removeHandler(handler)
 
     def emit(self, state, **details):
         with self._control_lock:
@@ -80,13 +112,15 @@ class DesktopEngine:
                 with self._control_lock:
                     active = self._state in ("loading", "playing")
                     self._generation += 1
+                    self._latest_command = name
+                    self._latest_style = None
                 if active:
                     self.emit("stopping")
                 self.stop_requested.set()
                 if name == "quit":
                     self.quit_requested.set()
                 self.commands.put(command)
-            elif name == "play":
+            elif name in ("play", "prepare"):
                 style = command.get("style", "auto")
                 if style not in ("auto", *STYLES):
                     self.emit("error", message=f"Unknown style: {style}")
@@ -95,9 +129,12 @@ class DesktopEngine:
                         self._generation += 1
                         generation = self._generation
                         active = self._state in ("loading", "playing")
-                    if active:
+                        self._latest_command = name
+                        self._latest_style = style
+                        matching_prepare = self._preparing_style == style
+                    if active and name == "play" and not matching_prepare:
                         self.stop_requested.set()
-                    self.commands.put({"command": "play", "style": style,
+                    self.commands.put({"command": name, "style": style,
                                        "generation": generation})
             else:
                 self.emit("error", message=f"Unknown command: {name}")
@@ -180,6 +217,8 @@ class DesktopEngine:
                         raise RuntimeError("Audio output underrun reported by device")
                     if not announced:
                         self.emit("playing", style=style, seed=seed)
+                        self.diagnose("first_audio", style=style, seed=seed,
+                                      uptime_seconds=time.monotonic() - self._started_at)
                         announced = True
         except Exception as exc:
             failure.append(exc)
@@ -199,13 +238,33 @@ class DesktopEngine:
         for suffix in (".wav", ".json", ".mid", ".report.json", ".partial.wav"):
             path.with_suffix(suffix).unlink(missing_ok=True)
 
-    def _play(self, renderer, directory, style, generation):
+    def _prepare_piece(self, renderer, directory, style):
         seed = secrets.randbelow(2**31)
         planner = SessionPlanner(seed, bars=None, style=style)
         plan = planner.next_piece(0, None, None)
-        self.emit("loading", style=plan["style"], seed=seed)
-        piece, path = self.generate(renderer, seed, plan["bars"], directory,
-                                    plan["tonic"], style=plan["style"])
+        piece, path = self._generate(renderer, seed, plan["bars"], directory,
+                                     plan["tonic"], plan["style"])
+        return seed, planner, plan, piece, path, style
+
+    def _generate(self, renderer, seed, bars, directory, tonic, style):
+        started = time.monotonic()
+        try:
+            piece, path = self.generate(renderer, seed, bars, directory, tonic, style=style)
+        except Exception as exc:
+            self.diagnose("render_error", seconds=time.monotonic() - started,
+                          message=str(exc), seed=seed, style=style, bars=bars, tonic=tonic)
+            self._remove_artifacts(Path(directory) / f"piece-{seed}")
+            raise
+        self.diagnose("render", seconds=time.monotonic() - started, seed=seed,
+                      style=style, bars=bars, tonic=piece["tonic"])
+        return piece, path
+
+    def _play(self, renderer, directory, style, generation, prepared=None):
+        if prepared is None:
+            self.emit("loading", style=style)
+            seed, planner, plan, piece, path, _ = self._prepare_piece(renderer, directory, style)
+        else:
+            seed, planner, plan, piece, path, _ = prepared
         if self.stop_requested.is_set() or self._cancelled(generation):
             self._remove_artifacts(path)
             return
@@ -218,6 +277,7 @@ class DesktopEngine:
         writer.start()
         started.wait()
         if failure:
+            self._remove_artifacts(path)
             raise RuntimeError(f"Audio output failed: {failure[0]}")
 
         def enqueue(block, block_style, block_seed):
@@ -243,8 +303,8 @@ class DesktopEngine:
                 seed += 1
                 index += 1
                 plan = planner.next_piece(index, piece["tonic"], plan["style"])
-                piece, path = self.generate(renderer, seed, plan["bars"], directory,
-                                            plan["tonic"], style=plan["style"])
+                piece, path = self._generate(renderer, seed, plan["bars"], directory,
+                                             plan["tonic"], plan["style"])
                 if self.stop_requested.is_set() or self._cancelled(generation):
                     self._remove_artifacts(path)
                     break
@@ -272,13 +332,14 @@ class DesktopEngine:
         self._reader = threading.Thread(target=self._read_commands, daemon=True)
         self._reader.start()
         renderer = None
+        prepared = None
         with tempfile.TemporaryDirectory(prefix="piano-player-desktop-") as directory:
             self.emit("idle")
             while not self.quit_requested.is_set():
                 command = self.commands.get()
                 if command.get("command") == "quit":
                     break
-                if command.get("command") != "play":
+                if command.get("command") not in ("play", "prepare"):
                     if self._state == "stopping":
                         self.emit("idle")
                     continue
@@ -286,21 +347,68 @@ class DesktopEngine:
                     if self._cancelled(command["generation"]):
                         continue
                     self.stop_requested.clear()
+                    if command["command"] == "prepare":
+                        with self._control_lock:
+                            self._preparing_style = command["style"]
                     if renderer is None:
-                        self.emit("loading", style=command["style"])
+                        self.emit("loading", style=command["style"],
+                                  preparing=command["command"] == "prepare")
+                        started = time.monotonic()
                         renderer = self.renderer_factory(self.plugin, self.plugin_state, gain=self.gain)
-                    if self.stop_requested.is_set() or self._cancelled(command["generation"]):
-                        if not self.quit_requested.is_set():
+                        self.diagnose("init", seconds=time.monotonic() - started,
+                                      **getattr(renderer, "startup_timings", {}))
+                    with self._control_lock:
+                        matching_play = (command["command"] == "prepare" and
+                                         self._latest_command == "play" and
+                                         self._latest_style == command["style"])
+                    if self.stop_requested.is_set() or (self._cancelled(command["generation"]) and
+                                                        not matching_play):
+                        if command["command"] == "prepare":
+                            with self._control_lock:
+                                self._preparing_style = None
+                        if not self.quit_requested.is_set() and self._state == "stopping":
                             self.emit("idle")
                         continue
-                    self._play(renderer, directory, command["style"], command["generation"])
+                    if command["command"] == "prepare":
+                        self.emit("loading", style=command["style"], preparing=True)
+                        candidate = self._prepare_piece(renderer, directory, command["style"])
+                        with self._control_lock:
+                            self._preparing_style = None
+                        with self._control_lock:
+                            keep = ((self._latest_command == "prepare" and
+                                     self._generation == command["generation"]) or
+                                    (self._latest_command == "play" and
+                                     self._latest_style == command["style"]))
+                            latest = self._latest_command
+                        if prepared is not None:
+                            self._remove_artifacts(prepared[4])
+                        prepared = candidate if keep else None
+                        if not keep:
+                            self._remove_artifacts(candidate[4])
+                        if latest == "prepare" and not self.quit_requested.is_set():
+                            self.emit("idle", ready=keep, style=command["style"])
+                        continue
+                    selected = None
+                    if prepared is not None:
+                        if prepared[5] == command["style"]:
+                            selected, prepared = prepared, None
+                        else:
+                            self._remove_artifacts(prepared[4])
+                            prepared = None
+                    self._play(renderer, directory, command["style"], command["generation"], selected)
                     if not self.quit_requested.is_set():
                         self.emit("idle")
                 except Exception as exc:
                     self.stop_requested.set()
+                    with self._control_lock:
+                        self._preparing_style = None
+                    self.diagnose("error", message=str(exc), style=command.get("style"))
                     self.emit("error", message=str(exc))
                     renderer = None
+            if prepared is not None:
+                self._remove_artifacts(prepared[4])
         self.stop_requested.set()
+        self.close_diagnostics()
 
 
 def main():

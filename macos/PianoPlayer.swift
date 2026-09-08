@@ -15,6 +15,8 @@ final class Player: ObservableObject {
     private var pending = Data()
     private var engineID = UUID()
     private var shuttingDown = false
+    private var wantsPlayback = false
+    private var prepareAfterStop = false
     private var exitReply: (() -> Void)?
     var active: Bool { ["loading", "playing", "stopping"].contains(state) }
 
@@ -48,6 +50,8 @@ final class Player: ObservableObject {
                 self.output?.fileHandleForReading.readabilityHandler = nil
                 self.input = nil
                 self.process = nil
+                self.wantsPlayback = false
+                self.prepareAfterStop = false
                 if self.shuttingDown {
                     self.exitReply?()
                     self.exitReply = nil
@@ -72,45 +76,88 @@ final class Player: ObservableObject {
                   let json = line.dropFirst(13).data(using: .utf8),
                   let event = try? JSONSerialization.jsonObject(with: json) as? [String: Any],
                   let next = event["state"] as? String else { continue }
-            state = next
+            let preparing = event["preparing"] as? Bool == true
+            if wantsPlayback && (preparing || next == "idle") { continue }
+            if next == "idle" && event["ready"] as? Bool == false { continue }
+            if next == "idle" && prepareAfterStop {
+                prepareAfterStop = false
+                state = "idle"
+                prepare()
+                continue
+            }
+            state = preparing ? "preparing" : next
+            if preparing { detail = "Warming your piano… Play whenever you’re ready."; continue }
             switch next {
-            case "loading": detail = "Preparing your piano…"
+            case "loading": detail = "Preparing your piece…"
             case "playing":
                 let style = (event["style"] as? String ?? character).capitalized
                 detail = "\(style == "Auto" ? "Original" : style) piano · continuous play"
             case "stopping": detail = "Letting the piano settle…"
-            case "error": detail = event["message"] as? String ?? "Unable to play. Try again."
+            case "error":
+                wantsPlayback = false
+                detail = event["message"] as? String ?? "Unable to play. Try again."
             default: detail = "Ready for another piece."
             }
         }
         if pending.count > 65536 { pending.removeAll() }
     }
 
-    private func send(_ command: [String: Any]) {
-        guard let input else { return }
+    @discardableResult
+    private func send(_ command: [String: Any]) -> Bool {
+        guard let input else { return false }
         do {
             var data = try JSONSerialization.data(withJSONObject: command)
             data.append(10)
             try input.write(contentsOf: data)
+            return true
         } catch {
+            wantsPlayback = false
+            prepareAfterStop = false
             state = "error"
             detail = "Lost connection to the piano. Press Play to retry."
+            return false
         }
+    }
+
+    func prepare() {
+        guard !active && !shuttingDown else { return }
+        UserDefaults.standard.set(character, forKey: "character")
+        do {
+            try startEngine()
+            send(["command": "volume", "value": volume])
+            guard send(["command": "prepare", "style": character]) else { return }
+            state = "preparing"
+            detail = "Warming your piano… Play whenever you’re ready."
+        } catch {
+            state = "error"
+            detail = error.localizedDescription
+        }
+    }
+
+    func showDiagnostics() {
+        let folder = FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library/Logs/Piano Player")
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        NSWorkspace.shared.open(folder)
     }
 
     func toggle() {
         if active {
-            send(["command": "stop"])
+            wantsPlayback = false
+            prepareAfterStop = true
+            guard send(["command": "stop"]) else { return }
             state = "stopping"
         } else {
             do {
+                wantsPlayback = true
                 try startEngine()
                 send(["command": "volume", "value": volume])
-                send(["command": "play", "style": character])
+                guard send(["command": "play", "style": character]) else { return }
                 UserDefaults.standard.set(character, forKey: "character")
                 state = "loading"
                 detail = "Preparing your piano…"
             } catch {
+                wantsPlayback = false
                 state = "error"
                 detail = error.localizedDescription
             }
@@ -144,6 +191,7 @@ final class Player: ObservableObject {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let player = Player()
+    func applicationDidFinishLaunching(_ notification: Notification) { player.prepare() }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         DispatchQueue.main.async {
@@ -181,10 +229,10 @@ struct PlayerView: View {
             .disabled(player.state == "stopping")
             VStack(spacing: 10) {
                 HStack(spacing: 7) {
-                    if player.state == "loading" || player.state == "stopping" {
+                    if player.state == "loading" || player.state == "preparing" || player.state == "stopping" {
                         ProgressView().controlSize(.small)
                     }
-                    Text(player.state == "playing" ? "Playing" : player.state == "loading" ? "Getting ready" : player.state == "error" ? "Something needs attention" : player.state == "stopping" ? "Stopping" : "Ready when you are")
+                    Text(player.state == "playing" ? "Playing" : player.state == "loading" ? "Getting ready" : player.state == "preparing" ? "Warming up" : player.state == "error" ? "Something needs attention" : player.state == "stopping" ? "Stopping" : "Ready when you are")
                         .font(.subheadline.weight(.medium))
                 }
                 Text(player.detail).font(.caption).foregroundStyle(.secondary)
@@ -195,7 +243,7 @@ struct PlayerView: View {
             HStack {
                 Text("Character").foregroundStyle(.secondary)
                 Spacer()
-                Picker("Character", selection: $player.character) {
+                Picker("Character", selection: Binding(get: { player.character }, set: { player.character = $0; player.prepare() })) {
                     ForEach(choices, id: \.0) { Text($0.1).tag($0.0) }
                 }.labelsHidden().frame(width: 195).disabled(player.active)
             }
@@ -218,5 +266,10 @@ struct PianoPlayerApp: App {
         Window("Piano Player", id: "player") { PlayerView(player: delegate.player) }
             .windowResizability(.contentSize)
             .defaultPosition(.center)
+            .commands {
+                CommandGroup(after: .help) {
+                    Button("Show Diagnostics…") { delegate.player.showDiagnostics() }
+                }
+            }
     }
 }

@@ -5,6 +5,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import soundfile as sf
@@ -60,7 +61,8 @@ class DesktopEngineTests(unittest.TestCase):
 
         self.engine = DesktopEngine(stdin=self.input, stdout=self.output,
                                     renderer_factory=FakeRenderer,
-                                    generate_fn=fake_generate, stream_factory=Sink)
+                                    generate_fn=fake_generate, stream_factory=Sink,
+                                    diagnostics_path=None)
         self.thread = threading.Thread(target=self.engine.run)
         self.thread.start()
 
@@ -205,6 +207,73 @@ class DesktopEngineTests(unittest.TestCase):
         self.input.send({"command": "play", "style": "flowing"})
         self.wait_state("playing")
         self.assertEqual(actions, ["start failed", "closed", "replacement 4"])
+
+    def test_prepare_warms_renderer_and_one_fresh_piece_without_playing(self):
+        self.input.send({"command": "prepare", "style": "lyrical"})
+        self.wait_for(lambda: len([e for e in self.events() if e["state"] == "idle"]) >= 2)
+        self.assertEqual(len(self.renderer_instances), 1)
+        self.assertEqual(len(self.render_threads), 1)
+        self.input.send({"command": "play", "style": "lyrical"})
+        self.wait_state("playing")
+        self.assertEqual(len(self.renderer_instances), 1)
+
+    def test_play_queued_during_prepare_uses_warm_renderer_without_stale_idle(self):
+        entered = threading.Event()
+        release = threading.Event()
+
+        class SlowRenderer:
+            def __init__(inner, *args, **kwargs):
+                entered.set()
+                release.wait(1)
+                self.renderer_instances.append(inner)
+
+        self.engine.renderer_factory = SlowRenderer
+        self.wait_state("idle")
+        self.input.send({"command": "prepare", "style": "spacious"})
+        self.assertTrue(entered.wait(1))
+        self.input.send({"command": "play", "style": "spacious"})
+        release.set()
+        self.wait_state("playing")
+        events = self.events()
+        first_loading = next(i for i, event in enumerate(events) if event["state"] == "loading")
+        first_playing = next(i for i, event in enumerate(events) if event["state"] == "playing")
+        self.assertFalse(any(event["state"] == "idle" for event in events[first_loading:first_playing]))
+        self.assertEqual(len(self.renderer_instances), 1)
+
+    def test_diagnostics_are_structured_local_json(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "engine.jsonl"
+            engine = DesktopEngine(stdin=io.StringIO(), stdout=io.StringIO(),
+                                   renderer_factory=lambda *args, **kwargs: None,
+                                   diagnostics_path=path)
+            engine.diagnose("render", seconds=1.25, seed=42, style="lyrical",
+                            bars=48, tonic=0)
+            record = json.loads(path.read_text().splitlines()[-1])
+            self.assertEqual(record["event"], "render")
+            self.assertEqual(record["seed"], 42)
+            self.assertEqual(record["bars"], 48)
+            engine.close_diagnostics()
+
+    def test_unwritable_diagnostics_do_not_prevent_engine_creation(self):
+        with patch("piano_player.desktop.RotatingFileHandler",
+                   side_effect=OSError("read-only volume")):
+            engine = DesktopEngine(stdin=io.StringIO(), stdout=io.StringIO(),
+                                   diagnostics_path="/tmp/unused-engine.jsonl")
+        self.assertIsNone(engine._logger)
+
+    def test_failed_generation_removes_partial_seed_artifacts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            def fail(renderer, seed, bars, output, tonic=None, style=None):
+                stem = Path(output) / f"piece-{seed}"
+                stem.with_suffix(".partial.wav").write_bytes(b"partial")
+                stem.with_suffix(".json").write_text("{}")
+                raise RuntimeError("render stopped")
+
+            engine = DesktopEngine(stdin=io.StringIO(), stdout=io.StringIO(),
+                                   generate_fn=fail, diagnostics_path=None)
+            with self.assertRaisesRegex(RuntimeError, "render stopped"):
+                engine._generate(None, 17, 48, directory, None, "lyrical")
+            self.assertEqual(list(Path(directory).iterdir()), [])
 
 
 if __name__ == "__main__":

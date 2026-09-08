@@ -49,10 +49,14 @@ class Renderer:
         self.manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
         if self.manifest.get('state_sha256') != self.state_hash:
             self.manifest = {}
+        started = time.perf_counter()
         self.plugin = pedalboard.load_plugin(str(plugin), initialization_timeout=0.0)
+        loaded = time.perf_counter()
         if not self.plugin.is_instrument:
             raise RuntimeError(f'{plugin} is not an instrument plugin')
         self.plugin.raw_state = state.read_bytes()
+        self.startup_timings = {"plugin_load_seconds": loaded - started,
+                                "state_restore_seconds": time.perf_counter() - loaded}
 
     def render(self, piece, path):
         """Bounded blocks retain plugin voices, sustain and release tails."""
