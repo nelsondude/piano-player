@@ -29,7 +29,7 @@ The New Home preview shows a high sustained melody, waltz chord support, rubato 
 
 Full recording measurements use the same onset/RMS feature extractor as generated audio. They measure density and dynamic range, not emotional similarity. Detected onset spacing combines written rhythm with performance timing; it must not be presented as an isolated measurement of rubato. Noire's timbre and the recordings' production also affect these measurements.
 
-Local reference assets remain in ignored `.local/references/`. Verification output is in `docs/audit/reverie-renders.json`; generated WAV/MIDI/score files remain under ignored `renders/reverie/`. The user confirmed the stylistic direction, then identified crowding and a jarring, unresolved crest. The clarity and cadence revisions address both. Audition samples now include the complete ending rather than cutting off at the climax; final listening feedback remains valuable.
+Local reference assets remain in ignored `.local/references/`. Verification output is in `docs/audit/reverie-renders.json`; generated WAV/MIDI/score files remain under ignored `renders/reverie/`. The user confirmed the stylistic direction, then identified crowding and a jarring, unresolved crest. The clarity and cadence revisions address both. Audition samples now include the complete ending rather than cutting off at the climax; the user confirmed the revised result sounds good.
 
 ## Reproduce
 
