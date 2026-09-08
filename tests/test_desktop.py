@@ -139,6 +139,7 @@ class DesktopEngineTests(unittest.TestCase):
         self.input.send({"command": "play", "style": "lyrical"})
         self.assertTrue(entered.wait(1))
         self.input.send({"command": "stop"})
+        self.wait_state("stopping")
         release.set()
         self.wait_for(lambda: len([e for e in self.events() if e["state"] == "idle"]) >= 2)
         self.assertEqual(self.render_threads, [])
@@ -158,6 +159,52 @@ class DesktopEngineTests(unittest.TestCase):
         self.engine._stream_factory = UnderflowSink
         self.input.send({"command": "play", "style": "flowing"})
         self.wait_for(lambda: any("underrun" in e.get("message", "") for e in self.events()))
+
+    def test_stream_open_retries_only_the_refreshed_system_default(self):
+        calls = []
+
+        def stream_factory(**kwargs):
+            calls.append(kwargs.get("device"))
+            if kwargs.get("device") is None:
+                raise RuntimeError("Error opening OutputStream: Internal PortAudio error -9986")
+            return Sink(**kwargs)
+
+        queries = []
+        def query_devices(**kwargs):
+            queries.append(kwargs)
+            return {"index": 4, "name": "Zen Zone", "max_output_channels": 2}
+
+        self.engine._stream_factory = stream_factory
+        self.engine._device_query = query_devices
+        self.input.send({"command": "play", "style": "lyrical"})
+        self.wait_state("playing")
+        self.assertEqual(calls, [None, 4])
+        self.assertEqual(queries, [{"kind": "output"}])
+        self.assertEqual(len(self.renderer_instances), 1)
+
+    def test_stream_is_closed_when_start_fails_before_retry(self):
+        actions = []
+
+        class StartFailure:
+            def __enter__(self):
+                actions.append("start failed")
+                raise RuntimeError("CoreAudio start failed")
+            def close(self):
+                actions.append("closed")
+
+        def stream_factory(**kwargs):
+            if kwargs.get("device") is None:
+                return StartFailure()
+            actions.append(f"replacement {kwargs['device']}")
+            return Sink(**kwargs)
+
+        self.engine._stream_factory = stream_factory
+        self.engine._device_query = lambda **kwargs: {
+            "index": 4, "name": "Zen Zone", "max_output_channels": 2,
+        }
+        self.input.send({"command": "play", "style": "flowing"})
+        self.wait_state("playing")
+        self.assertEqual(actions, ["start failed", "closed", "replacement 4"])
 
 
 if __name__ == "__main__":

@@ -31,7 +31,7 @@ _END = object()
 class DesktopEngine:
     def __init__(self, *, plugin=DEFAULT_PLUGIN, state=DEFAULT_STATE, gain=4.0,
                  stdin=sys.stdin, stdout=sys.stdout, renderer_factory=Renderer,
-                 generate_fn=generate, stream_factory=None):
+                 generate_fn=generate, stream_factory=None, device_query=None):
         self.plugin = plugin
         self.plugin_state = state
         self.gain = gain
@@ -40,6 +40,7 @@ class DesktopEngine:
         self.renderer_factory = renderer_factory
         self.generate = generate_fn
         self._stream_factory = stream_factory
+        self._device_query = device_query
         self.commands: queue.Queue[dict] = queue.Queue()
         self.stop_requested = threading.Event()
         self.quit_requested = threading.Event()
@@ -108,44 +109,90 @@ class DesktopEngine:
         with self._control_lock:
             return self._generation != generation or self.quit_requested.is_set()
 
-    def _stream(self, sample_rate):
+    def _stream(self, sample_rate, device=None):
+        options = {"samplerate": sample_rate, "channels": 2, "dtype": "float32"}
+        if device is not None:
+            options["device"] = device
         if self._stream_factory is None:
             import sounddevice as sd
-            return sd.OutputStream(samplerate=sample_rate, channels=2, dtype="float32")
-        return self._stream_factory(samplerate=sample_rate, channels=2, dtype="float32")
+            return sd.OutputStream(**options)
+        return self._stream_factory(**options)
+
+    def _current_default_output(self):
+        if self._device_query is None:
+            import sounddevice as sd
+            info = sd.query_devices(kind="output")
+        else:
+            info = self._device_query(kind="output")
+        if info.get("max_output_channels", 0) < 2:
+            raise RuntimeError("The current default audio output does not support stereo")
+        return int(info["index"]), str(info.get("name", "default output"))
 
     def _audio_writer(self, blocks, sample_rate, started, failure):
+        context = None
+        stream = None
         try:
-            with self._stream(sample_rate) as stream:
-                started.set()
-                while True:
-                    item = blocks.get()
-                    if item is _END:
-                        return
-                    block, style, seed = item
-                    announced = False
-                    for offset in range(0, len(block), 2048):
-                        chunk = block[offset:offset + 2048]
-                        if self.stop_requested.is_set():
-                            fade_samples = min(len(chunk), max(1, int(sample_rate * .1)))
-                            faded = chunk[:fade_samples].copy()
-                            faded *= np.linspace(1, 0, fade_samples, dtype="float32")[:, None]
-                            with self._control_lock:
-                                volume = self._volume
-                            if stream.write(faded * volume):
-                                raise RuntimeError("Audio output underrun reported by device")
-                            return
+            def open_stream(device=None):
+                candidate = self._stream(sample_rate, device=device)
+                try:
+                    return candidate, candidate.__enter__()
+                except Exception:
+                    try:
+                        candidate.close()
+                    except Exception:
+                        pass
+                    raise
+
+            try:
+                context, stream = open_stream()
+            except Exception as first_error:
+                # PortAudio's device snapshot can lag a macOS default-output change.
+                # Re-query the public API and retry only that exact system default.
+                device, name = self._current_default_output()
+                self.emit("loading", message=f"Reconnecting to {name}")
+                try:
+                    context, stream = open_stream(device)
+                except Exception as retry_error:
+                    raise RuntimeError(
+                        f"Audio output failed after refreshing the system default: {retry_error}"
+                    ) from first_error
+            started.set()
+            while True:
+                item = blocks.get()
+                if item is _END:
+                    return
+                block, style, seed = item
+                announced = False
+                for offset in range(0, len(block), 2048):
+                    chunk = block[offset:offset + 2048]
+                    if self.stop_requested.is_set():
+                        fade_samples = min(len(chunk), max(1, int(sample_rate * .1)))
+                        faded = chunk[:fade_samples].copy()
+                        faded *= np.linspace(1, 0, fade_samples, dtype="float32")[:, None]
                         with self._control_lock:
                             volume = self._volume
-                        if stream.write(chunk * volume):
+                        if stream.write(faded * volume):
                             raise RuntimeError("Audio output underrun reported by device")
-                        if not announced:
-                            self.emit("playing", style=style, seed=seed)
-                            announced = True
+                        return
+                    with self._control_lock:
+                        volume = self._volume
+                    if stream.write(chunk * volume):
+                        raise RuntimeError("Audio output underrun reported by device")
+                    if not announced:
+                        self.emit("playing", style=style, seed=seed)
+                        announced = True
         except Exception as exc:
             failure.append(exc)
             self.stop_requested.set()
             started.set()
+        finally:
+            if context is not None and stream is not None:
+                try:
+                    context.__exit__(None, None, None)
+                except Exception as exc:
+                    if not failure:
+                        failure.append(exc)
+                        self.stop_requested.set()
 
     @staticmethod
     def _remove_artifacts(path):
