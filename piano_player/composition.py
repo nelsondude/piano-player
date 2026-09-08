@@ -221,12 +221,15 @@ def _harmony_for_bar(index: int, section: str, variant: int) -> _Harmony:
     return _harmony_for_plan(item, variant)
 
 
-def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | None = None) -> dict[str, Any]:
+def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | None = None,
+            coherence: float = 0.7) -> dict[str, Any]:
     """Compose a seeded, minor-key piano story as JSON-serializable data."""
     if not isinstance(seed, int):
         raise TypeError("seed must be an integer")
     if bars < 16:
         raise ValueError("bars must be at least 16")
+    if isinstance(coherence, bool) or not isinstance(coherence, (int, float)) or not math.isfinite(coherence) or not 0 <= coherence <= 1:
+        raise ValueError("coherence must be a finite number between 0 and 1")
     rng = random.Random(seed)
     tonic_pc = _normalise_tonic(tonic, rng)
     variant = rng.randrange(3)
@@ -236,6 +239,42 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
     bpm = rng.randint(*profile.bpm)
     plan = _story_plan(bars, variant, profile, arrangement)
     harmonies = [_harmony_for_plan(item, variant) for item in plan]
+    phrase_groups: dict[str, list[dict[str, Any]]] = {}
+    for item in plan:
+        phrase_groups.setdefault(item["phrase"], []).append(item)
+    opening = next(iter(phrase_groups.values()))
+    # A short form must leave room to hear the complete theme again.
+    release = next(group for group in phrase_groups.values() if group[0]["section"] == "release")
+    source_bars = min(len(opening), len(release))
+    source_harmonies = harmonies[:source_bars]
+    # Recall whole phrases, including their harmonic setting. Protect the
+    # final dominant and intermediate V–i arrivals from this choice.
+    recalls: set[str] = set()
+    development_recalled = False
+    for phrase, group in phrase_groups.items():
+        first = group[0]
+        section, local = first["section"], first["local"]
+        eligible = (section == "development" and local % 4 == 0
+                    and local + source_bars <= first["length"] - 2)
+        threshold = random.Random(f"recall:{seed}:{phrase}").uniform(0.45, 0.95)
+        if eligible and not development_recalled:
+            threshold = 0.15
+        if section == "release" and local == 0:
+            eligible = True
+            if not development_recalled:
+                threshold = 0.15
+        if section == "changed_return" and local == 0:
+            eligible, threshold = True, 0.3
+        if eligible and coherence >= threshold:
+            recalls.add(phrase)
+            if section == "development":
+                development_recalled = True
+            for offset, item in enumerate(group[:source_bars]):
+                protected = ((section == "development" and item["local"] % 4 >= 2)
+                             or (section == "changed_return" and item["local"] == item["length"] - 1))
+                if not protected:
+                    harmonies[item["bar"]] = source_harmonies[offset]
+    total_source_beats = source_bars * 4
     total_beats = bars * 4
 
     # Shared rubato rises with stakes, broadens at planned phrase ends, and
@@ -280,33 +319,41 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         "release": "augmentation", "return-fragment": "return", "resolution": "return",
     }
     phrase_events: dict[int, list[dict[str, Any]]] = {}
-    phrase_groups: dict[str, list[dict[str, Any]]] = {}
-    for item in plan:
-        phrase_groups.setdefault(item["phrase"], []).append(item)
+    canonical_pitches: list[int] = []
     for phrase, group in phrase_groups.items():
         first, last = group[0], group[-1]
         operation = phrase_operation(first["section"], first["local"] // profile.phrase_bars,
                                      operation_for_story[first["motif_operation"]])
+        recalled = phrase in recalls
+        if recalled:
+            operation = "statement"
+        # Only the intentional apex compresses time. A short section ending
+        # takes the beginning of a phrase, rather than racing its entire melody.
+        span = len(group) * 4 if first["section"] == "apex" else total_source_beats
         # The retreat is actual listening space, rather than a thin restatement.
         events = [] if first["section"] == "retreat" else realize_phrase(
-            theme, operation, span_beats=len(group) * 4,
-            cadence="resolve" if last["cadence"] in ("authentic", "plagal") else "open")
+            theme, operation, span_beats=span,
+            cadence="resolve" if not recalled and last["cadence"] in ("authentic", "plagal") else "open")
         if first["section"] == "coda":
             events = events[:2] if first["local"] == 0 else []
         # Real rhythmic diminution: fit the whole theme into the shorter apex
         # phrase. Retain its note lengths proportionally, not clipped ornaments.
         if operation == "diminution":
             events = realize_phrase(theme, "statement", span_beats=len(group) * 4)
+        events = [event for event in events if float(event["beat"]) < len(group) * 4]
+        for event in events:
+            event["duration"] = min(float(event["duration"]), len(group) * 4 - float(event["beat"]))
         for item in group:
+            item["recall"] = recalled
             item["theme_id"] = theme["id"]
             item["theme_operation"] = operation
-            item["phrase_span_beats"] = len(group) * 4
+            item["phrase_span_beats"] = span
         phrase_start = first["bar"] * 4.0
         for event_index, event in enumerate(events):
             absolute_beat = phrase_start + float(event["beat"])
             target_bar = min(bars - 1, int(absolute_beat // 4))
             phrase_events.setdefault(target_bar, []).append({**event, "phrase": phrase,
-                "operation": operation, "event_index": event_index,
+                "operation": operation, "recall": recalled, "event_index": event_index,
                 "event_count": len(events), "absolute_beat": absolute_beat})
     metadata: list[dict[str, Any]] = []
     pedals: list[dict[str, float | int]] = [{"time": 0.0, "value": 0}]
@@ -323,7 +370,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                          "motif_operation": item["motif_operation"], "density": item["density"],
                          "inversion": item["inversion"], "tempo_bpm": round(tempo[bar*4],3),
                          "theme_id": item["theme_id"], "theme_operation": item["theme_operation"],
-                         "phrase_span_beats": item["phrase_span_beats"], "arrangement": arrangement})
+                         "phrase_span_beats": item["phrase_span_beats"], "recall": item["recall"], "arrangement": arrangement})
 
         # Pedal changes with harmony, not a mechanical bar clock.  Pedal points
         # intentionally carry across repeated i bars; actual chord changes clear.
@@ -391,6 +438,13 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             if pc not in pcs and (int(event["event_index"]) == 0 or abs(phrase_beat) < 0.06):
                 pc = min(pcs, key=lambda candidate: abs(_nearest(candidate, desired, 48, 96) - desired))
             pitch = _nearest(pc, desired, 48, 96 if item["section"] == "apex" else 84)
+            if event["phrase"] == opening[0]["phrase"]:
+                canonical_pitches.append(pitch)
+            elif event["recall"]:
+                # Preserve the actual sounding phrase, not just its source
+                # degrees: per-note chord snapping or octave folding would
+                # otherwise erase its contour. Dynamics and rubato still grow.
+                pitch = canonical_pitches[int(event["event_index"])]
             phase = int(event["event_index"]) / max(1, int(event["event_count"]) - 1)
             phrase_shading = 4 * math.sin(math.pi * phase) - 3 * phase
             velocity = int(46 + tension * 40 + int(event["accent"]) + profile.velocity_bias + phrase_shading)
@@ -398,7 +452,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             add(pitch, float(event["absolute_beat"]), float(event["duration"]), velocity,
                 "motif", bar, micro)
 
-        if item.get("local_arrival"):
+        if item.get("local_arrival") and not item["recall"]:
             # Give the harmonic arrival an audible melodic landing as well.
             add(_nearest(tonic_pc, 72, 60, 84), start_beat, 1.7,
                 int(46 + tension * 40 + profile.velocity_bias), "motif", bar, -0.018)
@@ -459,7 +513,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
     }
     summary = summaries[arrangement]
     return {"seed": seed, "bpm": bpm, "tonic": tonic_pc, "character": character,
-            "arrangement": arrangement,
+            "arrangement": arrangement, "coherence": coherence,
             "theme": theme,
             "tempo_map": [{"beat": i, "bpm": round(value,4)} for i,value in enumerate(tempo[:-1])],
             "duration": round(end_time, 6),

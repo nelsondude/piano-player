@@ -21,13 +21,14 @@ class SessionTests(unittest.TestCase):
                 def __enter__(self): return self
                 def __exit__(self,*args): pass
                 def write(self,a): written.append(a.copy()); return False
-            def generate(*args):
+            def generate(*args, **kwargs):
                 self.assertIs(threading.current_thread(),threading.main_thread())
-                calls.append(args[1]); return {'tonic':0},path
-            args=argparse.Namespace(seed=1,bars=16,output=directory,forever=False,pieces=2,keep=True)
+                calls.append((args[1], kwargs["coherence"])); return {'tonic':0},path
+            args=argparse.Namespace(seed=1,bars=16,output=directory,forever=False,pieces=2,
+                                    keep=True,coherence=.25)
             with patch('piano_player.cli.generate',generate),patch('sounddevice.OutputStream',Sink):
                 _play(None,args)
-            self.assertEqual(calls,[1,2])
+            self.assertEqual(calls,[(1,.25),(2,.25)])
             # 1200 + 1200 samples minus the 400 sample overlapping decay.
             self.assertEqual(sum(len(a) for a in written),2000)
 
@@ -42,7 +43,7 @@ class SessionTests(unittest.TestCase):
                 def __exit__(self,*args): pass
                 def write(self,a): written.append(a.copy()); return False
             calls=iter([({'tonic':0},path),RuntimeError('plugin failure')])
-            def generate(*args):
+            def generate(*args, **kwargs):
                 result=next(calls)
                 if isinstance(result,Exception): raise result
                 return result

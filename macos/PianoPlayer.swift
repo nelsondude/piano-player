@@ -9,6 +9,7 @@ final class Player: ObservableObject {
     @Published var detail = "A new piece, every time."
     @Published var character = UserDefaults.standard.string(forKey: "character") ?? "auto"
     @Published var volume = UserDefaults.standard.object(forKey: "volume") as? Double ?? 0.65
+    @Published var coherence = UserDefaults.standard.object(forKey: "coherence") as? Double ?? 0.7
     private var process: Process?
     private var input: FileHandle?
     private var output: Pipe?
@@ -17,6 +18,7 @@ final class Player: ObservableObject {
     private var shuttingDown = false
     private var wantsPlayback = false
     private var prepareAfterStop = false
+    private var coherencePreparation: DispatchWorkItem?
     private var exitReply: (() -> Void)?
     var active: Bool { ["loading", "playing", "stopping"].contains(state) }
 
@@ -120,12 +122,14 @@ final class Player: ObservableObject {
     }
 
     func prepare() {
+        coherencePreparation?.cancel()
+        coherencePreparation = nil
         guard !active && !shuttingDown else { return }
         UserDefaults.standard.set(character, forKey: "character")
         do {
             try startEngine()
             send(["command": "volume", "value": volume])
-            guard send(["command": "prepare", "style": character]) else { return }
+            guard send(["command": "prepare", "style": character, "coherence": coherence]) else { return }
             state = "preparing"
             detail = "Warming your piano… Play whenever you’re ready."
         } catch {
@@ -152,7 +156,7 @@ final class Player: ObservableObject {
                 wantsPlayback = true
                 try startEngine()
                 send(["command": "volume", "value": volume])
-                guard send(["command": "play", "style": character]) else { return }
+                guard send(["command": "play", "style": character, "coherence": coherence]) else { return }
                 UserDefaults.standard.set(character, forKey: "character")
                 state = "loading"
                 detail = "Preparing your piano…"
@@ -170,7 +174,17 @@ final class Player: ObservableObject {
         send(["command": "volume", "value": value])
     }
 
+    func changeCoherence(_ value: Double) {
+        coherence = value
+        UserDefaults.standard.set(value, forKey: "coherence")
+        coherencePreparation?.cancel()
+        let work = DispatchWorkItem { [weak self] in self?.prepare() }
+        coherencePreparation = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: work)
+    }
+
     func shutdown(completion: @escaping () -> Void) {
+        coherencePreparation?.cancel()
         shuttingDown = true
         guard let child = process, child.isRunning else { completion(); return }
         exitReply = completion
@@ -246,6 +260,14 @@ struct PlayerView: View {
                 Picker("Character", selection: Binding(get: { player.character }, set: { player.character = $0; player.prepare() })) {
                     ForEach(choices, id: \.0) { Text($0.1).tag($0.0) }
                 }.labelsHidden().frame(width: 195).disabled(player.active)
+            }
+            HStack(spacing: 12) {
+                Text("Coherence").foregroundStyle(.secondary)
+                Slider(value: Binding(get: { player.coherence }, set: { player.changeCoherence($0) }),
+                       in: 0...1)
+                    .accessibilityLabel("Coherence")
+                    .help("Higher: more recognizable phrase returns. Lower: more exploration. Applies when you next press Play.")
+                    .disabled(player.active)
             }
             HStack(spacing: 12) {
                 Image(systemName: "speaker.fill").foregroundStyle(.secondary).accessibilityHidden(true)

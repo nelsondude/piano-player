@@ -13,3 +13,5 @@ Before shipping composition changes, run `uv run python -m scripts.verify_styles
 Close the app and run `./player` to deploy the current source and open it. The installed app runs its own copy in Application Support; editing this repository does not hot-reload an already-running engine. No state, library or rendered audio belongs in Git.
 
 The app's Show Diagnostics menu opens `~/Library/Logs/Piano Player`. Structured engine events retain bounded local timing/error information and seed/style details for reproduction. Logs describe technical behavior; human listening remains the test of emotional impact.
+
+For phrase-identity changes, run `uv run python -m scripts.verify_coherence`: 170 Noire renders at three Coherence settings plus short/long forms, with final-score phrase evidence and local opening/recall audition pairs. See [Coherence](COHERENCE.md) for fixed-seed comparisons.

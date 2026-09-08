@@ -55,7 +55,8 @@ class DesktopEngine:
         self._generation = 0
         self._latest_command = None
         self._latest_style = None
-        self._preparing_style = None
+        self._latest_coherence = None
+        self._preparing_settings = None
         self._reader = None
         self._started_at = time.monotonic()
         self._logger = None
@@ -114,6 +115,7 @@ class DesktopEngine:
                     self._generation += 1
                     self._latest_command = name
                     self._latest_style = None
+                    self._latest_coherence = None
                 if active:
                     self.emit("stopping")
                 self.stop_requested.set()
@@ -122,19 +124,25 @@ class DesktopEngine:
                 self.commands.put(command)
             elif name in ("play", "prepare"):
                 style = command.get("style", "auto")
+                coherence = command.get("coherence", .7)
                 if style not in ("auto", *STYLES):
                     self.emit("error", message=f"Unknown style: {style}")
+                elif (not isinstance(coherence, (int, float)) or isinstance(coherence, bool) or
+                      not np.isfinite(coherence) or not 0 <= coherence <= 1):
+                    self.emit("error", message="Coherence must be between 0 and 1")
                 else:
+                    coherence = float(coherence)
                     with self._control_lock:
                         self._generation += 1
                         generation = self._generation
                         active = self._state in ("loading", "playing")
                         self._latest_command = name
                         self._latest_style = style
-                        matching_prepare = self._preparing_style == style
+                        self._latest_coherence = coherence
+                        matching_prepare = self._preparing_settings == (style, coherence)
                     if active and name == "play" and not matching_prepare:
                         self.stop_requested.set()
-                    self.commands.put({"command": name, "style": style,
+                    self.commands.put({"command": name, "style": style, "coherence": coherence,
                                        "generation": generation})
             else:
                 self.emit("error", message=f"Unknown command: {name}")
@@ -238,33 +246,36 @@ class DesktopEngine:
         for suffix in (".wav", ".json", ".mid", ".report.json", ".partial.wav"):
             path.with_suffix(suffix).unlink(missing_ok=True)
 
-    def _prepare_piece(self, renderer, directory, style):
+    def _prepare_piece(self, renderer, directory, style, coherence):
         seed = secrets.randbelow(2**31)
         planner = SessionPlanner(seed, bars=None, style=style)
         plan = planner.next_piece(0, None, None)
         piece, path = self._generate(renderer, seed, plan["bars"], directory,
-                                     plan["tonic"], plan["style"])
-        return seed, planner, plan, piece, path, style
+                                     plan["tonic"], plan["style"], coherence)
+        return seed, planner, plan, piece, path, style, coherence
 
-    def _generate(self, renderer, seed, bars, directory, tonic, style):
+    def _generate(self, renderer, seed, bars, directory, tonic, style, coherence=.7):
         started = time.monotonic()
         try:
-            piece, path = self.generate(renderer, seed, bars, directory, tonic, style=style)
+            piece, path = self.generate(renderer, seed, bars, directory, tonic, style=style,
+                                        coherence=coherence)
         except Exception as exc:
             self.diagnose("render_error", seconds=time.monotonic() - started,
-                          message=str(exc), seed=seed, style=style, bars=bars, tonic=tonic)
+                          message=str(exc), seed=seed, style=style, coherence=coherence,
+                          bars=bars, tonic=tonic)
             self._remove_artifacts(Path(directory) / f"piece-{seed}")
             raise
         self.diagnose("render", seconds=time.monotonic() - started, seed=seed,
-                      style=style, bars=bars, tonic=piece["tonic"])
+                      style=style, coherence=coherence, bars=bars, tonic=piece["tonic"])
         return piece, path
 
-    def _play(self, renderer, directory, style, generation, prepared=None):
+    def _play(self, renderer, directory, style, coherence, generation, prepared=None):
         if prepared is None:
             self.emit("loading", style=style)
-            seed, planner, plan, piece, path, _ = self._prepare_piece(renderer, directory, style)
+            seed, planner, plan, piece, path, _, _ = self._prepare_piece(
+                renderer, directory, style, coherence)
         else:
-            seed, planner, plan, piece, path, _ = prepared
+            seed, planner, plan, piece, path, _, _ = prepared
         if self.stop_requested.is_set() or self._cancelled(generation):
             self._remove_artifacts(path)
             return
@@ -304,7 +315,7 @@ class DesktopEngine:
                 index += 1
                 plan = planner.next_piece(index, piece["tonic"], plan["style"])
                 piece, path = self._generate(renderer, seed, plan["bars"], directory,
-                                             plan["tonic"], plan["style"])
+                                             plan["tonic"], plan["style"], coherence)
                 if self.stop_requested.is_set() or self._cancelled(generation):
                     self._remove_artifacts(path)
                     break
@@ -349,7 +360,7 @@ class DesktopEngine:
                     self.stop_requested.clear()
                     if command["command"] == "prepare":
                         with self._control_lock:
-                            self._preparing_style = command["style"]
+                            self._preparing_settings = (command["style"], command["coherence"])
                     if renderer is None:
                         self.emit("loading", style=command["style"],
                                   preparing=command["command"] == "prepare")
@@ -360,25 +371,28 @@ class DesktopEngine:
                     with self._control_lock:
                         matching_play = (command["command"] == "prepare" and
                                          self._latest_command == "play" and
-                                         self._latest_style == command["style"])
+                                         self._latest_style == command["style"] and
+                                         self._latest_coherence == command["coherence"])
                     if self.stop_requested.is_set() or (self._cancelled(command["generation"]) and
                                                         not matching_play):
                         if command["command"] == "prepare":
                             with self._control_lock:
-                                self._preparing_style = None
+                                self._preparing_settings = None
                         if not self.quit_requested.is_set() and self._state == "stopping":
                             self.emit("idle")
                         continue
                     if command["command"] == "prepare":
                         self.emit("loading", style=command["style"], preparing=True)
-                        candidate = self._prepare_piece(renderer, directory, command["style"])
+                        candidate = self._prepare_piece(renderer, directory, command["style"],
+                                                        command["coherence"])
                         with self._control_lock:
-                            self._preparing_style = None
+                            self._preparing_settings = None
                         with self._control_lock:
-                            keep = ((self._latest_command == "prepare" and
-                                     self._generation == command["generation"]) or
-                                    (self._latest_command == "play" and
-                                     self._latest_style == command["style"]))
+                            keep = (((self._latest_command == "prepare" and
+                                      self._generation == command["generation"]) or
+                                     (self._latest_command == "play" and
+                                      self._latest_style == command["style"])) and
+                                    self._latest_coherence == command["coherence"])
                             latest = self._latest_command
                         if prepared is not None:
                             self._remove_artifacts(prepared[4])
@@ -390,18 +404,19 @@ class DesktopEngine:
                         continue
                     selected = None
                     if prepared is not None:
-                        if prepared[5] == command["style"]:
+                        if prepared[5:] == (command["style"], command["coherence"]):
                             selected, prepared = prepared, None
                         else:
                             self._remove_artifacts(prepared[4])
                             prepared = None
-                    self._play(renderer, directory, command["style"], command["generation"], selected)
+                    self._play(renderer, directory, command["style"], command["coherence"],
+                               command["generation"], selected)
                     if not self.quit_requested.is_set():
                         self.emit("idle")
                 except Exception as exc:
                     self.stop_requested.set()
                     with self._control_lock:
-                        self._preparing_style = None
+                        self._preparing_settings = None
                     self.diagnose("error", message=str(exc), style=command.get("style"))
                     self.emit("error", message=str(exc))
                     renderer = None

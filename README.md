@@ -40,12 +40,14 @@ Musical profiles are `spacious`, `lyrical`, `flowing`, `driving`, and `unfolding
 ./player
 ```
 
-Builds and opens **Piano Player.app** in `~/Applications`. After the first build, open it directly from Finder or Spotlight. Requires macOS 13 or later and Apple's Swift command-line tools to build; tested on this Mac's macOS 26.4. The app offers Play/Stop (Space), five characters or automatic variety, and live volume. It continuously composes new pieces until stopped. Character changes apply when starting a new session.
+Builds and opens **Piano Player.app** in `~/Applications`. After the first build, open it directly from Finder or Spotlight. Requires macOS 13 or later and Apple's Swift command-line tools to build; tested on this Mac's macOS 26.4. The app offers Play/Stop (Space), five characters or automatic variety, a remembered Coherence slider, and live volume. It continuously composes new pieces until stopped. Character changes apply when starting a new session.
 
-The window is native SwiftUI, with no browser runtime. A separate persistent Python process owns Kontakt and the audio stream; it keeps the instrument loaded between Stop and Play. The app silently prepares one new piece when opened, after Stop, and when you change character. Play uses that verified piece once ready (about 0.45 seconds to the first device write in our probe). Cold Kontakt loading still takes about 30 seconds on this machine; you can press Play while it warms. Closing the window or quitting shuts down the engine. A stuck plugin is force-terminated after a short shutdown grace period.
+The window is native SwiftUI, with no browser runtime. A separate persistent Python process owns Kontakt and the audio stream; it keeps the instrument loaded between Stop and Play. The app silently prepares one new piece when opened, after Stop, and when you change character or Coherence. Play uses that verified piece once ready (about 0.45 seconds to the first device write in our probe). Cold Kontakt loading still takes about 30 seconds on this machine; you can press Play while it warms. Closing the window or quitting shuts down the engine. A stuck plugin is force-terminated after a short shutdown grace period.
 
 The deployed engine and its private copy of your instrument configuration live under `~/Library/Application Support/Piano Player/engine`. The app doesn't need the project in Documents at playback time. Neither your plugin nor its sample library is copied. Re-run `./player` with the app closed to deploy code/configuration changes. `./player --build-only` builds/installs without opening it. This is a local build, not a notarized distributable for other Macs.
 
 Playback now varies piece lengths and avoids adjacent automatic character repeats. `./play --bars 48` still pins a session to a fixed length. Explicit renders continue to default to 48 bars.
 
 For reproducible audio checks, startup measurements and local diagnostics, see [the development loop](docs/DEVELOPING.md). Arrangements vary the early route and proportions while preserving the main crest and resolution; see [arrangement policy](docs/ARRANGEMENTS.md).
+
+Adjust how literally a piece recalls its theme with [Coherence](docs/COHERENCE.md), also available as `--coherence 0…1` (default `0.7`).

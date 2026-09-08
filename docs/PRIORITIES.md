@@ -17,3 +17,7 @@ All three priorities have implementations and verification evidence: cadence rev
 ## Current refinement
 
 Preserve the minimal native player architecture. Improve theme identity, development contrast and earned arrivals using the existing composer; verify ten real Noire renders per character and obtain an independent code/evidence audit before deploying the updated engine. No ML training or new UI framework is needed.
+
+## Per-piece identity checkpoint
+
+Diagnosed the existing identity weakness before proposing changes. Implemented a single persisted Coherence control through the native player and CLI, protected realized phrase returns and cadence harmony, and removed accidental phrase compression. Completed 56 tests, 170 real Noire renders, independent score review and native playback/preparation checks. See docs/COHERENCE.md and docs/audit/COHERENCE_REVIEW.md. The full objective is satisfied at the implementation and score/audio-verification level; artistic preference remains adjustable by ear.

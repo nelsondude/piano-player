@@ -47,14 +47,17 @@ class DesktopEngineTests(unittest.TestCase):
         self.input = BlockingInput()
         self.output = io.StringIO()
         self.render_threads = []
+        self.coherences = []
         self.renderer_instances = []
 
         class FakeRenderer:
             def __init__(inner, *args, **kwargs):
                 self.renderer_instances.append(inner)
 
-        def fake_generate(renderer, seed, bars, directory, tonic=None, style=None):
+        def fake_generate(renderer, seed, bars, directory, tonic=None, style=None,
+                          coherence=.7):
             self.render_threads.append(threading.current_thread())
+            self.coherences.append(coherence)
             path = Path(directory) / f"piece-{seed}.wav"
             sf.write(path, np.ones((12000, 2), dtype="float32") * .2, 1000, subtype="FLOAT")
             return {"tonic": tonic or 0}, path
@@ -118,6 +121,7 @@ class DesktopEngineTests(unittest.TestCase):
         self.engine._stream_factory = BrokenSink
         self.input.lines.put("not json\n")
         self.input.send({"command": "volume", "value": 2})
+        self.input.send({"command": "prepare", "style": "lyrical", "coherence": 1.1})
         self.input.send({"command": "play", "style": "spacious"})
         self.wait_state("error")
         self.input.send({"command": "quit"})
@@ -125,6 +129,7 @@ class DesktopEngineTests(unittest.TestCase):
         messages = [event.get("message", "") for event in self.events()]
         self.assertTrue(any("Invalid command" in message for message in messages))
         self.assertTrue(any("Volume" in message for message in messages))
+        self.assertTrue(any("Coherence" in message for message in messages))
         self.assertTrue(any("device missing" in message for message in messages))
 
     def test_stop_during_renderer_startup_cancels_queued_play(self):
@@ -209,13 +214,23 @@ class DesktopEngineTests(unittest.TestCase):
         self.assertEqual(actions, ["start failed", "closed", "replacement 4"])
 
     def test_prepare_warms_renderer_and_one_fresh_piece_without_playing(self):
-        self.input.send({"command": "prepare", "style": "lyrical"})
+        self.input.send({"command": "prepare", "style": "lyrical", "coherence": .35})
         self.wait_for(lambda: len([e for e in self.events() if e["state"] == "idle"]) >= 2)
         self.assertEqual(len(self.renderer_instances), 1)
         self.assertEqual(len(self.render_threads), 1)
-        self.input.send({"command": "play", "style": "lyrical"})
+        self.input.send({"command": "play", "style": "lyrical", "coherence": .35})
         self.wait_state("playing")
         self.assertEqual(len(self.renderer_instances), 1)
+        self.assertEqual(self.coherences[0], .35)
+
+    def test_prepared_piece_only_matches_the_same_coherence(self):
+        self.input.send({"command": "prepare", "style": "lyrical", "coherence": .2})
+        self.wait_for(lambda: len(self.render_threads) == 1)
+        self.wait_for(lambda: len([e for e in self.events() if e["state"] == "idle"]) >= 2)
+        self.input.send({"command": "play", "style": "lyrical", "coherence": .8})
+        self.wait_state("playing")
+        self.assertGreaterEqual(len(self.render_threads), 2)
+        self.assertEqual(self.coherences[:2], [.2, .8])
 
     def test_play_queued_during_prepare_uses_warm_renderer_without_stale_idle(self):
         entered = threading.Event()
@@ -263,7 +278,7 @@ class DesktopEngineTests(unittest.TestCase):
 
     def test_failed_generation_removes_partial_seed_artifacts(self):
         with tempfile.TemporaryDirectory() as directory:
-            def fail(renderer, seed, bars, output, tonic=None, style=None):
+            def fail(renderer, seed, bars, output, tonic=None, style=None, coherence=.7):
                 stem = Path(output) / f"piece-{seed}"
                 stem.with_suffix(".partial.wav").write_bytes(b"partial")
                 stem.with_suffix(".json").write_text("{}")
