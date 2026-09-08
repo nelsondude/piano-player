@@ -49,15 +49,24 @@ class DesktopEngineTests(unittest.TestCase):
         self.render_threads = []
         self.coherences = []
         self.renderer_instances = []
+        self.editor_threads = []
+        self.generated_seeds = []
 
         class FakeRenderer:
             def __init__(inner, *args, **kwargs):
                 self.renderer_instances.append(inner)
+            def edit(inner, close_event):
+                self.editor_threads.append(threading.current_thread())
+                if not close_event.wait(2):
+                    raise RuntimeError("test editor was not closed")
+                inner.state_hash = "edited-state"
+                return True
 
         def fake_generate(renderer, seed, bars, directory, tonic=None, style=None,
                           coherence=.7):
             self.render_threads.append(threading.current_thread())
             self.coherences.append(coherence)
+            self.generated_seeds.append(seed)
             path = Path(directory) / f"piece-{seed}.wav"
             sf.write(path, np.ones((12000, 2), dtype="float32") * .2, 1000, subtype="FLOAT")
             return {"tonic": tonic or 0}, path
@@ -94,6 +103,38 @@ class DesktopEngineTests(unittest.TestCase):
                 return
             time.sleep(.005)
         self.fail(f"condition not reached: {self.events()}")
+
+    def test_editor_discards_prepared_audio_and_reuses_main_thread_instrument(self):
+        self.input.send({"command": "prepare", "style": "lyrical"})
+        self.wait_for(lambda: len(self.generated_seeds) == 1)
+        prepared_seed = self.generated_seeds[0]
+        self.input.send({"command": "editor"})
+        self.wait_state("editing")
+        self.wait_for(lambda: bool(self.editor_threads))
+        self.assertFalse(Sink.writes)
+        self.input.send({"command": "close_editor"})
+        self.wait_for(lambda: any(e.get('editor_closed') for e in self.events()))
+        self.assertEqual(self.renderer_instances[0].state_hash, "edited-state")
+        self.input.send({"command": "play", "style": "lyrical"})
+        self.wait_state("playing")
+        playing = next(e for e in self.events() if e['state'] == 'playing')
+        self.assertNotEqual(playing['seed'], prepared_seed)
+        self.assertEqual(len(self.renderer_instances), 1)
+        self.assertEqual(self.editor_threads, [self.thread])
+
+    def test_editor_stops_playback_before_opening_and_quit_closes_it(self):
+        self.input.send({"command": "play", "style": "flowing"})
+        self.wait_state("playing")
+        self.input.send({"command": "editor"})
+        self.wait_state("editing")
+        self.wait_for(lambda: bool(self.editor_threads))
+        writes = len(Sink.writes)
+        time.sleep(.02)
+        self.assertEqual(len(Sink.writes), writes)
+        self.input.send({"command": "quit"})
+        self.thread.join(2)
+        self.assertFalse(self.thread.is_alive())
+        self.assertEqual(self.renderer_instances[0].state_hash, "edited-state")
 
     def test_play_stop_volume_and_quit_keep_one_main_thread_renderer(self):
         self.wait_state("idle")

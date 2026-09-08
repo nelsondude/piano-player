@@ -21,8 +21,8 @@ shutil.copytree(root/'piano_player',engine/'piano_player',dirs_exist_ok=True,ign
 (engine/'.local').mkdir(exist_ok=True)
 for name in ('noire.state','noire.manifest.json'):
     source=root/'.local'/name
-    if source.exists():
-        target=engine/'.local'/name
+    target=engine/'.local'/name
+    if source.exists() and not target.exists():
         shutil.copy2(source,target)
         target.chmod(0o600)
 plist={'CFBundleExecutable':'PianoPlayer','CFBundleIdentifier':'local.alex.piano-player',

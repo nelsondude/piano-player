@@ -48,6 +48,7 @@ class DesktopEngine:
         self.commands: queue.Queue[dict] = queue.Queue()
         self.stop_requested = threading.Event()
         self.quit_requested = threading.Event()
+        self.editor_close_requested = threading.Event()
         self._output_lock = threading.Lock()
         self._control_lock = threading.Lock()
         self._state = "idle"
@@ -109,6 +110,9 @@ class DesktopEngine:
                 with self._control_lock:
                     self._volume = float(value)
                 continue
+            if name == "close_editor":
+                self.editor_close_requested.set()
+                continue
             if name in ("stop", "quit"):
                 with self._control_lock:
                     active = self._state in ("loading", "playing")
@@ -119,10 +123,11 @@ class DesktopEngine:
                 if active:
                     self.emit("stopping")
                 self.stop_requested.set()
+                self.editor_close_requested.set()
                 if name == "quit":
                     self.quit_requested.set()
                 self.commands.put(command)
-            elif name in ("play", "prepare"):
+            elif name in ("play", "prepare", "editor"):
                 style = command.get("style", "auto")
                 coherence = command.get("coherence", .7)
                 if style not in ("auto", *STYLES):
@@ -132,6 +137,10 @@ class DesktopEngine:
                     self.emit("error", message="Coherence must be between 0 and 1")
                 else:
                     coherence = float(coherence)
+                    if name == "editor":
+                        self.editor_close_requested.clear()
+                    else:
+                        self.editor_close_requested.set()
                     with self._control_lock:
                         self._generation += 1
                         generation = self._generation
@@ -140,7 +149,7 @@ class DesktopEngine:
                         self._latest_style = style
                         self._latest_coherence = coherence
                         matching_prepare = self._preparing_settings == (style, coherence)
-                    if active and name == "play" and not matching_prepare:
+                    if active and name in ("play", "editor") and not matching_prepare:
                         self.stop_requested.set()
                     self.commands.put({"command": name, "style": style, "coherence": coherence,
                                        "generation": generation})
@@ -148,6 +157,7 @@ class DesktopEngine:
                 self.emit("error", message=f"Unknown command: {name}")
         self.stop_requested.set()
         self.quit_requested.set()
+        self.editor_close_requested.set()
         self.commands.put({"command": "quit"})
 
     def _cancelled(self, generation):
@@ -350,7 +360,7 @@ class DesktopEngine:
                 command = self.commands.get()
                 if command.get("command") == "quit":
                     break
-                if command.get("command") not in ("play", "prepare"):
+                if command.get("command") not in ("play", "prepare", "editor"):
                     if self._state == "stopping":
                         self.emit("idle")
                     continue
@@ -363,7 +373,8 @@ class DesktopEngine:
                             self._preparing_settings = (command["style"], command["coherence"])
                     if renderer is None:
                         self.emit("loading", style=command["style"],
-                                  preparing=command["command"] == "prepare")
+                                  preparing=command["command"] == "prepare",
+                                  editing=command["command"] == "editor")
                         started = time.monotonic()
                         renderer = self.renderer_factory(self.plugin, self.plugin_state, gain=self.gain)
                         self.diagnose("init", seconds=time.monotonic() - started,
@@ -380,6 +391,18 @@ class DesktopEngine:
                                 self._preparing_settings = None
                         if not self.quit_requested.is_set() and self._state == "stopping":
                             self.emit("idle")
+                        continue
+                    if command["command"] == "editor":
+                        if prepared is not None:
+                            self._remove_artifacts(prepared[4])
+                            prepared = None
+                        if not self.editor_close_requested.is_set():
+                            self.emit("editing")
+                            changed = renderer.edit(self.editor_close_requested)
+                            self.diagnose("instrument_saved", changed=changed,
+                                          state_sha256=getattr(renderer, "state_hash", None))
+                        if not self.quit_requested.is_set():
+                            self.emit("idle", editor_closed=True)
                         continue
                     if command["command"] == "prepare":
                         self.emit("loading", style=command["style"], preparing=True)
@@ -419,7 +442,8 @@ class DesktopEngine:
                         self._preparing_settings = None
                     self.diagnose("error", message=str(exc), style=command.get("style"))
                     self.emit("error", message=str(exc))
-                    renderer = None
+                    if command.get("command") != "editor":
+                        renderer = None
             if prepared is not None:
                 self._remove_artifacts(prepared[4])
         self.stop_requested.set()

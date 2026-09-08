@@ -3,6 +3,8 @@ from pathlib import Path
 import hashlib
 import json
 import time
+import os
+import tempfile
 import mido
 import numpy as np
 import pedalboard
@@ -41,6 +43,7 @@ class Renderer:
         state = Path(state)
         if not state.is_file():
             raise RuntimeError('No instrument state saved. Run setup and load Kontakt Noire first.')
+        self.state_path = state
         self.sample_rate = sample_rate
         self.gain = gain
         self.plugin_path = str(plugin)
@@ -57,6 +60,52 @@ class Renderer:
         self.plugin.raw_state = state.read_bytes()
         self.startup_timings = {"plugin_load_seconds": loaded - started,
                                 "state_restore_seconds": time.perf_counter() - loaded}
+
+    @staticmethod
+    def _atomic_write(path, data):
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as output:
+            temporary = Path(output.name)
+            try:
+                output.write(data)
+                output.flush()
+                os.fsync(output.fileno())
+            except BaseException:
+                temporary.unlink(missing_ok=True)
+                raise
+        try:
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+    def save_state(self):
+        """Persist the edited rack atomically, retaining the previous setup."""
+        data = self.plugin.raw_state
+        if not data:
+            raise RuntimeError("The instrument returned an empty state; previous setup preserved")
+        digest = hashlib.sha256(data).hexdigest()
+        if digest == self.state_hash:
+            return False
+        state = self.state_path
+        manifest_path = state.with_suffix('.manifest.json')
+        if state.exists():
+            self._atomic_write(state.with_suffix('.previous.state'), state.read_bytes())
+        if manifest_path.exists():
+            self._atomic_write(state.with_suffix('.previous.manifest.json'), manifest_path.read_bytes())
+        self._atomic_write(state, data)
+        self.state_hash = digest
+        # The user may have replaced Noire or built a multi. Do not retain a
+        # stale instrument attribution from the original setup manifest.
+        self.manifest = {'state_sha256': digest, 'plugin': self.plugin_path,
+                         'source': 'plugin editor', 'saved_at': time.time()}
+        self._atomic_write(manifest_path, json.dumps(self.manifest, indent=2).encode())
+        return True
+
+    def edit(self, close_event):
+        """The caller owns the main thread and suspends rendering until close."""
+        self.plugin.show_editor(close_event)
+        return self.save_state()
 
     def render(self, piece, path):
         """Bounded blocks retain plugin voices, sustain and release tails."""

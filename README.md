@@ -51,3 +51,5 @@ Playback now varies piece lengths and avoids adjacent automatic character repeat
 For reproducible audio checks, startup measurements and local diagnostics, see [the development loop](docs/DEVELOPING.md). Arrangements vary the early route and proportions while preserving the main crest and resolution; see [arrangement policy](docs/ARRANGEMENTS.md).
 
 Adjust how literally a piece recalls its theme with [Coherence](docs/COHERENCE.md), also available as `--coherence 0…1` (default `0.7`).
+
+**Instrument…** opens the connected plugin's real editor. Change patches or layer instruments inside Kontakt, then close the window or click **Done** to save and prepare fresh audio. Kontakt layers should receive MIDI channel 1/Omni and output to st.1. Your edited setup survives app rebuilds. See [Instrument setup and layering](docs/INSTRUMENTS.md).
