@@ -91,7 +91,7 @@ def _allocate_story(bars: int, variant: int, style=None, arrangement: str = "arc
     if arrangement not in _ARRANGEMENTS:
         raise ValueError(f"unknown arrangement {arrangement!r}")
     names = _ARRANGEMENTS[arrangement]
-    minimum_by_section = dict(zip(_CANONICAL_SECTIONS, (2, 2, 2, 1, 3, 1, 2, 1, 2)))
+    minimum_by_section = dict(zip(_CANONICAL_SECTIONS, (2, 2, 2, 1, 2, 1, 2, 2, 2)))
     minimum = [minimum_by_section[name] for name in names]
     # The apex is structurally one bar in every length.  Its surrounding
     # development, not a prolonged loud plateau, earns the moment.
@@ -130,6 +130,15 @@ def _allocate_story(bars: int, variant: int, style=None, arrangement: str = "arc
                           if name not in ("development", "apex")]
             index = max(candidates, key=lambda i: targets[i] - allocation[i])
             allocation[index] += 2
+    if bars >= 32:
+        # Even the restrained character needs two complete developmental
+        # sentences before its three-bar cadential approach to the apex.
+        development = names.index('development')
+        while allocation[development] < 11:
+            donor = max((i for i, name in enumerate(names)
+                         if name not in ('development', 'apex')), key=lambda i: allocation[i])
+            allocation[donor] -= 2
+            allocation[development] += 2
     return list(zip(names, allocation))
 
 
@@ -188,6 +197,8 @@ def _harmony_for_plan(item: dict[str, Any], variant: int) -> _Harmony:
     # of an i...V...i expansion would erase all motion in a two-bar form.
     if section == "opening_out" and length == 2:
         return (_Harmony(3), _Harmony(4, True))[local]
+    if section == "retreat" and length == 1:
+        return _Harmony(5)  # a brief deceptive breath in the compressed form
     if section == "release" and length == 2:
         return (_Harmony(0), _Harmony(5))[local]
     patterns = {
@@ -239,6 +250,37 @@ def _harmony_for_bar(index: int, section: str, variant: int) -> _Harmony:
     return _harmony_for_plan(item, variant)
 
 
+def _develop_sentences(plan, harmonies, profile, bpm):
+    """Grow four-bar sentences by changing one structural dimension at a time.
+
+    Each sentence contains its own harmonic journey. Between sentences, keep
+    the hook, harmony cycle, accompaniment rhythm, register and nominal tempo
+    fixed except for the selected axis. The final three bars are a separate
+    cadential transition into the one-bar apex.
+    """
+    development = [item for item in plan if item['section'] == 'development']
+    full = len(development) // 4
+    register, stride, harmony_variant = 0, 3, 0
+    pulse = bar_tempo(profile, bpm, 'development', 0, len(development), .34)
+    axes = ('accompaniment', 'register', 'harmony', 'pacing')
+    for unit in range(full):
+        axis = 'establish' if unit == 0 else axes[(unit - 1) % len(axes)]
+        if axis == 'accompaniment':
+            stride = 2 if stride == 3 else 1 if stride == 2 else 2
+        elif axis == 'register':
+            register = 12 if register == 0 else 0
+        elif axis == 'harmony':
+            harmony_variant = 1 - harmony_variant
+        elif axis == 'pacing':
+            pulse *= 1.08
+        cycle = (0 if harmony_variant == 0 else 5, 5, 3, 0)
+        for offset, item in enumerate(development[unit * 4:(unit + 1) * 4]):
+            item.update(development_unit=unit, development_change=axis,
+                        development_register=register, development_stride=stride,
+                        development_bpm=pulse)
+            harmonies[item['bar']] = _Harmony(cycle[offset])
+
+
 def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | None = None,
             coherence: float = 0.7, customization: dict | None = None) -> dict[str, Any]:
     """Compose a seeded, minor-key piano story as JSON-serializable data."""
@@ -257,6 +299,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
     character = profile.name
     arrangement = _arrangement_for_seed(seed)
     bpm = rng.randint(*profile.bpm)
+    theme = create_theme(seed)
     plan = _story_plan(bars, variant, profile, arrangement)
     harmonies = [_harmony_for_plan(item, variant) for item in plan]
     phrase_groups: dict[str, list[dict[str, Any]]] = {}
@@ -265,7 +308,16 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
     opening = next(iter(phrase_groups.values()))
     # A short form must leave room to hear the complete theme again.
     release = next(group for group in phrase_groups.values() if group[0]["section"] == "release")
-    source_bars = min(len(opening), len(release))
+    home = next(group for group in phrase_groups.values() if group[0]["section"] == "changed_return")
+    source_bars = min(len(opening), len(release), len(home))
+    # Establish the hook on tonic support so its repeated contour survives
+    # harmonization. Answers share its opening and land on tonic support.
+    for item in opening[:source_bars]:
+        harmonies[item['bar']] = _Harmony(0)
+    for group in phrase_groups.values():
+        if group[0]['section'] == 'partial_answer':
+            harmonies[group[0]['bar']] = _Harmony(0)
+            harmonies[group[-1]['bar']] = _Harmony(0)
     source_harmonies = harmonies[:source_bars]
     # Recall whole phrases, including their harmonic setting. Protect the
     # final dominant and intermediate V–i arrivals from this choice.
@@ -284,7 +336,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             if not development_recalled:
                 threshold = 0.15
         if section == "changed_return" and local == 0:
-            eligible, threshold = True, 0.3
+            eligible, threshold = True, 0.0
         if eligible and coherence >= threshold:
             recalls.add(phrase)
             if section == "development":
@@ -294,6 +346,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                              or (section == "changed_return" and item["local"] == item["length"] - 1))
                 if not protected:
                     harmonies[item["bar"]] = source_harmonies[offset]
+    _develop_sentences(plan, harmonies, profile, bpm)
     total_source_beats = source_bars * 4
     total_beats = bars * 4
 
@@ -305,7 +358,9 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         item = plan[min(bar, bars - 1)]
         cadence_drag = -3.0 * profile.rubato if item["phrase_end"] and within >= 3 else 0.0
         arrival = 1.4 * profile.rubato * math.sin(math.pi * within / 4.0)
-        planned = bar_tempo(profile,bpm,item["section"],item["local"],item["length"],item["tension"])
+        planned = item.get("development_bpm")
+        if planned is None:
+            planned = bar_tempo(profile,bpm,item["section"],item["local"],item["length"],item["tension"])
         tempo.append(max(36.0, planned + arrival + cadence_drag) * pace)
     cumulative = [0.0]
     for beat in range(total_beats):
@@ -334,9 +389,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                       "beat": round(beat, 4), "grid_time": round(grid, 6),
                       "role": role, "bar": bar})
 
-    theme = create_theme(seed)
     operation_for_story = {
-        "question": "statement", "answer": "answer", "extension": "sequence",
+        "question": "question", "answer": "answer", "extension": "sequence",
         "silence": "fragment", "fragment": "fragment", "diminution": "diminution",
         "release": "augmentation", "return-fragment": "return", "resolution": "return",
     }
@@ -347,8 +401,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         operation = phrase_operation(first["section"], first["local"] // profile.phrase_bars,
                                      operation_for_story[first["motif_operation"]])
         recalled = phrase in recalls
-        if recalled:
-            operation = "statement"
+        if recalled or "development_unit" in first:
+            operation = "question"
         # Only the intentional apex compresses time. A short section ending
         # takes the beginning of a phrase, rather than racing its entire melody.
         span = len(group) * 4 if first["section"] == "apex" else total_source_beats
@@ -363,6 +417,12 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         if operation == "diminution":
             events = realize_phrase(theme, "statement", span_beats=len(group) * 4)
         events = [event for event in events if float(event["beat"]) < len(group) * 4]
+        if first['section'] == 'partial_answer' and events:
+            # A shortened two-bar extension still gets an unhurried arrival;
+            # do not compress the hook just to fit the tail into that ending.
+            arrival = len(group) * 4 - 2
+            events = [event for event in events if float(event['beat']) < arrival]
+            events.append({'beat': float(arrival), 'degree': 0, 'duration': 1.65, 'accent': 2})
         for event in events:
             event["duration"] = min(float(event["duration"]), len(group) * 4 - float(event["beat"]))
         for item in group:
@@ -382,7 +442,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
     # never alter motif events, so a literal phrase recall remains literal.
     answer_candidates: list[int] = []
     for bar, item in enumerate(plan):
-        if item["section"] not in ("development", "release", "changed_return"):
+        if "development_unit" in item or item["section"] not in ("development", "release", "changed_return"):
             continue
         events = sorted(phrase_events.get(bar, []), key=lambda event: float(event["absolute_beat"]))
         if not events or item["recall"]:
@@ -450,7 +510,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                          "inversion": item["inversion"], "tempo_bpm": round(tempo[bar*4],3),
                          "theme_id": item["theme_id"], "theme_operation": item["theme_operation"],
                          "phrase_span_beats": item["phrase_span_beats"], "recall": item["recall"],
-                         "arrangement": arrangement, "devices": devices})
+                         "arrangement": arrangement, "devices": devices,
+                         **{key: value for key, value in item.items() if key.startswith("development_")}})
 
         # Pedal changes with harmony, not a mechanical bar clock.  Pedal points
         # intentionally carry across repeated i bars; actual chord changes clear.
@@ -490,8 +551,10 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             voicing = (pcs[0], pcs[1], pcs[2], pcs[0])
             role = "flowing-pulse" if profile.name == "flowing" and pattern_name == "eighths" else f"accompaniment-{pattern_name}"
             for pattern_index, event in enumerate(accompaniment_pattern(pattern_name)):
-                base_support = support_event(profile, item["section"], item["local"], item["length"],
-                                             pattern_index, float(event["beat"]))
+                base_support = (pattern_index % item['development_stride'] == 0
+                                if 'development_unit' in item else
+                                support_event(profile, item["section"], item["local"], item["length"],
+                                              pattern_index, float(event["beat"])))
                 if not texture_event(base_support, customization["texture"], item["section"],
                                      item["local"], item["length"], pattern_index, float(event["beat"])):
                     continue
@@ -506,6 +569,19 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                 # Later arpeggio notes can travel after the bass key releases.
                 pitch = (_nearest(pc, root_low + 12, max(29, root_low), min(68, root_low + 16))
                          if float(event["beat"]) == 0 else _nearest(pc, target, 43, 68))
+                if 'development_unit' in item:
+                    # Reserve both melodic octaves throughout the development.
+                    # Otherwise raising the melody can silently restore a
+                    # colliding accompaniment attack: two changes, not one.
+                    reserved = set(canonical_pitches) | {p + 12 for p in canonical_pitches}
+                    low, high = ((max(29, root_low), min(68, root_low + 16))
+                                 if float(event['beat']) == 0 else (36, 68))
+                    candidates = [p for p in range(low, high + 1)
+                                  if p % 12 == pc and p not in reserved and p != root_low]
+                    if not candidates:
+                        candidates = [p for p in range(low, high + 1)
+                                      if p % 12 in pcs and p not in reserved and p != root_low]
+                    pitch = min(candidates, key=lambda p: abs(p - pitch))
                 add(pitch, start_beat + float(event["beat"]),
                     float(event["duration"]), velocity, role, bar,
                     (pattern_index % 3 - 1) * 0.004)
@@ -522,6 +598,10 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             pitch = _nearest(pc, desired, 48, 96 if item["section"] == "apex" else 84)
             if event["phrase"] == opening[0]["phrase"]:
                 canonical_pitches.append(pitch)
+            elif 'development_unit' in item:
+                pitch = canonical_pitches[int(event['event_index'])] + item['development_register']
+            elif item['section'] == 'partial_answer'  and int(event['event_index']) < theme['hook_length']:
+                pitch = canonical_pitches[int(event['event_index'])]
             elif event["recall"]:
                 # Preserve the actual sounding phrase, not just its source
                 # degrees: per-note chord snapping or octave folding would
@@ -554,9 +634,13 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                          if note["role"] in ("motif", "appoggiatura", "resolution")
                          and note["start"] <= moment < note["start"] + note["duration"]]
                         for moment in moments]
-            nearby_lead = [note["pitch"] for note in notes
-                           if note["role"] in ("motif", "appoggiatura", "resolution")
-                           and note["bar"] in (bar - 1, bar)]
+            gesture_ends = (score_time(preparation_beat + .68) + .006,
+                            score_time(start_beat + .42) + .006,
+                            score_time(start_beat + 1.24) + .012)
+            occupied = [[note['pitch'] for note in notes
+                         if note['role'] in ('motif', 'appoggiatura', 'resolution')
+                         and note['start'] < end and note['start'] + note['duration'] > moment]
+                        for moment, end in zip(moments, gesture_ends)]
             descent = (int(suspension_pc) - int(suspension_resolution_pc)) % 12
             candidates = [(held, held - descent) for held in range(58, 91)
                           if held % 12 == int(suspension_pc)
@@ -567,7 +651,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                         and all(pair[0] != pitch for pitches in sounding[:2] for pitch in pitches)
                         and all(pair[1] != pitch for pitch in sounding[2])]
             feasible = [pair for pair in feasible
-                        if pair[0] not in nearby_lead and pair[1] not in nearby_lead]
+                        if pair[0] not in occupied[0] and pair[0] not in occupied[1]
+                        and pair[1] not in occupied[2]]
             if feasible:
                 held, resolved = min(
                     feasible,
@@ -578,14 +663,14 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                 )
                 add(held, preparation_beat, .68, int(41 + plan[bar - 1]["tension"] * 25),
                     "suspension-preparation", bar - 1, .006)
-                add(held, start_beat, .52, int(44 + tension * 25), "suspension", bar, .006)
+                add(held, start_beat, .42, int(44 + tension * 25), "suspension", bar, .006)
                 add(resolved, start_beat + .5, .74, int(40 + tension * 23),
                     "suspension-resolution", bar, .012)
             else:
                 metadata[-2]["devices"].remove("suspension-preparation")
                 metadata[-1]["devices"].remove("prepared-suspension")
 
-        if item.get("local_arrival") and not item["recall"]:
+        if item.get("local_arrival") and not item["recall"] and "development_unit" not in item:
             # Give the harmonic arrival an audible melodic landing as well.
             add(_nearest(tonic_pc, 72, 60, 84), start_beat, 1.7,
                 int(46 + tension * 40 + profile.velocity_bias), "motif", bar, -0.018)

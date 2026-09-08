@@ -29,3 +29,7 @@ Implemented native Personalize disclosure with Pace, Texture, Touch and existing
 ## Live editing and musical detail checkpoint
 
 Added sparse secondary replies, promptly resolving prepared suspensions and optional final ornaments with physical voicing constraints. Desktop now sends live MIDI/audio blocks through the same plugin whose editor can stay open; Play/Stop and editor visibility are independent. Prepared scores remain reusable after instrument changes. Verified 50 offline + ten editor-open live captures, 70 tests, two successive native live pieces with Kontakt open, and real output latency. See docs/MUSICAL_INTEREST.md, docs/INSTRUMENTS.md and docs/DECISIONS.md.
+
+## Theme-first identity checkpoint
+
+Implemented a repeated rhythmic hook, connected tonic answer, one-axis development sentences and a guaranteed quieter/lower post-climax homecoming. Independent emitted-note verification passes 5,400 scores; fifty distinct real Noire renders pass all checks; 80 tests pass. User independently preferred the revised matched Driving sample immediately. See docs/THEME_IDENTITY.md and docs/audit/THEME_INDEPENDENT_REVIEW.md for evidence and deliberate short-form/Texture exceptions.

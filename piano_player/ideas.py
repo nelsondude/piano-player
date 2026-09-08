@@ -14,109 +14,43 @@ from typing import Any
 
 _SOURCE_SPAN = 8.0
 _OPERATIONS = {
-    "statement", "answer", "sequence", "inversion", "fragment",
+    "statement", "question", "answer", "sequence", "inversion", "fragment",
     "augmentation", "diminution", "return",
 }
 
 
-def _onsets(rng: random.Random, count: int) -> list[float]:
-    """Make a two-bar rhythm with a few intentional spaces between attacks."""
-    # The opening is stable enough to make a head perceptible, while the
-    # remaining durations choose among duple, lilting, and syncopated motion.
-    styles = (
-        (2, 3, 2, 4, 2, 3, 2, 4),
-        (3, 2, 3, 2, 4, 2, 3, 3),
-        (2, 2, 4, 2, 3, 2, 4, 3),
-        (3, 3, 2, 3, 2, 4, 2, 3),
-    )
-    units = list(rng.choice(styles))
-    # Add small, grid-safe variation so a seed family does not recycle four
-    # surface rhythms.  A unit is a quarter beat.
-    for index in range(len(units)):
-        if rng.random() < 0.42:
-            units[index] = max(1, min(5, units[index] + rng.choice((-1, 1))))
-    # Ten-event themes need nine gaps; continue the selected rhythmic character
-    # rather than silently dropping the final attack.
-    while len(units) < count - 1:
-        units.append(rng.choice(units))
-    gaps = units[: count - 1]
-    total = sum(gaps)
-    # Fit attacks into the first 7-ish beats, retaining room for an ending.
-    scale = rng.uniform(0.82, 0.98) * 28 / max(total, 1)
-    positions = [0.0]
-    for gap in gaps:
-        positions.append(positions[-1] + max(0.25, round(gap * scale) / 4))
-    return positions
-
-
 def create_theme(seed: int) -> dict[str, Any]:
-    """Create a seeded, original two-bar theme expressed as scale degrees.
+    """Compose a rhythmic question/answer cell before its arrangement exists.
 
-    Each theme has a two- or three-note head, then gives it a transposed
-    answer before moving toward an ending.  The grammar deliberately limits
-    contour and range; variation comes from rhythm, direction, and placement.
+    A three-note hook returns on the second bar's downbeat with the same
+    rhythm and contour. A short stepwise tail then settles on beat three,
+    leaving room to hear the arrival. The question variant keeps that ending
+    open; the answer supplies the tonic. All material is original and relative.
     """
     if not isinstance(seed, int):
         raise TypeError("seed must be an integer")
     rng = random.Random(seed)
-    count = rng.randint(6, 10)
-    head_length = rng.choice((2, 3))
-    while count < 2 * head_length + 1:
-        head_length = 2
-
-    # All heads are singable steps or a small third.  Any larger motion is
-    # reserved for one later, prepared turn in the phrase.
-    heads = (
-        (0, 1), (0, -1), (0, 1, 2), (0, -1, 1),
-        (0, 2, 1), (0, -2, -1), (0, 1, -1),
-    )
-    head = list(rng.choice(tuple(item for item in heads if len(item) == head_length)))
-    answer_shift = rng.choice((-2, -1, 1, 2))
-    degrees = head + [value + answer_shift for value in head]
-    remaining = count - len(degrees)
-    direction = 1 if degrees[-1] <= 0 else -1
-    # The answer's register move can itself be the phrase's one expressive
-    # leap.  Do not add a second large jump after it.
-    answer_has_leap = any(abs(later - earlier) > 2 for earlier, later in zip(degrees, degrees[1:]))
-    leap_index = (rng.randrange(remaining)
-                  if remaining and not answer_has_leap and rng.random() < 0.58 else -1)
-    for index in range(remaining):
-        step = direction * rng.choice((1, 1, 1, 2))
-        if index == leap_index:
-            step = direction * rng.choice((3, 4))
-        next_degree = degrees[-1] + step
-        # Keep a compact, playable diatonic contour.  Reflection retains a
-        # sense of direction without allowing a second compensating leap.
-        if next_degree > 5 or next_degree < -4:
-            direction *= -1
-            next_degree = degrees[-1] + direction * rng.choice((1, 2))
-        degrees.append(next_degree)
-        if rng.random() < 0.30:
-            direction *= -1
-
-    # A final compact guard protects the advertised nine-degree maximum even
-    # for unusual seeded combinations.
-    low, high = min(degrees), max(degrees)
-    if high - low > 9:
-        degrees = [max(low, min(low + 9, degree)) for degree in degrees]
-    beats = _onsets(rng, count)
-    durations: list[float] = []
-    for index, beat in enumerate(beats):
-        next_beat = beats[index + 1] if index + 1 < len(beats) else _SOURCE_SPAN
-        gap = next_beat - beat
-        # The values leave audible air, including before the next answer.
-        proportion = rng.choice((0.52, 0.60, 0.68, 0.76))
-        durations.append(round(max(0.125, min(gap * proportion, gap - 0.06)), 3))
-
-    signature = ",".join(map(str, degrees)) + "/" + ",".join(map(str, beats))
+    head = list(rng.choice(((0, 1, 2), (0, -1, 1), (0, 2, 1),
+                            (0, -2, -1), (0, 1, -1), (0, -1, -2))))
+    first, second = rng.choice(((.5, .75), (.75, .5), (.25, 1), (1, .25),
+                                (.25, .75), (.75, .25), (.25, .5), (.5, .25)))
+    hook = [0.0, first, first + second]
+    neighbor = rng.choice((-1, 1))
+    ending_rng = random.Random(f'theme-ending:{seed}')
+    tail_beat = ending_rng.choice((5.5, 5.75))
+    bridge = (head[-1] + (1 if neighbor >= head[-1] else -1))
+    ornament = hook[-1] <= 1 and ending_rng.random() < .4
+    degrees = head + head + ([bridge] if ornament else []) + [neighbor, 0]
+    beats = hook + [4 + beat for beat in hook] + ([5.25] if ornament else []) + [tail_beat, 6.0]
+    articulation = round(rng.uniform(.60, .78), 3)
+    head_lengths = [first * articulation, second * articulation, rng.choice((.3, .4, .5))]
+    durations = head_lengths + head_lengths + ([.16] if ornament else []) + [.18, rng.choice((1.5, 1.65, 1.8))]
+    signature = str((degrees, beats, durations))
     digest = hashlib.blake2s(signature.encode(), digest_size=4).hexdigest()
-    return {
-        "degrees": degrees,
-        "beats": beats,
-        "durations": durations,
-        "span_beats": _SOURCE_SPAN,
-        "id": f"theme-{seed}-{digest}",
-    }
+    return {"degrees": degrees, "beats": beats, "durations": durations,
+            "span_beats": _SOURCE_SPAN, "hook_length": 3,
+            "question_end_degree": 4 if neighbor == 1 else 2,
+            "id": f"theme-{seed}-{digest}"}
 
 
 def _theme_fields(theme: dict[str, Any]) -> tuple[list[int], list[float], list[float], float]:
@@ -176,8 +110,8 @@ def realize_phrase(theme: dict[str, Any], operation: str, span_beats: float = 8,
     pivot = degrees[0]
     transformed: list[tuple[float, int, float]] = []
     for source_index, (beat, degree, duration) in enumerate(source):
-        if operation == "answer":
-            degree += 1 if pivot <= 0 else -1
+        if operation == "question" and source_index == len(source) - 1:
+            degree = int(theme.get("question_end_degree", 4))
         elif operation == "sequence":
             degree += 2
         elif operation == "inversion":

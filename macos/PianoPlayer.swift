@@ -374,7 +374,7 @@ struct PlayerView: View {
                         description: "Changes how firmly the keys are struck, separate from speaker volume.")
                     personalizationSlider("Coherence", low: "Exploring", high: "Returning",
                         value: Binding(get: { player.coherence }, set: { player.changeCoherence($0) }),
-                        description: "Changes how often the main musical idea returns.")
+                        description: "Controls extra returns; a familiar homecoming always remains.")
                     Text(player.active ? "Stop playback to adjust. Changes are saved automatically."
                                        : "Changes apply to the next Play and are saved automatically.")
                         .font(.caption2).foregroundStyle(.secondary)
