@@ -8,358 +8,236 @@ import unittest
 from unittest.mock import patch
 
 import numpy as np
-import soundfile as sf
-
 from piano_player.desktop import DesktopEngine, PREFIX
 
 
 class BlockingInput:
     def __init__(self):
-        self.lines = __import__("queue").Queue()
+        self.lines = __import__('queue').Queue()
     def send(self, value):
-        self.lines.put(json.dumps(value) + "\n")
+        self.lines.put(json.dumps(value) + '\n')
     def close(self):
         self.lines.put(None)
-    def __iter__(self):
-        return self
+    def __iter__(self): return self
     def __next__(self):
         line = self.lines.get()
-        if line is None:
-            raise StopIteration
+        if line is None: raise StopIteration
         return line
 
 
 class Sink:
     writes = []
-    def __init__(self, **kwargs):
-        self.sample_rate = kwargs["samplerate"]
+    closes = 0
+    aborts = 0
+    def __init__(self, **kwargs): pass
     def __enter__(self): return self
-    def __exit__(self, *args): pass
+    def abort(self): Sink.aborts += 1
+    def __exit__(self, *args): Sink.closes += 1
     def write(self, audio):
-        self.writes.append(audio.copy())
-        time.sleep(.002)
+        assert audio.flags.c_contiguous, "data must be C-contiguous"
+        Sink.writes.append(audio.copy())
+        time.sleep(.003)
         return False
 
 
 class DesktopEngineTests(unittest.TestCase):
     def setUp(self):
-        Sink.writes = []
-        self.input = BlockingInput()
-        self.output = io.StringIO()
-        self.render_threads = []
-        self.coherences = []
-        self.customizations = []
-        self.renderer_instances = []
-        self.editor_threads = []
-        self.generated_seeds = []
-
+        Sink.writes, Sink.closes, Sink.aborts = [], 0, 0
+        self.input, self.output = BlockingInput(), io.StringIO()
+        self.renderer_instances, self.editor_threads, self.audio_threads = [], [], []
+        self.compositions, self.midi = [], []
         class FakeRenderer:
-            def __init__(inner, *args, **kwargs):
-                self.renderer_instances.append(inner)
+            sample_rate = 44100
+            state_hash = 'initial'
+            def __init__(inner, *args, **kwargs): self.renderer_instances.append(inner)
+            def live_block(inner, events, frames=2048):
+                self.audio_threads.append(threading.current_thread())
+                self.midi.extend(events)
+                return np.full((frames, 2), .05, dtype='float32')
             def edit(inner, close_event):
                 self.editor_threads.append(threading.current_thread())
-                if not close_event.wait(2):
-                    raise RuntimeError("test editor was not closed")
-                inner.state_hash = "edited-state"
+                if not close_event.wait(2): raise RuntimeError('test editor not closed')
+                inner.state_hash = 'saved'
                 return True
-
-        def fake_generate(renderer, seed, bars, directory, tonic=None, style=None,
-                          coherence=.7, customization=None):
-            self.render_threads.append(threading.current_thread())
-            self.coherences.append(coherence)
-            self.customizations.append(customization)
-            self.generated_seeds.append(seed)
-            path = Path(directory) / f"piece-{seed}.wav"
-            sf.write(path, np.ones((12000, 2), dtype="float32") * .2, 1000, subtype="FLOAT")
-            return {"tonic": tonic or 0}, path
-
-        self.engine = DesktopEngine(stdin=self.input, stdout=self.output,
-                                    renderer_factory=FakeRenderer,
-                                    generate_fn=fake_generate, stream_factory=Sink,
-                                    diagnostics_path=None)
+        def fake_compose(seed, bars, tonic=None, style=None, coherence=.7, customization=None):
+            self.compositions.append((seed, style, coherence, customization))
+            return {'seed': seed, 'tonic': tonic or 0, 'character': style, 'duration': .25,
+                    'notes': [{'pitch': 60, 'velocity': 65, 'start': 0, 'duration': .2}],
+                    'pedals': [{'time': 0, 'value': 127}, {'time': .2, 'value': 0}]}
+        self.engine = DesktopEngine(stdin=self.input, stdout=self.output, renderer_factory=FakeRenderer,
+                                    compose_fn=fake_compose, stream_factory=Sink, diagnostics_path=None)
         self.thread = threading.Thread(target=self.engine.run)
         self.thread.start()
 
     def tearDown(self):
-        if self.thread.is_alive():
-            self.input.send({"command": "quit"})
-            self.thread.join(3)
+        self.input.send({'command': 'quit'})
+        self.thread.join(3)
         self.input.close()
+        self.assertFalse(self.thread.is_alive())
 
     def events(self):
-        return [json.loads(line[len(PREFIX):]) for line in self.output.getvalue().splitlines()
-                if line.startswith(PREFIX)]
-
-    def wait_state(self, state):
-        deadline = time.monotonic() + 2
-        while time.monotonic() < deadline:
-            if any(event["state"] == state for event in self.events()):
-                return
-            time.sleep(.005)
-        self.fail(f"never reached {state}: {self.events()}")
-
+        return [json.loads(line[len(PREFIX):]) for line in self.output.getvalue().splitlines() if line.startswith(PREFIX)]
     def wait_for(self, predicate):
         deadline = time.monotonic() + 2
         while time.monotonic() < deadline:
-            if predicate():
-                return
-            time.sleep(.005)
-        self.fail(f"condition not reached: {self.events()}")
+            if predicate(): return
+            time.sleep(.003)
+        self.fail(f'condition not reached: {self.events()}')
+    def wait_state(self, state):
+        self.wait_for(lambda: any(e['state'] == state for e in self.events()))
+    def ready(self):
+        self.wait_for(lambda: any(e.get('ready') for e in self.events()))
 
-    def test_editor_discards_prepared_audio_and_reuses_main_thread_instrument(self):
-        self.input.send({"command": "prepare", "style": "lyrical"})
-        self.wait_for(lambda: len(self.generated_seeds) == 1)
-        prepared_seed = self.generated_seeds[0]
-        self.input.send({"command": "editor"})
-        self.wait_state("editing")
-        self.wait_for(lambda: bool(self.editor_threads))
-        self.assertFalse(Sink.writes)
-        self.input.send({"command": "close_editor"})
-        self.wait_for(lambda: any(e.get('editor_closed') for e in self.events()))
-        self.assertEqual(self.renderer_instances[0].state_hash, "edited-state")
-        self.input.send({"command": "play", "style": "lyrical"})
-        self.wait_state("playing")
-        playing = next(e for e in self.events() if e['state'] == 'playing')
-        self.assertNotEqual(playing['seed'], prepared_seed)
-        self.assertEqual(len(self.renderer_instances), 1)
-        self.assertEqual(self.editor_threads, [self.thread])
-
-    def test_editor_stops_playback_before_opening_and_quit_closes_it(self):
-        self.input.send({"command": "play", "style": "flowing"})
-        self.wait_state("playing")
-        self.input.send({"command": "editor"})
-        self.wait_state("editing")
+    def test_editor_can_open_during_play_and_audio_continues_until_stop(self):
+        self.input.send({'command': 'play', 'style': 'flowing'})
+        self.wait_state('playing')
+        self.input.send({'command': 'editor'})
         self.wait_for(lambda: bool(self.editor_threads))
         writes = len(Sink.writes)
+        self.wait_for(lambda: len(Sink.writes) > writes + 3)
+        self.assertTrue(any(e['state'] == 'playing' and e['editor_open'] for e in self.events()))
+        self.input.send({'command': 'stop'})
+        self.wait_for(lambda: Sink.closes > 0)
+        self.wait_for(lambda: self.events()[-1]['state'] == 'idle')
+        self.assertTrue(self.events()[-1]['editor_open'])
+        self.assertGreater(Sink.aborts, 0)
+        writes = len(Sink.writes)
         time.sleep(.02)
-        self.assertEqual(len(Sink.writes), writes)
-        self.input.send({"command": "quit"})
+        self.assertEqual(writes, len(Sink.writes))
+        self.input.send({'command': 'close_editor'})
+        self.wait_for(lambda: not self.events()[-1]['editor_open'])
+        self.assertEqual(self.renderer_instances[0].state_hash, 'saved')
+        self.assertEqual(self.editor_threads, [self.thread])
+        self.assertTrue(all(t is not self.thread for t in self.audio_threads))
+
+    def test_play_and_restart_work_with_editor_already_open(self):
+        self.input.send({'command': 'editor'})
+        self.wait_for(lambda: bool(self.editor_threads))
+        self.assertEqual(self.events()[-1]['state'], 'idle')
+        self.input.send({'command': 'play', 'style': 'lyrical'})
+        self.wait_state('playing')
+        self.input.send({'command': 'stop'})
+        self.wait_for(lambda: Sink.closes > 0)
+        count = len(Sink.writes)
+        self.input.send({'command': 'play', 'style': 'driving'})
+        self.wait_for(lambda: len(Sink.writes) > count + 2)
+        self.assertEqual(len(self.renderer_instances), 1)
+        self.assertTrue(self.events()[-1]['editor_open'])
+
+    def test_close_editor_keeps_playback_and_prepared_score_valid(self):
+        self.input.send({'command': 'prepare', 'style': 'lyrical'})
+        self.ready()
+        seed = self.compositions[0][0]
+        self.input.send({'command': 'editor'})
+        self.wait_for(lambda: bool(self.editor_threads))
+        self.input.send({'command': 'play', 'style': 'lyrical'})
+        self.wait_state('playing')
+        self.assertEqual(next(e['seed'] for e in self.events() if e['state'] == 'playing'), seed)
+        self.input.send({'command': 'close_editor'})
+        self.wait_for(lambda: not self.events()[-1]['editor_open'])
+        count = len(Sink.writes)
+        self.wait_for(lambda: len(Sink.writes) > count + 2)
+        self.assertEqual(self.events()[-1]['state'], 'playing')
+
+    def test_quit_closes_editor_saves_state_and_releases_pedal(self):
+        self.input.send({'command': 'editor'})
+        self.wait_for(lambda: bool(self.editor_threads))
+        self.input.send({'command': 'play'})
+        self.wait_state('playing')
+        self.input.send({'command': 'quit'})
         self.thread.join(2)
         self.assertFalse(self.thread.is_alive())
-        self.assertEqual(self.renderer_instances[0].state_hash, "edited-state")
+        self.assertEqual(self.renderer_instances[0].state_hash, 'saved')
+        self.assertTrue(any(m.type == 'control_change' and m.control == 64 and m.value == 0 for m in self.midi))
+        self.assertTrue(any(m.type == 'control_change' and m.control == 120 for m in self.midi))
 
-    def test_play_stop_volume_and_quit_keep_one_main_thread_renderer(self):
-        self.wait_state("idle")
-        self.input.send({"command": "volume", "value": .25})
-        self.input.send({"command": "play", "style": "lyrical"})
-        self.wait_state("playing")
-        self.input.send({"command": "stop"})
-        self.wait_state("stopping")
-        self.wait_state("idle")
-        self.input.send({"command": "play", "style": "flowing"})
-        self.wait_state("playing")
-        self.input.send({"command": "quit"})
-        self.thread.join(3)
-        self.assertFalse(self.thread.is_alive())
-        self.assertEqual(len(self.renderer_instances), 1)
-        self.assertTrue(all(t is self.thread for t in self.render_threads))
-        self.assertTrue(Sink.writes)
-        self.assertLessEqual(max(float(np.max(abs(x))) for x in Sink.writes), .051)
+    def test_preferences_invalidate_prepared_score_and_follow_continuous_pieces(self):
+        self.input.send({'command': 'prepare', 'style': 'flowing', 'customization': {'texture': .1}})
+        self.ready()
+        seed = self.compositions[0][0]
+        self.input.send({'command': 'play', 'style': 'flowing', 'coherence': .3, 'customization': {'texture': .9}})
+        self.wait_for(lambda: len([e for e in self.events() if e['state'] == 'playing']) >= 2)
+        self.assertNotEqual(next(e['seed'] for e in self.events() if e['state'] == 'playing'), seed)
+        self.assertTrue(all(c[2] == .3 and c[3]['texture'] == .9 for c in self.compositions[1:]))
 
-    def test_invalid_input_and_device_failure_report_errors_and_accept_quit(self):
-        class BrokenSink:
-            def __init__(self, **kwargs): pass
-            def __enter__(self): raise RuntimeError("device missing")
-            def __exit__(self, *args): pass
-        self.engine._stream_factory = BrokenSink
-        self.input.lines.put("not json\n")
-        self.input.send({"command": "volume", "value": 2})
-        self.input.send({"command": "prepare", "style": "lyrical", "coherence": 1.1})
-        self.input.send({"command": "play", "style": "spacious"})
-        self.wait_state("error")
-        self.input.send({"command": "quit"})
-        self.thread.join(3)
-        messages = [event.get("message", "") for event in self.events()]
-        self.assertTrue(any("Invalid command" in message for message in messages))
-        self.assertTrue(any("Volume" in message for message in messages))
-        self.assertTrue(any("Coherence" in message for message in messages))
-        self.assertTrue(any("device missing" in message for message in messages))
+    def test_prepare_is_silent_and_same_settings_reuse_seed(self):
+        controls = {'pace': .8, 'texture': .2, 'touch': .3}
+        self.input.send({'command': 'prepare', 'style': 'flowing', 'customization': controls})
+        self.ready()
+        self.assertFalse(Sink.writes)
+        seed = self.compositions[0][0]
+        self.input.send({'command': 'volume', 'value': .25})
+        self.input.send({'command': 'play', 'style': 'flowing', 'customization': controls})
+        self.wait_state('playing')
+        self.assertEqual(next(e['seed'] for e in self.events() if e['state'] == 'playing'), seed)
+        self.assertLessEqual(float(abs(Sink.writes[0]).max()), .051)
 
-    def test_stop_during_renderer_startup_cancels_queued_play(self):
-        entered = threading.Event()
-        release = threading.Event()
+    def test_auto_changes_character_and_seed_at_piece_boundaries(self):
+        self.input.send({'command': 'play'})
+        self.wait_for(lambda: len([e for e in self.events() if e['state'] == 'playing']) >= 2)
+        a, b = [e for e in self.events() if e['state'] == 'playing'][:2]
+        self.assertNotEqual(a['style'], b['style'])
+        self.assertEqual(a['seed'] + 1, b['seed'])
 
-        class SlowRenderer:
-            def __init__(inner, *args, **kwargs):
-                entered.set()
-                release.wait(1)
-                self.renderer_instances.append(inner)
+    def test_invalid_commands_do_not_kill_reader(self):
+        self.input.lines.put('not json\n')
+        for command in ({'command': 'volume', 'value': 2}, {'command': 'prepare', 'coherence': 2},
+                        {'command': 'prepare', 'customization': {'pace': True}}):
+            self.input.send(command)
+        self.input.send({'command': 'prepare'})
+        self.ready()
+        self.assertEqual(len([e for e in self.events() if e['state'] == 'error']), 4)
 
-        self.engine.renderer_factory = SlowRenderer
-        self.input.send({"command": "play", "style": "lyrical"})
+    def test_stop_during_cold_start_cancels_play(self):
+        entered, release = threading.Event(), threading.Event()
+        factory = self.engine.renderer_factory
+        def slow(*args, **kwargs):
+            entered.set(); release.wait(1)
+            return factory(*args, **kwargs)
+        self.engine.renderer_factory = slow
+        self.input.send({'command': 'play'})
         self.assertTrue(entered.wait(1))
-        self.input.send({"command": "stop"})
-        self.wait_state("stopping")
+        self.input.send({'command': 'stop'})
+        self.wait_state('stopping')
         release.set()
-        self.wait_for(lambda: len([e for e in self.events() if e["state"] == "idle"]) >= 2)
-        self.assertEqual(self.render_threads, [])
-        self.assertNotIn("playing", [event["state"] for event in self.events()])
+        self.wait_for(lambda: self.events()[-1]['state'] == 'idle')
+        self.assertFalse(Sink.writes)
+        self.assertFalse(self.compositions)
 
-    def test_auto_play_reports_each_piece_when_its_audio_reaches_device(self):
-        self.input.send({"command": "play", "style": "auto"})
-        self.wait_for(lambda: len([e for e in self.events() if e["state"] == "playing"]) >= 2)
-        playing = [event for event in self.events() if event["state"] == "playing"][:2]
-        self.assertNotEqual(playing[0]["style"], playing[1]["style"])
-        self.assertEqual(playing[1]["seed"], playing[0]["seed"] + 1)
-
-    def test_output_underrun_is_reported_as_an_error(self):
-        class UnderflowSink(Sink):
-            def write(self, audio):
-                return True
-        self.engine._stream_factory = UnderflowSink
-        self.input.send({"command": "play", "style": "flowing"})
-        self.wait_for(lambda: any("underrun" in e.get("message", "") for e in self.events()))
-
-    def test_stream_open_retries_only_the_refreshed_system_default(self):
-        calls = []
-
-        def stream_factory(**kwargs):
-            calls.append(kwargs.get("device"))
-            if kwargs.get("device") is None:
-                raise RuntimeError("Error opening OutputStream: Internal PortAudio error -9986")
-            return Sink(**kwargs)
-
-        queries = []
-        def query_devices(**kwargs):
-            queries.append(kwargs)
-            return {"index": 4, "name": "Zen Zone", "max_output_channels": 2}
-
-        self.engine._stream_factory = stream_factory
-        self.engine._device_query = query_devices
-        self.input.send({"command": "play", "style": "lyrical"})
-        self.wait_state("playing")
-        self.assertEqual(calls, [None, 4])
-        self.assertEqual(queries, [{"kind": "output"}])
-        self.assertEqual(len(self.renderer_instances), 1)
-
-    def test_stream_is_closed_when_start_fails_before_retry(self):
+    def test_output_start_failure_closes_before_default_retry(self):
         actions = []
+        class Broken:
+            def __enter__(self): actions.append('start'); raise RuntimeError('device changed')
+            def close(self): actions.append('closed')
+        def factory(**kwargs):
+            if kwargs.get('device') is None: return Broken()
+            actions.append(kwargs['device']); return Sink(**kwargs)
+        self.engine._stream_factory = factory
+        self.engine._device_query = lambda **kwargs: {'index': 4, 'name': 'test', 'max_output_channels': 2}
+        self.input.send({'command': 'play'})
+        self.wait_state('playing')
+        self.assertEqual(actions, ['start', 'closed', 4])
 
-        class StartFailure:
-            def __enter__(self):
-                actions.append("start failed")
-                raise RuntimeError("CoreAudio start failed")
-            def close(self):
-                actions.append("closed")
+    def test_underrun_is_retryable_without_closing_editor(self):
+        class Broken(Sink):
+            def write(self, audio): return True
+        self.input.send({'command': 'editor'})
+        self.wait_for(lambda: bool(self.editor_threads))
+        self.engine._stream_factory = Broken
+        self.input.send({'command': 'play'})
+        self.wait_for(lambda: any('underrun' in e.get('message', '') for e in self.events()))
+        self.engine._stream_factory = Sink
+        self.input.send({'command': 'play'})
+        self.wait_state('playing')
+        self.assertTrue(self.events()[-1]['editor_open'])
 
-        def stream_factory(**kwargs):
-            if kwargs.get("device") is None:
-                return StartFailure()
-            actions.append(f"replacement {kwargs['device']}")
-            return Sink(**kwargs)
-
-        self.engine._stream_factory = stream_factory
-        self.engine._device_query = lambda **kwargs: {
-            "index": 4, "name": "Zen Zone", "max_output_channels": 2,
-        }
-        self.input.send({"command": "play", "style": "flowing"})
-        self.wait_state("playing")
-        self.assertEqual(actions, ["start failed", "closed", "replacement 4"])
-
-    def test_prepare_warms_renderer_and_one_fresh_piece_without_playing(self):
-        self.input.send({"command": "prepare", "style": "lyrical", "coherence": .35})
-        self.wait_for(lambda: len([e for e in self.events() if e["state"] == "idle"]) >= 2)
-        self.assertEqual(len(self.renderer_instances), 1)
-        self.assertEqual(len(self.render_threads), 1)
-        self.input.send({"command": "play", "style": "lyrical", "coherence": .35})
-        self.wait_state("playing")
-        self.assertEqual(len(self.renderer_instances), 1)
-        self.assertEqual(self.coherences[0], .35)
-
-    def test_prepared_piece_only_matches_the_same_coherence(self):
-        self.input.send({"command": "prepare", "style": "lyrical", "coherence": .2})
-        self.wait_for(lambda: len(self.render_threads) == 1)
-        self.wait_for(lambda: len([e for e in self.events() if e["state"] == "idle"]) >= 2)
-        self.input.send({"command": "play", "style": "lyrical", "coherence": .8})
-        self.wait_state("playing")
-        self.assertGreaterEqual(len(self.render_threads), 2)
-        self.assertEqual(self.coherences[:2], [.2, .8])
-
-    def test_customization_invalidates_prepared_audio_and_persists_across_pieces(self):
-        self.input.send({"command": "prepare", "style": "flowing", "customization": {"texture": .1}})
-        self.wait_for(lambda: any(e.get("ready") for e in self.events()))
-        prepared_seed = self.generated_seeds[0]
-        self.input.send({"command": "play", "style": "flowing", "customization": {"texture": .9}})
-        self.wait_for(lambda: len([e for e in self.events() if e["state"] == "playing"]) >= 2)
-        playing = [e for e in self.events() if e["state"] == "playing"]
-        self.assertNotEqual(playing[0]["seed"], prepared_seed)
-        self.assertEqual(self.customizations[0]["texture"], .1)
-        self.assertTrue(all(c["texture"] == .9 for c in self.customizations[1:]))
-
-    def test_matching_customization_reuses_prepared_seed(self):
-        controls = {"pace": .8, "texture": .2, "touch": .3}
-        self.input.send({"command": "prepare", "style": "flowing", "customization": controls})
-        self.wait_for(lambda: any(e.get("ready") for e in self.events()))
-        prepared_seed = self.generated_seeds[0]
-        self.input.send({"command": "play", "style": "flowing", "customization": controls})
-        self.wait_state("playing")
-        self.assertEqual(next(e["seed"] for e in self.events() if e["state"] == "playing"), prepared_seed)
-
-    def test_invalid_customization_does_not_kill_command_reader(self):
-        self.input.send({"command": "prepare", "customization": {"pace": True}})
-        self.wait_state("error")
-        self.input.send({"command": "prepare", "customization": {"touch": .2}})
-        self.wait_for(lambda: any(e.get("ready") for e in self.events()))
-        self.assertEqual(self.customizations[0]["touch"], .2)
-
-    def test_play_queued_during_prepare_uses_warm_renderer_without_stale_idle(self):
-        entered = threading.Event()
-        release = threading.Event()
-
-        class SlowRenderer:
-            def __init__(inner, *args, **kwargs):
-                entered.set()
-                release.wait(1)
-                self.renderer_instances.append(inner)
-
-        self.engine.renderer_factory = SlowRenderer
-        self.wait_state("idle")
-        self.input.send({"command": "prepare", "style": "spacious"})
-        self.assertTrue(entered.wait(1))
-        self.input.send({"command": "play", "style": "spacious"})
-        release.set()
-        self.wait_state("playing")
-        events = self.events()
-        first_loading = next(i for i, event in enumerate(events) if event["state"] == "loading")
-        first_playing = next(i for i, event in enumerate(events) if event["state"] == "playing")
-        self.assertFalse(any(event["state"] == "idle" for event in events[first_loading:first_playing]))
-        self.assertEqual(len(self.renderer_instances), 1)
-
-    def test_diagnostics_are_structured_local_json(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "engine.jsonl"
-            engine = DesktopEngine(stdin=io.StringIO(), stdout=io.StringIO(),
-                                   renderer_factory=lambda *args, **kwargs: None,
-                                   diagnostics_path=path)
-            engine.diagnose("render", seconds=1.25, seed=42, style="lyrical",
-                            bars=48, tonic=0)
-            record = json.loads(path.read_text().splitlines()[-1])
-            self.assertEqual(record["event"], "render")
-            self.assertEqual(record["seed"], 42)
-            self.assertEqual(record["bars"], 48)
+    def test_diagnostics_and_unwritable_log(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'engine.jsonl'
+            engine = DesktopEngine(diagnostics_path=path)
+            engine.diagnose('composition', seed=42, customization={'pace': .7})
+            self.assertEqual(json.loads(path.read_text())['seed'], 42)
             engine.close_diagnostics()
-
-    def test_unwritable_diagnostics_do_not_prevent_engine_creation(self):
-        with patch("piano_player.desktop.RotatingFileHandler",
-                   side_effect=OSError("read-only volume")):
-            engine = DesktopEngine(stdin=io.StringIO(), stdout=io.StringIO(),
-                                   diagnostics_path="/tmp/unused-engine.jsonl")
-        self.assertIsNone(engine._logger)
-
-    def test_failed_generation_removes_partial_seed_artifacts(self):
-        with tempfile.TemporaryDirectory() as directory:
-            def fail(renderer, seed, bars, output, tonic=None, style=None, coherence=.7, customization=None):
-                stem = Path(output) / f"piece-{seed}"
-                stem.with_suffix(".partial.wav").write_bytes(b"partial")
-                stem.with_suffix(".json").write_text("{}")
-                raise RuntimeError("render stopped")
-
-            engine = DesktopEngine(stdin=io.StringIO(), stdout=io.StringIO(),
-                                   generate_fn=fail, diagnostics_path=None)
-            with self.assertRaisesRegex(RuntimeError, "render stopped"):
-                engine._generate(None, 17, 48, directory, None, "lyrical")
-            self.assertEqual(list(Path(directory).iterdir()), [])
-
-
-if __name__ == "__main__":
-    unittest.main()
+        with patch('piano_player.desktop.RotatingFileHandler', side_effect=OSError('read-only volume')):
+            engine = DesktopEngine(diagnostics_path='/tmp/unused-engine.jsonl')
+            self.assertIsNone(engine._logger)

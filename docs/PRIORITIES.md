@@ -25,3 +25,7 @@ Diagnosed the existing identity weakness before proposing changes. Implemented a
 ## Personalization checkpoint
 
 Implemented native Personalize disclosure with Pace, Texture, Touch and existing Coherence, visible control/character explanations, automatic persistence and reset. Preserved neutral score behavior, validated 100 Noire endpoint renders and three listening comparisons, and fixed host-gain overload for louder edited instruments (ten additional real renders/nine joins). Details and evidence: docs/PERSONALIZE.md and docs/DECISIONS.md. Further characters should add genuinely different musical grammar, rather than duplicate combinations of these controls.
+
+## Live editing and musical detail checkpoint
+
+Added sparse secondary replies, promptly resolving prepared suspensions and optional final ornaments with physical voicing constraints. Desktop now sends live MIDI/audio blocks through the same plugin whose editor can stay open; Play/Stop and editor visibility are independent. Prepared scores remain reusable after instrument changes. Verified 50 offline + ten editor-open live captures, 70 tests, two successive native live pieces with Kontakt open, and real output latency. See docs/MUSICAL_INTEREST.md, docs/INSTRUMENTS.md and docs/DECISIONS.md.

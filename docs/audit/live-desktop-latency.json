@@ -1,0 +1,11 @@
+{
+  "preparation_seconds": 29.490871540969238,
+  "prepared_play_seconds": 0.4051956660114229,
+  "stop_to_idle_seconds": 0.21653620805591345,
+  "playing": {
+    "state": "playing",
+    "editor_open": false,
+    "style": "driving",
+    "seed": 1505295114
+  }
+}

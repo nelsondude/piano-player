@@ -12,6 +12,8 @@ Choose a Character, open **Personalize**, adjust a little, and press Play. Stop 
 | Volume | Listening level, adjustable during playback | It is simply too loud or quiet |
 | Instrument… | The connected instrument's own window | You want different patches, layers, or tone settings |
 
+**Instrument…** can stay open while playing; its sound edits are heard live. Musical controls are still adjusted while stopped.
+
 **Reset to defaults** restores the character's neutral Pace, Texture and Touch, plus Coherence 0.7. It leaves your instrument, character and listening volume alone.
 
 Character starting points: **Spacious** leaves long silences; **Lyrical** foregrounds the melody; **Flowing** builds rolling motion; **Driving** has a quicker rhythmic pulse; **Unfolding** begins slowly and gathers speed. **A little of everything** varies characters between pieces while retaining your personalization.
@@ -31,4 +33,4 @@ Start by moving one control. A new piece is generated after changes, so the melo
 
 All three new controls accept 0–1, with 0.5 neutral. They do not change harmony or the main tune for a fixed seed. Texture preserves composed silences and cadences. Quiet renders retain their original level; if a louder instrument would overload the host gain, the renderer reduces the entire piece uniformly to leave headroom. This preserves dynamics and cannot repair distortion already produced inside an instrument.
 
-For iteration, **Help → Show Diagnostics…** records the seed, character, coherence and all three settings for each render. Full render reports include requested and effective gain, and the peak before headroom adjustment. See [INSTRUMENTS.md](INSTRUMENTS.md) for Kontakt layering.
+For iteration, **Help → Show Diagnostics…** records the seed, character, coherence and all three settings for each composition. Live health records processing time and effective gain. Full offline render reports include requested and effective gain, and the peak before headroom adjustment. See [INSTRUMENTS.md](INSTRUMENTS.md) for Kontakt layering.

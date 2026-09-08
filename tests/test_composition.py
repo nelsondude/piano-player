@@ -111,17 +111,87 @@ class CompositionTests(unittest.TestCase):
 
     def test_left_hand_releases_keys_before_wide_leaps(self):
         from piano_player.styles import STYLES
+        right_hand = {"motif", "appoggiatura", "resolution", "inner-answer",
+                      "suspension-preparation", "suspension",
+                      "suspension-resolution", "final-neighbor"}
         for style in STYLES:
             for seed in range(310, 320):
                 piece = compose(seed, 48, style=style)
                 held = []
                 for note in piece["notes"]:
-                    if note["role"] in ("motif", "appoggiatura", "resolution"):
+                    if note["role"] in right_hand:
                         continue
                     held = [n for n in held if n["start"] + n["duration"] > note["start"] + 1e-6]
                     for earlier in held:
                         self.assertLessEqual(abs(earlier["pitch"] - note["pitch"]), 16)
                     held.append(note)
+
+    def test_sparse_devices_are_seeded_bounded_and_leave_recalled_motifs_exact(self):
+        from piano_player.styles import STYLES
+        seen = set()
+        for style in STYLES:
+            for seed in range(310, 330):
+                piece = compose(seed, 48, style=style)
+                roles = [note["role"] for note in piece["notes"]]
+                seen.update(role for role in roles if role in {
+                    "inner-answer", "suspension", "final-neighbor"})
+                self.assertLessEqual(roles.count("inner-answer"), 4)
+                self.assertLessEqual(roles.count("suspension"), 1)
+                self.assertLessEqual(roles.count("final-neighbor"), 1)
+                self.assertFalse(any(
+                    device in {"inner-answer", "prepared-suspension"}
+                    for bar in piece["bars"] if bar["section"] in ("retreat", "apex", "coda")
+                    for device in bar["devices"]
+                ))
+        self.assertEqual(seen, {"inner-answer", "suspension", "final-neighbor"})
+
+    def test_prepared_suspension_repeats_then_resolves_down_by_step(self):
+        found = 0
+        for seed in range(310, 350):
+            piece = compose(seed, 48, style="flowing")
+            for index, bar in enumerate(piece["bars"]):
+                if "prepared-suspension" not in bar["devices"]:
+                    continue
+                prep = [n for n in piece["notes"] if n["bar"] == index - 1
+                        and n["role"] == "suspension-preparation"]
+                held = [n for n in piece["notes"] if n["bar"] == index
+                        and n["role"] == "suspension"]
+                resolved = [n for n in piece["notes"] if n["bar"] == index
+                            and n["role"] == "suspension-resolution"]
+                self.assertEqual(len(prep), 1)
+                self.assertEqual(len(held), 1)
+                self.assertEqual(len(resolved), 1)
+                self.assertEqual(prep[0]["pitch"], held[0]["pitch"])
+                self.assertIn(held[0]["pitch"] - resolved[0]["pitch"], (1, 2))
+                self.assertEqual(bar["chord"], "i")
+                found += 1
+        self.assertGreater(found, 20)
+
+    def test_secondary_right_hand_notes_fit_with_sounding_melody(self):
+        from piano_player.styles import STYLES
+        secondary = {"inner-answer", "suspension-preparation", "suspension",
+                     "suspension-resolution", "final-neighbor"}
+        lead = {"motif", "appoggiatura", "resolution"}
+        for style in STYLES:
+            for bars in (16, 48, 96):
+                for texture in (0, 1):
+                    for seed in range(500, 517):
+                        piece = compose(seed, bars, style=style,
+                                        customization={"texture": texture})
+                        suspension_counts = [sum(note["role"] == role for note in piece["notes"])
+                                             for role in ("suspension-preparation", "suspension",
+                                                          "suspension-resolution")]
+                        self.assertIn(suspension_counts, ([0, 0, 0], [1, 1, 1]))
+                        for note in piece["notes"]:
+                            if note["role"] not in secondary:
+                                continue
+                            sounding = [other for other in piece["notes"]
+                                        if other["role"] in lead
+                                        and other["start"] <= note["start"] + 1e-6
+                                        < other["start"] + other["duration"] - 1e-6]
+                            for other in sounding:
+                                self.assertLessEqual(abs(note["pitch"] - other["pitch"]), 16,
+                                                     (style, bars, texture, seed, note, other))
 
     def test_development_has_local_arrivals_and_bounded_final_dominant(self):
         for bars in (32, 48, 80):

@@ -5,6 +5,8 @@ import json
 import time
 import os
 import tempfile
+import threading
+from contextlib import nullcontext
 import mido
 import numpy as np
 import pedalboard
@@ -43,6 +45,7 @@ class Renderer:
         state = Path(state)
         if not state.is_file():
             raise RuntimeError('No instrument state saved. Run setup and load Kontakt Noire first.')
+        self.processing_lock = threading.RLock()
         self.state_path = state
         self.sample_rate = sample_rate
         self.gain = gain
@@ -79,8 +82,22 @@ class Renderer:
         finally:
             temporary.unlink(missing_ok=True)
 
+    def live_block(self, events, frames=2048):
+        """Process on the audio worker while the native editor owns the main thread."""
+        with self.processing_lock:
+            audio = self.plugin(events, duration=(frames + .01) / self.sample_rate,
+                                sample_rate=self.sample_rate, num_channels=2,
+                                buffer_size=512, reset=False)
+        if audio.shape != (2, frames):
+            raise RuntimeError(f"Plugin returned unexpected live block shape: {audio.shape}")
+        return np.ascontiguousarray(audio.T)
+
     def save_state(self):
-        """Persist the edited rack atomically, retaining the previous setup."""
+        """Snapshot between audio blocks, preserving the previous instrument setup."""
+        with getattr(self, 'processing_lock', nullcontext()):
+            return self._save_state()
+
+    def _save_state(self):
         data = self.plugin.raw_state
         if not data:
             raise RuntimeError("The instrument returned an empty state; previous setup preserved")

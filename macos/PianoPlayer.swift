@@ -13,6 +13,8 @@ final class Player: ObservableObject {
     @Published var pace = UserDefaults.standard.object(forKey: "pace") as? Double ?? 0.5
     @Published var texture = UserDefaults.standard.object(forKey: "texture") as? Double ?? 0.5
     @Published var touch = UserDefaults.standard.object(forKey: "touch") as? Double ?? 0.5
+    @Published var editorVisible = false
+    @Published var editorOpening = false
     private var process: Process?
     private var input: FileHandle?
     private var output: Pipe?
@@ -20,12 +22,10 @@ final class Player: ObservableObject {
     private var engineID = UUID()
     private var shuttingDown = false
     private var wantsPlayback = false
-    private var wantsEditor = false
     private var prepareAfterStop = false
     private var customizationPreparation: DispatchWorkItem?
     private var exitReply: (() -> Void)?
     var active: Bool { ["loading", "playing", "stopping"].contains(state) }
-    var editorOpen: Bool { state == "openingEditor" || state == "editing" }
     private var customization: [String: Double] {
         ["pace": pace, "texture": texture, "touch": touch]
     }
@@ -61,7 +61,8 @@ final class Player: ObservableObject {
                 self.input = nil
                 self.process = nil
                 self.wantsPlayback = false
-                self.wantsEditor = false
+                self.editorVisible = false
+                self.editorOpening = false
                 self.prepareAfterStop = false
                 if self.shuttingDown {
                     self.exitReply?()
@@ -88,29 +89,14 @@ final class Player: ObservableObject {
                   let event = try? JSONSerialization.jsonObject(with: json) as? [String: Any],
                   let next = event["state"] as? String else { continue }
             let preparing = event["preparing"] as? Bool == true
-            let editing = event["editing"] as? Bool == true
-            let editorClosed = event["editor_closed"] as? Bool == true
-            if editorClosed {
-                wantsEditor = false
-                state = "idle"
-                detail = "Instrument changes applied."
-                prepare()
-                continue
-            }
-            if wantsEditor {
-                if next == "error" {
-                    wantsEditor = false
-                    wantsPlayback = false
-                    state = "error"
-                    detail = event["message"] as? String ?? "Unable to open the instrument. Try again."
-                } else if next == "editing" {
-                    state = "editing"
-                    detail = "Close the instrument window to apply edits."
-                } else if next == "loading" && editing {
-                    state = "openingEditor"
-                    detail = "Opening the instrument…"
-                }
-                continue
+            let wasEditorVisible = editorVisible
+            let reportedEditorVisible = event["editor_open"] as? Bool == true
+            let reportedEditorOpening = event["editor_loading"] as? Bool == true
+            editorVisible = reportedEditorVisible
+            if reportedEditorOpening || reportedEditorVisible {
+                editorOpening = reportedEditorOpening
+            } else if wasEditorVisible || next == "error" {
+                editorOpening = false
             }
             if wantsPlayback && (preparing || next == "idle") { continue }
             if next == "idle" && event["ready"] as? Bool == false { continue }
@@ -130,7 +116,7 @@ final class Player: ObservableObject {
             case "stopping": detail = "Letting the piano settle…"
             case "error":
                 wantsPlayback = false
-                wantsEditor = false
+                editorOpening = false
                 detail = event["message"] as? String ?? "Unable to play. Try again."
             default: detail = "Ready for another piece."
             }
@@ -148,7 +134,7 @@ final class Player: ObservableObject {
             return true
         } catch {
             wantsPlayback = false
-            wantsEditor = false
+            editorOpening = false
             prepareAfterStop = false
             state = "error"
             detail = "Lost connection to the piano. Press Play to retry."
@@ -159,7 +145,7 @@ final class Player: ObservableObject {
     func prepare() {
         customizationPreparation?.cancel()
         customizationPreparation = nil
-        guard !active && !wantsEditor && !shuttingDown else { return }
+        guard !active && !shuttingDown else { return }
         UserDefaults.standard.set(character, forKey: "character")
         do {
             try startEngine()
@@ -182,7 +168,6 @@ final class Player: ObservableObject {
     }
 
     func toggle() {
-        guard !wantsEditor else { return }
         if active {
             wantsPlayback = false
             prepareAfterStop = true
@@ -207,15 +192,13 @@ final class Player: ObservableObject {
     }
 
     func toggleEditor() {
-        if state == "editing" || state == "openingEditor" {
+        if editorVisible {
             send(["command": "close_editor"])
             return
         }
+        guard !editorOpening else { return }
         customizationPreparation?.cancel()
         customizationPreparation = nil
-        prepareAfterStop = false
-        wantsPlayback = false
-        wantsEditor = true
         UserDefaults.standard.set(character, forKey: "character")
         UserDefaults.standard.set(coherence, forKey: "coherence")
         do {
@@ -223,10 +206,9 @@ final class Player: ObservableObject {
             send(["command": "volume", "value": volume])
             guard send(["command": "editor", "style": character, "coherence": coherence,
                         "customization": customization]) else { return }
-            state = "openingEditor"
-            detail = "Opening the instrument…"
+            editorOpening = true
         } catch {
-            wantsEditor = false
+            editorOpening = false
             state = "error"
             detail = error.localizedDescription
         }
@@ -283,7 +265,6 @@ final class Player: ObservableObject {
 
     func shutdown(completion: @escaping () -> Void) {
         customizationPreparation?.cancel()
-        wantsEditor = false
         shuttingDown = true
         guard let child = process, child.isRunning else { completion(); return }
         exitReply = completion
@@ -352,13 +333,13 @@ struct PlayerView: View {
             .buttonStyle(.plain)
             .keyboardShortcut(.space, modifiers: [])
             .accessibilityLabel(player.active ? "Stop" : "Play")
-            .disabled(player.state == "stopping" || player.editorOpen)
+            .disabled(player.state == "stopping")
             VStack(spacing: 10) {
                 HStack(spacing: 7) {
-                    if player.state == "loading" || player.state == "preparing" || player.state == "stopping" || player.state == "openingEditor" {
+                    if player.state == "loading" || player.state == "preparing" || player.state == "stopping" {
                         ProgressView().controlSize(.small)
                     }
-                    Text(player.state == "playing" ? "Playing" : player.state == "loading" ? "Getting ready" : player.state == "preparing" ? "Warming up" : player.state == "openingEditor" ? "Opening instrument" : player.state == "editing" ? "Editing instrument" : player.state == "error" ? "Something needs attention" : player.state == "stopping" ? "Stopping" : "Ready when you are")
+                    Text(player.state == "playing" ? "Playing" : player.state == "loading" ? "Getting ready" : player.state == "preparing" ? "Warming up" : player.state == "error" ? "Something needs attention" : player.state == "stopping" ? "Stopping" : "Ready when you are")
                         .font(.subheadline.weight(.medium))
                 }
                 Text(player.detail).font(.caption).foregroundStyle(.secondary)
@@ -371,7 +352,7 @@ struct PlayerView: View {
                 Spacer()
                 Picker("Character", selection: Binding(get: { player.character }, set: { player.character = $0; player.prepare() })) {
                     ForEach(choices, id: \.0) { Text($0.1).tag($0.0) }
-                }.labelsHidden().frame(width: 195).disabled(player.active || player.editorOpen)
+                }.labelsHidden().frame(width: 195).disabled(player.active)
             }
             Text(characterDescriptions[player.character] ?? characterDescriptions["auto"]!)
                 .font(.caption).foregroundStyle(.secondary)
@@ -401,16 +382,22 @@ struct PlayerView: View {
                     }
                 }
                 .padding(.top, 8)
-                .disabled(player.active || player.editorOpen)
+                .disabled(player.active)
             }
             VStack(spacing: 6) {
-                Button(player.state == "editing" ? "Done" : "Instrument…", action: player.toggleEditor)
-                    .disabled(player.state == "openingEditor")
+                Button(player.editorVisible ? "Close instrument" : "Instrument…", action: player.toggleEditor)
+                    .disabled(player.editorOpening)
                     .help("Open the piano instrument to adjust its sound.")
-                if player.state == "editing" {
-                    Text("Close the instrument window to apply edits.")
+                if player.editorVisible {
+                    Text("Changes in the instrument are heard as it plays.")
                         .font(.caption).foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
+                } else if player.editorOpening {
+                    HStack(spacing: 6) {
+                        ProgressView().controlSize(.small)
+                        Text("Opening instrument…")
+                    }
+                    .font(.caption).foregroundStyle(.secondary)
                 }
             }
             HStack(spacing: 12) {

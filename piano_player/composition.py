@@ -360,6 +360,54 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             phrase_events.setdefault(target_bar, []).append({**event, "phrase": phrase,
                 "operation": operation, "recall": recalled, "event_index": event_index,
                 "event_count": len(events), "absolute_beat": absolute_beat})
+
+    # Sparse secondary gestures are selected after the melody is fixed.  They
+    # never alter motif events, so a literal phrase recall remains literal.
+    answer_candidates: list[int] = []
+    for bar, item in enumerate(plan):
+        if item["section"] not in ("development", "release", "changed_return"):
+            continue
+        events = sorted(phrase_events.get(bar, []), key=lambda event: float(event["absolute_beat"]))
+        if not events or item["recall"]:
+            continue
+        local_end = (bar + 1) * 4.0
+        last = events[-1]
+        rest = local_end - (float(last["absolute_beat"]) + float(last["duration"]))
+        if rest >= 1.35 and random.Random(f"inner-answer:{seed}:{bar}").random() < .34:
+            answer_candidates.append(bar)
+    # Two replies are enough to establish a second voice without turning it
+    # into continuous counterpoint.  Do not place them in adjacent bars.
+    inner_answer_bars: list[int] = []
+    for bar in answer_candidates:
+        if len(inner_answer_bars) == 2:
+            break
+        if not inner_answer_bars or bar - inner_answer_bars[-1] > 1:
+            inner_answer_bars.append(bar)
+
+    suspension_bar: int | None = None
+    suspension_pc: int | None = None
+    suspension_resolution_pc: int | None = None
+    suspension_candidates = [
+        bar for bar, item in enumerate(plan)
+        if bar > 0
+        and ((item.get("local_arrival") and not item["recall"])
+             or (item["section"] == "release" and item["local"] == 0))
+        and harmonies[bar - 1].degree == 4 and harmonies[bar].degree == 0
+    ]
+    if suspension_candidates:
+        suspension_bar = suspension_candidates[random.Random(f"suspension:{seed}").randrange(
+            len(suspension_candidates))]
+        before = _chord_pcs(harmonies[suspension_bar - 1], tonic_pc)
+        arrival = _chord_pcs(harmonies[suspension_bar], tonic_pc)
+        pairs = [(held, resolved) for held in before for resolved in arrival
+                 if (held - resolved) % 12 in (1, 2)]
+        if pairs:
+            suspension_pc, suspension_resolution_pc = min(
+                pairs, key=lambda pair: (pair[0] - tonic_pc) % 12)
+        else:
+            suspension_bar = None
+
+    final_neighbor = random.Random(f"final-neighbor:{seed}").random() < .62
     metadata: list[dict[str, Any]] = []
     pedals: list[dict[str, float | int]] = [{"time": 0.0, "value": 0}]
     previous_harmony: _Harmony | None = None
@@ -368,6 +416,15 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
     for bar, (item, harmony) in enumerate(zip(plan, harmonies)):
         start_beat, end_beat = bar * 4.0, (bar + 1) * 4.0
         pcs, root_pc = _chord_pcs(harmony, tonic_pc), harmony.root(tonic_pc)
+        devices = []
+        if bar in inner_answer_bars:
+            devices.append("inner-answer")
+        if suspension_bar is not None and bar == suspension_bar - 1:
+            devices.append("suspension-preparation")
+        if bar == suspension_bar:
+            devices.append("prepared-suspension")
+        if final_neighbor and bar == bars - 1:
+            devices.append("final-neighbor")
         metadata.append({"root": root_pc, "chord": harmony.label(), "section": item["section"],
                          "energy": item["energy"], "start": round(score_time(start_beat), 6),
                          "end": round(score_time(end_beat), 6), "tension": item["tension"],
@@ -375,7 +432,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                          "motif_operation": item["motif_operation"], "density": item["density"],
                          "inversion": item["inversion"], "tempo_bpm": round(tempo[bar*4],3),
                          "theme_id": item["theme_id"], "theme_operation": item["theme_operation"],
-                         "phrase_span_beats": item["phrase_span_beats"], "recall": item["recall"], "arrangement": arrangement})
+                         "phrase_span_beats": item["phrase_span_beats"], "recall": item["recall"],
+                         "arrangement": arrangement, "devices": devices})
 
         # Pedal changes with harmony, not a mechanical bar clock.  Pedal points
         # intentionally carry across repeated i bars; actual chord changes clear.
@@ -459,6 +517,56 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             add(pitch, float(event["absolute_beat"]), float(event["duration"]), velocity,
                 "motif", bar, micro)
 
+        if bar in inner_answer_bars:
+            events = sorted(phrase_events[bar], key=lambda event: float(event["absolute_beat"]))
+            last = events[-1]
+            answer_beat = max(start_beat + 2.35,
+                              float(last["absolute_beat"]) + float(last["duration"]) + .18)
+            upper = _nearest(pcs[2], 64, 55, 69)
+            lower = _nearest(pcs[1], upper - 3, 53, 67)
+            add(upper, answer_beat, .28, int(39 + tension * 24), "inner-answer", bar, .008)
+            add(lower, answer_beat + .42, .44, int(37 + tension * 22), "inner-answer", bar, .014)
+
+        if suspension_bar is not None and bar == suspension_bar:
+            preparation_beat = start_beat - .82
+            moments = (score_time(preparation_beat) + .006,
+                       score_time(start_beat) + .006,
+                       score_time(start_beat + .58) + .012)
+            sounding = [[note["pitch"] for note in notes
+                         if note["role"] in ("motif", "appoggiatura", "resolution")
+                         and note["start"] <= moment < note["start"] + note["duration"]]
+                        for moment in moments]
+            nearby_lead = [note["pitch"] for note in notes
+                           if note["role"] in ("motif", "appoggiatura", "resolution")
+                           and note["bar"] in (bar - 1, bar)]
+            descent = (int(suspension_pc) - int(suspension_resolution_pc)) % 12
+            candidates = [(held, held - descent) for held in range(58, 91)
+                          if held % 12 == int(suspension_pc)
+                          and 56 <= held - descent <= 90]
+            feasible = [pair for pair in candidates
+                        if all(abs(pair[0] - pitch) <= 16 for pitches in sounding[:2] for pitch in pitches)
+                        and all(abs(pair[1] - pitch) <= 16 for pitch in sounding[2])
+                        and all(pair[0] != pitch for pitches in sounding[:2] for pitch in pitches)
+                        and all(pair[1] != pitch for pitch in sounding[2])]
+            feasible = [pair for pair in feasible
+                        if pair[0] not in nearby_lead and pair[1] not in nearby_lead]
+            if feasible:
+                held, resolved = min(
+                    feasible,
+                    key=lambda pair: (sum(abs(pair[0] - pitch) for pitches in sounding[:2]
+                                          for pitch in pitches)
+                                      + sum(abs(pair[1] - pitch) for pitch in sounding[2]),
+                                      abs(pair[0] - 66)),
+                )
+                add(held, preparation_beat, .68, int(41 + plan[bar - 1]["tension"] * 25),
+                    "suspension-preparation", bar - 1, .006)
+                add(held, start_beat, .52, int(44 + tension * 25), "suspension", bar, .006)
+                add(resolved, start_beat + .58, .74, int(40 + tension * 23),
+                    "suspension-resolution", bar, .012)
+            else:
+                metadata[-2]["devices"].remove("suspension-preparation")
+                metadata[-1]["devices"].remove("prepared-suspension")
+
         if item.get("local_arrival") and not item["recall"]:
             # Give the harmonic arrival an audible melodic landing as well.
             add(_nearest(tonic_pc, 72, 60, 84), start_beat, 1.7,
@@ -470,6 +578,9 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             add(target + 1, start_beat + 2.7, 0.28, int(53 + tension * 35), "appoggiatura", bar, -0.006)
             add(target, start_beat + 3.0, 0.9, int(56 + tension * 35), "motif", bar, 0.008)
         if bar == bars - 1:
+            if final_neighbor:
+                add(_nearest((tonic_pc + 2) % 12, 74, 66, 82), start_beat + 3.08,
+                    .16, 43, "final-neighbor", bar, .004)
             add(_nearest(tonic_pc, 72, 66, 84), start_beat + 3.35, 0.65, 47, "resolution", bar, -0.006)
 
     end_time = score_time(total_beats)
@@ -486,7 +597,12 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             if release > previous["start"] + 0.001:
                 previous["duration"] = round(release - previous["start"], 6)
             else:
-                priority = lambda value: (value["role"] == "resolution", value["role"] == "motif", value["velocity"])
+                melodic_roles = {"inner-answer", "suspension-preparation", "suspension",
+                                 "suspension-resolution", "final-neighbor"}
+                priority = lambda value: (value["role"] == "resolution",
+                                          value["role"] == "motif",
+                                          value["role"] in melodic_roles,
+                                          value["velocity"])
                 if priority(note) > priority(previous):
                     discarded.add(id(previous))
                 else:
@@ -499,7 +615,9 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
     # the already-down pedal continues their sound without impossible stretches.
     left_hand = []
     for note in notes:
-        if note["role"] in ("motif", "appoggiatura", "resolution"):
+        if note["role"] in ("motif", "appoggiatura", "resolution", "inner-answer",
+                             "suspension-preparation", "suspension",
+                             "suspension-resolution", "final-neighbor"):
             continue
         left_hand = [held for held in left_hand
                      if held["start"] + held["duration"] > note["start"]]

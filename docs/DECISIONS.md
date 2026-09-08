@@ -1,5 +1,16 @@
 # Decision log
 
+## 2026-09-07 — Sparse musical-interest devices
+
+Add inner-voice replies only in proven melody gaps, one prepared suspension at
+a V–i release, and an optional final upper neighbor. Keep each as a separate
+non-motif role so canonical pitch/onset recalls remain exact. Seed all choices,
+cap them per piece, and expose their locations in bar metadata rather than via
+new user controls. Choose the suspension octave against lead notes sounding on
+both sides of the cadence; omit the complete gesture when no register keeps the
+right hand within 16 semitones. See `docs/MUSICAL_INTEREST.md` for constraints
+and evidence.
+
 ## 2026-09-07 — First checkpoint: real plugin audio
 - Start in the empty piano-player repository; prior Ludovico stays untouched.
 - First establish a real Kontakt Noire render and repeatable saved state. No substitute piano engine.
@@ -199,3 +210,23 @@ Ten further real renders with the user's current instrument, seeds 473731812 and
 Personalize is collapsed on launch; it contains Pace, Texture, Touch and Coherence, with plain-language endpoints and visible explanations, automatic-save/next-Play guidance, and Reset to defaults. Each Character has a contextual description. Expanded layout reduces decorative header space; visually inspected at 370×782. Native accessibility exposes all names, values and help. Pace adjustment .5→.6 caused a fresh render with the exact settings in diagnostics and persisted across relaunch. Reset restores .5/.5/.5/.7. Deployment preserves user runtime instrument state.
 
 Final native Play emitted first_audio for the already-prepared seed 285249112 and rendered successor 285249113 with neutral settings. The user then opened Instrument while testing; the editor is left open and music controls correctly show disabled. No further UI actions are needed. Installed source matches this checkpoint; current runtime instrument edits remain under user control.
+
+## 2026-09-07 — Live instrument editor and continuous MIDI playback (in progress)
+
+Research: Pedalboard VST3Plugin.show_editor owns the main thread/event loop; MIDI processing releases the GIL and can run on a worker. Read the official API and upstream ExternalPlugin.h showEditor/renderMIDIMessages code (https://spotify.github.io/pedalboard/reference/pedalboard.html; https://github.com/spotify/pedalboard/blob/master/pedalboard/ExternalPlugin.h). A real Kontakt probe produced 40.26 seconds of non-silent audio in 0.59 seconds while its editor was open, with exactly 2048 frames per call. The small duration epsilon is .01 **frame**, not .01 seconds, to guard float-duration truncation.
+
+Replace desktop render-ahead WAV playback with a single audio worker sending 2048-frame MIDI/audio blocks to the same loaded plugin whose editor runs on the main thread. No second instrument instance, no editor-close reset/reload, no pre-rendered stale patch audio. Offline CLI rendering and its full-file verification remain available. Editor visibility is an independent protocol/UI field: Play/Stop and open/close work independently. Save state between processing blocks after editor close/quit. The score cache survives instrument edits because it stores composition rather than audio.
+
+Continuous playback prepares the next score on one bounded composition executor; the plugin retains voices across the 1.25-second inter-piece decay interval. Output gain can only decrease to retain headroom within a session, avoiding upward normalization/pumping when a new rack is louder. This live protection is necessarily different from offline whole-piece gain adjustment; quiet default Noire keeps its gain. MIDI controls release pedal/keys then fade on Stop; never reset/reload a plugin with an open editor. The UI explains that instrument edits are heard while playing. Composition timings, first-audio, six-second health and end-of-piece processing maxima are logged for the iteration loop.
+
+Independent review caught cold-editor transport state leakage and the tail=0 end-event invariant; fixed both. Moved next-piece composition ahead of the boundary. Priming failure remains recoverable with editor open. Live audio verification and native interaction are ongoing; musical devices are being refined for physical right-hand span before final renders.
+
+### Live checkpoint completed
+
+Final composer verified through 50 offline Noire renders and ten more complete Noire captures using live 2048-frame blocks while the actual Kontakt editor was open throughout. All gates passed; ten captured JSON scores exactly match the final composer. Files: docs/audit/musical-interest-verification.json and docs/audit/live-editor-verification.json. The latter records per-block median, p99 and maximum compute time against the 46.44ms audio deadline. Musical review also corrected secondary-voice RH span across 510 scores; suspensions are now complete, physically feasible gestures or absent, never partial unresolved additions.
+
+Actual-device testing caught the channel-major→interleaved layout mismatch (`data must be C-contiguous`) that WAV writing tolerated. Renderer.live_block now makes one small contiguous stereo buffer, with a regression test. Device output also exposed six-second queue draining on Stop. Use the documented stream abort after release/fade to discard pending device buffers before context cleanup (https://python-sounddevice.readthedocs.io/en/0.3.15/api/streams.html). Measured real-device prepared Play 0.405s and Stop-to-idle 0.217s, cold preparation 29.49s; docs/audit/live-desktop-latency.json. These are device writes, not a claim about wireless speaker acoustic latency.
+
+70 tests pass, including editor-before-Play, editor-during-Play, Stop/restart while editor remains open, close-editor without stopping, quit/save/pedal release, score cache identity, continuous settings, malformed commands, cold-start cancellation, output reconnect, retry after underrun while editor remains open, MIDI event boundaries, headroom and interleaved audio buffers. Removed obsolete WAV-cache tests when replacing that desktop path; CLI offline functionality remains unchanged.
+
+Native verified: Play requested during warmup while Instrument opens; Playing and Close instrument displayed together; first live piece 438748025 completed 3,088 blocks with max processing 10.41ms; next piece 438748026 began immediately at the next block and its editor-open health maximum was 12.24ms. No underrun. Closing Kontakt saved state without interrupting Playing. User's current personalization (pace .6543533, texture/touch .5, coherence .7) preserved. Final bounded-stop update deployed after the native checkpoint.
