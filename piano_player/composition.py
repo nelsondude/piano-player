@@ -282,7 +282,7 @@ def _develop_sentences(plan, harmonies, profile, bpm):
 
 
 def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | None = None,
-            coherence: float = 0.7, customization: dict | None = None) -> dict[str, Any]:
+            coherence: float = 0.7, customization: dict | None = None, meter: str = "4/4") -> dict[str, Any]:
     """Compose a seeded, minor-key piano story as JSON-serializable data."""
     if not isinstance(seed, int):
         raise TypeError("seed must be an integer")
@@ -290,6 +290,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         raise ValueError("bars must be at least 16")
     if isinstance(coherence, bool) or not isinstance(coherence, (int, float)) or not math.isfinite(coherence) or not 0 <= coherence <= 1:
         raise ValueError("coherence must be a finite number between 0 and 1")
+    from .meter import normalize_meter, realize_meter
+    normalize_meter(meter)
     customization = normalize(customization)
     pace = .8 + .4 * customization["pace"]
     rng = random.Random(seed)
@@ -740,7 +742,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                   "before climbing through fragments to one dominant apex, release, return, and tonic coda."),
     }
     summary = summaries[arrangement]
-    return {"seed": seed, "bpm": bpm * pace, "tonic": tonic_pc, "character": character,
+    piece = {"seed": seed, "bpm": bpm * pace, "tonic": tonic_pc, "character": character,
             "arrangement": arrangement, "coherence": coherence, "customization": customization,
             "theme": theme, "meter": {"numerator": 4, "denominator": 4},
             "tempo_map": [{"beat": i, "bpm": round(value,4)} for i,value in enumerate(tempo[:-1])],
@@ -750,3 +752,5 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                       "theme_id": theme["id"], "plan": plan,
                       "arc": [{"section": section, "bars": length}
                               for section, length in _allocate_story(bars, variant, profile, arrangement)]}}
+
+    return realize_meter(piece, meter)

@@ -31,7 +31,7 @@ def export_midi(piece, path):
     mid = mido.MidiFile(ticks_per_beat=960)
     track = mido.MidiTrack()
     mid.tracks.append(track)
-    track.append(mido.MetaMessage('time_signature', numerator=4, denominator=4, time=0))
+    track.append(mido.MetaMessage('time_signature', **piece.get('meter', {'numerator': 4, 'denominator': 4}), clocks_per_click=36 if piece.get('meter', {}).get('denominator') == 8 else 24, time=0))
     # Preserve musical bar positions in DAWs, while retaining performed timing.
     tempos = piece['tempo_map']
     clock = np.concatenate(([0.0], np.cumsum([60 / t['bpm'] for t in tempos])))

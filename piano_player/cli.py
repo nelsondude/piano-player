@@ -18,8 +18,8 @@ from .validate import validate
 from .playback import join_tail
 
 
-def generate(renderer, seed, bars, directory, tonic=None, style=None, coherence=.7, customization=None):
-    piece = compose(seed, bars, tonic, style=style, coherence=coherence, customization=customization)
+def generate(renderer, seed, bars, directory, tonic=None, style=None, coherence=.7, customization=None, meter="4/4"):
+    piece = compose(seed, bars, tonic, style=style, coherence=coherence, customization=customization, meter=meter)
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     stem = directory / f'piece-{seed}'
@@ -77,7 +77,7 @@ def _play(renderer, args):
     coherence = getattr(args, "coherence", .7)
     customization = {key: getattr(args, key, .5) for key in ("pace", "texture", "touch")}
     piece, path = generate(renderer, seed, decision["bars"], args.output, decision["tonic"],
-                           decision["style"], coherence=coherence, customization=customization)
+                           decision["style"], coherence=coherence, customization=customization, meter=getattr(args, 'meter', '4/4'))
     current, sr = sf.read(path,dtype='float32',always_2d=True)
     buffers = queue.Queue(maxsize=2)
     stop_requested = threading.Event()
@@ -128,7 +128,7 @@ def _play(renderer, args):
             previous_path=path
             try:
                 piece,path=generate(renderer,seed,decision['bars'],args.output,decision['tonic'],
-                                    decision['style'],coherence=coherence, customization=customization)
+                                    decision['style'],coherence=coherence, customization=customization, meter=getattr(args, 'meter', '4/4'))
                 following,_=sf.read(path,dtype='float32',always_2d=True)
                 current=join_tail(tail,following)
             except Exception:
@@ -153,6 +153,7 @@ def main():
     parser.add_argument('--seed',type=int,default=None)
     parser.add_argument('--bars',type=int,default=None,help='Fixed form length; playback otherwise varies by character, render defaults to 48')
     parser.add_argument('--style',choices=['auto',*STYLES],default=None,help='Musical character; auto varies between pieces')
+    parser.add_argument('--meter', choices=['4/4', '3/4', '12/8'], default='4/4')
     for control in ('pace', 'texture', 'touch'):
         parser.add_argument('--' + control, type=float, default=.5, help=f'{control.capitalize()} from 0 to 1 (default: 0.5)')
     parser.add_argument('--coherence',type=float,default=.7,help='Motivic coherence from 0 to 1 (default: 0.7)')
@@ -180,7 +181,7 @@ def main():
         reports=[]
         for seed in range(args.seed,args.seed+count):
             piece,path=generate(renderer,seed,args.bars or 48,args.output,style=args.style,
-                                coherence=args.coherence, customization=customization)
+                                coherence=args.coherence, customization=customization, meter=getattr(args, 'meter', '4/4'))
             reports.append(json.loads(path.with_suffix('.report.json').read_text()))
         if args.command=='verify':
             hashes={r['audio']['sha256'] for r in reports}

@@ -9,13 +9,16 @@ import soundfile as sf
 def meter_checks(piece):
     """Verify score beats independently of expressive wall-clock timing."""
     bars, tempo = piece['bars'], piece['tempo_map']
+    signature = piece.get('meter', {})
+    supported = signature in ({'numerator': 4, 'denominator': 4}, {'numerator': 3, 'denominator': 4}, {'numerator': 12, 'denominator': 8})
+    width = int(signature['numerator'] * 4 / signature['denominator']) if supported else 4
     clock = np.concatenate(([0.0], np.cumsum([60 / t['bpm'] for t in tempo])))
-    complete = len(tempo) == len(bars) * 4 and all(t['beat'] == i for i, t in enumerate(tempo))
+    complete = len(tempo) == len(bars) * width and all(t['beat'] == i for i, t in enumerate(tempo))
     boundaries = complete and all(
-        abs(bar['start'] - clock[i * 4]) < .002 and
-        abs(bar['end'] - clock[(i + 1) * 4]) < .002
+        abs(bar['start'] - clock[i * width]) < .002 and
+        abs(bar['end'] - clock[(i + 1) * width]) < .002
         for i, bar in enumerate(bars))
-    positions = all(0 <= n['beat'] < len(bars) * 4 and int(n['beat'] // 4) == n['bar']
+    positions = all(0 <= n['beat'] < len(bars) * width and int(n['beat'] // width) == n['bar']
                     for n in piece['notes'])
     lead = [n for n in piece['notes'] if n['role'] in ('motif', 'resolution')]
     subdivisions = all(abs(n['beat'] * 8 - round(n['beat'] * 8)) < .001 for n in lead)
@@ -24,18 +27,19 @@ def meter_checks(piece):
     duple_roles = {'motif', 'resolution', 'bass', 'flowing-pulse',
                    'accompaniment-tolling', 'accompaniment-broken',
                    'accompaniment-pendulum', 'accompaniment-eighths',
-                   'accompaniment-driving', 'inner-answer', 'suspension-preparation',
+                   'accompaniment-driving', 'accompaniment-waltz', 'accompaniment-compound', 'inner-answer', 'suspension-preparation',
                    'suspension', 'suspension-resolution', 'appoggiatura', 'final-neighbor'}
     def notated(note):
-        division = 3 if note['role'] == 'accompaniment-triplets' else 8
+        division = (2 if signature.get('denominator') == 8 else
+                    3 if note['role'] == 'accompaniment-triplets' else 8)
         known = note['role'] in duple_roles or note['role'] == 'accompaniment-triplets'
         return known and abs(note['beat'] * division - round(note['beat'] * division)) < .001
     score_times = np.interp([n['beat'] for n in piece['notes']], np.arange(len(clock)), clock)
     follows = all(abs(n['grid_time'] - t) < .002 and abs(n['start'] - t) < .09
                   for n, t in zip(piece['notes'], score_times))
-    bass_on_pulse = all(abs(n['beat'] % 4) < .001 for n in piece['notes'] if n['role'] == 'bass')
-    return {'declared_meter_matches_score': piece.get('meter') == {'numerator': 4, 'denominator': 4},
-            'four_beats_per_bar': complete and boundaries,
+    bass_on_pulse = all(abs(n['beat'] % width) < .001 for n in piece['notes'] if n['role'] == 'bass')
+    return {'declared_meter_matches_score': supported and complete and boundaries,
+            ('four_beats_per_bar' if width == 4 else 'declared_beats_per_bar'): complete and boundaries,
             'notes_in_assigned_bars': positions, 'regular_melody_subdivisions': subdivisions,
             'intentional_subdivisions': all(notated(n) for n in piece['notes']),
             'performance_follows_score_clock': follows, 'bass_marks_downbeats': bass_on_pulse}

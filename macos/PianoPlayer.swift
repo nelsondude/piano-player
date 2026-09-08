@@ -8,6 +8,7 @@ final class Player: ObservableObject {
     @Published var state = "idle"
     @Published var detail = "A new piece, every time."
     @Published var character = UserDefaults.standard.string(forKey: "character") ?? "auto"
+    @Published var meter = UserDefaults.standard.string(forKey: "meter") ?? "4/4"
     @Published var volume = UserDefaults.standard.object(forKey: "volume") as? Double ?? 0.65
     @Published var coherence = UserDefaults.standard.object(forKey: "coherence") as? Double ?? 0.7
     @Published var pace = UserDefaults.standard.object(forKey: "pace") as? Double ?? 0.5
@@ -151,7 +152,7 @@ final class Player: ObservableObject {
             try startEngine()
             send(["command": "volume", "value": volume])
             guard send(["command": "prepare", "style": character, "coherence": coherence,
-                        "customization": customization]) else { return }
+                        "customization": customization, "meter": meter]) else { return }
             state = "preparing"
             detail = "Warming your piano… Play whenever you’re ready."
         } catch {
@@ -179,7 +180,7 @@ final class Player: ObservableObject {
                 try startEngine()
                 send(["command": "volume", "value": volume])
                 guard send(["command": "play", "style": character, "coherence": coherence,
-                            "customization": customization]) else { return }
+                            "customization": customization, "meter": meter]) else { return }
                 UserDefaults.standard.set(character, forKey: "character")
                 state = "loading"
                 detail = "Preparing your piano…"
@@ -205,7 +206,7 @@ final class Player: ObservableObject {
             try startEngine()
             send(["command": "volume", "value": volume])
             guard send(["command": "editor", "style": character, "coherence": coherence,
-                        "customization": customization]) else { return }
+                        "customization": customization, "meter": meter]) else { return }
             editorOpening = true
         } catch {
             editorOpening = false
@@ -310,7 +311,7 @@ struct PlayerView: View {
         "unfolding": "Develops ideas gradually over a broader arc."
     ]
     var body: some View {
-        VStack(spacing: personalizationExpanded ? 18 : 26) {
+        VStack(spacing: personalizationExpanded ? 12 : 26) {
             VStack(spacing: 10) {
                 if !personalizationExpanded {
                     Image(systemName: "pianokeys").font(.system(size: 30, weight: .light))
@@ -357,10 +358,25 @@ struct PlayerView: View {
             Text(characterDescriptions[player.character] ?? characterDescriptions["auto"]!)
                 .font(.caption).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Text("4/4 · Four beats per bar")
+            HStack {
+                Text("Meter").foregroundStyle(.secondary)
+                Spacer()
+                Picker("Meter", selection: Binding(get: { player.meter }, set: {
+                    player.meter = $0
+                    UserDefaults.standard.set($0, forKey: "meter")
+                    player.prepare()
+                })) {
+                    Text("4/4 · Steady").tag("4/4")
+                    Text("3/4 · Waltz").tag("3/4")
+                    Text("12/8 · Rolling").tag("12/8")
+                }.labelsHidden().frame(width: 195).disabled(player.active)
+            }
+            Text(player.meter == "3/4" ? "Three beats per bar, with a gentle sway." :
+                 player.meter == "12/8" ? "Four rolling pulses, each divided into three." :
+                 "Four beats per bar, with natural breathing.")
                 .font(.caption).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .help("The meter stays in 4/4. Rubato stretches the pulse; triplets divide a beat into three. Neither adds or removes beats.")
+                .help("Meter shapes the rhythm of every piece. Stop playback to change it; your choice is saved.")
             DisclosureGroup("Personalize", isExpanded: $personalizationExpanded) {
                 VStack(spacing: 8) {
                     personalizationSlider("Pace", low: "Slower", high: "Quicker",

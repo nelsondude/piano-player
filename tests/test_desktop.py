@@ -59,8 +59,8 @@ class DesktopEngineTests(unittest.TestCase):
                 if not close_event.wait(2): raise RuntimeError('test editor not closed')
                 inner.state_hash = 'saved'
                 return True
-        def fake_compose(seed, bars, tonic=None, style=None, coherence=.7, customization=None):
-            self.compositions.append((seed, style, coherence, customization))
+        def fake_compose(seed, bars, tonic=None, style=None, coherence=.7, customization=None, meter="4/4"):
+            self.compositions.append((seed, style, coherence, customization, meter))
             return {'seed': seed, 'tonic': tonic or 0, 'character': style, 'duration': .25,
                     'notes': [{'pitch': 60, 'velocity': 65, 'start': 0, 'duration': .2}],
                     'pedals': [{'time': 0, 'value': 127}, {'time': .2, 'value': 0}]}
@@ -159,6 +159,16 @@ class DesktopEngineTests(unittest.TestCase):
         self.wait_for(lambda: len([e for e in self.events() if e['state'] == 'playing']) >= 2)
         self.assertNotEqual(next(e['seed'] for e in self.events() if e['state'] == 'playing'), seed)
         self.assertTrue(all(c[2] == .3 and c[3]['texture'] == .9 for c in self.compositions[1:]))
+
+    def test_meter_change_replaces_prepared_piece(self):
+        self.input.send({'command': 'prepare', 'style': 'flowing', 'meter': '3/4'})
+        self.wait_for(lambda: any(e.get('ready') for e in self.events()))
+        seed = self.compositions[0][0]
+        self.input.send({'command': 'play', 'style': 'flowing', 'meter': '12/8'})
+        self.wait_for(lambda: any(e['state'] == 'playing' for e in self.events()))
+        self.assertNotEqual(seed, self.compositions[1][0])
+        self.assertEqual(self.compositions[0][4], '3/4')
+        self.assertTrue(all(c[4] == '12/8' for c in self.compositions[1:]))
 
     def test_prepare_is_silent_and_same_settings_reuse_seed(self):
         controls = {'pace': .8, 'texture': .2, 'touch': .3}

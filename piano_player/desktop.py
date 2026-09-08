@@ -17,6 +17,7 @@ import mido
 import numpy as np
 from .composition import compose
 from .customization import normalize
+from .meter import normalize_meter
 from .live import MidiSequence, Headroom
 from .render import DEFAULT_PLUGIN, DEFAULT_STATE, Renderer
 from .session import SessionPlanner
@@ -114,7 +115,8 @@ class DesktopEngine:
                             or not np.isfinite(coherence) or not 0 <= coherence <= 1):
                         raise ValueError('Coherence must be between 0 and 1')
                     command = dict(command, style=style, coherence=float(coherence),
-                                   customization=normalize(command.get('customization')))
+                                   customization=normalize(command.get('customization')),
+                                   meter=normalize_meter(command.get('meter', '4/4')))
                 with self._control_lock:
                     self._generation += 1
                     command['generation'] = self._generation
@@ -172,16 +174,17 @@ class DesktopEngine:
                 raise RuntimeError(f'Audio output failed after refreshing the system default: {exc}') from exc
 
     def _piece(self, settings, seed=None, planner=None, index=0, previous=None):
-        style, coherence, customization = settings
+        style, coherence, customization, *meter_setting = settings
+        meter = meter_setting[0] if meter_setting else "4/4"
         seed = secrets.randbelow(2**31) if seed is None else seed
         planner = planner or SessionPlanner(seed, bars=None, style=style)
         plan = planner.next_piece(index, previous['tonic'] if previous else None,
                                   previous['character'] if previous else None)
         started = time.monotonic()
         piece = self.compose(seed, plan['bars'], plan['tonic'], style=plan['style'],
-                             coherence=coherence, customization=customization)
+                             coherence=coherence, customization=customization, meter=meter)
         self.diagnose('composition', seconds=time.monotonic()-started, seed=seed,
-                      style=plan['style'], coherence=coherence, customization=customization,
+                      style=plan['style'], coherence=coherence, customization=customization, meter=meter,
                       bars=plan['bars'], tonic=piece['tonic'])
         return piece, planner, index, settings
 
@@ -253,7 +256,7 @@ class DesktopEngine:
                             # Preparation warms the processor without opening an audio device.
                             renderer.live_block([])
                             primed = True
-                        settings = (command['style'], command['coherence'], command['customization'])
+                        settings = (command['style'], command['coherence'], command['customization'], command['meter'])
                         if current is not None:
                             close_output()
                         if name == 'prepare':

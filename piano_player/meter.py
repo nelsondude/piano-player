@@ -1,0 +1,127 @@
+"""Rhythmic settings for a shared phrase plan. Score units remain quarter notes."""
+import math
+import numpy as np
+
+METERS = {'4/4': (4, 4), '3/4': (3, 4), '12/8': (12, 8)}
+
+
+def normalize_meter(value):
+    if not isinstance(value, str) or value not in METERS:
+        raise ValueError('Meter must be 4/4, 3/4 or 12/8')
+    return value
+
+
+def realize_meter(piece, meter):
+    """Revoice the rhythm, then rebuild the performed clock and pedal timing.
+
+    3/4 compresses the phrase into three quarter pulses, with eighth-note
+    support. 12/8 gives each former pulse three eighths (long-short melody).
+    Absolute microtiming stays in milliseconds, independent of tempo/meter.
+    """
+    normalize_meter(meter)
+    if meter == '4/4':
+        return piece
+    numerator, denominator = METERS[meter]
+    width = numerator * 4 // denominator
+    old_tempos = piece['tempo_map']
+    old_clock = np.concatenate(([0.0], np.cumsum([60 / t['bpm'] for t in old_tempos])))
+    old_beats = np.arange(len(old_clock))
+    count = len(piece['bars'])
+
+    def position(beat, support=False):
+        bar = int(beat // 4)
+        within = beat - bar * 4
+        if meter == '3/4':
+            division = 2 if support else 4
+            local = round(within * .75 * division) / division
+            return bar * width + min(width - 1 / division, local)
+        whole = math.floor(within)
+        fraction = within - whole
+        # Long-short eighths become quarter-eighth within a dotted pulse.
+        local = whole * 1.5 + (fraction * 2 if fraction <= .5 else 1 + fraction - .5)
+        return bar * width + min(5.5, round(local * 2) / 2)
+
+    # 3/4 keeps quarter-note pace; 12/8 keeps the original dotted-quarter pace.
+    multiplier = 1.5 if meter == '12/8' else 1.0
+    tempos = [old_tempos[min(count * 4 - 1, int(q / width * 4))]['bpm'] * multiplier
+              for q in range(count * width)]
+    clock = np.concatenate(([0.0], np.cumsum([60 / bpm for bpm in tempos])))
+    def time_at(beat):
+        return float(np.interp(beat, np.arange(len(clock)), clock))
+    def remap_time(seconds):
+        # Pedal releases and resonance durations retain their relative bar position.
+        beat = float(np.interp(seconds, old_clock, old_beats))
+        return time_at(beat * width / 4)
+
+    for note in piece['notes']:
+        support = note['role'].startswith('accompaniment') or note['role'] == 'flowing-pulse'
+        beat = position(note['beat'], support)
+        if meter == '3/4':
+            section = piece['bars'][note['bar']]['section']
+            if note['role'] == 'resolution' or (section == 'partial_answer' and
+                    note['role'] == 'motif' and note['beat'] % 4 == 2 and
+                    note['pitch'] % 12 == piece['tonic']):
+                beat = note['bar'] * 3 + 2  # a clear third-beat arrival
+            elif note['role'] == 'final-neighbor':
+                beat = note['bar'] * 3 + 1.75
+        micro = note['start'] - note['grid_time']
+        old_end = note['start'] + note['duration']
+        grid = time_at(beat)
+        start = max(0.0, grid + micro)
+        end = start + max(.045, remap_time(old_end) - remap_time(note['start']))
+        note.update(beat=round(beat, 4), grid_time=round(grid, 6), start=round(start, 6),
+                    duration=round(min(end, clock[-1]) - start, 6))
+        if support:
+            note['role'] = 'accompaniment-waltz' if meter == '3/4' else 'accompaniment-compound'
+            pulse = 1 if meter == '3/4' else 1.5
+            on_pulse = abs(beat / pulse - round(beat / pulse)) < .001
+            note['velocity'] = max(26, note['velocity'] - (0 if on_pulse else 5))
+    if meter == '12/8' and piece['customization']['texture'] >= .5:
+        # Fill selected rolling pulses with the missing middle eighth. The
+        # quieter opening/retreat/coda retain space; a build gains motion.
+        additions = []
+        for i, bar in enumerate(piece['bars']):
+            if bar['section'] not in ('opening_out', 'development', 'apex'):
+                continue
+            support = [n for n in piece['notes'] if n['bar'] == i and
+                       n['role'] == 'accompaniment-compound']
+            occupied = {n['beat'] for n in support}
+            for pulse in range(4):
+                first = i * 6 + pulse * 1.5
+                source = next((n for n in support if n['beat'] == first + 1), None)
+                if first in occupied and first + .5 not in occupied and source:
+                    beat = first + .5
+                    grid = time_at(beat)
+                    additions.append(dict(source, beat=beat, grid_time=round(grid, 6),
+                                          start=round(grid + .004, 6),
+                                          duration=round((time_at(beat + .5) - grid) * .7, 6),
+                                          velocity=max(26, source['velocity'] - 3)))
+        piece['notes'].extend(additions)
+    # Quantization may bring two same-key events together. Prefer melody,
+    # and release earlier fingers before retriggering a key.
+    notes = sorted(piece['notes'], key=lambda n: (n['start'], n['pitch']))
+    kept, active = [], {}
+    for note in notes:
+        previous = active.get(note['pitch'])
+        if previous and previous['start'] + previous['duration'] > note['start']:
+            gap = note['start'] - previous['start']
+            if gap < .04:
+                priority = lambda n: (n['role'] == 'resolution', n['role'] == 'motif', n['velocity'])
+                if priority(previous) >= priority(note):
+                    continue
+                kept.remove(previous)
+            else:
+                previous['duration'] = round(gap - .012, 6)
+        kept.append(note)
+        active[note['pitch']] = note
+    piece['notes'] = kept
+    for pedal in piece['pedals']:
+        pedal['time'] = round(remap_time(pedal['time']), 6)
+    for i, bar in enumerate(piece['bars']):
+        bar.update(start=round(float(clock[i * width]), 6), end=round(float(clock[(i+1)*width]), 6),
+                   tempo_bpm=tempos[i * width], phrase_span_beats=bar['phrase_span_beats'] * width / 4)
+    piece.update(meter={'numerator': numerator, 'denominator': denominator},
+                 tempo_map=[{'beat': i, 'bpm': bpm} for i, bpm in enumerate(tempos)],
+                 bpm=piece['bpm'] * multiplier, duration=round(float(clock[-1]), 6))
+    piece['story']['rhythmic_setting'] = meter
+    return piece
