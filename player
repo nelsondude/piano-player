@@ -58,6 +58,15 @@ if source != embedded:
 venv_python = engine / '.venv' / 'bin' / 'python'
 venv_python.unlink()
 venv_python.symlink_to('../../python/bin/' + Path(sys.executable).name)
+# pyvenv.cfg is normally written with uv's cache path.  Without this rewrite
+# Python follows that builder-only path and cannot import even `encodings` on
+# a different Mac.
+config = engine / '.venv' / 'pyvenv.cfg'
+lines = config.read_text().splitlines()
+config.write_text('\n'.join(
+    ('home = ' + str(embedded / 'bin')) if line.startswith('home = ') else line
+    for line in lines
+) + '\n')
 PY
 if [[ ! -f "$PIANO_BINARY" || macos/PianoPlayer.swift -nt "$PIANO_BINARY" ]]; then
   swiftc -O -swift-version 5 -parse-as-library macos/PianoPlayer.swift -o "$PIANO_BINARY" -framework SwiftUI -framework AppKit

@@ -56,7 +56,7 @@ Download **Piano-Player-macos.zip** from the repository's Releases page, unzip i
 
 Maintainers can create the release archive locally with `scripts/package_macos_app.sh`. The resulting zip is ignored by Git and is uploaded to GitHub Releases instead.
 
-If playback shows **Something needs attention**, use **Reveal Logs** in the app. Send both `~/Library/Logs/Piano Player/app.log` and `~/Library/Logs/Piano Player/engine.jsonl` with the app version and macOS version; the logs record the engine path, selected plug-in, native process exit status, and Python failure traceback without copying instrument state or license material.
+If playback shows **Something needs attention**, use **Reveal Logs** in the app. Send both `~/Library/Logs/Piano Player/app.log` and `~/Library/Logs/Piano Player/engine.jsonl` with the app version and macOS version; the logs record the engine path, selected plug-in, native process exit status, and Python failure traceback without copying instrument state or license material. Release 0.1.2 and later include a self-contained Python standard library, so no Python or uv installation is needed on the receiving Mac.
 
 Playback now varies piece lengths and avoids adjacent automatic character repeats. `./play --bars 48` still pins a session to a fixed length. Explicit renders continue to default to 48 bars.
 
