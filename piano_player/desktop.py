@@ -1,6 +1,8 @@
 """Native editor on the main thread; bounded MIDI/audio work on one worker."""
 from __future__ import annotations
 
+import math
+
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -16,27 +18,35 @@ import time
 import mido
 import numpy as np
 from .composition import compose
+from .blueprints import BLUEPRINTS
 from .customization import normalize
 from .meter import normalize_meter
 from .live import MidiSequence, Headroom
-from .render import DEFAULT_PLUGIN, DEFAULT_STATE, Renderer
+from .render import DEFAULT_PLUGIN, DEFAULT_STATE, Renderer, messages
+from .midi_output import VirtualMidiOutput
+from .history import PieceHistory
 from .session import SessionPlanner
 from .styles import STYLES
 
 PREFIX = "PLAYER_EVENT "
+KEY_PREFIX = "PLAYER_KEYS "
 
 
 class DesktopEngine:
-    def __init__(self, *, plugin=DEFAULT_PLUGIN, state=DEFAULT_STATE, gain=4.0,
+    def __init__(self, *, plugin=DEFAULT_PLUGIN, state=DEFAULT_STATE, gain=4.0, plugin_name=None,
                  stdin=sys.stdin, stdout=sys.stdout, renderer_factory=Renderer,
                  compose_fn=compose, stream_factory=None, device_query=None,
+                 midi_factory=VirtualMidiOutput,
+                 history=None,
                  diagnostics_path=Path.home() / "Library/Logs/Piano Player/engine.jsonl"):
         if not np.isfinite(gain) or gain <= 0:
             raise ValueError('Gain must be positive and finite')
-        self.plugin, self.plugin_state, self.gain = plugin, state, gain
+        self.plugin, self.plugin_state, self.gain, self.plugin_name = plugin, state, gain, plugin_name
         self.stdin, self.stdout = stdin, stdout
         self.renderer_factory, self.compose = renderer_factory, compose_fn
         self._stream_factory, self._device_query = stream_factory, device_query
+        self._midi_factory = midi_factory
+        self.history = history or PieceHistory()
         self.commands, self.ui_commands = queue.Queue(), queue.Queue()
         self.quit_requested = threading.Event()
         self.editor_close_requested = threading.Event()
@@ -47,6 +57,8 @@ class DesktopEngine:
         self._generation = 0
         self._volume = .65
         self._renderer = None
+        self._midi_output = None
+        self._requested_output_mode = "instrument"
         self._worker = None
         self._started_at = time.monotonic()
         self._logger = None
@@ -83,6 +95,20 @@ class DesktopEngine:
             with self._output_lock:
                 print(PREFIX + message, file=self.stdout, flush=True)
 
+    def emit_note_events(self, events):
+        """Forward the performed key motion, including offsets within this audio block."""
+        keys = []
+        for message in events:
+            if message.type not in ('note_on', 'note_off'):
+                continue
+            keys.append({'note': message.note,
+                         'pressed': message.type == 'note_on' and message.velocity > 0,
+                         'offset': message.time})
+        if keys:
+            with self._output_lock:
+                print(KEY_PREFIX + json.dumps({'keys': keys}, separators=(',', ':')),
+                      file=self.stdout, flush=True)
+
     def _read_commands(self):
         for line in self.stdin:
             try:
@@ -105,18 +131,53 @@ class DesktopEngine:
                     self.editor_close_requested.clear()
                     self.ui_commands.put('editor')
                     continue
-                if name not in ('play', 'prepare', 'stop', 'quit'):
+                if name == 'feedback':
+                    rating = command.get('rating')
+                    if rating is None and isinstance(command.get('resonated'), bool):
+                        rating = 'good' if command['resonated'] else 'unmarked'
+                    self.history.set_feedback(command.get('piece_id'), rating, command.get('notes'))
+                    continue
+                if name not in ('play', 'replay', 'prepare', 'pause', 'resume', 'seek', 'stop', 'quit'):
                     raise ValueError(f'Unknown command: {name}')
+                if name == 'seek':
+                    value = command.get('seconds')
+                    if (isinstance(value, bool) or not isinstance(value, (int, float))
+                            or not np.isfinite(value)):
+                        raise ValueError('Seek position must be finite')
+                    command = dict(command, seconds=float(value))
                 if name in ('play', 'prepare'):
                     style, coherence = command.get('style', 'auto'), command.get('coherence', .7)
+                    blueprint = command.get('blueprint', 'developmental_arch')
+                    journey = command.get('journey', 'smooth')
+                    mode = command.get('mode', 'auto')
+                    if journey not in ('smooth', 'shuffle'):
+                        raise ValueError(f'Unknown journey: {journey}')
+                    if mode not in ('auto', 'minor', 'major', 'dorian', 'mixolydian'):
+                        raise ValueError(f'Unknown mode: {mode}')
                     if style not in ('auto', *STYLES):
                         raise ValueError(f'Unknown style: {style}')
+                    if blueprint not in ('auto', *BLUEPRINTS):
+                        raise ValueError(f'Unknown blueprint: {blueprint}')
                     if (isinstance(coherence, bool) or not isinstance(coherence, (int, float))
                             or not np.isfinite(coherence) or not 0 <= coherence <= 1):
                         raise ValueError('Coherence must be between 0 and 1')
                     command = dict(command, style=style, coherence=float(coherence),
+                                   blueprint=blueprint, journey=journey, mode=mode,
                                    customization=normalize(command.get('customization')),
                                    meter=normalize_meter(command.get('meter', '4/4')))
+                    output_mode = command.get('output_mode', 'instrument')
+                    if output_mode not in ('instrument', 'midi', 'both'):
+                        raise ValueError(f'Unknown output mode: {output_mode}')
+                    command['output_mode'] = output_mode
+                    with self._control_lock:
+                        self._requested_output_mode = output_mode
+                elif name == 'replay':
+                    # Loading performs the strict id/path validation.
+                    self.history.load(command.get('piece_id'))
+                    output_mode = command.get('output_mode', 'instrument')
+                    if output_mode not in ('instrument', 'midi', 'both'):
+                        raise ValueError(f'Unknown output mode: {output_mode}')
+                    command['output_mode'] = output_mode
                 with self._control_lock:
                     self._generation += 1
                     command['generation'] = self._generation
@@ -142,6 +203,20 @@ class DesktopEngine:
             return sd.OutputStream(**options)
         return self._stream_factory(**options)
 
+    def _system_output_route(self):
+        if sys.platform == 'darwin' and self._device_query is None:
+            from .system_audio import default_output_id
+            return default_output_id()
+        return self._current_default_output()
+
+    def _refresh_output_devices(self):
+        if self._device_query is None and self._stream_factory is None:
+            import sounddevice as sd
+            # PortAudio snapshots defaults and available devices at initialization.
+            # This engine owns its streams; callers must close them before refresh.
+            sd._terminate()
+            sd._initialize()
+
     def _current_default_output(self):
         if self._device_query is None:
             import sounddevice as sd
@@ -153,6 +228,8 @@ class DesktopEngine:
         return int(info['index']), str(info.get('name', 'default output'))
 
     def _open_output(self, sample_rate):
+        route = self._system_output_route()
+        self._refresh_output_devices()
         def attempt(device=None):
             candidate = self._stream(sample_rate, device)
             try:
@@ -163,35 +240,42 @@ class DesktopEngine:
                 except Exception:
                     pass
                 raise
+        device, name = self._current_default_output()
+        self.diagnose('output_open', device=device, name=name)
         try:
-            return attempt()
-        except Exception:
-            device, name = self._current_default_output()
-            self.diagnose('output_retry', device=device, name=name)
-            try:
-                return attempt(device)
-            except Exception as exc:
-                raise RuntimeError(f'Audio output failed after refreshing the system default: {exc}') from exc
+            context, stream = attempt(device)
+            self._opened_output_route = route
+            return context, stream, device, name
+        except Exception as exc:
+            raise RuntimeError(f'Audio output failed for {name}: {exc}') from exc
 
     def _piece(self, settings, seed=None, planner=None, index=0, previous=None):
-        style, coherence, customization, *meter_setting = settings
-        meter = meter_setting[0] if meter_setting else "4/4"
+        style, coherence, customization, meter, blueprint = settings[:5]
+        journey = settings[5] if len(settings)>5 else 'shuffle'
+        mode = settings[6] if len(settings)>6 else 'auto'
         seed = secrets.randbelow(2**31) if seed is None else seed
-        planner = planner or SessionPlanner(seed, bars=None, style=style)
+        planner = planner or SessionPlanner(seed, bars=None, style=style, journey=journey, mode=mode)
         plan = planner.next_piece(index, previous['tonic'] if previous else None,
-                                  previous['character'] if previous else None)
+                                  previous['character'] if previous else None, previous=previous)
         started = time.monotonic()
         piece = self.compose(seed, plan['bars'], plan['tonic'], style=plan['style'],
-                             coherence=coherence, customization=customization, meter=meter)
+                             coherence=coherence, customization=customization, meter=meter,
+                             blueprint=blueprint, mode=plan['mode'])
+        if journey == 'smooth':
+            from .journey import prepare
+            piece = prepare(piece, previous, plan['journey'], planner.seed, index)
         self.diagnose('composition', seconds=time.monotonic()-started, seed=seed,
                       style=plan['style'], coherence=coherence, customization=customization, meter=meter,
-                      bars=plan['bars'], tonic=piece['tonic'])
+                      bars=plan['bars'], tonic=piece['tonic'], mode=piece.get('mode'),
+                      journey=piece.get('journey'),
+                      blueprint=piece.get('blueprint', 'developmental_arch'),
+                      expression=piece.get('performance', {}).get('label', 'Natural'))
         return piece, planner, index, settings
 
     def _audio_loop(self):
         renderer = self._renderer
-        rate = renderer.sample_rate
-        context = stream = None
+        rate = renderer.sample_rate if renderer is not None else 44100
+        context = stream = output_device = output_name = None
         current = prepared = sequence = None
         announced = False
         headroom = Headroom(self.gain)
@@ -199,13 +283,16 @@ class DesktopEngine:
         composer = ThreadPoolExecutor(max_workers=1, thread_name_prefix="next-piece")
         next_piece = None
         primed = False
+        output_mode = "instrument"
+        paused = False
+        playing_details = {}
 
         def anticipate(current):
             piece, planner, index, settings = current
             return composer.submit(self._piece, settings, piece["seed"]+1, planner, index+1, piece)
 
         def close_output():
-            nonlocal context, stream, current, sequence, next_piece
+            nonlocal context, stream, output_device, output_name, current, sequence, next_piece, paused
             if next_piece is not None:
                 next_piece.cancel()
                 next_piece = None
@@ -214,12 +301,15 @@ class DesktopEngine:
                 # reset/reload: that would invalidate an open editor window.
                 release = [mido.Message('control_change', control=64, value=0),
                            mido.Message('control_change', control=123, value=0)]
-                audio = headroom.apply(renderer.live_block(release))
-                if stream is not None:
+                audio = headroom.apply(renderer.live_block(release)) if renderer is not None else None
+                if stream is not None and audio is not None:
                     with self._control_lock:
                         volume = self._volume
                     stream.write(audio * np.linspace(1, 0, len(audio), dtype='float32')[:, None] * volume)
-                renderer.live_block([mido.Message('control_change', control=120, value=0)])
+                if renderer is not None:
+                    renderer.live_block([mido.Message('control_change', control=120, value=0)])
+                if self._midi_output is not None:
+                    self._midi_output.panic()
             finally:
                 try:
                     if context is not None:
@@ -231,13 +321,65 @@ class DesktopEngine:
                         finally:
                             context.__exit__(None, None, None)
                 finally:
-                    context = stream = current = sequence = None
+                    context = stream = output_device = output_name = current = sequence = None
+                    paused = False
+
+        def silence():
+            """Release notes without discarding the stream, score, or playhead."""
+            release = [mido.Message('control_change', control=64, value=0),
+                       mido.Message('control_change', control=123, value=0)]
+            if renderer is not None and output_mode in ('instrument', 'both'):
+                audio = headroom.apply(renderer.live_block(release))
+                if stream is not None:
+                    with self._control_lock:
+                        volume = self._volume
+                    fade = np.linspace(1, 0, len(audio), dtype='float32')[:, None]
+                    stream.write(audio * fade * volume)
+                renderer.live_block([mido.Message('control_change', control=120, value=0)])
+            if self._midi_output is not None:
+                self._midi_output.panic()
+
+        def suspend_output():
+            """Close only the device stream so a long pause cannot underrun it."""
+            nonlocal context, stream, output_device, output_name
+            if context is None:
+                return
+            old_context, old_stream = context, stream
+            context = stream = output_device = output_name = None
+            try:
+                abort = getattr(old_stream, 'abort', None)
+                if abort is not None:
+                    abort()
+            finally:
+                old_context.__exit__(None, None, None)
+
+        def schedule_remaining(restored=()):
+            if output_mode in ('midi', 'both') and self._midi_output is not None:
+                self._midi_output.schedule(list(restored) + sequence.remaining())
+
+        def switch_output_if_needed():
+            nonlocal context, stream, output_device, output_name
+            if self._system_output_route() == self._opened_output_route:
+                return
+            old_context, old_stream, old_name = context, stream, output_name
+            context = stream = None
+            try:
+                abort = getattr(old_stream, 'abort', None)
+                if abort is not None:
+                    abort()
+            finally:
+                old_context.__exit__(None, None, None)
+            new_context, new_stream, new_device, new_name = self._open_output(rate)
+            context, stream = new_context, new_stream
+            output_device, output_name = new_device, new_name
+            self.diagnose('output_changed', previous=old_name, device=new_device, name=new_name)
 
         try:
             while not self.quit_requested.is_set():
                 try:
                     try:
-                        command = self.commands.get(block=current is None, timeout=.1 if current is None else None)
+                        command = self.commands.get(block=current is None or paused,
+                                                    timeout=.1 if current is None else None)
                     except queue.Empty:
                         command = None
                     if command is not None:
@@ -252,11 +394,48 @@ class DesktopEngine:
                             close_output()
                             self.emit('idle')
                             continue
-                        if not primed:
+                        if name == 'pause':
+                            if current is not None and not paused:
+                                silence()
+                                if output_mode in ('instrument', 'both'):
+                                    suspend_output()
+                                paused = True
+                                self.emit('paused', position=sequence.position, **playing_details)
+                            continue
+                        if name == 'resume':
+                            if current is not None and paused:
+                                restored = sequence.seek(sequence.position)
+                                if output_mode in ('instrument', 'both'):
+                                    context, stream, output_device, output_name = self._open_output(rate)
+                                if renderer is not None and output_mode in ('instrument', 'both'):
+                                    renderer.live_block(restored)
+                                schedule_remaining(restored)
+                                paused = False
+                                self.emit('playing', position=sequence.position, **playing_details)
+                            continue
+                        if name == 'seek':
+                            if current is not None:
+                                silence()
+                                restored = sequence.seek(command['seconds'])
+                                if not paused:
+                                    if renderer is not None and output_mode in ('instrument', 'both'):
+                                        renderer.live_block(restored)
+                                    schedule_remaining(restored)
+                                self.emit('paused' if paused else 'playing',
+                                          position=sequence.position, **playing_details)
+                            continue
+                        output_mode = command.get('output_mode', 'instrument')
+                        if output_mode in ('instrument', 'both') and renderer is None:
+                            raise RuntimeError('Instrument output was not initialized')
+                        if output_mode in ('midi', 'both') and self._midi_output is None:
+                            self._midi_output = self._midi_factory()
+                        if output_mode in ('instrument', 'both') and not primed:
                             # Preparation warms the processor without opening an audio device.
                             renderer.live_block([])
                             primed = True
-                        settings = (command['style'], command['coherence'], command['customization'], command['meter'])
+                        settings = None if name == 'replay' else (
+                            command['style'], command['coherence'], command['customization'],
+                            command['meter'], command['blueprint'], command['journey'], command['mode'])
                         if current is not None:
                             close_output()
                         if name == 'prepare':
@@ -265,33 +444,70 @@ class DesktopEngine:
                             self.emit('idle', ready=True)
                             continue
                         self.emit('loading')
-                        current = prepared if prepared is not None and prepared[3] == settings else self._piece(settings)
+                        if name == 'replay':
+                            piece, settings = self.history.load(command['piece_id'])
+                            context = piece.get('journey', {})
+                            current = (piece, SessionPlanner(context.get('planner_seed', piece['seed']), bars=None,
+                                style=settings[0], journey=settings[5] if len(settings)>5 else 'shuffle',
+                                mode=settings[6] if len(settings)>6 else piece.get('mode', 'auto')),
+                                context.get('index', 0), settings)
+                        else:
+                            current = prepared if prepared is not None and prepared[3] == settings else self._piece(settings)
                         prepared = None
                         sequence = MidiSequence(current[0], rate)
                         next_piece = anticipate(current)
                         headroom = Headroom(self.gain)
-                        context, stream = self._open_output(rate)
+                        if output_mode in ('instrument', 'both'):
+                            context, stream, output_device, output_name = self._open_output(rate)
+                        if output_mode in ('midi', 'both'):
+                            self._midi_output.schedule(messages(current[0]))
                         announced = False
+                        paused = False
                         max_process = blocks = 0
                     if current is None:
                         continue
                     started = time.monotonic()
-                    audio = headroom.apply(renderer.live_block(sequence.take(2048)))
+                    block_events = sequence.take(2048)
+                    self.emit_note_events(block_events)
+                    if output_mode in ('instrument', 'both'):
+                        audio = headroom.apply(renderer.live_block(block_events))
+                    else:
+                        audio = None
                     max_process = max(max_process, time.monotonic() - started)
                     blocks += 1
+                    # PortAudio streams remain attached to the device they were
+                    # opened on. Follow macOS when its default output changes
+                    # without reloading the instrument or interrupting MIDI.
+                    if output_mode in ('instrument', 'both') and (blocks == 1 or blocks % 16 == 0):
+                        switch_output_if_needed()
                     if blocks == 128:
                         self.diagnose('live_health', seed=current[0]['seed'],
                                       max_process_seconds=max_process, block_seconds=2048/rate,
                                       effective_gain=headroom.gain, editor_open=self._editor_open)
                     with self._control_lock:
                         volume = self._volume
-                    if stream.write(audio * volume):
-                        raise RuntimeError('Audio output underrun reported by device')
+                    if stream is not None:
+                        if stream.write(audio * volume):
+                            raise RuntimeError('Audio output underrun reported by device')
+                    else:
+                        self.quit_requested.wait(2048 / rate)
                     if not announced:
-                        self.emit('playing', style=current[0]['character'], seed=current[0]['seed'])
+                        history = self.history.remember(current[0], current[3])
+                        playing_details = dict(style=current[0]['character'], seed=current[0]['seed'],
+                                               blueprint=current[0]['blueprint'], mode=current[0].get('mode', 'minor'),
+                                  tonic=current[0]['tonic'],
+                                               expression=current[0].get('performance', {}).get('label', 'Natural'),
+                                               meter=current[3][3], piece_id=history['id'],
+                                               duration=current[0]['duration'], heard_at=history['heard_at'],
+                                               rating=history['rating'], notes=history['notes'])
+                        self.emit('playing', position=0, **playing_details)
                         self.diagnose('first_audio', style=current[0]['character'], seed=current[0]['seed'],
                                       uptime_seconds=time.monotonic()-self._started_at, live=True)
                         announced = True
+                    if next_piece is not None and next_piece.done() and current[0].get('journey', {}).get('policy') == 'smooth':
+                        following = next_piece.result()[0]
+                        gap = following.get('journey', {}).get('gap_before_seconds', 1.25)
+                        sequence.end = math.ceil((current[0]['duration'] + gap) * rate)
                     if sequence.done:
                         self.diagnose('live_piece', seed=current[0]['seed'], blocks=blocks,
                                       max_process_seconds=max_process, effective_gain=headroom.gain)
@@ -300,6 +516,8 @@ class DesktopEngine:
                         current = next_piece.result()
                         next_piece = anticipate(current)
                         sequence = MidiSequence(current[0], rate)
+                        if output_mode in ('midi', 'both'):
+                            self._midi_output.schedule(messages(current[0]))
                         announced = False
                         max_process = blocks = 0
                 except Exception as exc:
@@ -325,13 +543,17 @@ class DesktopEngine:
     def _ensure_worker(self, editor=False):
         if self._worker is not None and self._worker.is_alive():
             return
-        if self._renderer is None:
+        needs_instrument = editor or self._requested_output_mode in ('instrument', 'both')
+        if self._renderer is None and needs_instrument:
             if editor:
                 self.emit(editor_loading=True)
             else:
                 self.emit('loading', preparing=True)
             started = time.monotonic()
-            self._renderer = self.renderer_factory(self.plugin, self.plugin_state, gain=self.gain)
+            self._renderer = self.renderer_factory(
+                self.plugin, self.plugin_state, gain=self.gain, initialize_missing_state=True,
+                plugin_name=self.plugin_name
+            )
             self.diagnose('init', seconds=time.monotonic()-started,
                           **getattr(self._renderer, 'startup_timings', {}))
         if not self.quit_requested.is_set():
@@ -374,6 +596,8 @@ class DesktopEngine:
             self.editor_close_requested.set()
             if self._worker is not None:
                 self._worker.join(timeout=2)
+            if self._midi_output is not None:
+                self._midi_output.close()
             self.close_diagnostics()
 
 
@@ -381,9 +605,11 @@ def main():
     parser = argparse.ArgumentParser(description='Live piano player with native instrument editor')
     parser.add_argument('--plugin', default=DEFAULT_PLUGIN)
     parser.add_argument('--state', default=str(DEFAULT_STATE))
+    parser.add_argument('--plugin-name', default=None)
     parser.add_argument('--gain', type=float, default=4.0)
     args = parser.parse_args()
-    DesktopEngine(plugin=args.plugin, state=args.state, gain=args.gain).run()
+    DesktopEngine(plugin=args.plugin, state=args.state, gain=args.gain,
+                  plugin_name=args.plugin_name).run()
 
 
 if __name__ == '__main__':

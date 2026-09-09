@@ -1,5 +1,9 @@
 # Arrangement policy
 
+These arrangements are variants within the default `developmental_arch` blueprint.
+The opt-in `refrain` and `ground` blueprints use different forms; see
+[the blueprint audit](audit/BLUEPRINT_REVIEW.md). Style remains independent.
+
 The composer selects one of three deterministic forms with an isolated,
 weighted seed choice (arch 4, echo 2, surge 1). The choice changes only the
 early route into development, so it feels varied while the listener can still

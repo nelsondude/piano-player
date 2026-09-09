@@ -1,0 +1,207 @@
+"""Emitted-score evidence; structural variety is not an artistic-quality verdict.
+
+Run: uv run python -m scripts.audit_blueprints --output docs/audit/blueprints.json
+"""
+import argparse
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+from piano_player.validate import meter_checks
+
+LEAD = {'motif', 'appoggiatura', 'resolution'}
+SECONDARY = {'melody-harmony', 'inner-answer', 'suspension-preparation',
+             'suspension', 'suspension-resolution', 'final-neighbor'}
+
+
+def safety_checks(piece):
+    notes, bars, pedals = piece['notes'], piece['bars'], piece['pedals']
+    checks = dict(meter_checks(piece))
+    ordered = sorted(notes, key=lambda n: (n['start'], n['pitch'], n['role']))
+    checks['ordered_notes'] = notes == ordered
+    checks['bounded_notes'] = all(29 <= n['pitch'] <= 96 and 0 < n['duration'] and
+        0 <= n['start'] and n['start'] + n['duration'] <= piece['duration'] + .001
+        and 1 <= n['velocity'] <= 127 for n in notes)
+    active, collisions, left, left_ok, right_ok = {}, True, [], True, True
+    for note in ordered:
+        collisions &= active.get(note['pitch'], 0) <= note['start'] + 2e-6
+        active[note['pitch']] = note['start'] + note['duration']
+        if note['role'] not in LEAD | SECONDARY:
+            left = [n for n in left if n['start'] + n['duration'] > note['start'] + 1e-6]
+            left_ok &= all(abs(n['pitch'] - note['pitch']) <= 16 for n in left)
+            left.append(note)
+        if note['role'] in SECONDARY:
+            sounding = [n for n in notes if n['role'] in LEAD and
+                        n['start'] <= note['start'] + 1e-6 < n['start'] + n['duration'] - 1e-6]
+            right_ok &= all(abs(n['pitch'] - note['pitch']) <= 16 for n in sounding)
+    checks.update(no_pitch_collisions=collisions, left_hand_span=left_ok, right_hand_span=right_ok)
+    checks['pedal_bounds_and_release'] = bool(pedals) and pedals[-1]['value'] == 0 and all(
+        0 <= p['time'] <= piece['duration'] and p['value'] in (0, 127) for p in pedals)
+    checks['pedal_clears_harmony'] = all(any(p['value'] == 0 and 0 < bar['start'] - p['time'] < .12 for p in pedals)
+        for previous, bar in zip(bars, bars[1:]) if (bar['root'], bar['chord']) != (previous['root'], previous['chord']))
+    resolution = [n for n in notes if n['role'] == 'resolution']
+    mode = piece.get('mode', 'minor')
+    penultimate, home = {'minor': ('V7', 'i'), 'major': ('V7', 'I'),
+                         'dorian': ('IV', 'i'), 'mixolydian': ('VII', 'I')}[mode]
+    checks['final_cadence'] = (bars[-2]['chord'] == penultimate and bars[-1]['chord'] == home
+        and len(resolution) == 1 and resolution[0]['pitch'] % 12 == piece['tonic'])
+    velocity = np.array([n['velocity'] for n in notes])
+    checks['velocity_variety'] = bool(len(velocity) and np.ptp(velocity) >= 20 and np.std(velocity) >= 5)
+    energy, lead_means, foreground = [], [], []
+    for i, bar in enumerate(bars):
+        lead = [n['velocity'] for n in notes if n['bar'] == i and n['role'] == 'motif']
+        support = [n['velocity'] for n in notes if n['bar'] == i and n['role'] not in LEAD | SECONDARY]
+        if lead:
+            energy.append(bar['energy']); lead_means.append(np.mean(lead))
+            if support:
+                foreground.append(np.mean(lead) >= np.mean(support))
+    correlation = np.corrcoef(energy, lead_means)[0, 1] if len(energy) > 2 and np.std(energy) > 0 and np.std(lead_means) > 0 else 0
+    checks['structure_drives_dynamics'] = bool(np.isfinite(correlation) and correlation > .5)
+    checks['melody_foreground'] = bool(foreground and all(foreground))
+    return {k: bool(v) for k, v in checks.items()}
+
+
+def audit_piece(piece):
+    checks = safety_checks(piece) | blueprint_checks(piece)
+    return {'passed': all(checks.values()), 'checks': checks, 'metrics': structural_metrics(piece)}
+
+
+
+def blueprint_checks(piece):
+    """Contracts inspect sounded motifs/activity as well as declared harmony."""
+    name = piece.get('blueprint', 'developmental_arch')
+    bars, notes = piece['bars'], piece['notes']
+    labels = [b.get('blueprint_section', b['section']) for b in bars]
+    width = piece['meter']['numerator'] * 4 / piece['meter']['denominator']
+    def phrase(start, length=2):
+        return [(round(n['beat'] - start * width, 4), n['pitch'])
+                for n in sorted(notes, key=lambda n: n['beat'])
+                if start <= n['bar'] < start + length and n['role'] == 'motif']
+    if name == 'developmental_arch':
+        apex = [i for i,b in enumerate(bars) if b['section'] == 'apex']
+        apex_lead = [n['velocity'] for n in notes if n['bar'] in apex and n['role'] in LEAD]
+        returning = [n['velocity'] for n in notes if bars[n['bar']]['section'] == 'changed_return' and n['role'] in LEAD]
+        return {'arch_sounded_crest_then_return': bool(apex_lead) and bool(returning) and bool(np.mean(apex_lead) > np.mean(returning)),
+                'arch_single_apex': len(apex) == 1,
+                'arch_return_after_apex': bool(apex) and any(b['section'] == 'changed_return' for b in bars[apex[0] + 1:])}
+    checks = {'no_developmental_apex': all(b['section'] != 'apex' for b in bars)}
+    if name == 'refrain':
+        expected = ['refrain-a1', 'episode-b', 'refrain-a2', 'episode-c', 'refrain-a3', 'coda']
+        blocks = [x for i,x in enumerate(labels) if i == 0 or labels[i-1] != x]
+        checks['refrain_form'] = blocks == expected
+        starts = [labels.index(label) for label in expected[::2] if label in labels]
+        span = labels.count('refrain-a1')
+        checks['refrain_sounded_return'] = len(starts) == 3 and all(labels.count(label) == span for label in expected[::2]) and bool(phrase(0, span)) and all(phrase(i, span) == phrase(0, span) for i in starts)
+        def support(start):
+            # Bass octave alternation and hand-span cleanup can alter voicing.
+            # The return must recover the same pulse grid and harmonic palette.
+            ns = [n for n in notes if start <= n['bar'] < start + 2 and n['role'] not in LEAD | SECONDARY]
+            return ({round(n['beat'] - start * width, 4) for n in ns},
+                    {n['pitch'] % 12 for n in ns}, {n['role'] for n in ns})
+        checks['refrain_support_reset'] = len(starts) == 3 and bool(support(starts[1])) and support(starts[1]) == support(starts[2])
+        checks['refrain_local_tonic_arrivals'] = len(starts) == 3 and all(bars[i]['root'] == piece['tonic'] and bars[i]['chord'] in ('i', 'I') and any(n['bar'] == i and n['role'] == 'bass' and n['pitch'] % 12 == piece['tonic'] for n in notes) for i in starts[1:])
+        checks['refrain_harmonic_reset'] = len(starts) == 3 and all(
+            [(b['root'], b['chord']) for b in bars[i:i+2]] == [(b['root'],b['chord']) for b in bars[:2]] for i in starts)
+    elif name == 'ground':
+        cycle = {'major': ['I', 'vi', 'IV', 'V7'], 'minor': ['i', 'VI', 'iv', 'V7'],
+                 'dorian': ['i', 'ii', 'VII', 'IV'], 'mixolydian': ['I', 'vi', 'IV', 'VII']}[piece.get('mode', 'minor')]
+        checks['ground_harmonic_cycle'] = all(b['chord'] == cycle[i % 4] for i,b in enumerate(bars[:-2]))
+        last = sum(n['bar'] >= len(bars) - 4 for n in notes)
+        middle = max(sum(i <= n['bar'] < i + 4 for n in notes) for i in range(4, len(bars)-4, 4))
+        checks['ground_emitted_subtraction'] = last < middle
+        registers = [[n['pitch'] for n in notes if n['role'] in ('motif', 'resolution') and lo * len(bars) <= n['bar'] < hi * len(bars)] for lo,hi in ((0, .28), (.4, .76), (.8, 1))]
+        checks['ground_emitted_register_trajectory'] = all(registers) and np.mean(registers[1]) > max(np.mean(registers[0]), np.mean(registers[2]))
+        checks['ground_sounded_bass_cycle'] = all(any(n['role'] == 'bass' and n['bar'] == i and n['pitch'] % 12 == bar['root'] for n in notes) for i,bar in enumerate(bars))
+        def support_count(start):
+            return sum(start <= n['bar'] < start + 4 and n['role'] not in LEAD | SECONDARY for n in notes)
+        if any(n['role'].startswith('accompaniment') or n['role'] == 'flowing-pulse' for n in notes):
+            checks['ground_support_subtraction'] = support_count(len(bars)-4) < max(support_count(i) for i in range(4, len(bars)-4, 4))
+    else:
+        checks['known_blueprint'] = False
+    return {k: bool(v) for k,v in checks.items()}
+
+
+def structural_metrics(piece):
+    bars, notes = piece['bars'], piece['notes']
+    width = piece['meter']['numerator'] * 4 / piece['meter']['denominator']
+    signatures = []
+    for i in range(len(bars)):
+        signatures.append(tuple((round(n['beat'] - i * width, 4), n['pitch']) for n in sorted(notes, key=lambda n: n['beat'])
+                                if n['bar'] == i and n['role'] == 'motif'))
+    blocks = []
+    for i, bar in enumerate(bars):
+        section = bar.get('blueprint_section', bar['section'])
+        if not blocks or blocks[-1]['section'] != section:
+            blocks.append({'section': section, 'start_bar': i, 'bars': 0})
+        blocks[-1]['bars'] += 1
+    for block in blocks:
+        ids = range(block['start_bar'], block['start_bar'] + block['bars'])
+        ns = [n for n in notes if n['bar'] in ids]
+        lead = [n for n in ns if n['role'] == 'motif']
+        block.update(note_count=len(ns), support_attacks=sum(n['role'] not in LEAD | SECONDARY for n in ns),
+                     lead_register_mean=round(float(np.mean([n['pitch'] for n in lead])), 3) if lead else None,
+                     lead_velocity_mean=round(float(np.mean([n['velocity'] for n in lead])), 3) if lead else None)
+    return {'support_subtraction_applicable': any(n['role'].startswith('accompaniment') or n['role'] == 'flowing-pulse' for n in notes),
+            'support_subtraction_applicability_note': 'Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.',
+            'blocks': blocks, 'harmony': [b['chord'] for b in bars],
+            'harmonic_changes': sum(a['chord'] != b['chord'] for a, b in zip(bars, bars[1:])),
+            'exact_melody_bar_recurrences': [[a, b] for a in range(len(bars)) for b in range(a + 1, len(bars))
+                                            if signatures[a] and signatures[a] == signatures[b]],
+            'support_roles': dict(Counter(n['role'] for n in notes if n['role'] not in LEAD | SECONDARY)),
+            'score_sha256': hashlib.sha256(json.dumps(piece, sort_keys=True, separators=(',', ':')).encode()).hexdigest()}
+
+
+def main():
+    from piano_player.composition import compose
+    from piano_player.styles import STYLES
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--seeds', nargs='+', type=int, default=[0, 310, 741])
+    parser.add_argument('--bars', type=int, default=48)
+    parser.add_argument('--extended', action='store_true', help='Also audit new blueprints at odd lengths and paired control extremes with explicit tonic overrides')
+    args = parser.parse_args()
+    records = []
+    for name in ('developmental_arch', 'refrain', 'ground'):
+        for style in STYLES:
+            for meter in ('4/4', '3/4', '12/8'):
+                for seed in args.seeds:
+                    piece = compose(seed, args.bars, style=style, meter=meter, blueprint=name)
+                    checks = safety_checks(piece) | blueprint_checks(piece)
+                    records.append({'blueprint': name, 'style': style, 'meter': meter, 'seed': seed,
+                                    'passed': all(checks.values()), 'checks': checks, 'structure': structural_metrics(piece) if seed == args.seeds[0] and meter == '4/4' else None})
+    if args.extended:
+        for name in ('refrain', 'ground'):
+            for style in STYLES:
+                for meter in ('4/4', '3/4', '12/8'):
+                    for bars in (17, 48, 49):
+                        for seed in args.seeds:
+                            for extreme in (0, 1):
+                                controls = {key: extreme for key in ('texture', 'touch', 'pace')}
+                                piece = compose(seed, bars, style=style, meter=meter, blueprint=name,
+                                                tonic=seed % 12, coherence=extreme, customization=controls)
+                                checks = safety_checks(piece) | blueprint_checks(piece)
+                                records.append({'blueprint': name, 'style': style, 'meter': meter, 'seed': seed,
+                                                'bars': bars, 'tonic': seed % 12, 'controls': extreme,
+                                                'passed': all(checks.values()), 'checks': checks})
+    failures = [{k: r[k] for k in ('blueprint', 'style', 'meter', 'seed', 'bars', 'controls') if k in r}
+                | {'failed': [k for k,v in r['checks'].items() if not v]} for r in records if not r['passed']]
+    summary = {name: {'cases': sum(r['blueprint'] == name for r in records),
+                      'passed': sum(r['blueprint'] == name and r['passed'] for r in records)}
+               for name in ('developmental_arch', 'refrain', 'ground')}
+    report = {'passed': all(r['passed'] for r in records), 'cases': len(records), 'summary': summary,
+              'parameters': {'seeds': args.seeds, 'bars': args.bars, 'extended': args.extended},
+              'interpretation': 'Score evidence only; artistic improvement requires blinded listening. The documented legacy alternate-meter migration only shortens overlapping support key durations; all other musical fields remain unchanged.',
+              'foreground_proxy': 'Mean motif MIDI velocity is at least mean support velocity in each active bar; this is not an audibility guarantee.',
+              'conditional_check': 'Ground support subtraction applies only when accompaniment or flowing-pulse layers are emitted; total-note subtraction and register trajectory always apply.',
+              'failures': failures, 'representative_scores': [r for r in records if r.get('structure')]}
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, indent=2) + '\n')
+    print(json.dumps({k: report[k] for k in ('passed', 'cases', 'summary', 'failures')}, indent=2))
+    raise SystemExit(0 if report['passed'] else 1)
+
+
+if __name__ == '__main__':
+    main()

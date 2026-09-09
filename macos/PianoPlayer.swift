@@ -2,20 +2,117 @@ import SwiftUI
 import AppKit
 import Foundation
 import Darwin
+import UniformTypeIdentifiers
+
+struct PieceFeedbackNote: Codable, Identifiable, Hashable {
+    let id: UUID
+    var seconds: Double
+    var reason: String
+}
+
+struct PieceRecord: Codable, Identifiable, Hashable {
+    let id: String
+    var heardAt: Date
+    let style: String
+    let blueprint: String
+    let expression: String
+    let meter: String
+    let seed: Int
+    let duration: Double
+    var rating: String
+    var notes: [PieceFeedbackNote]
+
+    var isGood: Bool { rating == "good" }
+    var isBad: Bool { rating == "bad" }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, heardAt, style, blueprint, expression, meter, seed, duration, rating, notes, resonated
+    }
+
+    init(id: String, heardAt: Date, style: String, blueprint: String, expression: String,
+         meter: String, seed: Int, duration: Double, rating: String, notes: [PieceFeedbackNote]) {
+        self.id = id
+        self.heardAt = heardAt
+        self.style = style
+        self.blueprint = blueprint
+        self.expression = expression
+        self.meter = meter
+        self.seed = seed
+        self.duration = duration
+        self.rating = rating
+        self.notes = notes
+    }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        id = try values.decode(String.self, forKey: .id)
+        heardAt = try values.decode(Date.self, forKey: .heardAt)
+        style = try values.decode(String.self, forKey: .style)
+        blueprint = try values.decode(String.self, forKey: .blueprint)
+        expression = try values.decode(String.self, forKey: .expression)
+        meter = try values.decode(String.self, forKey: .meter)
+        seed = try values.decode(Int.self, forKey: .seed)
+        duration = try values.decodeIfPresent(Double.self, forKey: .duration) ?? 0
+        if let stored = try values.decodeIfPresent(String.self, forKey: .rating) {
+            rating = stored
+        } else {
+            rating = (try values.decodeIfPresent(Bool.self, forKey: .resonated) ?? false) ? "good" : "unmarked"
+        }
+        notes = try values.decodeIfPresent([PieceFeedbackNote].self, forKey: .notes) ?? []
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var values = encoder.container(keyedBy: CodingKeys.self)
+        try values.encode(id, forKey: .id)
+        try values.encode(heardAt, forKey: .heardAt)
+        try values.encode(style, forKey: .style)
+        try values.encode(blueprint, forKey: .blueprint)
+        try values.encode(expression, forKey: .expression)
+        try values.encode(meter, forKey: .meter)
+        try values.encode(seed, forKey: .seed)
+        try values.encode(duration, forKey: .duration)
+        try values.encode(rating, forKey: .rating)
+        try values.encode(notes, forKey: .notes)
+    }
+
+    static func load() -> [PieceRecord] {
+        guard let data = UserDefaults.standard.data(forKey: "pieceHistory"),
+              let records = try? JSONDecoder().decode([PieceRecord].self, from: data) else { return [] }
+        return records
+    }
+}
+
+struct FeedbackNoteTarget: Identifiable {
+    let id = UUID()
+    let piece: PieceRecord
+    let seconds: Double
+}
 
 @MainActor
 final class Player: ObservableObject {
     @Published var state = "idle"
     @Published var detail = "A new piece, every time."
     @Published var character = UserDefaults.standard.string(forKey: "character") ?? "auto"
+    @Published var journey = UserDefaults.standard.string(forKey: "journey") ?? "smooth"
+    @Published var mood = UserDefaults.standard.string(forKey: "mood") ?? "auto"
+    @Published var blueprint = UserDefaults.standard.string(forKey: "blueprint") ?? "developmental_arch"
     @Published var meter = UserDefaults.standard.string(forKey: "meter") ?? "4/4"
     @Published var volume = UserDefaults.standard.object(forKey: "volume") as? Double ?? 0.65
     @Published var coherence = UserDefaults.standard.object(forKey: "coherence") as? Double ?? 0.7
     @Published var pace = UserDefaults.standard.object(forKey: "pace") as? Double ?? 0.5
     @Published var texture = UserDefaults.standard.object(forKey: "texture") as? Double ?? 0.5
+    @Published var resolvedExpression = ""
+    @Published var expression = UserDefaults.standard.object(forKey: "expression") as? Double ?? 0.5
     @Published var touch = UserDefaults.standard.object(forKey: "touch") as? Double ?? 0.5
+    @Published var outputMode = UserDefaults.standard.string(forKey: "outputMode") ?? "instrument"
+    @Published var showKeyboard = UserDefaults.standard.object(forKey: "showKeyboard") as? Bool ?? true
+    @Published var activeNotes: Set<Int> = []
+    @Published var history = PieceRecord.load()
+    @Published var currentPieceID: String?
     @Published var editorVisible = false
     @Published var editorOpening = false
+    @Published var pluginPath: String
+    @Published var availablePluginPaths: [String]
     private var process: Process?
     private var input: FileHandle?
     private var output: Pipe?
@@ -24,21 +121,68 @@ final class Player: ObservableObject {
     private var shuttingDown = false
     private var wantsPlayback = false
     private var prepareAfterStop = false
+    private var switchAfterStop = false
+    private var prepareAfterRestart = false
     private var customizationPreparation: DispatchWorkItem?
     private var exitReply: (() -> Void)?
-    var active: Bool { ["loading", "playing", "stopping"].contains(state) }
-    private var customization: [String: Double] {
-        ["pace": pace, "texture": texture, "touch": touch]
+    private var keyboardGeneration = 0
+    private var currentPieceStartedAt: Date?
+    private var playbackOffset = 0.0
+    init() {
+        pluginPath = UserDefaults.standard.string(forKey: "pluginPath")
+            ?? "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3"
+        availablePluginPaths = Self.installedVST3Plugins()
+        if !availablePluginPaths.contains(pluginPath) { availablePluginPaths.insert(pluginPath, at: 0) }
+    }
+    var active: Bool { ["loading", "playing", "paused", "stopping"].contains(state) }
+    var parametersLocked: Bool { ["loading", "playing", "preparing", "stopping"].contains(state) }
+    var currentDuration: Double {
+        guard let id = currentPieceID else { return 0 }
+        return history.first(where: { $0.id == id })?.duration ?? 0
+    }
+    var previousPieceID: String? {
+        history.first(where: { $0.id != currentPieceID })?.id
+    }
+    var instrumentName: String {
+        Self.pluginName(pluginPath)
+    }
+    private static func pluginName(_ path: String) -> String {
+        URL(fileURLWithPath: path).deletingPathExtension().lastPathComponent
+    }
+
+    private static func installedVST3Plugins() -> [String] {
+        let home = FileManager.default.homeDirectoryForCurrentUser.path
+        let roots = ["/Library/Audio/Plug-Ins/VST3", home + "/Library/Audio/Plug-Ins/VST3"]
+        var found = Set<String>()
+        for root in roots {
+            guard let enumerator = FileManager.default.enumerator(
+                at: URL(fileURLWithPath: root),
+                includingPropertiesForKeys: [.isDirectoryKey],
+                options: [.skipsHiddenFiles, .skipsPackageDescendants]
+            ) else { continue }
+            for case let url as URL in enumerator where url.pathExtension.lowercased() == "vst3" {
+                found.insert(url.path)
+                enumerator.skipDescendants()
+            }
+        }
+        return found.sorted {
+            pluginName($0).localizedCaseInsensitiveCompare(pluginName($1)) == .orderedAscending
+        }
+    }
+    private var customization: [String: Any] {
+        var values: [String: Any] = ["pace": pace, "texture": texture, "touch": touch, "expression": expression]
+        // -1 is only the native preference tag; the engine receives "auto".
+        if expression == -1 { values["expression"] = "auto" }
+        return values
     }
 
     private func startEngine() throws {
         if process?.isRunning == true { return }
-        guard let root = Bundle.main.object(forInfoDictionaryKey: "PianoEngineRoot") as? String else {
-            throw NSError(domain: "Player", code: 1, userInfo: [NSLocalizedDescriptionKey: "Run ./player once to configure this app."])
-        }
+        let root = try engineRoot()
         let child = Process()
         child.executableURL = URL(fileURLWithPath: root + "/.venv/bin/python")
-        child.arguments = ["-u", "-m", "piano_player.desktop"]
+        child.arguments = ["-u", "-m", "piano_player.desktop", "--plugin", pluginPath,
+                           "--state", statePath(for: pluginPath)]
         child.currentDirectoryURL = URL(fileURLWithPath: root)
         let incoming = Pipe(), outgoing = Pipe()
         child.standardInput = incoming
@@ -65,9 +209,17 @@ final class Player: ObservableObject {
                 self.editorVisible = false
                 self.editorOpening = false
                 self.prepareAfterStop = false
+                let shouldSwitch = self.switchAfterStop
+                self.switchAfterStop = false
                 if self.shuttingDown {
                     self.exitReply?()
                     self.exitReply = nil
+                } else if shouldSwitch {
+                    self.openSelectedInstrument()
+                } else if self.prepareAfterRestart {
+                    self.prepareAfterRestart = false
+                    self.state = "idle"
+                    self.prepare()
                 } else {
                     self.state = child.terminationStatus == 0 ? "idle" : "error"
                     self.detail = child.terminationStatus == 0 ? "Ready for another piece." : "Audio engine stopped. Press Play to retry."
@@ -80,11 +232,105 @@ final class Player: ObservableObject {
         output = outgoing
     }
 
+    private func statePath(for plugin: String) -> String {
+        // Stable FNV-1a keeps identically named plug-ins in different locations separate.
+        var hash: UInt64 = 14695981039346656037
+        for byte in plugin.utf8 { hash = (hash ^ UInt64(byte)) &* 1099511628211 }
+        let base = URL(fileURLWithPath: plugin).deletingPathExtension().lastPathComponent
+        let safe = base.map { $0.isLetter || $0.isNumber ? $0 : "-" }
+        let root = (try? stateRoot()) ?? ""
+        if plugin == "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3" {
+            return root + "/.local/noire.state"
+        }
+        return root + "/.local/instruments/\(String(safe))-\(String(hash, radix: 16)).state"
+    }
+
+    private func engineRoot() throws -> String {
+        let configured = Bundle.main.object(forInfoDictionaryKey: "PianoEngineRoot") as? String
+        if configured == "@bundle", let resources = Bundle.main.resourceURL {
+            return resources.appendingPathComponent("engine").path
+        }
+        guard let configured, !configured.isEmpty else {
+            throw NSError(domain: "Player", code: 1, userInfo: [NSLocalizedDescriptionKey: "The app bundle is missing its playback engine."])
+        }
+        return configured
+    }
+
+    private func stateRoot() throws -> String {
+        let base = try FileManager.default.url(
+            for: .applicationSupportDirectory, in: .userDomainMask,
+            appropriateFor: nil, create: true
+        ).appendingPathComponent("Piano Player", isDirectory: true)
+        try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+        return base.path
+    }
+
+    private func openSelectedInstrument() {
+        do {
+            try startEngine()
+            send(["command": "volume", "value": volume])
+            guard send(["command": "editor", "style": character, "coherence": coherence,
+                        "customization": customization, "meter": meter,
+                        "journey": journey, "mode": mood, "blueprint": blueprint]) else { return }
+            editorOpening = true
+            state = "loading"
+            detail = "Loading \(instrumentName)…"
+        } catch {
+            editorOpening = false
+            state = "error"
+            detail = error.localizedDescription
+        }
+    }
+
+    func selectInstrument(_ path: String) {
+        guard !active && !editorVisible && !editorOpening else { return }
+        guard path != pluginPath else { return }
+        pluginPath = path
+        if !availablePluginPaths.contains(path) { availablePluginPaths.append(path) }
+        UserDefaults.standard.set(pluginPath, forKey: "pluginPath")
+        customizationPreparation?.cancel()
+        prepareAfterStop = false
+        wantsPlayback = false
+        if process?.isRunning == true {
+            switchAfterStop = true
+            editorOpening = true
+            state = "loading"
+            detail = "Switching to \(instrumentName)…"
+            if !send(["command": "quit"]) {
+                switchAfterStop = false
+                editorOpening = false
+            }
+        } else {
+            openSelectedInstrument()
+        }
+    }
+
+    func chooseInstrument() {
+        guard !active && !editorVisible && !editorOpening else { return }
+        let panel = NSOpenPanel()
+        panel.title = "Choose an instrument plug-in"
+        panel.prompt = "Use Instrument"
+        panel.directoryURL = URL(fileURLWithPath: "/Library/Audio/Plug-Ins/VST3")
+        if let vst3 = UTType(filenameExtension: "vst3") { panel.allowedContentTypes = [vst3] }
+        panel.allowsMultipleSelection = false
+        panel.canChooseDirectories = false
+        panel.treatsFilePackagesAsDirectories = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        selectInstrument(url.path)
+    }
+
     private func receive(_ data: Data) {
         pending.append(data)
         while let newline = pending.firstIndex(of: 10) {
             let line = String(decoding: pending[..<newline], as: UTF8.self)
             pending.removeSubrange(...newline)
+            if line.hasPrefix("PLAYER_KEYS "),
+               let json = line.dropFirst(12).data(using: .utf8),
+               let event = try? JSONSerialization.jsonObject(with: json) as? [String: Any],
+               let changes = event["keys"] as? [[String: Any]] {
+                scheduleKeyChanges(changes)
+                continue
+            }
             guard line.hasPrefix("PLAYER_EVENT "),
                   let json = line.dropFirst(13).data(using: .utf8),
                   let event = try? JSONSerialization.jsonObject(with: json) as? [String: Any],
@@ -112,17 +358,160 @@ final class Player: ObservableObject {
             switch next {
             case "loading": detail = "Preparing your piece…"
             case "playing":
+                resolvedExpression = event["expression"] as? String ?? ""
                 let style = (event["style"] as? String ?? character).capitalized
-                detail = "\(style == "Auto" ? "Original" : style) piano · continuous play"
+                let mode = (event["mode"] as? String ?? "").capitalized
+                let tonic = event["tonic"] as? Int
+                let names = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"]
+                let mood = tonic.map { names[(($0 % 12) + 12) % 12] + " " + mode } ?? mode
+                remember(event)
+                detail = "\(style == "Auto" ? "Original" : style) piano · \(mood.isEmpty ? "continuous play" : mood)"
+            case "paused":
+                playbackOffset = event["position"] as? Double ?? playbackOffset
+                currentPieceStartedAt = nil
+                clearKeyboard()
+                detail = "Paused · your place is saved"
             case "stopping": detail = "Letting the piano settle…"
             case "error":
                 wantsPlayback = false
                 editorOpening = false
+                clearKeyboard()
                 detail = event["message"] as? String ?? "Unable to play. Try again."
             default: detail = "Ready for another piece."
             }
         }
         if pending.count > 65536 { pending.removeAll() }
+    }
+
+    private func remember(_ event: [String: Any]) {
+        guard let id = event["piece_id"] as? String,
+              let seed = event["seed"] as? Int else { return }
+        let previous = history.first { $0.id == id }
+        let record = PieceRecord(
+            id: id,
+            heardAt: Date(timeIntervalSince1970: event["heard_at"] as? Double ?? Date().timeIntervalSince1970),
+            style: event["style"] as? String ?? "original",
+            blueprint: event["blueprint"] as? String ?? "developmental_arch",
+            expression: event["expression"] as? String ?? "Natural",
+            meter: event["meter"] as? String ?? meter,
+            seed: seed,
+            duration: event["duration"] as? Double ?? previous?.duration ?? 0,
+            rating: previous?.rating ?? event["rating"] as? String ?? "unmarked",
+            notes: previous?.notes ?? []
+        )
+        currentPieceID = id
+        playbackOffset = event["position"] as? Double ?? 0
+        currentPieceStartedAt = Date()
+        history.removeAll { $0.id == id }
+        history.insert(record, at: 0)
+        var ordinary = 0
+        history = history.filter { item in
+            if item.rating != "unmarked" || !item.notes.isEmpty { return true }
+            ordinary += 1
+            return ordinary <= 25
+        }
+        saveHistory()
+    }
+
+    private func saveHistory() {
+        if let data = try? JSONEncoder().encode(history) {
+            UserDefaults.standard.set(data, forKey: "pieceHistory")
+        }
+    }
+
+    func setRating(_ id: String, _ rating: String) {
+        guard let index = history.firstIndex(where: { $0.id == id }) else { return }
+        history[index].rating = history[index].rating == rating ? "unmarked" : rating
+        saveHistory()
+        syncFeedback(history[index])
+    }
+
+    func addNote(_ id: String, seconds: Double, reason: String) {
+        guard let index = history.firstIndex(where: { $0.id == id }) else { return }
+        let cleaned = reason.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !cleaned.isEmpty else { return }
+        history[index].notes.append(PieceFeedbackNote(
+            id: UUID(), seconds: max(0, min(seconds, history[index].duration)), reason: String(cleaned.prefix(1000))))
+        saveHistory()
+        syncFeedback(history[index])
+    }
+
+    func removeNote(_ pieceID: String, noteID: UUID) {
+        guard let index = history.firstIndex(where: { $0.id == pieceID }) else { return }
+        history[index].notes.removeAll { $0.id == noteID }
+        saveHistory()
+        syncFeedback(history[index])
+    }
+
+    func currentPosition(for id: String) -> Double {
+        guard id == currentPieceID,
+              let piece = history.first(where: { $0.id == id }) else { return 0 }
+        if state == "paused" { return min(piece.duration, max(0, playbackOffset)) }
+        guard state == "playing", let started = currentPieceStartedAt else { return 0 }
+        return min(piece.duration, max(0, playbackOffset + Date().timeIntervalSince(started)))
+    }
+
+    private func syncFeedback(_ piece: PieceRecord) {
+        do {
+            try startEngine()
+            let notes = piece.notes.map { ["seconds": $0.seconds, "reason": $0.reason] as [String: Any] }
+            send(["command": "feedback", "piece_id": piece.id,
+                  "rating": piece.rating, "notes": notes])
+        } catch {
+            state = "error"
+            detail = "Saved your feedback here, but could not update the score archive."
+        }
+    }
+
+    func replay(_ id: String) {
+        guard !active else { return }
+        do {
+            customizationPreparation?.cancel()
+            wantsPlayback = true
+            try startEngine()
+            send(["command": "volume", "value": volume])
+            guard send(["command": "replay", "piece_id": id, "output_mode": outputMode]) else { return }
+            state = "loading"
+            detail = "Preparing that performance again…"
+        } catch {
+            wantsPlayback = false
+            state = "error"
+            detail = error.localizedDescription
+        }
+    }
+
+    private func scheduleKeyChanges(_ changes: [[String: Any]]) {
+        guard showKeyboard else { return }
+        let generation = keyboardGeneration
+        for change in changes {
+            guard let note = change["note"] as? Int,
+                  let pressed = change["pressed"] as? Bool else { continue }
+            let delay = max(0, change["offset"] as? Double ?? 0)
+            if delay == 0 {
+                setKey(note, pressed: pressed, generation: generation)
+            } else {
+                Task { @MainActor [weak self] in
+                    try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
+                    self?.setKey(note, pressed: pressed, generation: generation)
+                }
+            }
+        }
+    }
+
+    private func setKey(_ note: Int, pressed: Bool, generation: Int) {
+        guard generation == keyboardGeneration, showKeyboard else { return }
+        if pressed { activeNotes.insert(note) } else { activeNotes.remove(note) }
+    }
+
+    private func clearKeyboard() {
+        keyboardGeneration += 1
+        activeNotes.removeAll()
+    }
+
+    func toggleKeyboard() {
+        showKeyboard.toggle()
+        UserDefaults.standard.set(showKeyboard, forKey: "showKeyboard")
+        if !showKeyboard { clearKeyboard() }
     }
 
     @discardableResult
@@ -146,15 +535,18 @@ final class Player: ObservableObject {
     func prepare() {
         customizationPreparation?.cancel()
         customizationPreparation = nil
-        guard !active && !shuttingDown else { return }
         UserDefaults.standard.set(character, forKey: "character")
+        guard !active && !shuttingDown else { return }
         do {
             try startEngine()
             send(["command": "volume", "value": volume])
             guard send(["command": "prepare", "style": character, "coherence": coherence,
-                        "customization": customization, "meter": meter]) else { return }
+                        "customization": customization, "meter": meter,
+                        "journey": journey, "mode": mood, "blueprint": blueprint,
+                        "output_mode": outputMode]) else { return }
             state = "preparing"
-            detail = "Warming your piano… Play whenever you’re ready."
+            detail = outputMode == "midi" ? "Preparing MIDI… Play whenever you’re ready."
+                                          : "Warming your piano… Play whenever you’re ready."
         } catch {
             state = "error"
             detail = error.localizedDescription
@@ -169,18 +561,20 @@ final class Player: ObservableObject {
     }
 
     func toggle() {
-        if active {
-            wantsPlayback = false
-            prepareAfterStop = true
-            guard send(["command": "stop"]) else { return }
-            state = "stopping"
+        if state == "playing" {
+            clearKeyboard()
+            guard send(["command": "pause"]) else { return }
+        } else if state == "paused" {
+            guard send(["command": "resume"]) else { return }
         } else {
             do {
                 wantsPlayback = true
                 try startEngine()
                 send(["command": "volume", "value": volume])
                 guard send(["command": "play", "style": character, "coherence": coherence,
-                            "customization": customization, "meter": meter]) else { return }
+                            "customization": customization, "meter": meter,
+                            "journey": journey, "mode": mood, "blueprint": blueprint,
+                            "output_mode": outputMode]) else { return }
                 UserDefaults.standard.set(character, forKey: "character")
                 state = "loading"
                 detail = "Preparing your piano…"
@@ -190,6 +584,69 @@ final class Player: ObservableObject {
                 detail = error.localizedDescription
             }
         }
+    }
+
+    func stop() {
+        guard state == "playing" || state == "paused" || state == "loading" else { return }
+        wantsPlayback = false
+        prepareAfterStop = true
+        clearKeyboard()
+        guard send(["command": "stop"]) else { return }
+        state = "stopping"
+    }
+
+    func previous() {
+        guard let id = previousPieceID, state != "loading", state != "stopping" else { return }
+        do {
+            customizationPreparation?.cancel()
+            wantsPlayback = true
+            try startEngine()
+            send(["command": "volume", "value": volume])
+            guard send(["command": "replay", "piece_id": id, "output_mode": outputMode]) else { return }
+            clearKeyboard()
+            state = "loading"
+            detail = "Returning to the previous piece…"
+        } catch {
+            wantsPlayback = false
+            state = "error"
+            detail = error.localizedDescription
+        }
+    }
+
+    func next() {
+        guard state != "loading", state != "stopping" else { return }
+        do {
+            customizationPreparation?.cancel()
+            wantsPlayback = true
+            try startEngine()
+            send(["command": "volume", "value": volume])
+            guard send(["command": "play", "style": character, "coherence": coherence,
+                        "customization": customization, "meter": meter,
+                        "journey": journey, "mode": mood, "blueprint": blueprint,
+                        "output_mode": outputMode]) else { return }
+            clearKeyboard()
+            UserDefaults.standard.set(character, forKey: "character")
+            state = "loading"
+            detail = "Preparing a new piece…"
+        } catch {
+            wantsPlayback = false
+            state = "error"
+            detail = error.localizedDescription
+        }
+    }
+
+    func seek(by delta: Double) {
+        guard let id = currentPieceID, state == "playing" || state == "paused" else { return }
+        seek(to: currentPosition(for: id) + delta)
+    }
+
+    func seek(to seconds: Double) {
+        guard currentPieceID != nil, state == "playing" || state == "paused" else { return }
+        let target = max(0, min(currentDuration, seconds))
+        playbackOffset = target
+        if state == "playing" { currentPieceStartedAt = Date() }
+        clearKeyboard()
+        send(["command": "seek", "seconds": target])
     }
 
     func toggleEditor() {
@@ -206,13 +663,59 @@ final class Player: ObservableObject {
             try startEngine()
             send(["command": "volume", "value": volume])
             guard send(["command": "editor", "style": character, "coherence": coherence,
-                        "customization": customization, "meter": meter]) else { return }
+                        "customization": customization, "meter": meter,
+                        "journey": journey, "mode": mood, "blueprint": blueprint]) else { return }
             editorOpening = true
         } catch {
             editorOpening = false
             state = "error"
             detail = error.localizedDescription
         }
+    }
+
+    func changeOutputMode(_ value: String) {
+        guard !active && value != outputMode else { return }
+        outputMode = value
+        UserDefaults.standard.set(value, forKey: "outputMode")
+        customizationPreparation?.cancel()
+        if process?.isRunning == true {
+            prepareAfterRestart = true
+            state = "loading"
+            detail = "Changing output…"
+            send(["command": "quit"])
+        } else {
+            prepare()
+        }
+    }
+
+    func changeJourney(_ value: String) {
+        guard !parametersLocked && value != journey else { return }
+        journey = value
+        UserDefaults.standard.set(value, forKey: "journey")
+        prepare()
+    }
+
+    func changeMood(_ value: String) {
+        guard !parametersLocked && value != mood else { return }
+        mood = value
+        UserDefaults.standard.set(value, forKey: "mood")
+        prepare()
+    }
+
+    func changeBlueprint(_ value: String) {
+        guard !parametersLocked && value != blueprint else { return }
+        blueprint = value
+        UserDefaults.standard.set(value, forKey: "blueprint")
+        prepare()
+    }
+
+    func panic() {
+        wantsPlayback = false
+        prepareAfterStop = false
+        clearKeyboard()
+        guard send(["command": "stop"]) else { return }
+        state = "stopping"
+        detail = "Releasing all notes…"
     }
 
     func changeVolume(_ value: Double) {
@@ -245,7 +748,16 @@ final class Player: ObservableObject {
         scheduleCustomizationPreparation()
     }
 
+    func changeExpression(_ value: Double) {
+        resolvedExpression = ""
+        expression = value
+        UserDefaults.standard.set(value, forKey: "expression")
+        scheduleCustomizationPreparation()
+    }
+
     func resetCustomization() {
+        expression = 0.5
+        UserDefaults.standard.set(expression, forKey: "expression")
         pace = 0.5
         texture = 0.5
         touch = 0.5
@@ -283,6 +795,86 @@ final class Player: ObservableObject {
 
 }
 
+struct PianoKeyboardView: View {
+    let activeNotes: Set<Int>
+    var height: CGFloat = 72
+    private let notes = Array(21...108)
+    private func isBlack(_ note: Int) -> Bool { [1, 3, 6, 8, 10].contains(note % 12) }
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(LinearGradient(colors: [Color(white: 0.13), Color(white: 0.045)],
+                                     startPoint: .top, endPoint: .bottom))
+                .shadow(color: .black.opacity(0.42), radius: 18, y: 10)
+            Canvas { context, size in
+                let keyboard = CGRect(x: 18, y: 24, width: size.width - 36, height: size.height - 42)
+                let whiteNotes = notes.filter { !isBlack($0) }
+                let whiteWidth = keyboard.width / CGFloat(whiteNotes.count)
+
+                // A slim felt rail visually seats the keys inside the piano case.
+                let felt = CGRect(x: keyboard.minX, y: keyboard.minY - 3,
+                                  width: keyboard.width, height: 6)
+                context.fill(Path(felt), with: .linearGradient(
+                    Gradient(colors: [Color(red: 0.31, green: 0.08, blue: 0.07),
+                                      Color(red: 0.12, green: 0.025, blue: 0.02)]),
+                    startPoint: CGPoint(x: felt.midX, y: felt.minY),
+                    endPoint: CGPoint(x: felt.midX, y: felt.maxY)))
+
+                for (index, note) in whiteNotes.enumerated() {
+                    let pressed = activeNotes.contains(note)
+                    let inset: CGFloat = 0.65
+                    let drop: CGFloat = pressed ? 4 : 0
+                    let rect = CGRect(x: keyboard.minX + CGFloat(index) * whiteWidth + inset,
+                                      y: keyboard.minY + drop,
+                                      width: max(1, whiteWidth - inset * 2),
+                                      height: keyboard.height - drop)
+                    context.fill(Path(roundedRect: rect, cornerRadius: 2.5), with: .linearGradient(
+                        Gradient(colors: pressed
+                            ? [Color(red: 0.52, green: 0.78, blue: 0.68),
+                               Color(red: 0.25, green: 0.48, blue: 0.41)]
+                            : [Color(white: 0.995), Color(white: 0.91)]),
+                        startPoint: CGPoint(x: rect.midX, y: rect.minY),
+                        endPoint: CGPoint(x: rect.midX, y: rect.maxY)))
+                    context.stroke(Path(roundedRect: rect, cornerRadius: 2.5),
+                                   with: .color(.black.opacity(pressed ? 0.5 : 0.24)), lineWidth: 0.7)
+                    if note == 60 {
+                        let dot = CGRect(x: rect.midX - 1.5, y: rect.maxY - 13, width: 3, height: 3)
+                        context.fill(Path(ellipseIn: dot), with: .color(.black.opacity(0.24)))
+                    }
+                }
+
+                let blackWidth = whiteWidth * 0.60
+                for note in notes where isBlack(note) {
+                    let pressed = activeNotes.contains(note)
+                    let precedingWhites = notes.filter { $0 < note && !isBlack($0) }.count
+                    let drop: CGFloat = pressed ? 3 : 0
+                    let rect = CGRect(x: keyboard.minX + CGFloat(precedingWhites) * whiteWidth - blackWidth / 2,
+                                      y: keyboard.minY + drop, width: blackWidth,
+                                      height: keyboard.height * 0.61 - drop)
+                    context.drawLayer { layer in
+                        layer.addFilter(.shadow(color: .black.opacity(0.55), radius: 2, x: 0, y: 3))
+                        layer.fill(Path(roundedRect: rect, cornerRadius: 2.5), with: .linearGradient(
+                            Gradient(colors: pressed
+                                ? [Color(red: 0.88, green: 0.67, blue: 0.30),
+                                   Color(red: 0.50, green: 0.31, blue: 0.08)]
+                                : [Color(white: 0.22), Color(white: 0.025)]),
+                            startPoint: CGPoint(x: rect.midX, y: rect.minY),
+                            endPoint: CGPoint(x: rect.midX, y: rect.maxY)))
+                        let highlight = CGRect(x: rect.minX + 1.2, y: rect.minY + 1,
+                                               width: max(1, rect.width - 2.4), height: 1)
+                        layer.fill(Path(highlight), with: .color(.white.opacity(pressed ? 0.34 : 0.13)))
+                    }
+                }
+            }
+            .padding(3)
+        }
+        .frame(height: height)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(activeNotes.isEmpty ? "Piano keyboard" : "Piano keyboard, \(activeNotes.count) keys pressed")
+    }
+}
+
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let player = Player()
@@ -299,6 +891,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 struct PlayerView: View {
     @ObservedObject var player: Player
     @State private var personalizationExpanded = false
+    @State private var showingHistory = false
+    @State private var feedbackTarget: FeedbackNoteTarget?
     private let choices = [("auto", "A little of everything"), ("spacious", "Spacious"),
                            ("lyrical", "Lyrical"), ("flowing", "Flowing"),
                            ("driving", "Driving"), ("unfolding", "Unfolding"), ("reverie", "Reverie")]
@@ -311,55 +905,302 @@ struct PlayerView: View {
         "driving": "Builds stronger momentum and rhythmic energy.",
         "unfolding": "Develops ideas gradually over a broader arc."
     ]
+    private let blueprintChoices = [
+        ("developmental_arch", "Developmental Arch"),
+        ("ground", "Ground Variations"),
+        ("refrain", "Refrain & Episodes"),
+        ("auto", "Random each song")
+    ]
+    private let blueprintDescriptions = [
+        "developmental_arch": "Builds toward one apex, then returns home changed.",
+        "ground": "Reworks a repeating harmonic ground, then strips it back.",
+        "refrain": "Alternates contrasting episodes with a familiar returning theme.",
+        "auto": "Chooses a reproducible blueprint from each song’s seed."
+    ]
     var body: some View {
-        VStack(spacing: personalizationExpanded ? 12 : 26) {
+        GeometryReader { proxy in
+            if proxy.size.width >= 860 {
+                HStack(spacing: 0) {
+                    ScrollView(.vertical) {
+                        listeningArea
+                            .frame(minHeight: proxy.size.height)
+                    }
+                    .frame(maxWidth: .infinity)
+                    Divider()
+                    ScrollView(.vertical) { settings }
+                        .frame(width: 350)
+                }
+            } else {
+                VStack(spacing: 0) {
+                    controls.padding(20)
+                    Divider()
+                    ScrollView(.vertical) {
+                        VStack(spacing: 0) {
+                            if player.showKeyboard { keyboardPanel }
+                            settings
+                        }
+                        .frame(maxWidth: 600)
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+            }
+        }
+        .frame(minWidth: 380, minHeight: 520)
+        .animation(.easeInOut(duration: 0.18), value: player.showKeyboard)
+        .background(Color(nsColor: .windowBackgroundColor))
+        .toolbar {
+            ToolbarItem {
+                Button(action: player.toggleKeyboard) {
+                    Label(player.showKeyboard ? "Hide keyboard" : "Show keyboard", systemImage: "pianokeys")
+                }
+                .help(player.showKeyboard ? "Hide keyboard" : "Show keyboard")
+            }
+            ToolbarItem(placement: .primaryAction) {
+                Button(action: toggleFullScreen) {
+                    Label("Full Screen", systemImage: "arrow.up.left.and.arrow.down.right")
+                }
+                .help("Enter or exit full screen")
+            }
+        }
+        .sheet(isPresented: $showingHistory) {
+            PieceHistoryView(player: player)
+        }
+        .sheet(item: $feedbackTarget) { target in
+            FeedbackNoteView(player: player, target: target)
+        }
+    }
+
+    private var listeningArea: some View {
+        VStack(spacing: 24) {
+            Spacer(minLength: 20)
+            controls.frame(maxWidth: 480)
+            if player.showKeyboard { keyboardPanel }
+            Spacer(minLength: 20)
+        }
+        .padding(28)
+        .frame(maxWidth: .infinity)
+        .background(.regularMaterial)
+    }
+
+    private var keyboardPanel: some View {
+        VStack(spacing: 20) {
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("LIVE PERFORMANCE")
+                        .font(.caption2.weight(.semibold))
+                        .tracking(1.4)
+                        .foregroundStyle(.secondary)
+                    Text(activeNoteSummary)
+                        .font(.title3.weight(.medium))
+                }
+                Spacer()
+            }
+            GeometryReader { geometry in
+                PianoKeyboardView(activeNotes: player.activeNotes,
+                                  height: geometry.size.height)
+            }
+            .aspectRatio(4.5, contentMode: .fit)
+        }
+        .padding(20)
+        .frame(maxWidth: 1000)
+        .transition(.opacity.combined(with: .move(edge: .leading)))
+    }
+
+    private func toggleFullScreen() {
+        (NSApp.keyWindow ?? NSApp.windows.first(where: { $0.title == "Piano Player" }))?.toggleFullScreen(nil)
+    }
+
+    private var activeNoteSummary: String {
+        if player.state != "playing" { return "Ready at the keys" }
+        if player.activeNotes.isEmpty { return "Listening for the next phrase" }
+        return player.activeNotes.count == 1 ? "1 key held" : "\(player.activeNotes.count) keys held"
+    }
+
+    private var controls: some View {
+        VStack(spacing: 16) {
             VStack(spacing: 10) {
-                if !personalizationExpanded {
-                    Image(systemName: "pianokeys").font(.system(size: 30, weight: .light))
-                        .foregroundStyle(.secondary).accessibilityHidden(true)
-                }
                 Text("Piano Player").font(.system(size: 29, weight: .medium, design: .serif))
-                if !personalizationExpanded {
-                    Text("Original music. Room to breathe.")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                Text("Original music. Room to breathe.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }
+            HStack(spacing: 18) {
+                Button(action: player.previous) {
+                    Image(systemName: "backward.end.fill").font(.system(size: 16, weight: .medium))
+                }
+                .disabled(player.previousPieceID == nil || player.state == "loading" || player.state == "stopping")
+                .accessibilityLabel("Previous piece")
+                .help("Play the previous piece")
+                Button { player.seek(by: -10) } label: {
+                    Image(systemName: "gobackward.10").font(.system(size: 19, weight: .medium))
+                }
+                .disabled(player.state != "playing" && player.state != "paused")
+                .help("Rewind 10 seconds")
+                Button(action: player.toggle) {
+                    Image(systemName: player.state == "playing" ? "pause.fill" : "play.fill")
+                        .font(.system(size: 24, weight: .medium))
+                        .frame(width: 64, height: 64)
+                        .foregroundStyle(.white)
+                        .background(Color(red: 0.22, green: 0.35, blue: 0.31), in: Circle())
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .keyboardShortcut(.space, modifiers: [])
+                .accessibilityLabel(player.state == "playing" ? "Pause" : player.state == "paused" ? "Resume" : "Play")
+                .disabled(player.state == "loading" || player.state == "stopping")
+                Button { player.seek(by: 10) } label: {
+                    Image(systemName: "goforward.10").font(.system(size: 19, weight: .medium))
+                }
+                .disabled(player.state != "playing" && player.state != "paused")
+                .help("Forward 10 seconds")
+                Button(action: player.next) {
+                    Image(systemName: "forward.end.fill").font(.system(size: 16, weight: .medium))
+                }
+                .disabled(player.state == "loading" || player.state == "stopping")
+                .accessibilityLabel("Next piece")
+                .help("Start a new piece")
+            }
+            if let id = player.currentPieceID, player.currentDuration > 0,
+               player.state == "playing" || player.state == "paused" {
+                TimelineView(.periodic(from: .now, by: 0.25)) { _ in
+                    Slider(value: Binding(
+                        get: { player.currentPosition(for: id) },
+                        set: { player.seek(to: $0) }
+                    ), in: 0...player.currentDuration)
+                    .help("Playback position")
                 }
             }
-            Button(action: player.toggle) {
-                Image(systemName: player.active ? "stop.fill" : "play.fill")
-                    .font(.system(size: 24, weight: .medium))
-                    .frame(width: personalizationExpanded ? 60 : 76, height: personalizationExpanded ? 60 : 76)
-                    .foregroundStyle(.white)
-                    .background(Color(red: 0.22, green: 0.35, blue: 0.31), in: Circle())
-                    .contentShape(Circle())
+            HStack(spacing: 14) {
+                Button {
+                    showingHistory = true
+                } label: {
+                    Label("History", systemImage: "clock.arrow.circlepath")
+                }
+                .disabled(player.history.isEmpty)
+                if let id = player.currentPieceID,
+                   let piece = player.history.first(where: { $0.id == id }) {
+                    Button {
+                        player.setRating(id, "good")
+                    } label: {
+                        Image(systemName: piece.isGood ? "hand.thumbsup.fill" : "hand.thumbsup")
+                    }
+                    .help("Mark this piece as good sounding.")
+                    Button {
+                        player.setRating(id, "bad")
+                    } label: {
+                        Image(systemName: piece.isBad ? "hand.thumbsdown.fill" : "hand.thumbsdown")
+                    }
+                    .help("Mark this piece as not good sounding.")
+                    Button {
+                        feedbackTarget = FeedbackNoteTarget(piece: piece, seconds: player.currentPosition(for: id))
+                    } label: {
+                        Label("Note", systemImage: "text.badge.plus")
+                    }
+                    .help("Note the current moment and explain why it stood out.")
+                }
             }
-            .buttonStyle(.plain)
-            .keyboardShortcut(.space, modifiers: [])
-            .accessibilityLabel(player.active ? "Stop" : "Play")
-            .disabled(player.state == "stopping")
+            .font(.caption)
             VStack(spacing: 10) {
                 HStack(spacing: 7) {
                     if player.state == "loading" || player.state == "preparing" || player.state == "stopping" {
                         ProgressView().controlSize(.small)
                     }
-                    Text(player.state == "playing" ? "Playing" : player.state == "loading" ? "Getting ready" : player.state == "preparing" ? "Warming up" : player.state == "error" ? "Something needs attention" : player.state == "stopping" ? "Stopping" : "Ready when you are")
+                    Text(player.state == "playing" ? "Playing" : player.state == "paused" ? "Paused" : player.state == "loading" ? "Getting ready" : player.state == "preparing" ? "Warming up" : player.state == "error" ? "Something needs attention" : player.state == "stopping" ? "Stopping" : "Ready when you are")
                         .font(.subheadline.weight(.medium))
                 }
                 Text(player.detail).font(.caption).foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center).lineLimit(3).frame(height: 32)
+                    .multilineTextAlignment(.center).lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
             }
+            volumeControl
+        }
+    }
+
+    private var settings: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Shape the music").font(.title3.weight(.semibold))
+            Text("Changes apply to the next piece.")
+                .font(.caption).foregroundStyle(.secondary)
             Divider()
+            HStack {
+                Text("Output").foregroundStyle(.secondary)
+                Spacer()
+                Picker("Output", selection: Binding(
+                    get: { player.outputMode }, set: { player.changeOutputMode($0) }
+                )) {
+                    Text("Instrument").tag("instrument")
+                    Text("MIDI").tag("midi")
+                    Text("Both").tag("both")
+                }
+                .labelsHidden().frame(width: 195).disabled(player.active)
+            }
+            Text(player.outputMode == "midi"
+                 ? "Sends expressive notes and sustain through the Piano Player virtual MIDI port."
+                 : player.outputMode == "both"
+                 ? "Plays through System Default and sends the same performance over MIDI."
+                 : "System Default: follows the audio output selected in macOS.")
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack {
+                Text("Journey").foregroundStyle(.secondary)
+                Spacer()
+                Picker("Journey", selection: Binding(
+                    get: { player.journey }, set: { player.changeJourney($0) }
+                )) {
+                    Text("Auto · Smooth journey").tag("smooth")
+                    Text("Shuffle").tag("shuffle")
+                }
+                .labelsHidden()
+                .disabled(player.parametersLocked)
+            }
+            Text(player.journey == "smooth"
+                 ? "Connects related tonal moods with gentle changes in pace and touch."
+                 : "Chooses each piece’s tonal mood independently.")
+                .font(.caption).foregroundStyle(.secondary)
+            HStack {
+                Text("Mood").foregroundStyle(.secondary)
+                Spacer()
+                Picker("Mood", selection: Binding(
+                    get: { player.mood }, set: { player.changeMood($0) }
+                )) {
+                    Text("Auto").tag("auto")
+                    Text("Minor").tag("minor")
+                    Text("Major").tag("major")
+                    Text("Dorian").tag("dorian")
+                    Text("Mixolydian").tag("mixolydian")
+                }
+                .labelsHidden().frame(width: 195).disabled(player.parametersLocked)
+            }
+            Text(player.mood == "auto"
+                 ? "Chooses a tonal mood for each piece."
+                 : "Keeps every new piece in \(player.mood.capitalized).")
+                .font(.caption).foregroundStyle(.secondary)
             HStack {
                 Text("Character").foregroundStyle(.secondary)
                 Spacer()
                 Picker("Character", selection: Binding(get: { player.character }, set: { player.character = $0; player.prepare() })) {
                     ForEach(choices, id: \.0) { Text($0.1).tag($0.0) }
-                }.labelsHidden().frame(width: 195).disabled(player.active)
+                }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
             }
             Text(characterDescriptions[player.character] ?? characterDescriptions["auto"]!)
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
+            HStack {
+                Text("Blueprint").foregroundStyle(.secondary)
+                Spacer()
+                Picker("Blueprint", selection: Binding(
+                    get: { player.blueprint }, set: { player.changeBlueprint($0) }
+                )) {
+                    ForEach(blueprintChoices, id: \.0) { Text($0.1).tag($0.0) }
+                }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
+            }
+            Text(blueprintDescriptions[player.blueprint] ?? blueprintDescriptions["developmental_arch"]!)
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .help("Blueprint shapes the form of each piece. Random makes a new seeded choice at each song boundary.")
             HStack {
                 Text("Meter").foregroundStyle(.secondary)
                 Spacer()
@@ -371,14 +1212,35 @@ struct PlayerView: View {
                     Text("4/4 · Steady").tag("4/4")
                     Text("3/4 · Waltz").tag("3/4")
                     Text("12/8 · Rolling").tag("12/8")
-                }.labelsHidden().frame(width: 195).disabled(player.active)
+                }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
             }
             Text(player.meter == "3/4" ? "Three beats per bar, with a gentle sway." :
                  player.meter == "12/8" ? "Four rolling pulses, each divided into three." :
                  "Four beats per bar, with natural breathing.")
                 .font(.caption).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .help("Meter shapes the rhythm of every piece. Stop playback to change it; your choice is saved.")
+                .help("Meter shapes every piece. Pause to edit it; changes apply to the next piece.")
+            VStack(alignment: .leading, spacing: 5) {
+                HStack {
+                    Text("Expression").foregroundStyle(.secondary)
+                    Spacer()
+                    Picker("Expression", selection: Binding(
+                    get: { player.expression }, set: { player.changeExpression($0) }
+                )) {
+                    Text("Auto · each piece").tag(-1.0)
+                    Text("Restrained").tag(0.0)
+                    Text("Natural").tag(0.5)
+                    Text("Expansive").tag(1.0)
+                    }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
+                }
+                Text(player.expression == -1
+                     ? (player.state == "playing" && !player.resolvedExpression.isEmpty
+                        ? "This piece: \(player.resolvedExpression). Chooses again for the next piece."
+                        : "Chooses for each piece. Usually Natural, with gentler or broader variations.")
+                     : "Shapes tempo and dynamic breathing around each phrase.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            .help("Auto varies expression between pieces to suit the character and blueprint. Natural follows the character and blueprint. Expansive makes swells and slowdowns more pronounced. Pause to edit; changes apply to the next piece.")
             DisclosureGroup("Personalize", isExpanded: $personalizationExpanded) {
                 VStack(spacing: 8) {
                     personalizationSlider("Pace", low: "Slower", high: "Quicker",
@@ -393,8 +1255,10 @@ struct PlayerView: View {
                     personalizationSlider("Coherence", low: "Exploring", high: "Returning",
                         value: Binding(get: { player.coherence }, set: { player.changeCoherence($0) }),
                         description: "Controls extra returns; a familiar homecoming always remains.")
-                    Text(player.active ? "Stop playback to adjust. Changes are saved automatically."
-                                       : "Changes apply to the next Play and are saved automatically.")
+                    Text(player.parametersLocked ? "Pause playback to adjust. Changes are saved automatically."
+                                                 : player.state == "paused"
+                                                 ? "Changes apply to the next piece; Resume keeps this one unchanged."
+                                                 : "Changes apply to the next Play and are saved automatically.")
                         .font(.caption2).foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     HStack {
@@ -404,11 +1268,29 @@ struct PlayerView: View {
                     }
                 }
                 .padding(.top, 8)
-                .disabled(player.active)
+                .disabled(player.parametersLocked)
             }
             VStack(spacing: 6) {
+                HStack {
+                    Text("Instrument").foregroundStyle(.secondary)
+                    Spacer()
+                    Picker("Instrument", selection: Binding(
+                        get: { player.pluginPath }, set: { player.selectInstrument($0) }
+                    )) {
+                        ForEach(player.availablePluginPaths, id: \.self) { path in
+                            Text(URL(fileURLWithPath: path).deletingPathExtension().lastPathComponent)
+                                .tag(path)
+                        }
+                    }
+                    .labelsHidden().frame(width: 195)
+                        .disabled(player.outputMode == "midi" || player.active || player.editorVisible || player.editorOpening)
+                        .help(player.pluginPath)
+                }
+                Button("Browse for VST3…", action: player.chooseInstrument)
+                    .disabled(player.outputMode == "midi" || player.active || player.editorVisible || player.editorOpening)
+                    .help("Choose a VST3 outside the standard system or user plug-in folders.")
                 Button(player.editorVisible ? "Close instrument" : "Instrument…", action: player.toggleEditor)
-                    .disabled(player.editorOpening)
+                    .disabled(player.outputMode == "midi" || player.editorOpening)
                     .help("Open the piano instrument to adjust its sound.")
                 if player.editorVisible {
                     Text("Changes in the instrument are heard as it plays.")
@@ -422,15 +1304,26 @@ struct PlayerView: View {
                     .font(.caption).foregroundStyle(.secondary)
                 }
             }
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity)
+        .background(Color(nsColor: .windowBackgroundColor))
+    }
+
+    private var volumeControl: some View {
+        VStack(spacing: 8) {
             HStack(spacing: 12) {
                 Image(systemName: "speaker.fill").foregroundStyle(.secondary).accessibilityHidden(true)
                 Slider(value: Binding(get: { player.volume }, set: { player.changeVolume($0) }), in: 0...1)
                     .accessibilityLabel("Volume")
+                    .disabled(player.outputMode == "midi")
                 Image(systemName: "speaker.wave.3.fill").foregroundStyle(.secondary).accessibilityHidden(true)
             }
+            Button("Panic · Release all notes", action: player.panic)
+                .font(.caption)
+                .disabled(!player.active)
         }
-        .padding(personalizationExpanded ? 24 : 32).frame(width: 370)
-        .background(Color(nsColor: .windowBackgroundColor))
+        .frame(maxWidth: 320)
     }
 
     private func personalizationSlider(
@@ -451,14 +1344,162 @@ struct PlayerView: View {
     }
 }
 
+struct PieceHistoryView: View {
+    @ObservedObject var player: Player
+    @Environment(\.dismiss) private var dismiss
+    @State private var feedbackTarget: FeedbackNoteTarget?
+
+    private static let dateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .short
+        return formatter
+    }()
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Listening History").font(.title2.weight(.semibold))
+                    Text("Rate whole pieces or attach notes to exact moments. Any piece with feedback is kept.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Button("Done") { dismiss() }.keyboardShortcut(.defaultAction)
+            }
+            List {
+                ForEach(player.history) { piece in
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 12) {
+                            HStack(spacing: 8) {
+                                Button {
+                                    player.setRating(piece.id, "good")
+                                } label: {
+                                    Image(systemName: piece.isGood ? "hand.thumbsup.fill" : "hand.thumbsup")
+                                        .foregroundStyle(piece.isGood ? Color.green : Color.secondary)
+                                }
+                                Button {
+                                    player.setRating(piece.id, "bad")
+                                } label: {
+                                    Image(systemName: piece.isBad ? "hand.thumbsdown.fill" : "hand.thumbsdown")
+                                        .foregroundStyle(piece.isBad ? Color.orange : Color.secondary)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("\(piece.style.capitalized) · \(piece.meter)")
+                                    .font(.body.weight(.medium))
+                                Text("\(Self.dateFormatter.string(from: piece.heardAt)) · \(piece.expression) · seed \(piece.seed)")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button("Add note") {
+                                feedbackTarget = FeedbackNoteTarget(piece: piece, seconds: 0)
+                            }
+                            Button("Replay") {
+                                dismiss()
+                                player.replay(piece.id)
+                            }
+                            .disabled(player.active)
+                        }
+                        ForEach(piece.notes) { note in
+                            HStack(spacing: 8) {
+                                Text(Self.formatTime(note.seconds)).monospacedDigit()
+                                    .foregroundStyle(.secondary)
+                                Text(note.reason).lineLimit(2)
+                                Spacer()
+                                Button {
+                                    player.removeNote(piece.id, noteID: note.id)
+                                } label: {
+                                    Image(systemName: "trash")
+                                }
+                                .buttonStyle(.plain)
+                                .help("Delete this note")
+                            }
+                            .font(.caption)
+                            .padding(.leading, 66)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+            }
+        }
+        .padding(24)
+        .frame(minWidth: 620, minHeight: 420)
+        .sheet(item: $feedbackTarget) { target in
+            FeedbackNoteView(player: player, target: target)
+        }
+    }
+
+    static func formatTime(_ seconds: Double) -> String {
+        String(format: "%d:%02d", Int(seconds) / 60, Int(seconds) % 60)
+    }
+}
+
+struct FeedbackNoteView: View {
+    @ObservedObject var player: Player
+    let target: FeedbackNoteTarget
+    @Environment(\.dismiss) private var dismiss
+    @State private var seconds: Double
+    @State private var reason = ""
+
+    init(player: Player, target: FeedbackNoteTarget) {
+        self.player = player
+        self.target = target
+        _seconds = State(initialValue: target.seconds)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text("Note a moment").font(.title2.weight(.semibold))
+            Text("\(target.piece.style.capitalized) · \(target.piece.meter)")
+                .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Text("When")
+                    Spacer()
+                    Text(PieceHistoryView.formatTime(seconds)).monospacedDigit()
+                }
+                Slider(value: $seconds, in: 0...max(1, target.piece.duration))
+                    .accessibilityLabel("Moment in piece")
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                Text("What did you notice, and why was it good or not good?")
+                TextEditor(text: $reason)
+                    .frame(minHeight: 100)
+                    .overlay(RoundedRectangle(cornerRadius: 6).stroke(.separator))
+            }
+            HStack {
+                Spacer()
+                Button("Cancel") { dismiss() }
+                Button("Save note") {
+                    player.addNote(target.piece.id, seconds: seconds, reason: reason)
+                    dismiss()
+                }
+                .keyboardShortcut(.defaultAction)
+                .disabled(reason.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+        }
+        .padding(24)
+        .frame(width: 500)
+    }
+}
+
 @main
 struct PianoPlayerApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
     var body: some Scene {
         Window("Piano Player", id: "player") { PlayerView(player: delegate.player) }
-            .windowResizability(.contentSize)
+            .windowResizability(.contentMinSize)
+            .defaultSize(width: 1_030, height: 760)
             .defaultPosition(.center)
             .commands {
+                CommandGroup(after: .windowArrangement) {
+                    Button("Toggle Full Screen") {
+                        (NSApp.keyWindow ?? NSApp.windows.first(where: { $0.title == "Piano Player" }))?.toggleFullScreen(nil)
+                    }
+                    .keyboardShortcut("f", modifiers: [.command, .control])
+                }
                 CommandGroup(after: .help) {
                     Button("Show Diagnostics…") { delegate.player.showDiagnostics() }
                 }

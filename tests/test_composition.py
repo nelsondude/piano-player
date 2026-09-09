@@ -4,6 +4,25 @@ from piano_player.composition import _Harmony, _chord_pcs, compose
 
 
 class CompositionTests(unittest.TestCase):
+    def test_long_retreat_keeps_a_quiet_harmonic_thread(self):
+        """A formal breath must not become an apparent playback dropout."""
+        piece = compose(
+            1509480177,
+            72,
+            style="driving",
+            meter="3/4",
+            coherence=1.0,
+            customization={"pace": 0.8440824273697752,
+                           "texture": 0.6882510335310663,
+                           "touch": 0.186407701351532},
+        )
+        sounding_until = 0.0
+        longest_gap = 0.0
+        for note in piece["notes"]:
+            longest_gap = max(longest_gap, note["start"] - sounding_until)
+            sounding_until = max(sounding_until, note["start"] + note["duration"])
+        self.assertLess(longest_gap, 2.0)
+
     def test_is_deterministic_and_json_shaped(self):
         piece = compose(741, bars=24, tonic=9)
         self.assertEqual(piece, compose(741, bars=24, tonic=9))
@@ -76,7 +95,9 @@ class CompositionTests(unittest.TestCase):
             inspected += 1
             quality = {"i": (3, 7), "ii°": (3, 6), "III": (4, 7),
                        "iv": (3, 7), "V": (4, 7), "V7": (4, 7, 10),
-                       "VI": (4, 7), "VII": (4, 7)}[metadata["chord"]]
+                       "VI": (4, 7), "VII": (4, 7), "I": (4, 7), "ii": (3, 7),
+                       "iii": (3, 7), "IV": (4, 7), "vi": (3, 7), "vii°": (3, 6),
+                       "v": (3, 7), "vi°": (3, 6), "iii°": (3, 6)}[metadata["chord"]]
             tones = {(metadata["root"] + interval) % 12 for interval in (0, *quality)}
             self.assertIn(arrivals[0]["pitch"] % 12, tones)
         self.assertGreater(inspected, 8)
@@ -203,6 +224,21 @@ class CompositionTests(unittest.TestCase):
             for bar in development:
                 run = run + 1 if bar["chord"] == "V7" else 0
                 self.assertLessEqual(run, 2)
+
+    def test_apex_is_a_clear_crest_not_a_compressed_solo(self):
+        """The peak must not stack a whole phrase over the busiest support pattern."""
+        melodic = {"motif", "appoggiatura", "resolution"}
+        for style in ("spacious", "lyrical", "flowing", "driving", "unfolding"):
+            for seed in range(100, 120):
+                piece = compose(seed, 48, style=style)
+                apex_bar = next(index for index, bar in enumerate(piece["bars"])
+                                if bar["section"] == "apex")
+                notes = [note for note in piece["notes"] if note["bar"] == apex_bar]
+                lead = [note for note in notes if note["role"] in melodic]
+                support = [note for note in notes if note["role"] not in melodic]
+                self.assertLessEqual(len(lead), 5, (style, seed, lead))
+                self.assertLessEqual(len(support), 5, (style, seed, support))
+                self.assertLessEqual(len(notes), 10, (style, seed, notes))
 
     def test_rejects_undersized_form(self):
         with self.assertRaises(ValueError):

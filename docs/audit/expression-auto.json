@@ -1,0 +1,593 @@
+[
+  {
+    "seed": 3,
+    "resolved_expression": 0.0,
+    "label": "Restrained",
+    "path": "renders/expression-auto/0.0/piece-3.wav",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": "5d53ee540832b4af5a35560e49dff047cf59e1920ebfbf2bdb5ed39c3833b4fd",
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.27552714943885803,
+      "render_seconds": 1.5849811249645427
+    },
+    "measurements": {
+      "ordinary_slowdown_median_percent": 2.8714423689089164,
+      "all_phrase_slowdown_median_percent": 2.986896052410093,
+      "important_slowdown_median_percent": 7.140799199953629,
+      "bar_tempo_p90_over_p10_percent": 7.905234559796348,
+      "phrases": [
+        {
+          "phrase": "refrain-a1-1",
+          "important": false,
+          "slowdown_percent": 3.0094287931238473,
+          "lead_velocity_span_percent": 17.24137931034483
+        },
+        {
+          "phrase": "refrain-a1-2",
+          "important": true,
+          "slowdown_percent": 7.627868317581365,
+          "lead_velocity_span_percent": 17.24137931034483
+        },
+        {
+          "phrase": "episode-b-1",
+          "important": false,
+          "slowdown_percent": 3.1534938170117655,
+          "lead_velocity_span_percent": 15.873015873015873
+        },
+        {
+          "phrase": "episode-b-2",
+          "important": false,
+          "slowdown_percent": 2.4482046246269706,
+          "lead_velocity_span_percent": 15.625
+        },
+        {
+          "phrase": "episode-b-3",
+          "important": false,
+          "slowdown_percent": 2.6987582237082197,
+          "lead_velocity_span_percent": 13.846153846153847
+        },
+        {
+          "phrase": "episode-b-4",
+          "important": false,
+          "slowdown_percent": 2.4861320200510018,
+          "lead_velocity_span_percent": 14.925373134328359
+        },
+        {
+          "phrase": "episode-b-5",
+          "important": false,
+          "slowdown_percent": 3.116012905693466,
+          "lead_velocity_span_percent": 13.235294117647058
+        },
+        {
+          "phrase": "episode-b-6",
+          "important": false,
+          "slowdown_percent": 2.940641950171441,
+          "lead_velocity_span_percent": 14.285714285714286
+        },
+        {
+          "phrase": "episode-b-7",
+          "important": false,
+          "slowdown_percent": 2.464893249718547,
+          "lead_velocity_span_percent": 14.084507042253522
+        },
+        {
+          "phrase": "episode-b-8",
+          "important": true,
+          "slowdown_percent": 6.212073272452057,
+          "lead_velocity_span_percent": 12.5
+        },
+        {
+          "phrase": "refrain-a2-1",
+          "important": false,
+          "slowdown_percent": 2.9643633116963386,
+          "lead_velocity_span_percent": 15.0
+        },
+        {
+          "phrase": "refrain-a2-2",
+          "important": true,
+          "slowdown_percent": 7.569517672195847,
+          "lead_velocity_span_percent": 16.39344262295082
+        },
+        {
+          "phrase": "episode-c-1",
+          "important": false,
+          "slowdown_percent": 2.9355470219251334,
+          "lead_velocity_span_percent": 15.625
+        },
+        {
+          "phrase": "episode-c-2",
+          "important": false,
+          "slowdown_percent": 2.6594283816202546,
+          "lead_velocity_span_percent": 13.846153846153847
+        },
+        {
+          "phrase": "episode-c-3",
+          "important": false,
+          "slowdown_percent": 3.1528604896068013,
+          "lead_velocity_span_percent": 14.705882352941176
+        },
+        {
+          "phrase": "episode-c-4",
+          "important": false,
+          "slowdown_percent": 2.468861981363235,
+          "lead_velocity_span_percent": 14.285714285714286
+        },
+        {
+          "phrase": "episode-c-5",
+          "important": false,
+          "slowdown_percent": 2.8714423689089164,
+          "lead_velocity_span_percent": 12.67605633802817
+        },
+        {
+          "phrase": "episode-c-6",
+          "important": false,
+          "slowdown_percent": 2.72268585849329,
+          "lead_velocity_span_percent": 12.32876712328767
+        },
+        {
+          "phrase": "episode-c-7",
+          "important": false,
+          "slowdown_percent": 2.7699657659066013,
+          "lead_velocity_span_percent": 13.157894736842104
+        },
+        {
+          "phrase": "episode-c-8",
+          "important": true,
+          "slowdown_percent": 7.140799199953629,
+          "lead_velocity_span_percent": 12.820512820512821
+        },
+        {
+          "phrase": "refrain-a3-1",
+          "important": false,
+          "slowdown_percent": 3.020440424208237,
+          "lead_velocity_span_percent": 16.949152542372882
+        },
+        {
+          "phrase": "refrain-a3-2",
+          "important": true,
+          "slowdown_percent": 5.910089775475935,
+          "lead_velocity_span_percent": 16.949152542372882
+        },
+        {
+          "phrase": "coda-1",
+          "important": true,
+          "slowdown_percent": 8.581012417148926,
+          "lead_velocity_span_percent": 8.620689655172415
+        },
+        {
+          "phrase": "coda-2",
+          "important": true,
+          "slowdown_percent": 7.130146001926119,
+          "lead_velocity_span_percent": null
+        }
+      ]
+    }
+  },
+  {
+    "seed": 2,
+    "resolved_expression": 0.5,
+    "label": "Natural",
+    "path": "renders/expression-auto/0.5/piece-2.wav",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": "1de8302bcce0ee4c47fdd1b1dedd90a8ecc36b82c74a1c63d0e2bca8fe52ecac",
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.26220378279685974,
+      "render_seconds": 1.691721290932037
+    },
+    "measurements": {
+      "ordinary_slowdown_median_percent": 7.675130913723727,
+      "all_phrase_slowdown_median_percent": 8.271842182474925,
+      "important_slowdown_median_percent": 21.186720038973206,
+      "bar_tempo_p90_over_p10_percent": 18.588077463018227,
+      "phrases": [
+        {
+          "phrase": "refrain-a1-1",
+          "important": false,
+          "slowdown_percent": 8.266019400742286,
+          "lead_velocity_span_percent": 18.96551724137931
+        },
+        {
+          "phrase": "refrain-a1-2",
+          "important": true,
+          "slowdown_percent": 20.00047141719855,
+          "lead_velocity_span_percent": 22.033898305084747
+        },
+        {
+          "phrase": "episode-b-1",
+          "important": false,
+          "slowdown_percent": 7.135742312521387,
+          "lead_velocity_span_percent": 18.75
+        },
+        {
+          "phrase": "episode-b-2",
+          "important": false,
+          "slowdown_percent": 7.276430764466035,
+          "lead_velocity_span_percent": 20.0
+        },
+        {
+          "phrase": "episode-b-3",
+          "important": false,
+          "slowdown_percent": 7.792350110877699,
+          "lead_velocity_span_percent": 15.384615384615385
+        },
+        {
+          "phrase": "episode-b-4",
+          "important": false,
+          "slowdown_percent": 8.277664964207565,
+          "lead_velocity_span_percent": 17.391304347826086
+        },
+        {
+          "phrase": "episode-b-5",
+          "important": false,
+          "slowdown_percent": 8.366507752991858,
+          "lead_velocity_span_percent": 15.942028985507246
+        },
+        {
+          "phrase": "episode-b-6",
+          "important": false,
+          "slowdown_percent": 7.626250397637002,
+          "lead_velocity_span_percent": 16.666666666666668
+        },
+        {
+          "phrase": "episode-b-7",
+          "important": false,
+          "slowdown_percent": 8.402090579268606,
+          "lead_velocity_span_percent": 15.492957746478874
+        },
+        {
+          "phrase": "episode-b-8",
+          "important": true,
+          "slowdown_percent": 21.777038832379848,
+          "lead_velocity_span_percent": 16.438356164383563
+        },
+        {
+          "phrase": "refrain-a2-1",
+          "important": false,
+          "slowdown_percent": 7.675130913723727,
+          "lead_velocity_span_percent": 17.741935483870968
+        },
+        {
+          "phrase": "refrain-a2-2",
+          "important": true,
+          "slowdown_percent": 18.440122612023334,
+          "lead_velocity_span_percent": 20.967741935483872
+        },
+        {
+          "phrase": "episode-c-1",
+          "important": false,
+          "slowdown_percent": 7.611268715400765,
+          "lead_velocity_span_percent": 18.181818181818183
+        },
+        {
+          "phrase": "episode-c-2",
+          "important": false,
+          "slowdown_percent": 7.319211671747972,
+          "lead_velocity_span_percent": 17.647058823529413
+        },
+        {
+          "phrase": "episode-c-3",
+          "important": false,
+          "slowdown_percent": 8.762311187768246,
+          "lead_velocity_span_percent": 16.176470588235293
+        },
+        {
+          "phrase": "episode-c-4",
+          "important": false,
+          "slowdown_percent": 8.612350990326833,
+          "lead_velocity_span_percent": 15.714285714285714
+        },
+        {
+          "phrase": "episode-c-5",
+          "important": false,
+          "slowdown_percent": 7.577418172527295,
+          "lead_velocity_span_percent": 16.438356164383563
+        },
+        {
+          "phrase": "episode-c-6",
+          "important": false,
+          "slowdown_percent": 6.981492582030347,
+          "lead_velocity_span_percent": 14.864864864864865
+        },
+        {
+          "phrase": "episode-c-7",
+          "important": false,
+          "slowdown_percent": 7.08947263186891,
+          "lead_velocity_span_percent": 14.473684210526315
+        },
+        {
+          "phrase": "episode-c-8",
+          "important": true,
+          "slowdown_percent": 21.186720038973206,
+          "lead_velocity_span_percent": 17.28395061728395
+        },
+        {
+          "phrase": "refrain-a3-1",
+          "important": false,
+          "slowdown_percent": 7.842744862640194,
+          "lead_velocity_span_percent": 18.64406779661017
+        },
+        {
+          "phrase": "refrain-a3-2",
+          "important": true,
+          "slowdown_percent": 19.46736008404485,
+          "lead_velocity_span_percent": 21.666666666666668
+        },
+        {
+          "phrase": "coda-1",
+          "important": true,
+          "slowdown_percent": 22.38961066450812,
+          "lead_velocity_span_percent": 7.2727272727272725
+        },
+        {
+          "phrase": "coda-2",
+          "important": true,
+          "slowdown_percent": 24.670091770373258,
+          "lead_velocity_span_percent": null
+        }
+      ]
+    }
+  },
+  {
+    "seed": 0,
+    "resolved_expression": 1.0,
+    "label": "Expansive",
+    "path": "renders/expression-auto/1.0/piece-0.wav",
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "declared_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio": "9e91d760f811b28dd4c00345ac1f56bc9ca7e6bf0a8d9105b18f692c47d47db5",
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.284740686416626,
+      "render_seconds": 1.6663017920218408
+    },
+    "measurements": {
+      "ordinary_slowdown_median_percent": 12.815778795213973,
+      "all_phrase_slowdown_median_percent": 13.816288533244332,
+      "important_slowdown_median_percent": 35.607453608584215,
+      "bar_tempo_p90_over_p10_percent": 27.192375820824832,
+      "phrases": [
+        {
+          "phrase": "refrain-a1-1",
+          "important": false,
+          "slowdown_percent": 13.737635661927373,
+          "lead_velocity_span_percent": 22.413793103448278
+        },
+        {
+          "phrase": "refrain-a1-2",
+          "important": true,
+          "slowdown_percent": 27.05732385095152,
+          "lead_velocity_span_percent": 29.6875
+        },
+        {
+          "phrase": "episode-b-1",
+          "important": false,
+          "slowdown_percent": 14.48600042446465,
+          "lead_velocity_span_percent": 23.880597014925375
+        },
+        {
+          "phrase": "episode-b-2",
+          "important": false,
+          "slowdown_percent": 13.89494140456129,
+          "lead_velocity_span_percent": 20.0
+        },
+        {
+          "phrase": "episode-b-3",
+          "important": false,
+          "slowdown_percent": 14.191728688108295,
+          "lead_velocity_span_percent": 20.28985507246377
+        },
+        {
+          "phrase": "episode-b-4",
+          "important": false,
+          "slowdown_percent": 11.726351142612145,
+          "lead_velocity_span_percent": 19.11764705882353
+        },
+        {
+          "phrase": "episode-b-5",
+          "important": false,
+          "slowdown_percent": 14.97007854161242,
+          "lead_velocity_span_percent": 20.833333333333332
+        },
+        {
+          "phrase": "episode-b-6",
+          "important": false,
+          "slowdown_percent": 11.520411190522228,
+          "lead_velocity_span_percent": 19.718309859154928
+        },
+        {
+          "phrase": "episode-b-7",
+          "important": false,
+          "slowdown_percent": 12.815778795213973,
+          "lead_velocity_span_percent": 21.333333333333332
+        },
+        {
+          "phrase": "episode-b-8",
+          "important": true,
+          "slowdown_percent": 35.607453608584215,
+          "lead_velocity_span_percent": 20.27027027027027
+        },
+        {
+          "phrase": "refrain-a2-1",
+          "important": false,
+          "slowdown_percent": 15.055286259369227,
+          "lead_velocity_span_percent": 22.580645161290324
+        },
+        {
+          "phrase": "refrain-a2-2",
+          "important": true,
+          "slowdown_percent": 35.704771772363955,
+          "lead_velocity_span_percent": 25.757575757575758
+        },
+        {
+          "phrase": "episode-c-1",
+          "important": false,
+          "slowdown_percent": 11.632494560344842,
+          "lead_velocity_span_percent": 22.058823529411764
+        },
+        {
+          "phrase": "episode-c-2",
+          "important": false,
+          "slowdown_percent": 12.570038103858227,
+          "lead_velocity_span_percent": 20.28985507246377
+        },
+        {
+          "phrase": "episode-c-3",
+          "important": false,
+          "slowdown_percent": 11.367701317053413,
+          "lead_velocity_span_percent": 18.840579710144926
+        },
+        {
+          "phrase": "episode-c-4",
+          "important": false,
+          "slowdown_percent": 13.51982504235666,
+          "lead_velocity_span_percent": 19.718309859154928
+        },
+        {
+          "phrase": "episode-c-5",
+          "important": false,
+          "slowdown_percent": 12.113667672273687,
+          "lead_velocity_span_percent": 21.05263157894737
+        },
+        {
+          "phrase": "episode-c-6",
+          "important": false,
+          "slowdown_percent": 11.432355363176283,
+          "lead_velocity_span_percent": 19.23076923076923
+        },
+        {
+          "phrase": "episode-c-7",
+          "important": false,
+          "slowdown_percent": 11.476987764062907,
+          "lead_velocity_span_percent": 19.23076923076923
+        },
+        {
+          "phrase": "episode-c-8",
+          "important": true,
+          "slowdown_percent": 28.294288443671455,
+          "lead_velocity_span_percent": 20.0
+        },
+        {
+          "phrase": "refrain-a3-1",
+          "important": false,
+          "slowdown_percent": 12.918095926206252,
+          "lead_velocity_span_percent": 22.580645161290324
+        },
+        {
+          "phrase": "refrain-a3-2",
+          "important": true,
+          "slowdown_percent": 33.66806780188949,
+          "lead_velocity_span_percent": 27.692307692307693
+        },
+        {
+          "phrase": "coda-1",
+          "important": true,
+          "slowdown_percent": 35.83294210658463,
+          "lead_velocity_span_percent": 5.769230769230769
+        },
+        {
+          "phrase": "coda-2",
+          "important": true,
+          "slowdown_percent": 36.60407965157897,
+          "lead_velocity_span_percent": null
+        }
+      ]
+    }
+  }
+]

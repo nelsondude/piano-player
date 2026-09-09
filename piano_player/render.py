@@ -17,6 +17,35 @@ DEFAULT_PLUGIN = '/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3'
 DEFAULT_STATE = ROOT / '.local/noire.state'
 
 
+def load_instrument_plugin(path, plugin_name=None):
+    """Load an instrument, resolving instrument components in VST3 containers."""
+    options = {'initialization_timeout': 0.0}
+    if plugin_name:
+        options['plugin_name'] = plugin_name
+    try:
+        plugin = pedalboard.load_plugin(str(path), **options)
+    except (ValueError, RuntimeError) as exc:
+        if plugin_name:
+            raise RuntimeError(f'Could not load instrument plugin {path} ({plugin_name}): {exc}') from exc
+        try:
+            names = pedalboard.VST3Plugin.get_plugin_names_for_file(str(path))
+        except Exception:
+            raise RuntimeError(f'Could not load instrument plugin {path}: {exc}') from exc
+        for name in names:
+            try:
+                candidate = pedalboard.load_plugin(str(path), plugin_name=name, **options)
+            except Exception:
+                continue
+            if candidate.is_instrument:
+                return candidate, name
+        raise RuntimeError(f'{path} contains no instrument plugin (components: {", ".join(names)})') from exc
+    except Exception as exc:
+        raise RuntimeError(f'Could not load instrument plugin {path}: {exc}') from exc
+    if not plugin.is_instrument:
+        raise RuntimeError(f'{path} is not an instrument plugin')
+    return plugin, plugin_name or getattr(plugin, 'name', None)
+
+
 def messages(piece):
     events = []
     for n in piece['notes']:
@@ -49,26 +78,41 @@ def export_midi(piece, path):
 
 
 class Renderer:
-    def __init__(self, plugin=DEFAULT_PLUGIN, state=DEFAULT_STATE, sample_rate=44100, gain=4.0):
+    def __init__(self, plugin=DEFAULT_PLUGIN, state=DEFAULT_STATE, sample_rate=44100, gain=4.0,
+                 initialize_missing_state=False, plugin_name=None):
         state = Path(state)
-        if not state.is_file():
-            raise RuntimeError('No instrument state saved. Run setup and load Kontakt Noire first.')
         self.processing_lock = threading.RLock()
         self.state_path = state
         self.sample_rate = sample_rate
         self.gain = gain
         self.plugin_path = str(plugin)
-        self.state_hash = hashlib.sha256(state.read_bytes()).hexdigest()
-        manifest_path = state.with_suffix('.manifest.json')
-        self.manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+        saved_state = state.read_bytes() if state.is_file() else None
+        if saved_state is None and not initialize_missing_state:
+            raise RuntimeError(f'No instrument state saved at {state}. Run setup for this plugin first.')
+        started = time.perf_counter()
+        self.plugin, self.plugin_name = load_instrument_plugin(plugin, plugin_name)
+        loaded = time.perf_counter()
+        if saved_state is None:
+            saved_state = self.plugin.raw_state
+            if not saved_state:
+                raise RuntimeError(f'{plugin} returned an empty default state')
+            self._atomic_write(state, saved_state)
+            self.manifest = {
+                'state_sha256': hashlib.sha256(saved_state).hexdigest(),
+                'plugin': self.plugin_path,
+                'plugin_name': self.plugin_name,
+                'source': 'plugin default',
+                'saved_at': time.time(),
+            }
+            self._atomic_write(state.with_suffix('.manifest.json'),
+                               json.dumps(self.manifest, indent=2).encode())
+        else:
+            self.plugin.raw_state = saved_state
+            manifest_path = state.with_suffix('.manifest.json')
+            self.manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+        self.state_hash = hashlib.sha256(saved_state).hexdigest()
         if self.manifest.get('state_sha256') != self.state_hash:
             self.manifest = {}
-        started = time.perf_counter()
-        self.plugin = pedalboard.load_plugin(str(plugin), initialization_timeout=0.0)
-        loaded = time.perf_counter()
-        if not self.plugin.is_instrument:
-            raise RuntimeError(f'{plugin} is not an instrument plugin')
-        self.plugin.raw_state = state.read_bytes()
         self.startup_timings = {"plugin_load_seconds": loaded - started,
                                 "state_restore_seconds": time.perf_counter() - loaded}
 
@@ -123,6 +167,7 @@ class Renderer:
         # The user may have replaced Noire or built a multi. Do not retain a
         # stale instrument attribution from the original setup manifest.
         self.manifest = {'state_sha256': digest, 'plugin': self.plugin_path,
+                         'plugin_name': getattr(self, 'plugin_name', None),
                          'source': 'plugin editor', 'saved_at': time.time()}
         self._atomic_write(manifest_path, json.dumps(self.manifest, indent=2).encode())
         return True
@@ -168,6 +213,7 @@ class Renderer:
                     audio_file.seek(frame)
                     audio_file.write(block * headroom)
         partial.replace(path)
-        return {'instrument_manifest':self.manifest, 'plugin':self.plugin_path, 'state_sha256':self.state_hash,
+        return {'instrument_manifest':self.manifest, 'plugin':self.plugin_path,
+                'plugin_name':getattr(self, 'plugin_name', None), 'state_sha256':self.state_hash,
                 'sample_rate':self.sample_rate, 'gain':self.gain,
                 'effective_gain':self.gain * headroom, 'pre_headroom_peak':peak, 'render_seconds':time.monotonic()-started}

@@ -1,0 +1,245 @@
+{
+  "score_and_audio_hashes_verified": 30,
+  "rows": [
+    {
+      "style": "flowing",
+      "meter": "4/4",
+      "expression": 0,
+      "ordinary_slowdown_percent": 2.728695286498539,
+      "important_slowdown_percent": 7.1457702023666965,
+      "phrase_velocity_contrast_percent": 14.0625
+    },
+    {
+      "style": "flowing",
+      "meter": "4/4",
+      "expression": 0.5,
+      "ordinary_slowdown_percent": 7.7962722471386865,
+      "important_slowdown_percent": 20.41648629247632,
+      "phrase_velocity_contrast_percent": 17.333333333333332
+    },
+    {
+      "style": "flowing",
+      "meter": "4/4",
+      "expression": 1,
+      "ordinary_slowdown_percent": 12.863849207778827,
+      "important_slowdown_percent": 33.68720238258594,
+      "phrase_velocity_contrast_percent": 19.696969696969695
+    },
+    {
+      "style": "flowing",
+      "meter": "3/4",
+      "expression": 0,
+      "ordinary_slowdown_percent": 2.728695286498545,
+      "important_slowdown_percent": 7.1457702023666965,
+      "phrase_velocity_contrast_percent": 13.698630136986301
+    },
+    {
+      "style": "flowing",
+      "meter": "3/4",
+      "expression": 0.5,
+      "ordinary_slowdown_percent": 7.7962722471386865,
+      "important_slowdown_percent": 20.41648629247632,
+      "phrase_velocity_contrast_percent": 17.142857142857142
+    },
+    {
+      "style": "flowing",
+      "meter": "3/4",
+      "expression": 1,
+      "ordinary_slowdown_percent": 12.863849207778838,
+      "important_slowdown_percent": 33.68720238258594,
+      "phrase_velocity_contrast_percent": 20.0
+    },
+    {
+      "style": "flowing",
+      "meter": "12/8",
+      "expression": 0,
+      "ordinary_slowdown_percent": 2.7286952864985334,
+      "important_slowdown_percent": 7.145770202366708,
+      "phrase_velocity_contrast_percent": 13.043478260869565
+    },
+    {
+      "style": "flowing",
+      "meter": "12/8",
+      "expression": 0.5,
+      "ordinary_slowdown_percent": 7.7962722471386865,
+      "important_slowdown_percent": 20.41648629247632,
+      "phrase_velocity_contrast_percent": 16.39344262295082
+    },
+    {
+      "style": "flowing",
+      "meter": "12/8",
+      "expression": 1,
+      "ordinary_slowdown_percent": 12.863849207778838,
+      "important_slowdown_percent": 33.68720238258594,
+      "phrase_velocity_contrast_percent": 19.402985074626866
+    },
+    {
+      "style": "reverie",
+      "meter": "4/4",
+      "expression": 0,
+      "ordinary_slowdown_percent": 3.8151831927663196,
+      "important_slowdown_percent": 7.145770202366708,
+      "phrase_velocity_contrast_percent": 18.91891891891892
+    },
+    {
+      "style": "reverie",
+      "meter": "4/4",
+      "expression": 0.5,
+      "ordinary_slowdown_percent": 10.900523407903762,
+      "important_slowdown_percent": 20.41648629247632,
+      "phrase_velocity_contrast_percent": 21.91780821917808
+    },
+    {
+      "style": "reverie",
+      "meter": "4/4",
+      "expression": 1,
+      "ordinary_slowdown_percent": 17.985863623041215,
+      "important_slowdown_percent": 33.68720238258594,
+      "phrase_velocity_contrast_percent": 25.37313432835821
+    },
+    {
+      "style": "reverie",
+      "meter": "3/4",
+      "expression": 0,
+      "ordinary_slowdown_percent": 3.815183192766314,
+      "important_slowdown_percent": 7.145770202366708,
+      "phrase_velocity_contrast_percent": 18.91891891891892
+    },
+    {
+      "style": "reverie",
+      "meter": "3/4",
+      "expression": 0.5,
+      "ordinary_slowdown_percent": 10.900523407903766,
+      "important_slowdown_percent": 20.41648629247632,
+      "phrase_velocity_contrast_percent": 21.62162162162162
+    },
+    {
+      "style": "reverie",
+      "meter": "3/4",
+      "expression": 1,
+      "ordinary_slowdown_percent": 17.985863623041215,
+      "important_slowdown_percent": 33.68720238258594,
+      "phrase_velocity_contrast_percent": 25.675675675675677
+    },
+    {
+      "style": "reverie",
+      "meter": "12/8",
+      "expression": 0,
+      "ordinary_slowdown_percent": 3.815183192766314,
+      "important_slowdown_percent": 7.145770202366708,
+      "phrase_velocity_contrast_percent": 18.91891891891892
+    },
+    {
+      "style": "reverie",
+      "meter": "12/8",
+      "expression": 0.5,
+      "ordinary_slowdown_percent": 10.900523407903762,
+      "important_slowdown_percent": 20.41648629247632,
+      "phrase_velocity_contrast_percent": 22.666666666666668
+    },
+    {
+      "style": "reverie",
+      "meter": "12/8",
+      "expression": 1,
+      "ordinary_slowdown_percent": 17.985863623041215,
+      "important_slowdown_percent": 33.68720238258594,
+      "phrase_velocity_contrast_percent": 25.974025974025974
+    },
+    {
+      "style": "driving",
+      "meter": "4/4",
+      "expression": 0,
+      "ordinary_slowdown_percent": 1.3643476432492752,
+      "important_slowdown_percent": 4.788141835305593,
+      "phrase_velocity_contrast_percent": 13.333333333333334
+    },
+    {
+      "style": "driving",
+      "meter": "4/4",
+      "expression": 0.5,
+      "ordinary_slowdown_percent": 3.898136123569346,
+      "important_slowdown_percent": 13.680405243730275,
+      "phrase_velocity_contrast_percent": 15.584415584415584
+    },
+    {
+      "style": "driving",
+      "meter": "4/4",
+      "expression": 1,
+      "ordinary_slowdown_percent": 6.431924603889416,
+      "important_slowdown_percent": 22.57266865215495,
+      "phrase_velocity_contrast_percent": 18.181818181818183
+    },
+    {
+      "style": "lyrical",
+      "meter": "4/4",
+      "expression": 0,
+      "ordinary_slowdown_percent": 3.0039301994709833,
+      "important_slowdown_percent": 7.09959502297478,
+      "phrase_velocity_contrast_percent": 14.285714285714286
+    },
+    {
+      "style": "lyrical",
+      "meter": "4/4",
+      "expression": 0.5,
+      "ordinary_slowdown_percent": 8.582657712774239,
+      "important_slowdown_percent": 20.284557208499365,
+      "phrase_velocity_contrast_percent": 16.666666666666668
+    },
+    {
+      "style": "lyrical",
+      "meter": "4/4",
+      "expression": 1,
+      "ordinary_slowdown_percent": 14.161385226077488,
+      "important_slowdown_percent": 33.46951939402394,
+      "phrase_velocity_contrast_percent": 19.402985074626866
+    },
+    {
+      "style": "spacious",
+      "meter": "4/4",
+      "expression": 0,
+      "ordinary_slowdown_percent": 3.1883036033863332,
+      "important_slowdown_percent": 6.672694459724127,
+      "phrase_velocity_contrast_percent": 8.620689655172415
+    },
+    {
+      "style": "spacious",
+      "meter": "4/4",
+      "expression": 0.5,
+      "ordinary_slowdown_percent": 9.109438866818099,
+      "important_slowdown_percent": 19.064841313497492,
+      "phrase_velocity_contrast_percent": 13.333333333333334
+    },
+    {
+      "style": "spacious",
+      "meter": "4/4",
+      "expression": 1,
+      "ordinary_slowdown_percent": 15.030574130249864,
+      "important_slowdown_percent": 31.45698816727087,
+      "phrase_velocity_contrast_percent": 16.39344262295082
+    },
+    {
+      "style": "unfolding",
+      "meter": "4/4",
+      "expression": 0,
+      "ordinary_slowdown_percent": 2.5506428827090644,
+      "important_slowdown_percent": 7.827305469542933,
+      "phrase_velocity_contrast_percent": 8.474576271186441
+    },
+    {
+      "style": "unfolding",
+      "meter": "4/4",
+      "expression": 0.5,
+      "ordinary_slowdown_percent": 7.28755109345448,
+      "important_slowdown_percent": 20.060702599397395,
+      "phrase_velocity_contrast_percent": 12.5
+    },
+    {
+      "style": "unfolding",
+      "meter": "4/4",
+      "expression": 1,
+      "ordinary_slowdown_percent": 12.024459304199874,
+      "important_slowdown_percent": 31.43409554842021,
+      "phrase_velocity_contrast_percent": 15.942028985507246
+    }
+  ]
+}

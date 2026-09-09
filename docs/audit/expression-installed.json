@@ -1,0 +1,252 @@
+{
+  "installed_engine_source_sha256": {
+    "composition.py": "c6878151c4d32e931131ac28b74576dfeff16d1eb8ddf030ab83bf5da812e88c",
+    "expression.py": "8627e21891cb72d221ecd2fccb8a2b1e2926a9e1fc03f542d75da9fdef4c1242",
+    "customization.py": "ce8b3487bb588c4a8388e1d9cdd2b08339071612aaa1dce25dae496fff40d773",
+    "desktop.py": "c0930d5ac0c2ddcc3aacb393a33012b41016b3bf35d5bc3deda8b000db23bbab",
+    "cli.py": "1435fc8f35e2747f955bf65d4c2f9a44dc2f3a40645f0c0d8af70728da5414ad"
+  },
+  "ui_verified": {
+    "picker_visible": true,
+    "expansive_survived_restart": true,
+    "final_selected": "Natural",
+    "playing": true,
+    "other_preferences_preserved": true
+  },
+  "composition": {
+    "event": "composition",
+    "time": 1788919995.138842,
+    "seconds": 0.030564083950594068,
+    "seed": 2124770762,
+    "style": "flowing",
+    "coherence": 1.0,
+    "customization": {
+      "pace": 0.5458363439306358,
+      "texture": 0.8326497334156938,
+      "touch": 0.16463209300909074,
+      "expression": 0.5
+    },
+    "meter": "12/8",
+    "bars": 64,
+    "tonic": 5,
+    "blueprint": "refrain",
+    "expression": "Natural"
+  },
+  "first_audio": {
+    "event": "first_audio",
+    "time": 1788919995.570983,
+    "style": "flowing",
+    "seed": 2124770762,
+    "uptime_seconds": 30.321299916948192,
+    "live": true
+  },
+  "live_health": {
+    "event": "live_health",
+    "time": 1788920001.4351301,
+    "seed": 2124770762,
+    "max_process_seconds": 0.01290479104500264,
+    "block_seconds": 0.046439909297052155,
+    "effective_gain": 4.0,
+    "editor_open": false
+  },
+  "reconstructed_score_measurements": {
+    "ordinary_slowdown_median_percent": 8.029101441954744,
+    "all_phrase_slowdown_median_percent": 8.484076263411838,
+    "important_slowdown_median_percent": 19.379752873506185,
+    "bar_tempo_p90_over_p10_percent": 19.555008385005614,
+    "phrases": [
+      {
+        "phrase": "refrain-a1-1",
+        "important": false,
+        "slowdown_percent": 8.68507340023228,
+        "lead_velocity_span_percent": 20.0
+      },
+      {
+        "phrase": "refrain-a1-2",
+        "important": true,
+        "slowdown_percent": 17.792125326939722,
+        "lead_velocity_span_percent": 21.818181818181817
+      },
+      {
+        "phrase": "episode-b-1",
+        "important": false,
+        "slowdown_percent": 8.971975799339038,
+        "lead_velocity_span_percent": 17.24137931034483
+      },
+      {
+        "phrase": "episode-b-2",
+        "important": false,
+        "slowdown_percent": 7.262385605066002,
+        "lead_velocity_span_percent": 18.64406779661017
+      },
+      {
+        "phrase": "episode-b-3",
+        "important": false,
+        "slowdown_percent": 7.667522587802489,
+        "lead_velocity_span_percent": 18.0327868852459
+      },
+      {
+        "phrase": "episode-b-4",
+        "important": false,
+        "slowdown_percent": 8.301006689968949,
+        "lead_velocity_span_percent": 19.35483870967742
+      },
+      {
+        "phrase": "episode-b-5",
+        "important": false,
+        "slowdown_percent": 8.142247096080467,
+        "lead_velocity_span_percent": 19.047619047619047
+      },
+      {
+        "phrase": "episode-b-6",
+        "important": false,
+        "slowdown_percent": 8.8149795254723,
+        "lead_velocity_span_percent": 20.3125
+      },
+      {
+        "phrase": "episode-b-7",
+        "important": false,
+        "slowdown_percent": 8.871131652532327,
+        "lead_velocity_span_percent": 17.1875
+      },
+      {
+        "phrase": "episode-b-8",
+        "important": false,
+        "slowdown_percent": 7.258707504242645,
+        "lead_velocity_span_percent": 18.181818181818183
+      },
+      {
+        "phrase": "episode-b-9",
+        "important": false,
+        "slowdown_percent": 8.36913531088782,
+        "lead_velocity_span_percent": 17.91044776119403
+      },
+      {
+        "phrase": "episode-b-10",
+        "important": false,
+        "slowdown_percent": 8.029101441954744,
+        "lead_velocity_span_percent": 17.91044776119403
+      },
+      {
+        "phrase": "episode-b-11",
+        "important": false,
+        "slowdown_percent": 6.9218113887308474,
+        "lead_velocity_span_percent": 16.417910447761194
+      },
+      {
+        "phrase": "episode-b-12",
+        "important": true,
+        "slowdown_percent": 18.604287337146065,
+        "lead_velocity_span_percent": 16.417910447761194
+      },
+      {
+        "phrase": "refrain-a2-1",
+        "important": false,
+        "slowdown_percent": 6.888880716254819,
+        "lead_velocity_span_percent": 20.689655172413794
+      },
+      {
+        "phrase": "refrain-a2-2",
+        "important": true,
+        "slowdown_percent": 21.56710075783672,
+        "lead_velocity_span_percent": 20.338983050847457
+      },
+      {
+        "phrase": "episode-c-1",
+        "important": false,
+        "slowdown_percent": 8.599017215935856,
+        "lead_velocity_span_percent": 16.949152542372882
+      },
+      {
+        "phrase": "episode-c-2",
+        "important": false,
+        "slowdown_percent": 7.941130362172533,
+        "lead_velocity_span_percent": 18.0327868852459
+      },
+      {
+        "phrase": "episode-c-3",
+        "important": false,
+        "slowdown_percent": 7.183970413503149,
+        "lead_velocity_span_percent": 20.634920634920636
+      },
+      {
+        "phrase": "episode-c-4",
+        "important": false,
+        "slowdown_percent": 7.414229705784415,
+        "lead_velocity_span_percent": 17.1875
+      },
+      {
+        "phrase": "episode-c-5",
+        "important": false,
+        "slowdown_percent": 7.633099068652949,
+        "lead_velocity_span_percent": 18.46153846153846
+      },
+      {
+        "phrase": "episode-c-6",
+        "important": false,
+        "slowdown_percent": 8.812435846593003,
+        "lead_velocity_span_percent": 17.91044776119403
+      },
+      {
+        "phrase": "episode-c-7",
+        "important": false,
+        "slowdown_percent": 8.786374387564111,
+        "lead_velocity_span_percent": 15.151515151515152
+      },
+      {
+        "phrase": "episode-c-8",
+        "important": false,
+        "slowdown_percent": 7.192375234254744,
+        "lead_velocity_span_percent": 17.391304347826086
+      },
+      {
+        "phrase": "episode-c-9",
+        "important": false,
+        "slowdown_percent": 7.306347380264966,
+        "lead_velocity_span_percent": 17.391304347826086
+      },
+      {
+        "phrase": "episode-c-10",
+        "important": false,
+        "slowdown_percent": 7.6587978477734575,
+        "lead_velocity_span_percent": 15.714285714285714
+      },
+      {
+        "phrase": "episode-c-11",
+        "important": false,
+        "slowdown_percent": 8.699724609667713,
+        "lead_velocity_span_percent": 17.80821917808219
+      },
+      {
+        "phrase": "episode-c-12",
+        "important": true,
+        "slowdown_percent": 19.31697915860311,
+        "lead_velocity_span_percent": 18.42105263157895
+      },
+      {
+        "phrase": "refrain-a3-1",
+        "important": false,
+        "slowdown_percent": 8.948402937145428,
+        "lead_velocity_span_percent": 21.428571428571427
+      },
+      {
+        "phrase": "refrain-a3-2",
+        "important": true,
+        "slowdown_percent": 19.379752873506185,
+        "lead_velocity_span_percent": 22.80701754385965
+      },
+      {
+        "phrase": "coda-1",
+        "important": true,
+        "slowdown_percent": 21.406399241482042,
+        "lead_velocity_span_percent": 7.8431372549019605
+      },
+      {
+        "phrase": "coda-2",
+        "important": true,
+        "slowdown_percent": 24.303790945259706,
+        "lead_velocity_span_percent": null
+      }
+    ]
+  }
+}

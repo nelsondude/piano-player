@@ -11,15 +11,20 @@ import threading
 import numpy as np
 import soundfile as sf
 from .composition import compose
+from .customization import normalize
 from .styles import STYLES
+from .blueprints import BLUEPRINTS
 from .session import SessionPlanner
-from .render import Renderer, DEFAULT_PLUGIN, DEFAULT_STATE, export_midi
+from .render import Renderer, DEFAULT_PLUGIN, DEFAULT_STATE, export_midi, load_instrument_plugin
 from .validate import validate
 from .playback import join_tail
 
 
-def generate(renderer, seed, bars, directory, tonic=None, style=None, coherence=.7, customization=None, meter="4/4"):
-    piece = compose(seed, bars, tonic, style=style, coherence=coherence, customization=customization, meter=meter)
+def generate(renderer, seed, bars, directory, tonic=None, style=None, coherence=.7, customization=None, meter="4/4", blueprint=None, mode=None, journey_context=None):
+    piece = compose(seed, bars, tonic, style=style, coherence=coherence, customization=customization, meter=meter, blueprint=blueprint, mode=mode)
+    if journey_context is not None:
+        from .journey import prepare
+        piece = prepare(piece, **journey_context)
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     stem = directory / f'piece-{seed}'
@@ -28,6 +33,9 @@ def generate(renderer, seed, bars, directory, tonic=None, style=None, coherence=
     provenance = renderer.render(piece, stem.with_suffix('.wav'))
     report = validate(piece, stem.with_suffix('.wav'))
     report['render'] = provenance
+    report['blueprint'] = piece['blueprint']
+    report['journey'] = piece.get('journey')
+    report['tonality'] = piece.get('tonality', {'resolved': piece.get('mode', 'minor'), 'policy': 'legacy'})
     musical_signature=[(n['pitch']-piece['tonic'],n['beat'],n['role']) for n in piece['notes']]
     report['score_sha256']=hashlib.sha256(json.dumps(musical_signature).encode()).hexdigest()
     stem.with_suffix('.report.json').write_text(json.dumps(report, indent=2))
@@ -39,11 +47,10 @@ def generate(renderer, seed, bars, directory, tonic=None, style=None, coherence=
 
 
 def setup(args):
-    import pedalboard
-    plugin = pedalboard.load_plugin(args.plugin,initialization_timeout=0.0)
+    plugin, _ = load_instrument_plugin(args.plugin, args.plugin_name)
     if Path(args.state).exists():
         plugin.raw_state = Path(args.state).read_bytes()
-    print('Load your instrument (default: Kontakt NOIRE Felt), then close its window.\nThe configuration will be saved locally.',flush=True)
+    print('Choose a patch in the instrument, then close its window.\nThe configuration will be saved locally.',flush=True)
     plugin.show_editor()
     path = Path(args.state)
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -72,12 +79,16 @@ def _play(renderer, args):
     # Plugin creation/reset/render remain on the main thread (JUCE requirement).
     # The only background work is writing already-rendered PCM to one open stream.
     seed = args.seed
-    planner = SessionPlanner(seed, bars=args.bars, style=getattr(args, "style", None))
+    journey = getattr(args, 'journey', 'shuffle') if getattr(args, 'mode', 'auto') == 'auto' else 'shuffle'
+    planner = SessionPlanner(seed, bars=args.bars, style=getattr(args, "style", None), journey=journey)
     decision = planner.next_piece(0, None, None)
     coherence = getattr(args, "coherence", .7)
-    customization = {key: getattr(args, key, .5) for key in ("pace", "texture", "touch")}
+    customization = {key: getattr(args, key, .5) for key in ("pace", "texture", "touch", "expression")}
+    previous = None
+    count = 0
     piece, path = generate(renderer, seed, decision["bars"], args.output, decision["tonic"],
-                           decision["style"], coherence=coherence, customization=customization, meter=getattr(args, 'meter', '4/4'))
+                           decision["style"], coherence=coherence, customization=customization, meter=getattr(args, 'meter', '4/4'), blueprint=getattr(args, 'blueprint', None), mode=decision['mode'] if journey=='smooth' else getattr(args, 'mode', 'auto'),
+                           journey_context=dict(previous=previous,decision=decision['journey'],planner_seed=planner.seed,index=count) if journey=='smooth' else None)
     current, sr = sf.read(path,dtype='float32',always_2d=True)
     buffers = queue.Queue(maxsize=2)
     stop_requested = threading.Event()
@@ -120,15 +131,22 @@ def _play(renderer, args):
             if final:
                 enqueue(current)
                 break
+            previous = piece
+            decision = planner.next_piece(count, piece['tonic'], decision['style'], previous=piece)
             overlap=min(int(8*sr),len(current)//3)
-            enqueue(current[:-overlap])
-            tail=current[-overlap:]
+            if journey == 'smooth':
+                from .journey import transition_gap
+                gap = transition_gap(piece, decision)
+                cut = min(len(current), round((piece['duration'] + gap)*sr))
+                overlap = len(current)-cut
+            enqueue(current[:len(current)-overlap])
+            tail=current[len(current)-overlap:]
             seed += 1
-            decision = planner.next_piece(count, piece['tonic'], decision['style'])
             previous_path=path
             try:
                 piece,path=generate(renderer,seed,decision['bars'],args.output,decision['tonic'],
-                                    decision['style'],coherence=coherence, customization=customization, meter=getattr(args, 'meter', '4/4'))
+                                    decision['style'],coherence=coherence, customization=customization, meter=getattr(args, 'meter', '4/4'), blueprint=getattr(args, 'blueprint', None), mode=decision['mode'] if journey=='smooth' else getattr(args, 'mode', 'auto'),
+                           journey_context=dict(previous=previous,decision=decision['journey'],planner_seed=planner.seed,index=count) if journey=='smooth' else None)
                 following,_=sf.read(path,dtype='float32',always_2d=True)
                 current=join_tail(tail,following)
             except Exception:
@@ -153,12 +171,21 @@ def main():
     parser.add_argument('--seed',type=int,default=None)
     parser.add_argument('--bars',type=int,default=None,help='Fixed form length; playback otherwise varies by character, render defaults to 48')
     parser.add_argument('--style',choices=['auto',*STYLES],default=None,help='Musical character; auto varies between pieces')
+    parser.add_argument('--journey', choices=['smooth', 'shuffle'], default='smooth',
+                        help='Continuous playback: related tonal journey or independent moods')
+    parser.add_argument('--mode', choices=['auto', 'minor', 'major', 'dorian', 'mixolydian'], default='auto',
+                        help='Tonal mood; auto selects a reproducible mood per piece')
+    parser.add_argument('--blueprint', choices=['auto', *BLUEPRINTS], default=None,
+                        help='Piece structure; omitted preserves the developmental arch; auto selects by seed')
     parser.add_argument('--meter', choices=['4/4', '3/4', '12/8'], default='4/4')
     for control in ('pace', 'texture', 'touch'):
         parser.add_argument('--' + control, type=float, default=.5, help=f'{control.capitalize()} from 0 to 1 (default: 0.5)')
+    parser.add_argument('--expression', default=.5,
+                        help='auto chooses per piece; or 0–1 (0 restrained, .5 natural, 1 expansive)')
     parser.add_argument('--coherence',type=float,default=.7,help='Motivic coherence from 0 to 1 (default: 0.7)')
     parser.add_argument('--output',default='renders')
     parser.add_argument('--plugin',default=DEFAULT_PLUGIN)
+    parser.add_argument('--plugin-name',default=None,help='Component name within a multi-plugin VST3 bundle')
     parser.add_argument('--state',default=str(DEFAULT_STATE))
     parser.add_argument('--gain',type=float,default=4.0,help='Fixed linear output gain (default 4, +12 dB)')
     parser.add_argument('--pieces',type=int,default=1)
@@ -167,21 +194,26 @@ def main():
     args=parser.parse_args()
     if args.seed is None: args.seed=secrets.randbelow(2**31)
     if args.pieces<1: parser.error('--pieces must be positive')
-    customization = {key: getattr(args, key) for key in ("pace", "texture", "touch")}
-    for key, value in customization.items():
-        if not np.isfinite(value) or not 0 <= value <= 1: parser.error(f"--{key} must be between 0 and 1")
+    customization = {key: getattr(args, key) for key in ("pace", "texture", "touch", "expression")}
+    try:
+        if customization['expression'] != 'auto':
+            customization['expression'] = float(customization['expression'])
+        customization = normalize(customization)
+        args.expression = customization['expression']
+    except (ValueError, TypeError) as exc:
+        parser.error(str(exc))
     if not np.isfinite(args.coherence) or not 0 <= args.coherence <= 1: parser.error('--coherence must be between 0 and 1')
     if not np.isfinite(args.gain) or args.gain<=0: parser.error('--gain must be positive and finite')
     try:
         if args.command=='setup': return setup(args)
         print('Loading instrument…',flush=True)
-        renderer=Renderer(args.plugin,args.state,gain=args.gain)
+        renderer=Renderer(args.plugin,args.state,gain=args.gain,plugin_name=args.plugin_name)
         if args.command=='play': return play(renderer,args)
         count=10 if args.command=='verify' else args.pieces
         reports=[]
         for seed in range(args.seed,args.seed+count):
             piece,path=generate(renderer,seed,args.bars or 48,args.output,style=args.style,
-                                coherence=args.coherence, customization=customization, meter=getattr(args, 'meter', '4/4'))
+                                coherence=args.coherence, customization=customization, meter=getattr(args, 'meter', '4/4'), blueprint=getattr(args, 'blueprint', None), mode=getattr(args, 'mode', 'auto'))
             reports.append(json.loads(path.with_suffix('.report.json').read_text()))
         if args.command=='verify':
             hashes={r['audio']['sha256'] for r in reports}

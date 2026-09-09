@@ -1,0 +1,35 @@
+{
+  "composition": {
+    "event": "composition",
+    "time": 1788921121.5313878,
+    "seconds": 0.023524084012024105,
+    "seed": 634441780,
+    "style": "unfolding",
+    "coherence": 1.0,
+    "customization": {
+      "pace": 0.5458363439306358,
+      "texture": 0.8326497334156938,
+      "touch": 0.16463209300909074,
+      "expression": "auto"
+    },
+    "meter": "12/8",
+    "bars": 56,
+    "tonic": 3,
+    "blueprint": "developmental_arch",
+    "expression": "Restrained"
+  },
+  "first_audio": {
+    "event": "first_audio",
+    "time": 1788921131.336252,
+    "style": "unfolding",
+    "seed": 634441780,
+    "uptime_seconds": 39.34772583399899,
+    "live": true
+  },
+  "ui_selected": "Auto \u00b7 each piece",
+  "ui_resolved_label": "Restrained",
+  "saved_native_preference": -1,
+  "final_state": "idle",
+  "tests_passed": 119,
+  "noire_renders_passed": 3
+}

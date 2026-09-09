@@ -1,0 +1,3047 @@
+{
+  "scope": "162 current scores; six fresh full Noire renders; clocks and expression metrics verified against current generation and saved WAV hashes. Slowdown compares final quarter-note interval BPM to phrase maximum, excluding coda. Bar tempo is the harmonic mean over each bar. Velocity is MIDI, not dB. Audio RMS includes density, register, pedal and instrument response; it does not isolate touch. Reference RMS values are prior measurements with source hashes rechecked, not new beat tracking.",
+  "scores": [
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "reverie",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 20.08696630422555,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.08689161987273,
+        20.086999590035735
+      ],
+      "bar_tempo_p10_p90_ratio": 1.058218793615965,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 8.226094522001404e-06
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "reverie",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 7.6029585205487304,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.602915988084747,
+        7.603021908680669
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0866958119594485,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.998403753120328e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "reverie",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 20.08696630422555,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.08689161987274,
+        20.086999590035735
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0511706527645914,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.988427946273077e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "spacious",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 10.205706304868311,
+      "phrase_end_slowdown_p10_p90_percent": [
+        9.979024319886257,
+        10.878725901163376
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0432066246963942,
+      "lead_velocity_p10_p90": [
+        52.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 5.883530698724826e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "spacious",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.7648435773272546
+      ],
+      "bar_tempo_p10_p90_ratio": 1.029691401617419,
+      "lead_velocity_p10_p90": [
+        52.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.929577386292294e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "spacious",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 10.2057063048683,
+      "phrase_end_slowdown_p10_p90_percent": [
+        9.979024319886264,
+        10.878725901163376
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0370492130703899,
+      "lead_velocity_p10_p90": [
+        52.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.761710279410636e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "lyrical",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 5.476579229122058,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.3208445483880045,
+        5.810510351328548
+      ],
+      "bar_tempo_p10_p90_ratio": 1.036925175234146,
+      "lead_velocity_p10_p90": [
+        55.4,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 3.9537518318866205e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "lyrical",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.3753516900380327
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0302045229163457,
+      "lead_velocity_p10_p90": [
+        55.4,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.973886404968653e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "lyrical",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 5.47657922912207,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.320844548387996,
+        5.810510351328539
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0335272163809661,
+      "lead_velocity_p10_p90": [
+        55.4,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.9568538429412e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "flowing",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 3.1883181168188335,
+      "phrase_end_slowdown_p10_p90_percent": [
+        3.0892381280259373,
+        3.7989813522357574
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0360807210044023,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.3208056396792927e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "flowing",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.673016607745951
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0343503556720226,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.996414659785842e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "flowing",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 3.1883181168188446,
+      "phrase_end_slowdown_p10_p90_percent": [
+        3.0892381280259484,
+        3.7989813522357574
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0353443596659428,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.988441588693604e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "driving",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 1.5965778496637495,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.5721770411794789,
+        1.7927101898453834
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0170172521509655,
+      "lead_velocity_p10_p90": [
+        60.4,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 2.4988659035329874e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "driving",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.203380026264659
+      ],
+      "bar_tempo_p10_p90_ratio": 1.015825413268229,
+      "lead_velocity_p10_p90": [
+        60.4,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 4.925366141605991e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "driving",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 1.5965778496637384,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.5721770411794767,
+        1.7927101898453834
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0166574180580066,
+      "lead_velocity_p10_p90": [
+        60.4,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 4.988872603917116e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "unfolding",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 8.40703884834772,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.322055529766383,
+        20.3500683994528
+      ],
+      "bar_tempo_p10_p90_ratio": 1.8022621638373237,
+      "lead_velocity_p10_p90": [
+        56.9,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 5.516405747130193e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "unfolding",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        13.352667578659373
+      ],
+      "bar_tempo_p10_p90_ratio": 1.7843833894997716,
+      "lead_velocity_p10_p90": [
+        56.9,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 4.972350922116675e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "developmental_arch",
+      "style": "unfolding",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 8.40703884834772,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.322055529766372,
+        20.350068399452816
+      ],
+      "bar_tempo_p10_p90_ratio": 1.8004632518695403,
+      "lead_velocity_p10_p90": [
+        56.9,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 4.935851904974697e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "reverie",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 20.086970499183188,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.08692103813987,
+        20.086985503294642
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0440981922558183,
+      "lead_velocity_p10_p90": [
+        53.7,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 1.0666022291161426e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "reverie",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 7.602957835392093,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.602943315810795,
+        7.603015672227252
+      ],
+      "bar_tempo_p10_p90_ratio": 1.08265128257875,
+      "lead_velocity_p10_p90": [
+        53.7,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.969877025473579e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "reverie",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 20.086970499183195,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.08692103813987,
+        20.086985503294642
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0392177484495004,
+      "lead_velocity_p10_p90": [
+        53.7,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.994218478771018e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "spacious",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 10.205706304868311,
+      "phrase_end_slowdown_p10_p90_percent": [
+        10.102304820966568,
+        10.2671617824167
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0372952515469591,
+      "lead_velocity_p10_p90": [
+        51.0,
+        66.0
+      ],
+      "max_note_grid_error_seconds": 5.359270573990216e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "spacious",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 1.018358168586437,
+      "lead_velocity_p10_p90": [
+        51.0,
+        66.0
+      ],
+      "max_note_grid_error_seconds": 4.998594320682059e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "spacious",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 10.2057063048683,
+      "phrase_end_slowdown_p10_p90_percent": [
+        10.102304820966568,
+        10.2671617824167
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0288554824457208,
+      "lead_velocity_p10_p90": [
+        51.0,
+        66.0
+      ],
+      "max_note_grid_error_seconds": 4.966660895888708e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "lyrical",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 5.476579229122058,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.403899423785784,
+        5.520912034538583
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0290973215208248,
+      "lead_velocity_p10_p90": [
+        54.0,
+        70.0
+      ],
+      "max_note_grid_error_seconds": 3.9615219577626704e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "lyrical",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0244782420615344,
+      "lead_velocity_p10_p90": [
+        54.0,
+        70.0
+      ],
+      "max_note_grid_error_seconds": 4.98192783027207e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "lyrical",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 5.47657922912207,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.403899423785784,
+        5.520912034538583
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0266065623685128,
+      "lead_velocity_p10_p90": [
+        54.0,
+        70.0
+      ],
+      "max_note_grid_error_seconds": 4.972244500578427e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "flowing",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 3.1883181168188335,
+      "phrase_end_slowdown_p10_p90_percent": [
+        3.142008031547674,
+        3.216624126068135
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0282287132621084,
+      "lead_velocity_p10_p90": [
+        56.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 2.900658570581527e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "flowing",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0267407130766986,
+      "lead_velocity_p10_p90": [
+        56.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.999088645263328e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "flowing",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 3.1883181168188446,
+      "phrase_end_slowdown_p10_p90_percent": [
+        3.1420080315476753,
+        3.216624126068135
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0264762872414406,
+      "lead_velocity_p10_p90": [
+        56.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.951724541513158e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "driving",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 1.5965778496637495,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.5852759713160114,
+        1.6034025818585929
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0135595536113562,
+      "lead_velocity_p10_p90": [
+        59.0,
+        75.0
+      ],
+      "max_note_grid_error_seconds": 1.1473752735469134e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "driving",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 1.012813923657364,
+      "lead_velocity_p10_p90": [
+        59.0,
+        75.0
+      ],
+      "max_note_grid_error_seconds": 4.992074380538725e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "driving",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 1.5965778496637384,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.5852759713160125,
+        1.6034025818585818
+      ],
+      "bar_tempo_p10_p90_ratio": 1.01271248016428,
+      "lead_velocity_p10_p90": [
+        59.0,
+        75.0
+      ],
+      "max_note_grid_error_seconds": 4.958686652400957e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "unfolding",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 7.738426626323736,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.187107017654782,
+        23.413269493844034
+      ],
+      "bar_tempo_p10_p90_ratio": 1.3279735410595417,
+      "lead_velocity_p10_p90": [
+        56.0,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 5.359674722171803e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "unfolding",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        16.415868673050603
+      ],
+      "bar_tempo_p10_p90_ratio": 1.3183332228301936,
+      "lead_velocity_p10_p90": [
+        56.0,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.975832439413352e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "refrain",
+      "style": "unfolding",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 7.738426626323747,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.187107017654792,
+        23.413269493844048
+      ],
+      "bar_tempo_p10_p90_ratio": 1.3279185569986467,
+      "lead_velocity_p10_p90": [
+        56.0,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.953101608862198e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "reverie",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 20.08693051394028,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.08689975372293,
+        20.086987165958536
+      ],
+      "bar_tempo_p10_p90_ratio": 1.068124307328357,
+      "lead_velocity_p10_p90": [
+        54.0,
+        73.0
+      ],
+      "max_note_grid_error_seconds": 2.1644123648911773e-06
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "reverie",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 7.602965010014772,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.602920202549193,
+        7.60301348531112
+      ],
+      "bar_tempo_p10_p90_ratio": 1.1045540858822827,
+      "lead_velocity_p10_p90": [
+        54.0,
+        73.0
+      ],
+      "max_note_grid_error_seconds": 4.995510280991766e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "reverie",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 20.08693051394029,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.08689975372293,
+        20.086987165958536
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0534679777711473,
+      "lead_velocity_p10_p90": [
+        54.0,
+        73.0
+      ],
+      "max_note_grid_error_seconds": 4.998587002091881e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "spacious",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 10.204484698559623,
+      "phrase_end_slowdown_p10_p90_percent": [
+        10.028624644642692,
+        10.690065201450683
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0458804370719625,
+      "lead_velocity_p10_p90": [
+        52.0,
+        69.0
+      ],
+      "max_note_grid_error_seconds": 5.440097797304588e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "spacious",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.5151962937817056
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0252172026380528,
+      "lead_velocity_p10_p90": [
+        52.0,
+        69.0
+      ],
+      "max_note_grid_error_seconds": 4.933055777200934e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "spacious",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 10.204484698559613,
+      "phrase_end_slowdown_p10_p90_percent": [
+        10.028624644642703,
+        10.690065201450683
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0374087491170447,
+      "lead_velocity_p10_p90": [
+        52.0,
+        69.0
+      ],
+      "max_note_grid_error_seconds": 4.958895942763775e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "lyrical",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 5.468969282930086,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.351069415905616,
+        5.665296560869771
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0446018412614648,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.3
+      ],
+      "max_note_grid_error_seconds": 3.865769619437742e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "lyrical",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.23625046737743355
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0335966023950345,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.3
+      ],
+      "max_note_grid_error_seconds": 4.997939413442509e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "lyrical",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 5.468969282930086,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.351069415905606,
+        5.665296560869769
+      ],
+      "bar_tempo_p10_p90_ratio": 1.040213652906539,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.3
+      ],
+      "max_note_grid_error_seconds": 4.998952078949515e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "flowing",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 3.1973504688434184,
+      "phrase_end_slowdown_p10_p90_percent": [
+        3.1084193967414433,
+        3.414062867030402
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0418315946459706,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.3
+      ],
+      "max_note_grid_error_seconds": 2.835968980718917e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "flowing",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.2586698282205913
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0366910081308236,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.3
+      ],
+      "max_note_grid_error_seconds": 4.99512776030997e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "flowing",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 3.1973504688434238,
+      "phrase_end_slowdown_p10_p90_percent": [
+        3.108419396741433,
+        3.414062867030411
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0393290297575644,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.3
+      ],
+      "max_note_grid_error_seconds": 4.970199469767067e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "driving",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 1.6022391089248578,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.5769716356610475,
+        1.7143425275055735
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0201026249385676,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.3
+      ],
+      "max_note_grid_error_seconds": 1.1189636765607247e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "driving",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.12578307399350844
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0176147241275508,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.3
+      ],
+      "max_note_grid_error_seconds": 4.98545400517969e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "driving",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 1.6022391089248522,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.5769716356610464,
+        1.7143425275055835
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0188920508806214,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.3
+      ],
+      "max_note_grid_error_seconds": 4.987328594552309e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "unfolding",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 4.604050405040505,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.604050405040505,
+        4.604050405040505
+      ],
+      "bar_tempo_p10_p90_ratio": 2.0379799634422517,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 3.533052944248993e-05
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "unfolding",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 2.039574751111487,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.980236383289594e-07
+    },
+    {
+      "seed": 41,
+      "blueprint": "ground",
+      "style": "unfolding",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 4.6040504050404945,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.6040504050404945,
+        4.6040504050404945
+      ],
+      "bar_tempo_p10_p90_ratio": 2.0421560098923117,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.971565203959472e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "reverie",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 20.086917574006748,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.086900096917752,
+        20.086977921640766
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0537091459079577,
+      "lead_velocity_p10_p90": [
+        55.8,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 3.831334026926925e-06
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "reverie",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 7.602976143441065,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.602909379491012,
+        7.603008987775228
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0854863254850773,
+      "lead_velocity_p10_p90": [
+        55.8,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.943975877580442e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "reverie",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 20.086917574006748,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.08690009691776,
+        20.086977921640774
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0466699236691797,
+      "lead_velocity_p10_p90": [
+        55.8,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.993042637124745e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "spacious",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 9.279934687953551,
+      "phrase_end_slowdown_p10_p90_percent": [
+        9.082374796675326,
+        9.92092954817999
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0378217019768268,
+      "lead_velocity_p10_p90": [
+        52.8,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.775328869754958e-05
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "spacious",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.766184132138279
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0269149620532472,
+      "lead_velocity_p10_p90": [
+        52.8,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.857485471632117e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "spacious",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 9.279934687953538,
+      "phrase_end_slowdown_p10_p90_percent": [
+        9.082374796675326,
+        9.920929548179993
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0340660994487447,
+      "lead_velocity_p10_p90": [
+        52.8,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.944782574511919e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "lyrical",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 4.887840420449119,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.76339820213582,
+        5.339337088506255
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0332948871536023,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 3.138174091077417e-05
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "lyrical",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.4317426274931524
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0280020361740565,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.995691540443659e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "lyrical",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 4.887840420449119,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.763398202135812,
+        5.339337088506248
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0302808508720205,
+      "lead_velocity_p10_p90": [
+        55.1,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.989221622508921e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "flowing",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 2.901110999899914,
+      "phrase_end_slowdown_p10_p90_percent": [
+        2.818840723596152,
+        3.2582570500406915
+      ],
+      "bar_tempo_p10_p90_ratio": 1.033335835119682,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 3.5581484141289366e-05
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "flowing",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.3781959226572451
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0312061154338303,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.987964956626456e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "flowing",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 2.901110999899925,
+      "phrase_end_slowdown_p10_p90_percent": [
+        2.818840723596172,
+        3.2582570500406827
+      ],
+      "bar_tempo_p10_p90_ratio": 1.032668893521588,
+      "lead_velocity_p10_p90": [
+        57.8,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.962956001719476e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "driving",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 1.4829603858622642,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.4618853046684555,
+        1.6631450894379407
+      ],
+      "bar_tempo_p10_p90_ratio": 1.016329452841496,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 2.1988124437655188e-05
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "driving",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.1882563913977875
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0152857450325334,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 4.978384091636201e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "driving",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 1.482960385862253,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.4618853046684532,
+        1.6631450894379407
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0159960492008264,
+      "lead_velocity_p10_p90": [
+        60.8,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 4.999147265039028e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "unfolding",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 7.623099850968695,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.834501472857189,
+        20.633930857874518
+      ],
+      "bar_tempo_p10_p90_ratio": 1.7402099386442917,
+      "lead_velocity_p10_p90": [
+        56.4,
+        76.60000000000001
+      ],
+      "max_note_grid_error_seconds": 4.617162943532094e-05
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "unfolding",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        14.084507042253524
+      ],
+      "bar_tempo_p10_p90_ratio": 1.7303923453335541,
+      "lead_velocity_p10_p90": [
+        56.4,
+        76.60000000000001
+      ],
+      "max_note_grid_error_seconds": 4.98765388101674e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "developmental_arch",
+      "style": "unfolding",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 7.623099850968695,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.8345014728571805,
+        20.633930857874514
+      ],
+      "bar_tempo_p10_p90_ratio": 1.741206301449737,
+      "lead_velocity_p10_p90": [
+        56.4,
+        76.60000000000001
+      ],
+      "max_note_grid_error_seconds": 4.971533940079098e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "reverie",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 20.08691593767962,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.086902957466222,
+        20.086976813848047
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0412143529771383,
+      "lead_velocity_p10_p90": [
+        53.7,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.858207660163316e-06
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "reverie",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 7.602976143441065,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.602949766355138,
+        7.602996322727861
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0800677206145006,
+      "lead_velocity_p10_p90": [
+        53.7,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.969236968577206e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "reverie",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 20.086915937679628,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.086902957466222,
+        20.086976813848057
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0359199885689927,
+      "lead_velocity_p10_p90": [
+        53.7,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.99147361665564e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "spacious",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 9.279934687953551,
+      "phrase_end_slowdown_p10_p90_percent": [
+        9.194363057897304,
+        9.330718715797149
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0336295879489956,
+      "lead_velocity_p10_p90": [
+        51.0,
+        66.0
+      ],
+      "max_note_grid_error_seconds": 4.467484848191816e-05
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "spacious",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0166498830357118,
+      "lead_velocity_p10_p90": [
+        51.0,
+        66.0
+      ],
+      "max_note_grid_error_seconds": 4.903487322849287e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "spacious",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 9.279934687953538,
+      "phrase_end_slowdown_p10_p90_percent": [
+        9.194363057897291,
+        9.33071871579716
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0260430359801753,
+      "lead_velocity_p10_p90": [
+        51.0,
+        66.0
+      ],
+      "max_note_grid_error_seconds": 4.973925342710572e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "lyrical",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 4.887840420449119,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.829863991829869,
+        4.923123195380175
+      ],
+      "bar_tempo_p10_p90_ratio": 1.025851085969958,
+      "lead_velocity_p10_p90": [
+        54.0,
+        70.0
+      ],
+      "max_note_grid_error_seconds": 3.1314072487020894e-05
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "lyrical",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0217961331746226,
+      "lead_velocity_p10_p90": [
+        54.0,
+        70.0
+      ],
+      "max_note_grid_error_seconds": 4.968729641063874e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "lyrical",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 4.887840420449119,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.8298639918298685,
+        4.923123195380175
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0236642793901398,
+      "lead_velocity_p10_p90": [
+        54.0,
+        70.0
+      ],
+      "max_note_grid_error_seconds": 4.988243631487421e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "flowing",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 2.901110999899914,
+      "phrase_end_slowdown_p10_p90_percent": [
+        2.862718024118324,
+        2.9245283018867863
+      ],
+      "bar_tempo_p10_p90_ratio": 1.025624858688782,
+      "lead_velocity_p10_p90": [
+        56.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 2.3882480817860596e-05
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "flowing",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0242917076850593,
+      "lead_velocity_p10_p90": [
+        56.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.995717972633429e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "flowing",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 2.901110999899925,
+      "phrase_end_slowdown_p10_p90_percent": [
+        2.862718024118326,
+        2.9245283018867863
+      ],
+      "bar_tempo_p10_p90_ratio": 1.024040441404473,
+      "lead_velocity_p10_p90": [
+        56.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.97627191009542e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "driving",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 1.4829603858622642,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.4732048931170105,
+        1.4888465507660542
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0125829297159523,
+      "lead_velocity_p10_p90": [
+        59.0,
+        75.0
+      ],
+      "max_note_grid_error_seconds": 9.678304778049096e-06
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "driving",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0118941587922075,
+      "lead_velocity_p10_p90": [
+        59.0,
+        75.0
+      ],
+      "max_note_grid_error_seconds": 4.979704257834783e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "driving",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 1.482960385862253,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.4732048931170105,
+        1.488846550766043
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0117979418621221,
+      "lead_velocity_p10_p90": [
+        59.0,
+        75.0
+      ],
+      "max_note_grid_error_seconds": 4.923728482708611e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "unfolding",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 7.194233473980304,
+      "phrase_end_slowdown_p10_p90_percent": [
+        6.715329425433724,
+        21.914340588988466
+      ],
+      "bar_tempo_p10_p90_ratio": 1.2999473540526685,
+      "lead_velocity_p10_p90": [
+        56.0,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.808080930729375e-05
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "unfolding",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        15.364916773367476
+      ],
+      "bar_tempo_p10_p90_ratio": 1.2913520683713031,
+      "lead_velocity_p10_p90": [
+        56.0,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.99835639544699e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "refrain",
+      "style": "unfolding",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 7.194233473980304,
+      "phrase_end_slowdown_p10_p90_percent": [
+        6.715329425433736,
+        21.914340588988466
+      ],
+      "bar_tempo_p10_p90_ratio": 1.2998976147428565,
+      "lead_velocity_p10_p90": [
+        56.0,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.98352733302454e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "reverie",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 20.086931711381023,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.08688927147001,
+        20.086962625161746
+      ],
+      "bar_tempo_p10_p90_ratio": 1.063751741715898,
+      "lead_velocity_p10_p90": [
+        54.0,
+        73.0
+      ],
+      "max_note_grid_error_seconds": 3.417067276245689e-06
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "reverie",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 7.60298972369432,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.602942579341618,
+        7.603009845535952
+      ],
+      "bar_tempo_p10_p90_ratio": 1.1000663554833185,
+      "lead_velocity_p10_p90": [
+        54.0,
+        73.0
+      ],
+      "max_note_grid_error_seconds": 4.996549449742815e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "reverie",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 20.086931711381027,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.08688927147002,
+        20.086962625161735
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0487903614082752,
+      "lead_velocity_p10_p90": [
+        54.0,
+        73.0
+      ],
+      "max_note_grid_error_seconds": 4.925601828631443e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "spacious",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 9.2789246453579,
+      "phrase_end_slowdown_p10_p90_percent": [
+        9.133291670386578,
+        9.726284282082265
+      ],
+      "bar_tempo_p10_p90_ratio": 1.041413028908632,
+      "lead_velocity_p10_p90": [
+        52.0,
+        69.0
+      ],
+      "max_note_grid_error_seconds": 4.441007905597871e-05
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "spacious",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.46842659501071804
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0228759856555119,
+      "lead_velocity_p10_p90": [
+        52.0,
+        69.0
+      ],
+      "max_note_grid_error_seconds": 4.994168847360925e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "spacious",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 9.2789246453579,
+      "phrase_end_slowdown_p10_p90_percent": [
+        9.13329167038659,
+        9.726284282082254
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0338000248915948,
+      "lead_velocity_p10_p90": [
+        52.0,
+        69.0
+      ],
+      "max_note_grid_error_seconds": 4.998863261107545e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "lyrical",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 4.887048323932963,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.787617936938257,
+        5.060314703625801
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0396345292934974,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.3
+      ],
+      "max_note_grid_error_seconds": 3.0868732636690766e-05
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "lyrical",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.2110663301543459
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0299257046297998,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.3
+      ],
+      "max_note_grid_error_seconds": 4.983937600400168e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "lyrical",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 4.887048323932958,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.787617936938248,
+        5.0603147036258
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0357559581354872,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.3
+      ],
+      "max_note_grid_error_seconds": 4.999402136718345e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "flowing",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 2.908843170964548,
+      "phrase_end_slowdown_p10_p90_percent": [
+        2.8348088600263877,
+        3.1094114837066402
+      ],
+      "bar_tempo_p10_p90_ratio": 1.037976981745436,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.3
+      ],
+      "max_note_grid_error_seconds": 2.338770164556081e-05
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "flowing",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.23558676175186372
+      ],
+      "bar_tempo_p10_p90_ratio": 1.033341322342192,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.3
+      ],
+      "max_note_grid_error_seconds": 4.99644343676664e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "flowing",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 2.908843170964542,
+      "phrase_end_slowdown_p10_p90_percent": [
+        2.834808860026378,
+        3.109411483706649
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0357140384161998,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.3
+      ],
+      "max_note_grid_error_seconds": 4.994140283542947e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "driving",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 1.4878432848962675,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.4660305533401419,
+        1.5929136355030626
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0186552224701035,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.3
+      ],
+      "max_note_grid_error_seconds": 9.596823190349824e-06
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "driving",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.11687354655123497
+      ],
+      "bar_tempo_p10_p90_ratio": 1.016352719054381,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.3
+      ],
+      "max_note_grid_error_seconds": 4.972337066533328e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "driving",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 1.487843284896262,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.4660305533401408,
+        1.5929136355030737
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0175335807135881,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.3
+      ],
+      "max_note_grid_error_seconds": 4.972645823997368e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "unfolding",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 4.405770887166238,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.405770887166238,
+        4.405770887166238
+      ],
+      "bar_tempo_p10_p90_ratio": 1.9492565723122257,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 3.252158916922099e-05
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "unfolding",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 1.9514770237701105,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.985271431223737e-07
+    },
+    {
+      "seed": 2102,
+      "blueprint": "ground",
+      "style": "unfolding",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 4.405770887166227,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.405770887166227,
+        4.405770887166227
+      ],
+      "bar_tempo_p10_p90_ratio": 1.953140900616679,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.970859350805767e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "reverie",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 20.0869035501681,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.086867207123117,
+        20.086983830040207
+      ],
+      "bar_tempo_p10_p90_ratio": 1.058719418702262,
+      "lead_velocity_p10_p90": [
+        54.6,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 3.6768125113439964e-06
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "reverie",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 7.6029758482750065,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.602918051219561,
+        7.602998415282385
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0870569104086487,
+      "lead_velocity_p10_p90": [
+        54.6,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.997928826355746e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "reverie",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 20.0869035501681,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.086867207123117,
+        20.086983830040207
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0517245390749508,
+      "lead_velocity_p10_p90": [
+        54.6,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.999208016442935e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "spacious",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 8.368946335078531,
+      "phrase_end_slowdown_p10_p90_percent": [
+        8.215869174899495,
+        8.935336233291414
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0348795243571187,
+      "lead_velocity_p10_p90": [
+        52.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 3.9305999933958446e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "spacious",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.6282596484069004
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0241994885113423,
+      "lead_velocity_p10_p90": [
+        52.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.877448986917443e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "spacious",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 8.368946335078519,
+      "phrase_end_slowdown_p10_p90_percent": [
+        8.2158691748995,
+        8.935336233291414
+      ],
+      "bar_tempo_p10_p90_ratio": 1.030086843670446,
+      "lead_velocity_p10_p90": [
+        52.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.993619171500541e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "lyrical",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 5.550868149755839,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.3909432011820275,
+        5.889730613498266
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0374452733468418,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.023271571895748e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "lyrical",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.3803508271624789
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0306221826808475,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.982796042440896e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "lyrical",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 5.550868149755839,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.390943201182021,
+        5.889730613498266
+      ],
+      "bar_tempo_p10_p90_ratio": 1.033997846393366,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.976051997118702e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "flowing",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 3.223779334890442,
+      "phrase_end_slowdown_p10_p90_percent": [
+        3.122519085365365,
+        3.84043807599429
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0364909228593648,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.401471736059648e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "flowing",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.6804511525998724
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0347387841214566,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.997374389859033e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "flowing",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 3.223779334890464,
+      "phrase_end_slowdown_p10_p90_percent": [
+        3.1225190853653872,
+        3.84043807599429
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0357458907619062,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.970972966589216e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "driving",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 1.6102859105349032,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.5854676472321794,
+        1.8080317953028557
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0171647854668298,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 2.4382245570109262e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "driving",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.20511823723595723
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0159616988164422,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 4.984590660228605e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "driving",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 1.6102859105348921,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.5854676472321771,
+        1.8080317953028557
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0168023877788834,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 4.998678519996247e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "unfolding",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 8.40703884834772,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.322055529766383,
+        20.3500683994528
+      ],
+      "bar_tempo_p10_p90_ratio": 1.8022621638373237,
+      "lead_velocity_p10_p90": [
+        57.0,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 5.516405747130193e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "unfolding",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        13.352667578659373
+      ],
+      "bar_tempo_p10_p90_ratio": 1.7843833894997716,
+      "lead_velocity_p10_p90": [
+        57.0,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 4.972350922116675e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "developmental_arch",
+      "style": "unfolding",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 8.40703884834772,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.322055529766372,
+        20.350068399452816
+      ],
+      "bar_tempo_p10_p90_ratio": 1.8004632518695403,
+      "lead_velocity_p10_p90": [
+        57.0,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 4.935851904974697e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "reverie",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 20.086915944889196,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.08690158306313,
+        20.086983384039087
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0444366263721592,
+      "lead_velocity_p10_p90": [
+        53.7,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.53002038369732e-06
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "reverie",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 7.60299446881556,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.602955177671909,
+        7.603015388748185
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0829692330515928,
+      "lead_velocity_p10_p90": [
+        53.7,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.989256652265794e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "reverie",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 20.0869159448892,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.086901583063145,
+        20.086983384039087
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0396237033429978,
+      "lead_velocity_p10_p90": [
+        53.7,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.952362786525555e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "spacious",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 8.368946335078531,
+      "phrase_end_slowdown_p10_p90_percent": [
+        8.299287719241322,
+        8.410226899046357
+      ],
+      "bar_tempo_p10_p90_ratio": 1.030082633193851,
+      "lead_velocity_p10_p90": [
+        51.0,
+        66.0
+      ],
+      "max_note_grid_error_seconds": 3.595574875703278e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "spacious",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 1.014977676144203,
+      "lead_velocity_p10_p90": [
+        51.0,
+        66.0
+      ],
+      "max_note_grid_error_seconds": 4.99130692332983e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "spacious",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 8.368946335078519,
+      "phrase_end_slowdown_p10_p90_percent": [
+        8.299287719241322,
+        8.41022689904637
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0233165272374516,
+      "lead_velocity_p10_p90": [
+        51.0,
+        66.0
+      ],
+      "max_note_grid_error_seconds": 4.978377603492845e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "lyrical",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 5.550868149755839,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.476216681476323,
+        5.596416849015318
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0295092271557091,
+      "lead_velocity_p10_p90": [
+        54.0,
+        70.0
+      ],
+      "max_note_grid_error_seconds": 4.0919269196137975e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "lyrical",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 1.024817371485491,
+      "lead_velocity_p10_p90": [
+        54.0,
+        70.0
+      ],
+      "max_note_grid_error_seconds": 4.952451320150431e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "lyrical",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 5.550868149755839,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.476216681476323,
+        5.596416849015318
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0269794721916192,
+      "lead_velocity_p10_p90": [
+        54.0,
+        70.0
+      ],
+      "max_note_grid_error_seconds": 4.999409100037155e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "flowing",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 3.223779334890442,
+      "phrase_end_slowdown_p10_p90_percent": [
+        3.1764410545315394,
+        3.2527213556278745
+      ],
+      "bar_tempo_p10_p90_ratio": 1.028551004166882,
+      "lead_velocity_p10_p90": [
+        56.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 2.9678130417210014e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "flowing",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0270440340097466,
+      "lead_velocity_p10_p90": [
+        56.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.932270911695014e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "flowing",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 3.223779334890464,
+      "phrase_end_slowdown_p10_p90_percent": [
+        3.1764410545315416,
+        3.2527213556278634
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0267781476600775,
+      "lead_velocity_p10_p90": [
+        56.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.944458211753044e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "driving",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 1.6102859105349032,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.5987898268222944,
+        1.6172285936017938
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0136769912122245,
+      "lead_velocity_p10_p90": [
+        59.0,
+        75.0
+      ],
+      "max_note_grid_error_seconds": 1.1365376877847666e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "driving",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0129248379549562,
+      "lead_velocity_p10_p90": [
+        59.0,
+        75.0
+      ],
+      "max_note_grid_error_seconds": 4.951623253646176e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "driving",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 1.6102859105348921,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.5987898268222944,
+        1.6172285936017827
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0128228593411015,
+      "lead_velocity_p10_p90": [
+        59.0,
+        75.0
+      ],
+      "max_note_grid_error_seconds": 4.965066295881115e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "unfolding",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 7.738426626323736,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.187107017654782,
+        23.413269493844034
+      ],
+      "bar_tempo_p10_p90_ratio": 1.3279735410595417,
+      "lead_velocity_p10_p90": [
+        56.0,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 5.359674722171803e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "unfolding",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        16.415868673050603
+      ],
+      "bar_tempo_p10_p90_ratio": 1.3183332228301936,
+      "lead_velocity_p10_p90": [
+        56.0,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.975832439413352e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "refrain",
+      "style": "unfolding",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 7.738426626323747,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.187107017654792,
+        23.413269493844048
+      ],
+      "bar_tempo_p10_p90_ratio": 1.3279185569986467,
+      "lead_velocity_p10_p90": [
+        56.0,
+        71.0
+      ],
+      "max_note_grid_error_seconds": 4.98904057621985e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "reverie",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 20.08693335770775,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.08688647182197,
+        20.086967405063913
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0686630649219973,
+      "lead_velocity_p10_p90": [
+        54.0,
+        73.0
+      ],
+      "max_note_grid_error_seconds": 1.338977355658244e-06
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "reverie",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 7.602969993488157,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.602920014041094,
+        7.603017057483486
+      ],
+      "bar_tempo_p10_p90_ratio": 1.1051060961684667,
+      "lead_velocity_p10_p90": [
+        54.0,
+        73.0
+      ],
+      "max_note_grid_error_seconds": 4.929144949983311e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "reverie",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 20.086933357707757,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.08688647182197,
+        20.086967405063913
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0540439232098975,
+      "lead_velocity_p10_p90": [
+        54.0,
+        73.0
+      ],
+      "max_note_grid_error_seconds": 4.996694684678005e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "spacious",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 8.368124856853054,
+      "phrase_end_slowdown_p10_p90_percent": [
+        8.249496008386426,
+        8.776745472591486
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0370818628292027,
+      "lead_velocity_p10_p90": [
+        52.0,
+        69.0
+      ],
+      "max_note_grid_error_seconds": 3.5800971801336345e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "spacious",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.42241068797276293
+      ],
+      "bar_tempo_p10_p90_ratio": 1.020583164757879,
+      "lead_velocity_p10_p90": [
+        52.0,
+        69.0
+      ],
+      "max_note_grid_error_seconds": 4.920064355928844e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "spacious",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 8.368124856853044,
+      "phrase_end_slowdown_p10_p90_percent": [
+        8.249496008386437,
+        8.776745472591486
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0302943300458,
+      "lead_velocity_p10_p90": [
+        52.0,
+        69.0
+      ],
+      "max_note_grid_error_seconds": 4.917361309253465e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "lyrical",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 5.5422975539890675,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.421970305977143,
+        5.741566584656581
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0452320774898387,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.3
+      ],
+      "max_note_grid_error_seconds": 4.014973490029661e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "lyrical",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.2394246695891578
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0340608559453248,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.3
+      ],
+      "max_note_grid_error_seconds": 4.961062742836475e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "lyrical",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 5.5422975539890675,
+      "phrase_end_slowdown_p10_p90_percent": [
+        5.421970305977133,
+        5.74156658465658
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0407788250769332,
+      "lead_velocity_p10_p90": [
+        55.0,
+        72.3
+      ],
+      "max_note_grid_error_seconds": 4.993705147171568e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "flowing",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 3.233014343344637,
+      "phrase_end_slowdown_p10_p90_percent": [
+        3.1421162071175304,
+        3.451638634519689
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0423086151955567,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.3
+      ],
+      "max_note_grid_error_seconds": 2.885113677564277e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "flowing",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.26151691019093654
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0371048269022645,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.3
+      ],
+      "max_note_grid_error_seconds": 4.928163832573773e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "flowing",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 3.233014343344637,
+      "phrase_end_slowdown_p10_p90_percent": [
+        3.1421162071175304,
+        3.4516386345196994
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0397758970800373,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.3
+      ],
+      "max_note_grid_error_seconds": 4.973758009896301e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "driving",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 1.6160449839026703,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.5903436816000205,
+        1.728987180427911
+      ],
+      "bar_tempo_p10_p90_ratio": 1.020277529346892,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.3
+      ],
+      "max_note_grid_error_seconds": 1.1272168734421939e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "driving",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.12685758880367162
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0177672136920928,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.3
+      ],
+      "max_note_grid_error_seconds": 4.991931374931369e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "driving",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 1.6160449839026703,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.5903436816000194,
+        1.7289871804279222
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0190558381505748,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.3
+      ],
+      "max_note_grid_error_seconds": 4.991866333625694e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "unfolding",
+      "meter": "4/4",
+      "median_phrase_end_slowdown_percent": 4.604050405040505,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.604050405040505,
+        4.604050405040505
+      ],
+      "bar_tempo_p10_p90_ratio": 2.0379799634422517,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 3.533052944248993e-05
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "unfolding",
+      "meter": "3/4",
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.0
+      ],
+      "bar_tempo_p10_p90_ratio": 2.039574751111487,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.977428247343596e-07
+    },
+    {
+      "seed": 2401,
+      "blueprint": "ground",
+      "style": "unfolding",
+      "meter": "12/8",
+      "median_phrase_end_slowdown_percent": 4.6040504050404945,
+      "phrase_end_slowdown_p10_p90_percent": [
+        4.6040504050404945,
+        4.6040504050404945
+      ],
+      "bar_tempo_p10_p90_ratio": 2.0421560098923117,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.971565203959472e-07
+    }
+  ],
+  "audio": [
+    {
+      "style": "driving",
+      "meter": "4/4",
+      "path": "renders/expression/driving/4-4/piece-2401.wav",
+      "sha256": "1ba01ecf4f8e0e822f76eadcdd9214aca78820e69d56b21bd6f85d322105121b",
+      "render": {
+        "instrument_manifest": {
+          "instrument": "Kontakt 8 / NOIRE Felt",
+          "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+          "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+          "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+        },
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "plugin_name": "Kontakt 8",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "sample_rate": 44100,
+        "gain": 4.0,
+        "effective_gain": 4.0,
+        "pre_headroom_peak": 0.3388040065765381,
+        "render_seconds": 1.4202224999899045
+      },
+      "section_rms_db": {
+        "apex": -23.434827401974072,
+        "coda": -33.09271774481475,
+        "release": -27.50440923782124,
+        "development": -24.604965196665987,
+        "changed_return": -24.96653429591381,
+        "question": -26.68297348925481,
+        "opening_out": -27.082777962771452,
+        "retreat": -33.12225812423223,
+        "partial_answer": -26.23037603950031
+      },
+      "climax_above_opening_db": 3.2481460872807375,
+      "median_phrase_end_slowdown_percent": 1.6102859105349032,
+      "phrase_end_slowdown_p10_p90_percent": [
+        1.5854676472321794,
+        1.8080317953028557
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0171647854668298,
+      "lead_velocity_p10_p90": [
+        60.0,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 2.4382245570109262e-05
+    },
+    {
+      "style": "flowing",
+      "meter": "4/4",
+      "path": "renders/expression/flowing/4-4/piece-2401.wav",
+      "sha256": "74b098afcd1b1db11e27b3fca649fae9577457c50902ba540ebfcce886381120",
+      "render": {
+        "instrument_manifest": {
+          "instrument": "Kontakt 8 / NOIRE Felt",
+          "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+          "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+          "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+        },
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "plugin_name": "Kontakt 8",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "sample_rate": 44100,
+        "gain": 4.0,
+        "effective_gain": 4.0,
+        "pre_headroom_peak": 0.35238081216812134,
+        "render_seconds": 1.9414404169656336
+      },
+      "section_rms_db": {
+        "apex": -24.56642877055506,
+        "coda": -34.47103932650624,
+        "release": -29.25942316792853,
+        "development": -27.264953968734908,
+        "changed_return": -28.274321638052584,
+        "question": -30.02068866564003,
+        "opening_out": -29.041218751928923,
+        "retreat": -34.19622642236923,
+        "partial_answer": -29.406144043796875
+      },
+      "climax_above_opening_db": 5.45425989508497,
+      "median_phrase_end_slowdown_percent": 3.223779334890442,
+      "phrase_end_slowdown_p10_p90_percent": [
+        3.122519085365365,
+        3.84043807599429
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0364909228593648,
+      "lead_velocity_p10_p90": [
+        57.0,
+        74.0
+      ],
+      "max_note_grid_error_seconds": 4.401471736059648e-05
+    },
+    {
+      "style": "reverie",
+      "meter": "3/4",
+      "path": "renders/expression/reverie/3-4/piece-2401.wav",
+      "sha256": "bac3838abd0dfb22fa661e3ab9c945040b12d6e8c6151e93b6c31db1d9276e9a",
+      "render": {
+        "instrument_manifest": {
+          "instrument": "Kontakt 8 / NOIRE Felt",
+          "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+          "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+          "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+        },
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "plugin_name": "Kontakt 8",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "sample_rate": 44100,
+        "gain": 4.0,
+        "effective_gain": 4.0,
+        "pre_headroom_peak": 0.331624299287796,
+        "render_seconds": 1.1108924170257524
+      },
+      "section_rms_db": {
+        "apex": -23.50343482878065,
+        "coda": -34.258915193586354,
+        "release": -27.847289303975998,
+        "development": -26.31351545102826,
+        "changed_return": -27.151230007390915,
+        "question": -28.863935410491152,
+        "opening_out": -26.786740855486308,
+        "retreat": -33.29191575844164,
+        "partial_answer": -27.140777937995306
+      },
+      "climax_above_opening_db": 5.3605005817105,
+      "median_phrase_end_slowdown_percent": 7.6029758482750065,
+      "phrase_end_slowdown_p10_p90_percent": [
+        7.602918051219561,
+        7.602998415282385
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0870569104086487,
+      "lead_velocity_p10_p90": [
+        54.6,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.997928826355746e-07
+    },
+    {
+      "style": "reverie",
+      "meter": "4/4",
+      "path": "renders/expression/reverie/4-4/piece-2401.wav",
+      "sha256": "aad3f28c6eeba8175360754563795e4e17ec0ccf2947158303deeba086f8335a",
+      "render": {
+        "instrument_manifest": {
+          "instrument": "Kontakt 8 / NOIRE Felt",
+          "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+          "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+          "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+        },
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "plugin_name": "Kontakt 8",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "sample_rate": 44100,
+        "gain": 4.0,
+        "effective_gain": 4.0,
+        "pre_headroom_peak": 0.3024364411830902,
+        "render_seconds": 1.4199457080103457
+      },
+      "section_rms_db": {
+        "apex": -24.277778111168846,
+        "coda": -35.59880887380266,
+        "release": -28.678664131049615,
+        "development": -27.382242402878553,
+        "changed_return": -28.069680718578468,
+        "question": -30.34401362041063,
+        "opening_out": -27.843190699113023,
+        "retreat": -34.704709371806395,
+        "partial_answer": -28.467579626027888
+      },
+      "climax_above_opening_db": 6.0662355092417855,
+      "median_phrase_end_slowdown_percent": 20.0869035501681,
+      "phrase_end_slowdown_p10_p90_percent": [
+        20.086867207123117,
+        20.086983830040207
+      ],
+      "bar_tempo_p10_p90_ratio": 1.058719418702262,
+      "lead_velocity_p10_p90": [
+        54.6,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 3.6768125113439964e-06
+    },
+    {
+      "style": "spacious",
+      "meter": "3/4",
+      "path": "renders/expression/spacious/3-4/piece-2401.wav",
+      "sha256": "502ff973258fc859f45b22609d894e2d707a7cd342aaad25be700899d642486e",
+      "render": {
+        "instrument_manifest": {
+          "instrument": "Kontakt 8 / NOIRE Felt",
+          "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+          "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+          "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+        },
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "plugin_name": "Kontakt 8",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "sample_rate": 44100,
+        "gain": 4.0,
+        "effective_gain": 4.0,
+        "pre_headroom_peak": 0.3020596206188202,
+        "render_seconds": 1.4628643749747425
+      },
+      "section_rms_db": {
+        "apex": -26.293122531484254,
+        "coda": -36.93402367548358,
+        "release": -33.26929698476414,
+        "development": -31.539498329016055,
+        "changed_return": -31.83257786026462,
+        "question": -33.354223182127456,
+        "opening_out": -32.81756767083331,
+        "retreat": -34.438241281101256,
+        "partial_answer": -31.698535149981506
+      },
+      "climax_above_opening_db": 7.061100650643201,
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        0.6282596484069004
+      ],
+      "bar_tempo_p10_p90_ratio": 1.0241994885113423,
+      "lead_velocity_p10_p90": [
+        52.0,
+        72.0
+      ],
+      "max_note_grid_error_seconds": 4.877448986917443e-07
+    },
+    {
+      "style": "unfolding",
+      "meter": "3/4",
+      "path": "renders/expression/unfolding/3-4/piece-2401.wav",
+      "sha256": "f2fbb636d60752b1d0f758794b6cd1a65c7ea5ca86a645f386c3fbecb5453e99",
+      "render": {
+        "instrument_manifest": {
+          "instrument": "Kontakt 8 / NOIRE Felt",
+          "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+          "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+          "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+        },
+        "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+        "plugin_name": "Kontakt 8",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "sample_rate": 44100,
+        "gain": 4.0,
+        "effective_gain": 4.0,
+        "pre_headroom_peak": 0.3433365821838379,
+        "render_seconds": 1.4895258749602363
+      },
+      "section_rms_db": {
+        "apex": -23.838876315775806,
+        "coda": -34.99774575895377,
+        "release": -30.04646121321862,
+        "development": -27.251516088019883,
+        "changed_return": -29.015389132171432,
+        "question": -31.21726853390433,
+        "opening_out": -30.043175636684317,
+        "retreat": -34.14361185784274,
+        "partial_answer": -30.326433318696132
+      },
+      "climax_above_opening_db": 7.378392218128525,
+      "median_phrase_end_slowdown_percent": 0.0,
+      "phrase_end_slowdown_p10_p90_percent": [
+        0.0,
+        13.352667578659373
+      ],
+      "bar_tempo_p10_p90_ratio": 1.7843833894997716,
+      "lead_velocity_p10_p90": [
+        57.0,
+        77.0
+      ],
+      "max_note_grid_error_seconds": 4.972350922116675e-07
+    }
+  ],
+  "references": [
+    {
+      "title": "New Home",
+      "source_url": "https://www.youtube.com/watch?v=_IBj20ojJnU",
+      "sha256": "39caac6d51e4536e87edd7568228354cb0697a3a256f37f73bbcff5db91618c4",
+      "prior_active_rms_spread_db": 10.687508583068848,
+      "tempo_measurement": "Unavailable: no verified score-aligned beat annotations."
+    },
+    {
+      "title": "Evening Sky",
+      "source_url": "https://www.youtube.com/watch?v=Svb7flfdDHg",
+      "sha256": "1fd8c3ae33812ff2e9e95ce2221c7ce83f22a22e7556ba5638ffd3ca980761c2",
+      "prior_active_rms_spread_db": 14.007928848266602,
+      "tempo_measurement": "Unavailable: no verified score-aligned beat annotations."
+    }
+  ]
+}

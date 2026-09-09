@@ -1,0 +1,290 @@
+{
+  "cases": 162,
+  "changed_scores": 70,
+  "shortened_support_notes": 286,
+  "max_seconds_shortened": 0.32787000000000005,
+  "all_other_fields_identical": true,
+  "all_4_4_scores_unchanged": true,
+  "changes": [
+    {
+      "case": "driving|12/8|0|48",
+      "shortened_support_notes": 1
+    },
+    {
+      "case": "driving|12/8|0|96",
+      "shortened_support_notes": 3
+    },
+    {
+      "case": "driving|12/8|2102|48",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "driving|12/8|2102|96",
+      "shortened_support_notes": 5
+    },
+    {
+      "case": "driving|12/8|42|48",
+      "shortened_support_notes": 1
+    },
+    {
+      "case": "driving|12/8|42|96",
+      "shortened_support_notes": 7
+    },
+    {
+      "case": "driving|3/4|0|16",
+      "shortened_support_notes": 1
+    },
+    {
+      "case": "driving|3/4|0|48",
+      "shortened_support_notes": 5
+    },
+    {
+      "case": "driving|3/4|0|96",
+      "shortened_support_notes": 11
+    },
+    {
+      "case": "driving|3/4|2102|16",
+      "shortened_support_notes": 1
+    },
+    {
+      "case": "driving|3/4|2102|48",
+      "shortened_support_notes": 6
+    },
+    {
+      "case": "driving|3/4|2102|96",
+      "shortened_support_notes": 16
+    },
+    {
+      "case": "driving|3/4|42|16",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "driving|3/4|42|48",
+      "shortened_support_notes": 6
+    },
+    {
+      "case": "driving|3/4|42|96",
+      "shortened_support_notes": 11
+    },
+    {
+      "case": "flowing|12/8|0|48",
+      "shortened_support_notes": 3
+    },
+    {
+      "case": "flowing|12/8|0|96",
+      "shortened_support_notes": 3
+    },
+    {
+      "case": "flowing|12/8|2102|48",
+      "shortened_support_notes": 4
+    },
+    {
+      "case": "flowing|12/8|2102|96",
+      "shortened_support_notes": 12
+    },
+    {
+      "case": "flowing|12/8|42|48",
+      "shortened_support_notes": 3
+    },
+    {
+      "case": "flowing|12/8|42|96",
+      "shortened_support_notes": 9
+    },
+    {
+      "case": "flowing|3/4|0|16",
+      "shortened_support_notes": 1
+    },
+    {
+      "case": "flowing|3/4|0|48",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "flowing|3/4|0|96",
+      "shortened_support_notes": 4
+    },
+    {
+      "case": "flowing|3/4|2102|16",
+      "shortened_support_notes": 1
+    },
+    {
+      "case": "flowing|3/4|2102|48",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "flowing|3/4|2102|96",
+      "shortened_support_notes": 3
+    },
+    {
+      "case": "flowing|3/4|42|16",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "flowing|3/4|42|48",
+      "shortened_support_notes": 7
+    },
+    {
+      "case": "flowing|3/4|42|96",
+      "shortened_support_notes": 10
+    },
+    {
+      "case": "lyrical|12/8|0|48",
+      "shortened_support_notes": 3
+    },
+    {
+      "case": "lyrical|12/8|0|96",
+      "shortened_support_notes": 4
+    },
+    {
+      "case": "lyrical|12/8|2102|48",
+      "shortened_support_notes": 3
+    },
+    {
+      "case": "lyrical|12/8|2102|96",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "lyrical|12/8|42|48",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "lyrical|12/8|42|96",
+      "shortened_support_notes": 3
+    },
+    {
+      "case": "lyrical|3/4|0|48",
+      "shortened_support_notes": 1
+    },
+    {
+      "case": "lyrical|3/4|0|96",
+      "shortened_support_notes": 3
+    },
+    {
+      "case": "lyrical|3/4|2102|48",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "lyrical|3/4|2102|96",
+      "shortened_support_notes": 6
+    },
+    {
+      "case": "lyrical|3/4|42|16",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "lyrical|3/4|42|48",
+      "shortened_support_notes": 5
+    },
+    {
+      "case": "lyrical|3/4|42|96",
+      "shortened_support_notes": 14
+    },
+    {
+      "case": "reverie|12/8|0|16",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "reverie|12/8|0|96",
+      "shortened_support_notes": 1
+    },
+    {
+      "case": "reverie|12/8|2102|16",
+      "shortened_support_notes": 4
+    },
+    {
+      "case": "reverie|12/8|2102|48",
+      "shortened_support_notes": 4
+    },
+    {
+      "case": "reverie|12/8|2102|96",
+      "shortened_support_notes": 4
+    },
+    {
+      "case": "reverie|12/8|42|16",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "reverie|12/8|42|48",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "reverie|12/8|42|96",
+      "shortened_support_notes": 3
+    },
+    {
+      "case": "reverie|3/4|0|16",
+      "shortened_support_notes": 1
+    },
+    {
+      "case": "reverie|3/4|0|48",
+      "shortened_support_notes": 1
+    },
+    {
+      "case": "reverie|3/4|0|96",
+      "shortened_support_notes": 7
+    },
+    {
+      "case": "reverie|3/4|2102|16",
+      "shortened_support_notes": 1
+    },
+    {
+      "case": "reverie|3/4|2102|48",
+      "shortened_support_notes": 5
+    },
+    {
+      "case": "reverie|3/4|2102|96",
+      "shortened_support_notes": 11
+    },
+    {
+      "case": "reverie|3/4|42|16",
+      "shortened_support_notes": 1
+    },
+    {
+      "case": "reverie|3/4|42|48",
+      "shortened_support_notes": 3
+    },
+    {
+      "case": "reverie|3/4|42|96",
+      "shortened_support_notes": 7
+    },
+    {
+      "case": "unfolding|12/8|0|48",
+      "shortened_support_notes": 1
+    },
+    {
+      "case": "unfolding|12/8|0|96",
+      "shortened_support_notes": 4
+    },
+    {
+      "case": "unfolding|12/8|42|48",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "unfolding|12/8|42|96",
+      "shortened_support_notes": 8
+    },
+    {
+      "case": "unfolding|3/4|0|48",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "unfolding|3/4|0|96",
+      "shortened_support_notes": 5
+    },
+    {
+      "case": "unfolding|3/4|2102|48",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "unfolding|3/4|2102|96",
+      "shortened_support_notes": 6
+    },
+    {
+      "case": "unfolding|3/4|42|48",
+      "shortened_support_notes": 2
+    },
+    {
+      "case": "unfolding|3/4|42|96",
+      "shortened_support_notes": 1
+    }
+  ]
+}

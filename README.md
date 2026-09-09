@@ -1,6 +1,6 @@
 # Piano Player
 
-Fresh, seeded neo-classical piano performed through a real instrument plugin. The default configuration is your installed Kontakt 8 with NOIRE Felt. No fallback piano engine is included.
+Fresh, seeded neo-classical performances played through a real instrument plugin. The default configuration is your installed Kontakt 8 with NOIRE Felt, and the desktop app can switch to other installed VST3 instruments. No fallback sound engine is included.
 
 ```sh
 ./play
@@ -22,7 +22,7 @@ This loads the saved local instrument, composes a new piece, renders and checks 
 
 Requires `uv` and your licensed instrument plugin. Dependencies install through `uv run`. Run from any directory using the absolute path to `play`.
 
-The saved state lives in `.local/noire.state` and stays out of Git. To configure another VST3 instrument, use `./play setup --plugin /path/to/Instrument.vst3 --state .local/other.state`, then pass the same plugin/state options to play. Compatible instrument plugins are supported through Pedalboard; universal compatibility is not claimed. Native Instruments licenses and sample content are never copied into this repository.
+The saved Kontakt state lives in `.local/noire.state` and stays out of Git. To configure another VST3 instrument from the command line, use `./play setup --plugin /path/to/Instrument.vst3 --state .local/other.state`, then pass the same plugin/state options to play. In the desktop app, use the **Instrument** selector: it discovers VST3 bundles in `/Library/Audio/Plug-Ins/VST3` and `~/Library/Audio/Plug-Ins/VST3`, including nested vendor folders. **Browse for VST3…** handles nonstandard locations. Compatible instrument plugins are supported through Pedalboard; effects that do not accept MIDI as instruments are rejected, and universal compatibility is not claimed. Plugin licenses and sample content are never copied into this repository.
 
 On first setup, load `/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki` and close the editor window to capture its state. If activation is requested, complete it through Native Instruments. Empty plugin state will fail the audio checks rather than silently substitute another piano.
 
@@ -40,11 +40,21 @@ Musical profiles are `spacious`, `lyrical`, `flowing`, `driving`, and `unfolding
 ./player
 ```
 
-Builds and opens **Piano Player.app** in `~/Applications`. After the first build, open it directly from Finder or Spotlight. Requires macOS 13 or later and Apple's Swift command-line tools to build; tested on this Mac's macOS 26.4. The app offers Play/Stop (Space), five characters or automatic variety, a remembered Coherence slider, and live volume. It continuously composes new pieces until stopped. Character changes apply when starting a new session.
+Builds and opens **Piano Player.app** in `/Applications`. After the first build, open it directly from Finder or Spotlight. Requires macOS 13 or later and Apple's Swift command-line tools to build; tested on this Mac's macOS 26.4. The app offers Previous/Next, Play/Pause (Space), ±10-second seek controls, a position scrubber, five characters or automatic variety, a remembered Coherence slider, and live volume. Pause retains the current piece and position; Next starts a newly generated piece, while Previous returns to the most recent different piece in History. It continuously composes new pieces until paused. Character changes apply when starting a new session.
 
-The window is native SwiftUI, with no browser runtime. A persistent Python process keeps Kontakt loaded between Stop and Play. Desktop playback processes short MIDI/audio blocks, so you can leave **Instrument…** open and hear edits while music plays. The next score is composed ahead of time. The app prepares a fresh score on launch and after musical setting changes. Cold Kontakt loading still takes about 30 seconds on this machine; press Play while it warms. Closing the app shuts down its engine, with a bounded grace period for a stuck plugin.
+The window is native SwiftUI, with no browser runtime. Its optional keyboard view follows the performed MIDI notes and can be shown or hidden. A persistent Python process keeps the selected instrument loaded between Stop and Play. Desktop playback processes short MIDI/audio blocks, so you can leave **Instrument…** open and hear edits while music plays. The next score is composed ahead of time. The app prepares a fresh score on launch and after musical setting changes. Plug-in startup time varies; Kontakt is comparatively slow on this machine. Closing the app shuts down its engine, with a bounded grace period for a stuck plugin.
 
-The deployed engine and its private copy of your instrument configuration live under `~/Library/Application Support/Piano Player/engine`. The app doesn't need the project in Documents at playback time. Neither your plugin nor its sample library is copied. Re-run `./player` with the app closed to deploy code/configuration changes. `./player --build-only` builds/installs without opening it. This is a local build, not a notarized distributable for other Macs.
+Choose **Output → MIDI** to expose a virtual macOS MIDI source named **Piano Player** without loading an instrument, or **Both** to send the performed MIDI while also playing the selected plug-in. Notes, velocities, releases, and sustain retain the composed performance timing. In Ableton Live, enable the Piano Player input, arm a MIDI track, and monitor that track through any instrument and effects you choose. **Panic · Release all notes** and Stop clear queued events and send sustain-off, all-notes-off, and all-sound-off on every MIDI channel.
+
+Playback follows the current macOS default output, including headphones, AirPods, and external audio devices. If the default changes while music is playing, the app moves the live stream to the new device without reloading Kontakt. Choose the desired device in macOS Control Center when more than one output is connected.
+
+The playback engine is bundled inside the app, while each Mac keeps its instrument configuration under `~/Library/Application Support/Piano Player`. The app doesn't need the project in Documents at playback time. Neither your plugin nor its sample library is copied. Re-run `./player` with the app closed to deploy code/configuration changes. `./player --build-only` builds/installs without opening it.
+
+### Install on another Mac
+
+Download **Piano-Player-macos.zip** from the repository's Releases page, unzip it, and drag **Piano Player.app** into `/Applications`. The first launch may require right-clicking the app and choosing **Open**, because release builds are ad-hoc signed rather than notarized. The other Mac must be running macOS 13+ and use the same processor architecture as the release build. It must also have a compatible VST3 instrument installed and licensed (or use **Output → MIDI**). The app will create its own local instrument settings; plugins, licenses, samples, and saved Kontakt patches are intentionally not distributed.
+
+Maintainers can create the release archive locally with `scripts/package_macos_app.sh`. The resulting zip is ignored by Git and is uploaded to GitHub Releases instead.
 
 Playback now varies piece lengths and avoids adjacent automatic character repeats. `./play --bars 48` still pins a session to a fixed length. Explicit renders continue to default to 48 bars.
 
@@ -52,8 +62,51 @@ For reproducible audio checks, startup measurements and local diagnostics, see [
 
 Adjust how literally a piece recalls its theme with [Coherence](docs/COHERENCE.md), also available as `--coherence 0…1` (default `0.7`).
 
-**Instrument…** opens the connected plugin's real editor while music keeps playing. Hear patch and layer changes live; close the window or click **Close instrument** to save without stopping playback. Kontakt layers should receive MIDI channel 1/Omni and output to st.1. Your edited setup survives app rebuilds. See [Instrument setup and layering](docs/INSTRUMENTS.md).
+The **Instrument** selector switches among installed VST3 bundles; **Instrument…** opens the selected plug-in's real editor while music keeps playing. Hear patch and layer changes live; close the window or click **Close instrument** to save without stopping playback. Your choice and each plug-in's edited state survive app rebuilds. See [Instrument setup and layering](docs/INSTRUMENTS.md).
 
-Personalize any character with **Pace**, **Texture**, **Touch**, and **Coherence**. Open **Personalize** for visible explanations and **Reset to defaults**. Preferences are remembered. See [the customization guide](docs/PERSONALIZE.md) for combinations and reproducible comparisons.
+Choose **Expression** for phrase breathing, and personalize any character with **Pace**, **Texture**, **Touch**, and **Coherence**. Open **Personalize** for visible explanations and **Reset to defaults**. Preferences are remembered. See [the customization guide](docs/PERSONALIZE.md) for combinations and reproducible comparisons.
 
 The composer also uses sparse inner-voice replies, brief prepared suspensions and occasional closing ornaments. See [musical devices and evidence](docs/MUSICAL_INTEREST.md).
+
+### Song blueprints
+
+Blueprints choose the large-scale structure; `--style` still chooses how the piano realizes it.
+
+- `developmental_arch`: the established development, single apex, changed return and coda. This remains the default, including the existing seeded `arch`/`echo`/`surge` variants.
+- `refrain`: recognizable home sections alternate with two contrasting episodes.
+- `ground`: a recurring harmonic ground supports successive variations and a subtractive ending.
+
+Use `uv run python -m piano_player render --seed 2401 --style flowing --blueprint refrain --output renders/refrain`.
+Use `--blueprint auto` for reproducible selection across the library. Omission retains the existing default structure and notes; alternate-meter support releases receive a narrow hand-span safety correction documented in the audit. Scores and render reports record the resolved blueprint. The native player continues its existing default; these new structures are available through the Python API and CLI as optional variety; the blinded comparison preferred the existing arch default.
+
+Verify with `uv run python -m unittest discover -s tests -q`, `uv run python -m scripts.audit_blueprints --output docs/audit/blueprints.json`, and `uv run python -m scripts.verify_blueprints`. The last command renders the saved user-owned Noire state and creates anonymous opening/middle/ending excerpts in ignored `renders/blueprints/blind/`. Technical variety is not a claim of artistic improvement.
+
+### Expression
+
+Choose **Auto · each piece** for automatic variety, or **Restrained**, **Natural** (default), or **Expansive** in the native player to control phrase speedups, slowdowns and dynamic swells together. The character and blueprint shape the response; important endings breathe more than ordinary phrases. Stop playback to change Expression, then Play. Your choice is saved and continues across songs. Pace still controls overall speed; Touch controls attack weight.
+
+CLI example: `uv run python -m piano_player render --style flowing --meter 3/4 --expression 1 --output renders/expressive-waltz`. Values0–1 are supported;0/.5/1 correspond to the three native choices. Measurements and design details: [docs/EXPRESSION.md](docs/EXPRESSION.md).
+
+Auto picks a reproducible expression for each track, usually Natural, guided by character and blueprint. The player shows its current choice. CLI: `--expression auto`.
+
+
+Automatic playback now chooses a reproducible tonal mood for each piece:
+minor, major, Dorian or Mixolydian, independently of Character and Blueprint.
+Pin it with `--mode major`, `--mode minor`, `--mode dorian` or
+`--mode mixolydian`; `--mode auto` is the CLI default. The same seed and
+settings reproduce the same music. Python callers using an explicit style
+can opt in with `compose(..., mode="auto")`; omitted mode retains that style's
+legacy tonality. These original modal grammars use distinct tonic qualities,
+characteristic intervals and cadences; they do not import reference material.
+
+
+Continuous playback defaults to **Auto · Smooth journey**. It chooses related
+keys and modes together, eases each opening's pace and touch, and lets the
+previous piano ending decay before the next opening. Use the native Journey
+picker or `--journey shuffle` for independent moods. A named CLI `--mode`
+keeps that mode fixed. The current tonic and mode appear during native playback.
+See [docs/JOURNEY.md](docs/JOURNEY.md) for behavior, evidence and limits.
+
+Choose a fixed Mood in the native app when you want every new piece to stay
+Minor, Major, Dorian, or Mixolydian. Auto retains tonal variety. Smooth Journey
+can still move through compatible home keys when a mood is fixed.

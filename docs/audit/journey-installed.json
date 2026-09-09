@@ -1,0 +1,134 @@
+{
+  "source_sha256": {
+    "journey.py": "d424aa004fc9ee30aad433a1c7ba58583ac6e8fc3c4df6bd1d42e0018ac35763",
+    "session.py": "0c63b392c758230c4fdc09ada21a1a110c30d64fc5993268b7c0a0f5ee50330f",
+    "desktop.py": "4383bd650cc4e345dae62dfc5adbb9e2ee93f660db04d0edd10845eaa2ff59db",
+    "history.py": "fa7306f6b3a970d1d6f21a380bdb57e6b721de4c7b572b8bdcd87c2dccd4c613",
+    "cli.py": "b4462083e1874e7c7c0dbbc89f619b095f2a60766bbe80a68f8a951aa459484f"
+  },
+  "installed_source_matches": {
+    "journey.py": true,
+    "session.py": true,
+    "desktop.py": true,
+    "history.py": true,
+    "cli.py": true
+  },
+  "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+  "full_suite_tests_passed": 137,
+  "final_focused_tests_passed": 35,
+  "score_matrix_cases": 324,
+  "full_renders_verified": 12,
+  "transition_hashes_verified": 9,
+  "native_ui": {
+    "journey": "Auto \u00b7 Smooth journey",
+    "playing": "Driving piano \u00b7 B\u266d Major",
+    "left_idle": true,
+    "preserved_settings": {
+      "character": "Driving",
+      "blueprint": "Random each song",
+      "meter": "12/8",
+      "expression": "Expansive",
+      "output": "Instrument"
+    }
+  },
+  "live_evidence": [
+    {
+      "event": "composition",
+      "time": 1788972044.753142,
+      "seconds": 0.04977991699706763,
+      "seed": 1382975159,
+      "style": "driving",
+      "coherence": 1.0,
+      "customization": {
+        "pace": 0.5458363439306358,
+        "texture": 0.8326497334156938,
+        "touch": 0.16463209300909074,
+        "expression": 1.0
+      },
+      "meter": "12/8",
+      "bars": 96,
+      "tonic": 10,
+      "mode": "major",
+      "journey": {
+        "policy": "smooth",
+        "version": 1,
+        "planner_seed": 1382975159,
+        "index": 0,
+        "tonic": 10,
+        "mode": "major",
+        "relation": "opening",
+        "shared_pitch_classes": 7,
+        "recent": [
+          {
+            "tonic": 10,
+            "mode": "major"
+          }
+        ],
+        "opening_tempo_ratio": 1.0,
+        "opening_velocity_shift": 0
+      },
+      "blueprint": "refrain",
+      "expression": "Expansive"
+    },
+    {
+      "event": "composition",
+      "time": 1788972044.8004212,
+      "seconds": 0.042504957993514836,
+      "seed": 1382975160,
+      "style": "driving",
+      "coherence": 1.0,
+      "customization": {
+        "pace": 0.5458363439306358,
+        "texture": 0.8326497334156938,
+        "touch": 0.16463209300909074,
+        "expression": 1.0
+      },
+      "meter": "12/8",
+      "bars": 64,
+      "tonic": 7,
+      "mode": "dorian",
+      "journey": {
+        "policy": "smooth",
+        "version": 1,
+        "planner_seed": 1382975159,
+        "index": 1,
+        "tonic": 7,
+        "mode": "dorian",
+        "relation": "modal_neighbour",
+        "shared_pitch_classes": 6,
+        "recent": [
+          {
+            "tonic": 10,
+            "mode": "major"
+          },
+          {
+            "tonic": 7,
+            "mode": "dorian"
+          }
+        ],
+        "gap_before_seconds": 0.55,
+        "opening_tempo_ratio": 0.8270398244622748,
+        "opening_velocity_shift": -8
+      },
+      "blueprint": "developmental_arch",
+      "expression": "Expansive"
+    },
+    {
+      "event": "first_audio",
+      "time": 1788972044.901712,
+      "style": "driving",
+      "seed": 1382975159,
+      "uptime_seconds": 30.255822916980833,
+      "live": true
+    },
+    {
+      "event": "live_health",
+      "time": 1788972050.749771,
+      "seed": 1382975159,
+      "max_process_seconds": 0.015680041979067028,
+      "block_seconds": 0.046439909297052155,
+      "effective_gain": 4.0,
+      "editor_open": false
+    }
+  ]
+}

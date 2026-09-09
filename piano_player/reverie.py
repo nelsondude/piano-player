@@ -58,6 +58,8 @@ def voice(piece):
     beats two and three. Voicings avoid occupied keys and never rewrite the lead.
     """
     import numpy as np
+    from .tonality import SCALES
+    scale = SCALES[piece.get('mode', 'major')]
     notes = piece['notes']
     texture = piece['customization']['texture']
     # Refresh even repeated harmony: full pedal over several bars accumulates
@@ -86,7 +88,7 @@ def voice(piece):
         for bar in sorted(waltz_bars):
             # Root/quality are not reconstructed from Roman-numeral strings.
             degree = piece['story']['plan'][bar]['harmony_degree']
-            pcs = {(piece['tonic'] + MAJOR[(degree + offset) % 7]) % 12 for offset in (0, 2, 4)}
+            pcs = {(piece['tonic'] + scale[(degree + offset) % 7]) % 12 for offset in (0, 2, 4)}
             low = next(n['pitch'] for n in notes if n['bar'] == bar and n['role'] == 'bass')
             candidates = [p for p in range(max(45, low + 7), min(66, low + 17)) if p % 12 in pcs]
             for beat_in_bar in (1, 2):
@@ -114,7 +116,7 @@ def voice(piece):
                 or (texture <= .65 and item['section'] != 'apex' and item['local'] % 4 != 0)):
             continue
         degree = item['harmony_degree']
-        pcs = {(piece['tonic'] + MAJOR[(degree + offset) % 7]) % 12 for offset in (0, 2, 4)}
+        pcs = {(piece['tonic'] + scale[(degree + offset) % 7]) % 12 for offset in (0, 2, 4)}
         start = lead['start'] + .008
         end = min(start + lead['duration'] * .8, piece['bars'][bar]['end'] - .015)
         if end - start < .06:

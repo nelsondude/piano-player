@@ -3,9 +3,10 @@ set -eu
 PIANO_ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$PIANO_ROOT"
 uv sync --inexact --quiet
-PIANO_ENGINE="$HOME/Library/Application Support/Piano Player/engine"
-PIANO_APP="$HOME/Applications/Piano Player.app"
+PIANO_APP="/Applications/Piano Player.app"
 PIANO_BINARY="$PIANO_APP/Contents/MacOS/PianoPlayer"
+PIANO_ICON="$PIANO_APP/Contents/Resources/PianoPlayer.icns"
+PIANO_ENGINE="$PIANO_APP/Contents/Resources/engine"
 mkdir -p "$PIANO_APP/Contents/MacOS" "$PIANO_ENGINE"
 uv run python - "$PIANO_ROOT" "$PIANO_ENGINE" "$PIANO_APP" <<'PY'
 import plistlib,shutil,sys
@@ -18,20 +19,46 @@ for name in ('pyproject.toml','uv.lock'):
     shutil.copy2(root/name,engine/name)
 (engine/'.python-version').write_text(f'{sys.version_info.major}.{sys.version_info.minor}\n')
 shutil.copytree(root/'piano_player',engine/'piano_player',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
-(engine/'.local').mkdir(exist_ok=True)
-for name in ('noire.state','noire.manifest.json'):
-    source=root/'.local'/name
-    target=engine/'.local'/name
-    if source.exists() and not target.exists():
-        shutil.copy2(source,target)
-        target.chmod(0o600)
 plist={'CFBundleExecutable':'PianoPlayer','CFBundleIdentifier':'local.alex.piano-player',
        'CFBundleName':'Piano Player','CFBundleDisplayName':'Piano Player','CFBundlePackageType':'APPL',
        'CFBundleShortVersionString':'0.1','CFBundleVersion':'1','LSMinimumSystemVersion':'13.0',
-       'NSHighResolutionCapable':True,'PianoEngineRoot':str(engine)}
+       'NSHighResolutionCapable':True,'CFBundleIconFile':'PianoPlayer.icns','PianoEngineRoot':'@bundle'}
 existing.write_bytes(plistlib.dumps(plist))
 PY
+if [[ ! -f "$PIANO_ICON" || macos/PianoPlayerIcon.svg -nt "$PIANO_ICON" ]]; then
+  ICONSET="$(mktemp -d)/PianoPlayer.iconset"
+  mkdir -p "$ICONSET" "$PIANO_APP/Contents/Resources"
+  sips -s format png -z 16 16 macos/PianoPlayerIcon.svg --out "$ICONSET/icon_16x16.png" >/dev/null
+  sips -s format png -z 32 32 macos/PianoPlayerIcon.svg --out "$ICONSET/icon_16x16@2x.png" >/dev/null
+  sips -s format png -z 32 32 macos/PianoPlayerIcon.svg --out "$ICONSET/icon_32x32.png" >/dev/null
+  sips -s format png -z 64 64 macos/PianoPlayerIcon.svg --out "$ICONSET/icon_32x32@2x.png" >/dev/null
+  sips -s format png -z 128 128 macos/PianoPlayerIcon.svg --out "$ICONSET/icon_128x128.png" >/dev/null
+  sips -s format png -z 256 256 macos/PianoPlayerIcon.svg --out "$ICONSET/icon_128x128@2x.png" >/dev/null
+  sips -s format png -z 256 256 macos/PianoPlayerIcon.svg --out "$ICONSET/icon_256x256.png" >/dev/null
+  sips -s format png -z 512 512 macos/PianoPlayerIcon.svg --out "$ICONSET/icon_256x256@2x.png" >/dev/null
+  sips -s format png -z 512 512 macos/PianoPlayerIcon.svg --out "$ICONSET/icon_512x512.png" >/dev/null
+  sips -s format png -z 1024 1024 macos/PianoPlayerIcon.svg --out "$ICONSET/icon_512x512@2x.png" >/dev/null
+  iconutil -c icns "$ICONSET" -o "$PIANO_ICON"
+  rm -rf "${ICONSET:h}"
+fi
 uv sync --project "$PIANO_ENGINE" --inexact --quiet
+"$PIANO_ENGINE/.venv/bin/python" - "$PIANO_ENGINE" <<'PY'
+import os, shutil, sys
+from pathlib import Path
+
+engine = Path(sys.argv[1])
+# uv virtualenvs link to a Python installation in uv's local cache. Embed the
+# resolved interpreter after syncing, then redirect the venv link to it.
+embedded = engine / 'python'
+source = Path(os.path.realpath(sys.executable)).parent.parent
+if source != embedded:
+    if embedded.exists():
+        shutil.rmtree(embedded)
+    shutil.copytree(source, embedded, symlinks=True)
+venv_python = engine / '.venv' / 'bin' / 'python'
+venv_python.unlink()
+venv_python.symlink_to('../../python/bin/' + Path(sys.executable).name)
+PY
 if [[ ! -f "$PIANO_BINARY" || macos/PianoPlayer.swift -nt "$PIANO_BINARY" ]]; then
   swiftc -O -swift-version 5 -parse-as-library macos/PianoPlayer.swift -o "$PIANO_BINARY" -framework SwiftUI -framework AppKit
 fi

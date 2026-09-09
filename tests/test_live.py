@@ -23,6 +23,27 @@ class LiveTests(unittest.TestCase):
         self.assertAlmostEqual(float(gain.apply(np.array([.1]))[0]), .18)
         with self.assertRaises(RuntimeError): gain.apply(np.array([float('nan')]))
 
+    def test_seek_restores_notes_and_pedal_and_continues_from_new_position(self):
+        piece = {'duration': 4, 'notes': [dict(pitch=60, velocity=80, start=1, duration=2)],
+                 'pedals': [dict(time=.5, value=127), dict(time=3.5, value=0)]}
+        sequence = MidiSequence(piece, 1000, tail=0)
+        restored = sequence.seek(2)
+        self.assertEqual(sequence.position, 2)
+        self.assertTrue(any(m.type == 'note_on' and m.note == 60 for m in restored))
+        self.assertTrue(any(m.type == 'control_change' and m.control == 64 and m.value == 127
+                            for m in restored))
+        remaining = sequence.remaining()
+        self.assertAlmostEqual(next(m.time for m in remaining if m.type == 'note_off'), 1)
+
+    def test_seek_is_clamped_to_sequence_bounds(self):
+        piece = {'duration': 2, 'notes': [], 'pedals': []}
+        sequence = MidiSequence(piece, 1000, tail=0)
+        sequence.seek(-5)
+        self.assertEqual(sequence.position, 0)
+        sequence.seek(20)
+        self.assertEqual(sequence.position, 2)
+        self.assertTrue(sequence.done)
+
     def test_renderer_interleaves_channels_for_sounddevice(self):
         import threading
         from piano_player.render import Renderer

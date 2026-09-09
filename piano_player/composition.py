@@ -17,6 +17,8 @@ from .styles import choose_style, bar_tempo
 from .customization import normalize, texture_event
 from .ideas import accompaniment_pattern, create_theme, realize_phrase
 from .impact import phrase_operation, register_shift, support_event
+from .tonality import SCALES, LABELS, resolve_mode
+from .blueprints import BLUEPRINTS, resolve_blueprint, section_plan
 
 
 MINOR = (0, 2, 3, 5, 7, 8, 10)
@@ -54,9 +56,8 @@ class _Harmony:
         return (tonic + scale[self.degree]) % 12
 
     def label(self, scale=MINOR) -> str:
-        if scale != MINOR:
-            return ("I", "ii", "iii", "IV", "V", "vi", "vii°")[self.degree] + ("7" if self.seventh else "")
-        return ("V" if self.degree == 4 else NAMES[self.degree]) + ("7" if self.seventh else "")
+        mode = next(name for name, intervals in SCALES.items() if intervals == scale)
+        return LABELS[mode][self.degree] + ("7" if self.seventh else "")
 
 
 def _normalise_tonic(tonic: int | None, rng: random.Random) -> int:
@@ -71,7 +72,7 @@ def _chord_pcs(harmony: _Harmony, tonic: int, scale=MINOR) -> tuple[int, ...]:
     third = (harmony.degree + 2) % 7
     fifth = (harmony.degree + 4) % 7
     tones = [scale[harmony.degree], scale[third], scale[fifth]]
-    if harmony.degree == 4:  # raised leading tone in harmonic minor
+    if harmony.degree == 4 and scale == MINOR:  # harmonic minor dominant
         tones[1] = 11
     if harmony.seventh:
         tones.append((tones[0] + 10) % 12)
@@ -192,6 +193,48 @@ def _story_plan(bars: int, variant: int, style=None, arrangement: str = "arch") 
     return plan
 
 
+def _alternative_story_plan(blueprint: str, bars: int, style) -> list[dict[str, Any]]:
+    """Adapt a blueprint's public form to the existing realization grammar."""
+    shapes = {
+        "question": (0.18, 0.34, 0.28, "open", "question", 1),
+        "opening_out": (0.32, 0.58, 0.52, "half", "extension", 2),
+        "development": (0.34, 0.72, 0.66, "dominant", "fragment", 3),
+        "changed_return": (0.42, 0.24, 0.34, "plagal", "return-fragment", 1),
+        "coda": (0.24, 0.08, 0.16, "authentic", "resolution", 0),
+    }
+    plan = []
+    bar = 0
+    specs = section_plan(blueprint, bars)
+    for section_index, spec in enumerate(specs):
+        section, length = spec["section"], spec["length"]
+        start, end, energy, cadence, operation, density = shapes[section]
+        phrase_size = min(length, style.phrase_bars)
+        for local in range(length):
+            position = local / max(1, length - 1)
+            tension = start + (end - start) * position
+            register = 0
+            if blueprint == "refrain" and spec["recurrence"] == "A":
+                density = 1 + min(1, section_index // 3)
+                tension = (.20, .28, .24)[min(2, section_index // 2)]
+            elif blueprint == "ground":
+                progress = bar / max(1, bars - 1)
+                density = 1 + min(2, int(progress * 4)) if progress < .72 else max(0, int((1 - progress) * 5))
+                tension = .24 + .42 * math.sin(math.pi * min(1, progress / .82))
+                energy = .25 + .42 * math.sin(math.pi * min(1, progress / .82))
+                register = 0 if progress < .28 else 7 if progress < .58 else 12 if progress < .76 else -5
+            phrase = f"{spec['blueprint_section']}-{local // phrase_size + 1}"
+            phrase_end = local % phrase_size == phrase_size - 1 or local == length - 1
+            plan.append({"bar": bar, "section": section, "blueprint_section": spec["blueprint_section"],
+                         "recurrence_class": spec["recurrence"], "arrangement": blueprint,
+                         "local": local, "length": length, "tension": round(tension, 3),
+                         "energy": round(energy, 3), "density": density, "phrase": phrase,
+                         "phrase_end": phrase_end, "cadence": cadence if phrase_end else "continue",
+                         "local_arrival": False, "motif_operation": operation, "inversion": "root",
+                         "blueprint_register": register if blueprint == "ground" else 0})
+            bar += 1
+    return plan
+
+
 def _harmony_for_plan(item: dict[str, Any], variant: int) -> _Harmony:
     """Harmonic motion follows the narrative, with tonic pedal points."""
     section, local, length = item["section"], item["local"], item["length"]
@@ -283,9 +326,29 @@ def _develop_sentences(plan, harmonies, profile, bpm):
             harmonies[item['bar']] = _Harmony(cycle[offset])
 
 
+def _release_wide_left_hand_spans(piece: dict[str, Any]) -> dict[str, Any]:
+    """Recheck physical left-hand releases after meter remaps score time."""
+    melodic = {"motif", "melody-harmony", "appoggiatura", "resolution", "inner-answer",
+               "suspension-preparation", "suspension", "suspension-resolution",
+               "final-neighbor"}
+    held: list[dict[str, Any]] = []
+    for note in sorted(piece["notes"], key=lambda value: (value["start"], value["pitch"])):
+        if note["role"] in melodic:
+            continue
+        held = [old for old in held if old["start"] + old["duration"] > note["start"]]
+        for old in held:
+            if abs(old["pitch"] - note["pitch"]) > 16:
+                available = note["start"] - old["start"]
+                if available > .001:
+                    old["duration"] = round(max(.001, available - min(.035, available / 2)), 6)
+        held.append(note)
+    return piece
+
+
 def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | None = None,
-            coherence: float = 0.7, customization: dict | None = None, meter: str = "4/4") -> dict[str, Any]:
-    """Compose a seeded, minor-key piano story as JSON-serializable data."""
+            coherence: float = 0.7, customization: dict | None = None, meter: str = "4/4",
+            blueprint: str | None = None, mode: str | None = None) -> dict[str, Any]:
+    """Compose a seeded, tonally coherent piano story as JSON-serializable data."""
     if not isinstance(seed, int):
         raise TypeError("seed must be an integer")
     if bars < 16:
@@ -301,15 +364,24 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
     variant = rng.randrange(3)
     profile = choose_style(seed, style)
     character = profile.name
+    blueprint_name = resolve_blueprint(seed, blueprint)
     arrangement = _arrangement_for_seed(seed)
     bpm = rng.randint(*profile.bpm)
     theme = create_theme(seed)
     from . import reverie
     is_reverie = character == "reverie"
-    scale = reverie.MAJOR if is_reverie else MINOR
+    mode_policy = 'auto' if mode is None and style in (None, 'auto') else mode
+    resolved_mode = resolve_mode(seed, mode_policy, character)
+    scale = SCALES[resolved_mode]
     if is_reverie:
         theme = reverie.theme(seed, theme)
-    plan = _story_plan(bars, variant, profile, arrangement)
+    plan = (_story_plan(bars, variant, profile, arrangement)
+            if blueprint_name == "developmental_arch"
+            else _alternative_story_plan(blueprint_name, bars, profile))
+    if blueprint_name == "developmental_arch":
+        for item in plan:
+            item["blueprint_section"] = item["section"]
+            item["recurrence_class"] = None
     harmonies = [_harmony_for_plan(item, variant) for item in plan]
     if is_reverie:
         for item in plan:
@@ -321,8 +393,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         phrase_groups.setdefault(item["phrase"], []).append(item)
     opening = next(iter(phrase_groups.values()))
     # A short form must leave room to hear the complete theme again.
-    release = next(group for group in phrase_groups.values() if group[0]["section"] == "release")
-    home = next(group for group in phrase_groups.values() if group[0]["section"] == "changed_return")
+    release = next((group for group in phrase_groups.values() if group[0]["section"] == "release"), opening)
+    home = next((group for group in phrase_groups.values() if group[0]["section"] == "changed_return"), opening)
     source_bars = min(len(opening), len(release), len(home))
     # Establish the hook on tonic support so its repeated contour survives
     # harmonization. Answers share its opening and land on tonic support.
@@ -340,16 +412,18 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
     for phrase, group in phrase_groups.items():
         first = group[0]
         section, local = first["section"], first["local"]
-        eligible = (section == "development" and local % 4 == 0
+        eligible = (blueprint_name == "developmental_arch" and section == "development" and local % 4 == 0
                     and local + source_bars <= first["length"] - 2)
         threshold = random.Random(f"recall:{seed}:{phrase}").uniform(0.45, 0.95)
         if eligible and not development_recalled:
             threshold = 0.15
-        if section == "release" and local == 0:
+        if blueprint_name == "developmental_arch" and section == "release" and local == 0:
             eligible = True
             if not development_recalled:
                 threshold = 0.15
         if section == "changed_return" and local == 0:
+            eligible, threshold = True, 0.0
+        if blueprint_name == "refrain" and first.get("recurrence_class") == "A" and first is not opening[0]:
             eligible, threshold = True, 0.0
         if eligible and coherence >= threshold:
             recalls.add(phrase)
@@ -357,10 +431,34 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                 development_recalled = True
             for offset, item in enumerate(group[:source_bars]):
                 protected = ((section == "development" and item["local"] % 4 >= 2)
-                             or (section == "changed_return" and item["local"] == item["length"] - 1))
+                             or (blueprint_name == "developmental_arch" and section == "changed_return"
+                                 and item["local"] == item["length"] - 1))
                 if not protected:
                     harmonies[item["bar"]] = source_harmonies[offset]
-    _develop_sentences(plan, harmonies, profile, bpm)
+    if blueprint_name != "ground":
+        _develop_sentences(plan, harmonies, profile, bpm)
+    else:
+        ground = (_Harmony(0), _Harmony(5), _Harmony(3), _Harmony(4, True))
+        for item in plan:
+            harmonies[item["bar"]] = ground[item["bar"] % 4]
+        harmonies[-2] = _Harmony(4, True)
+        harmonies[-1] = _Harmony(0)
+    if resolved_mode in ('dorian', 'mixolydian'):
+        # The characteristic major IV / flat VII replaces the tonal dominant.
+        # Avoid the unstable diminished chord as a long modal resting place.
+        for i, harmony in enumerate(harmonies):
+            degree = harmony.degree
+            if resolved_mode == 'dorian' and degree == 3:
+                degree = 6
+            elif degree == 4:
+                degree = 3 if resolved_mode == 'dorian' else 6
+            elif resolved_mode == 'dorian' and degree == 5:
+                degree = 1
+            elif resolved_mode == 'mixolydian' and degree == 2:
+                degree = 5
+            harmonies[i] = _Harmony(degree)
+            if plan[i]['cadence'] in ('authentic', 'dominant', 'half'):
+                plan[i]['cadence'] = 'modal-arrival'
     total_source_beats = source_bars * 4
     total_beats = bars * 4
 
@@ -419,19 +517,19 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         recalled = phrase in recalls
         if recalled or "development_unit" in first:
             operation = "question"
-        # Only the intentional apex compresses time. A short section ending
-        # takes the beginning of a phrase, rather than racing its entire melody.
-        span = len(group) * 4 if first["section"] == "apex" else total_source_beats
+        # Short sections take the beginning of a phrase.  In particular, the
+        # apex states only the recognizable head: squeezing the entire two-bar
+        # theme into one bar turns the crest into an unrelated, crowded solo.
+        span = total_source_beats
         # The retreat is actual listening space, rather than a thin restatement.
         events = [] if first["section"] == "retreat" else realize_phrase(
             theme, operation, span_beats=span,
             cadence="resolve" if not recalled and last["cadence"] in ("authentic", "plagal") else "open")
         if first["section"] == "coda":
             events = events[:2] if first["local"] == 0 else []
-        # Real rhythmic diminution: fit the whole theme into the shorter apex
-        # phrase. Retain its note lengths proportionally, not clipped ornaments.
-        if operation == "diminution":
-            events = realize_phrase(theme, "statement", span_beats=len(group) * 4)
+        if first["section"] == "apex" and not is_reverie:
+            operation = "crest-head"
+            events = realize_phrase(theme, "fragment", span_beats=total_source_beats)
         if is_reverie and first['section'] == 'apex':
             operation = 'arrival'
             events = [{'beat': 0., 'degree': 0, 'duration': len(group) * 4 - .15, 'accent': 4}]
@@ -457,7 +555,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                 "operation": operation, "recall": recalled, "event_index": event_index,
                 "event_count": len(events), "absolute_beat": absolute_beat})
 
-    if is_reverie:
+    if is_reverie and blueprint_name == "developmental_arch":
         # A short dominant preparation leads into the sustained tonic crest.
         last_build = next(item for item in reversed(plan) if item['section'] == 'development')
         bar = last_build['bar']
@@ -532,6 +630,8 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         if final_neighbor and bar == bars - 1:
             devices.append("final-neighbor")
         metadata.append({"root": root_pc, "chord": harmony.label(scale), "section": item["section"],
+                         "blueprint_section": item["blueprint_section"],
+                         "recurrence_class": item.get("recurrence_class"),
                          "energy": item["energy"], "start": round(score_time(start_beat), 6),
                          "end": round(score_time(end_beat), 6), "tension": item["tension"],
                          "phrase": item["phrase"], "cadence": item["cadence"],
@@ -539,8 +639,10 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                          "inversion": item["inversion"], "tempo_bpm": round(tempo[bar*4],3),
                          "theme_id": item["theme_id"], "theme_operation": item["theme_operation"],
                          "phrase_span_beats": item["phrase_span_beats"], "recall": item["recall"],
-                         "arrangement": arrangement, "devices": devices,
-                         **{key: value for key, value in item.items() if key.startswith("development_")}})
+                         "arrangement": (arrangement if blueprint_name == "developmental_arch" else blueprint_name),
+                         "devices": devices,
+                         **{key: value for key, value in item.items()
+                            if key.startswith("development_") or key.startswith("blueprint_")}})
 
         # Pedal changes with harmony, not a mechanical bar clock.  Pedal points
         # intentionally carry across repeated i bars; actual chord changes clear.
@@ -561,11 +663,27 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         bass_pc = pcs[1] if item["inversion"] == "first" else pcs[2] if item["inversion"] == "second" else root_pc
         root_low = _nearest(bass_pc, 40 + (bar % 2) * 2, 29, 52)
         sparse_phrase_start = item["local"] % profile.phrase_bars == 0
-        if ((item["section"] != "retreat" or item["local"] == 0)
-                and (profile.name != "spacious" or sparse_phrase_start or item["phrase_end"])):
+        # Retreat removes the melody and patterned accompaniment, but every
+        # bar retains a quiet bass downbeat.  Emitting it only in the first
+        # retreat bar made longer forms sound as though playback had stopped.
+        if (profile.name != "spacious" or item["section"] == "retreat"
+                or blueprint_name == "ground" or sparse_phrase_start
+                or item["phrase_end"] or (mode_policy is not None and bar >= bars - 2)):
             bass_length = 3.65 if (bar + 1 < bars and harmonies[min(bar + 1, bars - 1)] == harmony) else 2.45
             add(root_low, start_beat, bass_length, int(39 + tension * 28), "bass", bar,
                 -0.014 if item["phrase_end"] else -0.006)
+
+        if mode_policy is not None:
+            # A quiet opening third identifies tonic quality even in sparse or
+            # pentatonic themes. Modal IV's third makes the Dorian sixth heard.
+            if bar == 0:
+                for interval in (7, 12 + scale[2]):
+                    add(root_low + interval, start_beat + .5, 1.4,
+                        int(35 + tension * 20), 'tonal-support', bar)
+            elif resolved_mode == 'dorian' and harmony.degree == 3:
+                colour = _nearest((tonic_pc + 9) % 12, root_low + 12, root_low, root_low + 16)
+                add(colour, start_beat + .5, 1.4, int(35 + tension * 20),
+                    'tonal-support', bar)
 
         # Each style chooses one grammar per story region.  Spacious pieces
         # only articulate at four-bar phrase starts; fast styles earn their
@@ -586,6 +704,9 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                                 if 'development_unit' in item else
                                 support_event(profile, item["section"], item["local"], item["length"],
                                               pattern_index, float(event["beat"])))
+                if blueprint_name == "ground":
+                    spacing = {0: 999, 1: 3, 2: 2}.get(item["density"], 1)
+                    base_support = pattern_index % spacing == 0
                 if not texture_event(base_support, customization["texture"], item["section"],
                                      item["local"], item["length"], pattern_index, float(event["beat"])):
                     continue
@@ -622,11 +743,13 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
             degree = int(event["degree"])
             desired = tonic_anchor + 12 * (degree // 7) + scale[degree % 7]
             desired += register_shift(profile, item["section"], item["local"], item["length"])
+            desired += item.get("blueprint_register", 0)
             pc = (tonic_pc + scale[degree % 7]) % 12
             # Preserve harmonic theme tones; adapt only dissonant strong arrivals.
             if pc not in pcs and (int(event["event_index"]) == 0 or abs(phrase_beat) < 0.06):
                 pc = min(pcs, key=lambda candidate: abs(_nearest(candidate, desired, 48, 96) - desired))
-            pitch = _nearest(pc, desired, 48, 96 if item["section"] == "apex" else 84)
+            upper_melody = 96 if item["section"] == "apex" or blueprint_name == "ground" else 84
+            pitch = _nearest(pc, desired, 48, upper_melody)
             if event["phrase"] == opening[0]["phrase"]:
                 canonical_pitches.append(pitch)
             elif 'development_unit' in item:
@@ -640,7 +763,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
                 pitch = canonical_pitches[int(event["event_index"])]
             if is_reverie and event['operation'] in ('arrival', 'cadential-approach'):
                 arrival_pitch = _nearest(tonic_pc, tonic_anchor + register_shift(profile, 'apex', 0, 1), 48, 84)
-                pitch = arrival_pitch if event['operation'] == 'arrival' else arrival_pitch - (5 if degree == 4 else 1)
+                pitch = arrival_pitch if event['operation'] == 'arrival' else arrival_pitch - (5 if degree == 4 else (12 - scale[6]))
             phase = int(event["event_index"]) / max(1, int(event["event_count"]) - 1)
             phrase_shading = 4 * math.sin(math.pi * phase) - 3 * phase
             velocity = int(46 + tension * 40 + int(event["accent"]) + profile.velocity_bias + phrase_shading)
@@ -712,7 +835,7 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         # A non-chord appoggiatura at the crest resolves down inside the apex.
         if item["section"] == "apex" and not is_reverie:
             target = _nearest((tonic_pc + 7) % 12, 78, 70, 89)
-            add(target + 1, start_beat + 2.75, 0.20, int(53 + tension * 35), "appoggiatura", bar, -0.006)
+            add(target + (scale[5] - 7), start_beat + 2.75, 0.20, int(53 + tension * 35), "appoggiatura", bar, -0.006)
             add(target, start_beat + 3.0, 0.9, int(56 + tension * 35), "motif", bar, 0.008)
         if bar == bars - 1:
             if final_neighbor:
@@ -773,24 +896,46 @@ def compose(seed: int, bars: int = 48, tonic: int | None = None, style: str | No
         "surge": ("An intimate question opens outward early, receives its partial answer after the surge, then retreats "
                   "before climbing through fragments to one dominant apex, release, return, and tonic coda."),
     }
-    summary = summaries[arrangement]
+    summary = (summaries[arrangement] if blueprint_name == "developmental_arch" else
+               "A familiar refrain returns between two contrasting episodes, then closes quietly." if blueprint_name == "refrain" else
+               "A four-bar harmonic ground persists while register and density accumulate, then fall away.")
+    if resolved_mode in ('dorian', 'mixolydian'):
+        summary = summary.replace('dominant apex', 'modal crest')
     piece = {"seed": seed, "bpm": bpm * pace, "tonic": tonic_pc, "character": character,
-            "arrangement": arrangement, "coherence": coherence, "customization": customization,
+            "blueprint": blueprint_name,
+            "arrangement": (arrangement if blueprint_name == "developmental_arch" else blueprint_name),
+            "coherence": coherence, "customization": customization,
             "theme": theme, "meter": {"numerator": 4, "denominator": 4},
             "tempo_map": [{"beat": i, "bpm": round(value,4)} for i,value in enumerate(tempo[:-1])],
             "duration": round(end_time, 6),
             "notes": notes, "pedals": pedals, "bars": metadata,
-            "story": {"summary": summary, "character": character, "arrangement": arrangement,
+            "story": {"summary": summary, "character": character,
+                      "arrangement": (arrangement if blueprint_name == "developmental_arch" else blueprint_name),
+                      "blueprint": blueprint_name, "blueprint_spec": dict(BLUEPRINTS[blueprint_name]),
                       "theme_id": theme["id"], "plan": plan,
                       "arc": [{"section": section, "bars": length}
-                              for section, length in _allocate_story(bars, variant, profile, arrangement)]}}
+                              for section, length in _allocate_story(bars, variant, profile, arrangement)]
+                              if blueprint_name == "developmental_arch" else
+                              [{"section": spec["blueprint_section"], "bars": spec["length"]}
+                               for spec in section_plan(blueprint_name, bars)]}}
+
+    if mode_policy is not None:
+        piece['mode'] = resolved_mode
+        piece['tonality'] = {'policy': mode_policy, 'resolved': resolved_mode,
+                             'version': 1, 'scale': list(scale),
+                             'cadence': 'IV–i' if resolved_mode == 'dorian' else
+                             'VII–I' if resolved_mode == 'mixolydian' else 'V7–tonic'}
+    from .expression import apply_expression
 
     if is_reverie:
-        piece["mode"] = "major"
-        piece['story']['summary'] = ('A warm question develops through repeated phrases and local arrivals; '
-                                    'a dominant preparation resolves to a sustained tonic climax, '
-                                    'followed by a quieter return and closing cadence.')
+        piece["mode"] = resolved_mode
+        if blueprint_name == "developmental_arch":
+            piece['story']['summary'] = ('A warm question develops through repeated phrases and local arrivals; '
+                                         f"a {'modal' if resolved_mode in ('dorian', 'mixolydian') else 'dominant'} preparation resolves to a sustained tonic climax, "
+                                         'followed by a quieter return and closing cadence.')
         for item, harmony in zip(plan, harmonies):
             item["harmony_degree"] = harmony.degree
-        return reverie.voice(realize_meter(piece, meter))
-    return realize_meter(piece, meter)
+        realized = reverie.voice(realize_meter(piece, meter))
+        return _release_wide_left_hand_spans(apply_expression(realized))
+    realized = realize_meter(piece, meter)
+    return _release_wide_left_hand_spans(apply_expression(realized))

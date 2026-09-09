@@ -1,5 +1,41 @@
 # Decision log
 
+## 2026-09-09 — Responsive native listening layout
+
+- Replace the fixed-width, two-axis scrolling shell with a flexible listening area and independently scrolling 350-point settings sidebar at widths of 860 points or more. Center playback and volume together; scale the keyboard with available width and preserve its proportions. Bound the stage content on large displays.
+- Below 860 points, pin transport/status/volume above a vertical scroll area containing the keyboard and settings. Expanding Personalize no longer changes transport sizing. Use a 380 × 520 minimum window and native fullscreen support; there is no horizontal scrolling.
+- Built and relaunched `/Applications/Piano Player.app`, the permanent installer destination. Verified actual fullscreen, windowed resizing across the compact breakpoint, scrolling to the instrument controls, and expanded personalization with transport still visible through native UI screenshots and accessibility inspection. Swift compilation succeeds. No audio engine changes were required.
+
+## 2026-09-09 — Native keyboard Dock icon
+
+- The macOS bundle now uses a project-owned `PianoPlayer.icns`, generated at build time from `macos/PianoPlayerIcon.svg`. The design is a dark rounded tile with an ivory keyboard, subtle notation arc, and one warm accent key, so it remains legible in the Dock without copying an instrument brand.
+- The installer only rebuilds the `.icns` when the SVG source changes, writes it under the bundle’s Resources directory, and declares `CFBundleIconFile` before ad-hoc signing the app.
+
+## 2026-09-08 — Keep an audible thread through formal retreats
+
+- The recurring silence near 20 seconds was authored into the score, not dropped by live MIDI/audio scheduling. Driving 3/4 seed 1509480177 reproduced it exactly: an eight-bar retreat stopped sounding at 19.65 seconds and had no new sound until 28.99 seconds. The retreat deliberately omitted melody and patterned accompaniment, but an extra bass condition emitted harmony only in its first bar.
+- Preserve the melodic breath and zero patterned density, while sounding one quiet bass downbeat in every retreat bar. This makes the section a restrained harmonic thread instead of an apparent playback failure.
+- Regression coverage fixes the reported seed, meter, length and personalization. A 3,000-score Driving sweep across 200 seeds, five automatic lengths and all three meters found no gap above 0.891 seconds (3/4 maximum 0.663 seconds). The related 43 tests pass. A real Kontakt Noire rerender of the formerly failing score passed validation at 102.8 seconds and peak 0.476; whole-second RMS stayed nonzero throughout the old 20–29 second dropout. The generated artifacts remain ignored under `renders/gap-regression/`.
+
+## 2026-09-08 — Follow the macOS default audio output
+
+- Open live playback explicitly on the current Core Audio default rather than relying on the device PortAudio previously cached. While playing, check the default about every 0.75 seconds and reopen only the output stream when it changes; keep the Kontakt instance, MIDI sequence, and instrument state intact.
+- This follows the user's macOS output choice for AirPods, wired headphones, and external interfaces. Merely connecting a device does not override an explicit macOS selection.
+- Regression coverage starts on built-in output, changes the reported default to AirPods during playback, and verifies the new stream opens without reloading the instrument.
+
+## 2026-09-08 — Replace the recurring apex flourish with a clear crest
+
+- The messy "solo" heard around two-thirds through most pieces was the mandatory one-bar apex, not uncontrolled randomness in the longer development. The apex compressed the complete two-bar theme into one bar, enabled the style's densest accompaniment pattern, and then added an appoggiatura/resolution. Across 100 seeds per style this produced about 20–24 attacks in one bar for flowing, driving, and unfolding pieces, or roughly 2.7 times the attack density of the preceding development.
+- Preserve the structural apex but state only the recognizable three-note theme head there. Limit accompaniment to harmonic anchors; register, velocity, and the existing appoggiatura carry the crest. The faster profiles now average 1.11–1.15 times their development density at the apex, with at most 10 total apex attacks across the tested styles and seeds.
+- A regression covers 20 seeds in each non-Reverie style and caps both melodic and support layers independently. All 96 tests pass. A real Kontakt Noire render of driving seed 110 passed complete audio validation: 106.35 seconds, peak 0.396, RMS 0.0475, finite, non-silent, unclipped, and full note-section coverage. This verifies the rendered signal and structure, not subjective musical acceptance; the revised crest still needs listening feedback.
+
+## 2026-09-08 — Selectable VST3 instruments
+
+- The native app now discovers `.vst3` bundles recursively in the standard system and user Audio Plug-Ins folders and presents them by name, with a file browser for nonstandard locations. Kontakt 8 / Noire remains the default and retains its historical saved state.
+- Switching safely stops the persistent engine, launches the newly selected plug-in, and opens its editor. Every non-default plug-in receives a stable path-keyed private state file; its initial default state is captured atomically, then later editor changes retain the existing previous-state recovery behavior. The selected path persists in app preferences.
+- The selector intentionally shows all VST3 bundles because macOS bundle metadata does not reliably distinguish instruments without loading them. Pedalboard performs the authoritative runtime check and reports effects as “not an instrument plugin.” One instrument is hosted at a time; no fallback engine or copied plug-in/library content was added.
+- Local inventory confirmed AGML, Serum, Serum2, LABS, Kontakt, Diva, Vital and other VST3 bundles are discoverable. A real four-second MIDI probe produced finite, non-silent stereo audio from AGML (peak 0.333, RMS 0.0266) and the automatically resolved Serum 2 component (peak 0.283, RMS 0.0703). LABS loaded as an instrument but its unconfigured default produced silence, so it requires choosing an installed sound in its editor before compatibility can be audio-validated. 95 unit tests and Swift typechecking pass.
+
 ## 2026-09-07 — Sparse musical-interest devices
 
 Add inner-voice replies only in proven melody gaps, one prepared suspension at
@@ -325,3 +361,426 @@ Cadence checkpoint complete:92tests pass in13.9s.30final real Kontakt renders ac
 ## Reverie goal completion — user-confirmed listening result
 
 The user listened to the corrected cadence sample and confirmed “sounds good to me, continue.” This closes the previously unproven perceptual checkpoint after the reference-directed, clarity and cadence revisions. Completion audit rechecked all30 actual WAV SHA-256 hashes against reports, every rendered score against current compose output, source/reference comparison hashes, installed-engine equality, clean worktree and the92-test passing result. Original material, real Kontakt Noire sound, phrase/whole-piece dynamics, rubato, alternating accompaniment, selectable meters and strong cadences are implemented and covered by recorded score/audio evidence plus user listening feedback. Goal complete; no additional speculative features required.
+
+## 2026-09-08 — Distinct song blueprints: assessment and implementation contract
+
+Before editing, inspected the current composer, arrangement policy, prior listening decisions and validation tools. The current `arch`, `echo`, `surge` choices only rearrange the early route into a shared question/development/apex/release/changed-return/coda narrative. They are variants of one blueprint, not three independent large-scale identities. A small structural library is the highest-value next experiment for whole-piece variety, given the existing theme, meter and realization work; this does not establish artistic improvement in advance.
+
+A blueprint governs section order/proportion, recurrence, harmonic pacing, accompaniment continuity/change, register/density trajectory and payoff. It specifies no exact melody and imitates no artist. Styles remain realization/performance grammars; motifs are original seeded thematic material; meter organizes the pulse; controls adjust pace/texture/touch/coherence within a structural contract. Initial library: developmental arch (culmination and changed homecoming), refrain/episodes (multiple recognizable returns and local arrivals), ground variations (persistent harmonic cycle with changing realization and subtractive close). Three is the deliberately bounded starting point.
+
+Compatibility: omitted blueprint continues the existing developmental arch and its seeded arrangement choice. `auto` is an explicit opt-in to an independent seeded blueprint choice, never a change to default selection. Persisting the selected blueprint adds metadata to score JSON and render diagnostics; this is an intentional additive schema migration. Existing default notes, clock, pedal, harmony and prior metadata must remain identical after removing those new fields. Capture the dirty worktree's actual starting scores in ignored `.local/blueprints-baseline.json`; preserve the unrelated existing instrument/player edits. Baseline suite: `uv run python -m unittest discover -s tests -q` — 96 tests pass.
+
+Evidence gate: emitted-note recurrence, harmonic schedules/actual bass cycles, accompaniment attacks, register/density and payoff placement; independent corruption tests and a styles/meters/seeds/control-extremes matrix; existing suite; actual saved Noire renders with non-silence, timing, headroom, dynamics, pedal and state provenance. No substitute instrument, model dependency or reference melody. Do not commit instrument state, reference assets or generated audio. Listening gate: fixed-seed matched opening/middle/ending excerpts under anonymous labels, with answer key only in ignored renders. Pause for user feedback before claiming artistic improvement.
+
+### Blueprint implementation and final technical/listening checkpoint
+
+Implemented `developmental_arch`, `refrain`, `ground` in the shared composer, with CLI/Python override and isolated seeded `auto` selection. Blueprint choice/specification/section identity persists in score JSON; render reports and desktop composition diagnostics record the choice. Native selection/default is unchanged; experimental structures are CLI/API opt-in pending listening. Refrain48 is A4–B16–A4–C16–A4–coda4 with full literal emitted melody returns. Ground retains sounded root bass each bar over i–VI–iv–V7 (major equivalent in Reverie), with explicit register/support travel and subtraction; final two bars deliberately cadence V7–tonic. Internal section roles continue to select style grammars; public blueprint sections describe form. No renderer dependency or instrument substitution.
+
+Independent review caught real integration gaps before delivery: density labels that initially did not affect support masks; Spacious dropping ground bass; Reverie preparing an absent apex and retaining the wrong summary; post-meter left-hand release cleanup for new blueprints. Fixed these in the new paths. Preserve all162 captured default scores exactly except additive metadata. Existing uncommitted instrument/player work is preserved; no commit or native deployment performed.
+
+Final score evidence:103tests pass, including360 focused blueprint matrix cases and negative mutations of sounded recurrence, crest dynamics, harmony, collision, pedal and foreground. Extended audit:1,620cases,1,512/1,512 new-blueprint cases pass (756each). All108 legacy arch sounded crest/return contracts pass.56legacy cases retain an independently discovered pre-existing alternate-meter left-hand-span limitation (short held-key overlaps after meter remapping); documented in docs/audit/BLUEPRINT_REVIEW.md. The aggregate audit intentionally exits1 for that known limitation, not a false universal pass. This leaves the user's universal strict hand-span criterion unmet for the unchanged legacy baseline; new blueprints pass it. Texture0 can suppress accompaniment variation; audit explicitly marks that check inapplicable while retaining actual total-note subtraction and bass/recurrence checks.
+
+Reproduce final broad audit: `uv run python -m scripts.audit_blueprints --extended --seeds 0 1 42 310 741 2401 --output docs/audit/blueprints.json`. Run suite: `uv run python -m unittest discover -s tests -q`. Example override: `uv run python -m piano_player render --seed 2401 --style flowing --blueprint refrain --output renders/refrain`. No-option default and explicit developmental_arch are equivalent; same inputs produce identical serialized scores.
+
+Final real-audio evidence: `uv run python -m scripts.verify_blueprints --reuse`.18full48bar Kontakt Noire renders cover3blueprints×6styles and all3meters. Every existing audio/performance gate passes; final saved scores equal current composition; all18audio hashes and9excerpt/source hashes verified. Duration107.01–166.96s, peak≤.352381, minimum energy/lead-velocity correlation.653879. All12new-blueprint renders pass strict score audit;2legacy renders retain the documented LH overlap. Renderer provenance and untouched saved Noire state hash `b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7` recorded in docs/audit/blueprint-renders.json. Existing nonfatal Kontakt PresetSlotManager diagnostic recurred while audio validations passed. Generated audio/MIDI/score files and instrument state remain ignored.
+
+Blinded listening is ready at `renders/blueprints/blind/index.html`: seed2401, Flowing,4/4, same key/controls/state; A/B/C each have opening/middle/ending eight-bar excerpts, full release tails on endings,30ms boundary fades and preserved relative levels. Answer key is separate under ignored renders. Reopen locally with `uv run python -m http.server 8765 --bind 127.0.0.1 --directory renders/blueprints/blind` and http://127.0.0.1:8765. Pause here for the user's feedback; do not claim artistic improvement, expand the library, deploy the new structures or mark the full goal complete without resolving the stated remaining criteria. Concise assessment, evidence and limits: docs/audit/BLUEPRINT_REVIEW.md.
+
+### Blinded feedback and final safety migration
+
+User ranked C>A>B after listening to the anonymous page. Verified key: C=developmental_arch, A=ground, B=refrain. This supports retaining the established arch default; ground and refrain add measurable variety but are not preferred over the baseline in this matched Flowing/4/4/seed2401 comparison. Do not generalize one comparison into a universal style ranking or claim artistic improvement. No further catalog expansion or musical rewrite follows from this feedback.
+
+The remaining original technical completion criterion is universal hand-span safety. After the listening checkpoint, apply the existing final left-hand release pass to legacy alternate-meter scores too. This is an intentional, narrowly scoped default migration: only shorten support-note durations when a later attack exceeds the16-semitone held-hand span. Preserve pitches, attack times, velocities, rhythms, harmony, pedal, form and all4/4baseline scores. The prior section's decision to retain56failures is superseded by this correction. The audition used4/4and remains unchanged. Verify the captured162score baseline field-by-field and rerender changed alternate-meter scores through Noire. Final outcome below.
+
+Final completion after feedback: the original failing hand-span regression is green. Full suite passes **104 tests**; final independent audit passes **1,620/1,620 cases** (arch108, refrain756, ground756). Its command now exits0. `blueprint-default-migration.json` proves that, among162 captured defaults, only286 support durations in70 alternate-meter scores shorten (max.32787s); every other field and all4/4scores remain unchanged. Re-rendered the two affected final Noire examples (Reverie/Lyrical12/8); all18final full renders now pass every existing audio and strict score gate. Rechecked every final WAV hash/current score, all9excerpt/source hashes, and unchanged Noire state. `git diff --check` passes. User feedback is recorded; no artistic superiority claimed. Retain arch default and the new blueprints as optional variety. Goal's assessment, implementation, score/audio verification, documentation and blinded-feedback checkpoint are complete; no deployment or further composition change is implied.
+
+### Native blueprint selection
+
+User requested the completed blueprint library in the native app. Added a persisted Blueprint picker with Developmental Arch, Ground Variations, Refrain & Episodes, and Random each song. A fresh install defaults to Developmental Arch, consistent with the blinded ranking and prior behavior. Random sends the explicit `auto` policy to the composer; each piece resolves it from that piece's seed, so continuous playback can change structure at song boundaries while remaining reproducible. The resolved blueprint is emitted with the Playing event and remains in composition diagnostics.
+
+Blueprint is part of desktop preparation/cache identity and is carried into anticipated continuous pieces. Changing it while idle discards an incompatible prepared score and prepares the new choice. Playback disables the picker like Character and Meter. Invalid blueprint commands are rejected without stopping the engine. Focused reproduction: `uv run python -m unittest tests.test_desktop -q`; Swift check: `swiftc -typecheck -swift-version 5 -parse-as-library macos/PianoPlayer.swift -framework SwiftUI -framework AppKit`. Rebuild/install with `./player --build-only`; quit/reopen the app to load the replaced executable. Preserve the app's private instrument state.
+
+## 2026-09-08 — Virtual MIDI output for DAW recording
+
+The native player now offers Instrument, MIDI, and Both output modes. MIDI mode creates a CoreMIDI virtual source named `Piano Player` through python-rtmidi and deliberately skips VST loading and Core Audio output. Both mirrors the same performed note, release, velocity, and CC64 events sent to the live instrument. Whole-piece events are scheduled against monotonic deadlines rather than quantized to the 2,048-frame audio blocks; Stop, Panic, output changes, errors, and quit clear the schedule and send sustain-off, all-notes-off, and all-sound-off on all16channels. The virtual source remains available while the engine is running so DAWs do not lose the endpoint between pieces.
+
+The output mode is persisted by the Swift app. Changing it while idle restarts the engine, which guarantees switching from a MIDI-only process to instrument output performs the required main-thread plug-in initialization. MIDI-only startup/prepare does not touch the renderer or audio stream. Real local CoreMIDI discovery saw `Piano Player` alongside the configured IAC bus. The full suite passes108tests, Swift typechecking passes with the production compiler flags, and `git diff --check` passes. This provides DAW recording and DAW-hosted instruments/effects; DAW transport/tempo synchronization and audio-loopback routing remain separate future features.
+
+## 2026-09-08 — Toggleable performed-key view
+
+The native player includes a lightweight 88-key keyboard view driven by the same frame-timed MIDI blocks sent to the instrument and virtual MIDI output. The engine forwards only note-on/off changes plus their within-block offsets; SwiftUI schedules those offsets and paints active keys. The keyboard occupies a wide, full-height stage to the left of the controls so all 88 keys remain legible. The view is visible by default, its show/hide preference persists, and hiding collapses the window back to the compact controls view. Hiding, stopping, panic, or playback failure clears active visual keys. This depicts physical key presses rather than sustain-pedal resonance and adds no rendering or instrument dependency.
+
+Visual treatment follows the physical keyboard rather than a game-style piano roll: a subdued adaptive macOS stage, warm dark case, felt rail, shaded key surfaces, realistic 60% black-key width/depth, and a small middle-C locator. Active keys change both color and vertical position so press state is not color-only. The accent is intentionally limited to played keys; decorative particles and falling bars were rejected as inconsistent with the app's quiet listening focus. Sources consulted: Apple Human Interface Guidelines for macOS, materials, color, accessibility and motion; Apple SwiftUI Canvas documentation; Yamaha keyboard diagrams; and current piano-visualizer interface examples.
+
+## 2026-09-08 — Follow the live system audio output
+
+User requested Ableton-style System Default behavior after switching macOS to AirPlay left piano audio on the computer. The prior poll asked sounddevice for PortAudio's cached default. Logs kept opening MacBook Pro Speakers while a fresh process selected AirPlay. Read the live CoreAudio default AudioDeviceID instead; on change abort/close the owned stream before terminating/reinitializing PortAudio, then enumerate and open the current default. Refresh before Play too, covering changes while stopped and newly connected devices. Preserve the Kontakt instance, composition and MIDI schedule. Native output help explicitly describes System Default. No instrument state or composition changes made for this fix.
+
+A failing desktop regression reproduced a stale enumeration and reused PortAudio index; now verifies both directions, close/abort before refresh, and one instrument instance. All18desktop tests pass. Final full-suite rerun passes111tests; an initial unrelated composition fingerprint failure passed in isolation and on full rerun (intermittent, not modified here). Native production build and diff whitespace checks pass. Installed source copies verified equal. Real Kontakt probe opened AirPlay and wrote audio; continuous playback followed AirPlay to built-in speakers. A low-level attempt to restore the old AirPlay ID did not reconnect its receiver; restored Living Room explicitly through Control Center, with its selected state verified. Do not use a saved AudioDeviceID to reconnect a disconnected AirPlay receiver. Source references: local Apple CoreAudio SDK AudioHardware.h/AudioHardwareBase.h and PortAudio's default-device caching issue https://github.com/PortAudio/portaudio/issues/615 .
+
+Final installed-app checkpoint: rebuilt UI visibly shows System Default; real Kontakt playback opened AirPlay with Living Room selected, emitted first_audio and entered Playing. Evidence saved locally in .local/system-output-probe.json. Temporary route-setting harness removed.
+
+## 2026-09-08 — Rubato and dynamics investigation
+
+User requested exploration and generation/reference evidence before choosing tunable, blueprint-led or seeded expressive behavior. Completed a324-score clock/velocity audit and six fresh full Kontakt Noire renders; see docs/EXPRESSION.md and docs/audit/expression.json. Typical Flowing phrase-end slowdown is3.19%, Driving1.60%, Reverie20.09% in4/4.3/4 drops the original final tempo sample, reducing Reverie to7.60% and most other styles to median0%. This is a concrete reason breathing is inconsistent. Ordinary section-tempo travel is modest; Unfolding already has a large piece-wide arc. Actual fresh audio climax/opening contrast spans3.25–7.38dB, reflecting texture and instrument response as well as touch.
+
+Located earlier Einaudi/Tony Ann/etc. selections and Austin Farwell New Home/Evening Sky; rechecked local reference hashes. Existing reference onset analysis cannot isolate rubato, so no artist-specific slowdown percentages claimed. Used primary KTH phrasing research and piano-dynamics research to recommend coupled but independently weighted timing/touch, actual-meter phrase coordinates, selective cadence broadening, blueprint-level travel and modest seeded phrase variation. Proposed one Expression control plus optional advanced timing/dynamics controls; quantitative ranges in docs/EXPRESSION.md are audition hypotheses, not human-performance standards. Research/verification scope complete; production behavior and native controls unchanged. Implementation and matched listening remain a separately specified next step, not a claimed shipped feature.
+
+## 2026-09-08 — Implement contextual Expression and install in native app
+
+Follow-up explicitly requests the app update and verification by percentages. Added a final-meter performance layer and a persisted native Expression picker (Restrained0/Natural.5/Expansive1), CLI/API parameter, preparation/cache participation and playback diagnostics. Natural is the intentional new default. Preserve the user's other saved controls and private instrument state. Contextual, seeded phrase arches replace the final tempo clock; velocity receives corresponding shading while accompaniment remains behind the melody. Actual-meter endpoint sampling preserves cadence releases in3/4. Blueprint scales long travel/ground stability; important endings broaden more; Unfolding retains large-scale movement. No artist-specific percentages or listening superiority claimed.
+
+Diagnosis of a caught development regression: emitted melody, accompaniment and harmony were unchanged, but overriding development_bpm erased the planned8% pacing step. Now preserve that plan and normalize four-bar development sentence pacing independently of phrase rubato. Existing one-axis emitted-performance tests pass. Strong bass shading could briefly exceed a sparse melody; support uses reduced shading and a foreground balance pass. Tests guard these actual outputs. Existing default fingerprint and Reverie hardcoded20% cadence tests are intentionally migrated; Natural Reverie now varies ordinary releases around11%, with stronger section endings instead of braking20% at every phrase.
+
+Current verification: full117-test suite passes, including new cross-meter percentages, MIDI seconds/velocity roundtrip, control monotonicity and desktop invalidation/continuation. Swift production-flags typecheck passes. Extended verifier passes486 current scores plus216 odd-length extreme-control cases;30 fresh Noire audio checks and install/UI checkpoint are recorded below when finished. Artifacts: docs/EXPRESSION.md, docs/audit/expression-upgrade.json, docs/audit/expression-audio.json. All generated audio/MIDI/score files remain ignored.
+
+Final completion: all30 fresh Noire renders passed and their final hashes, current score equality and saved-state hash were independently rechecked; maximum peak.361946. Production app rebuilt/installed. CUA verified the visible picker, persistent Expansive selection after restart, then Natural selected and actual continuous Flowing/Refrain/12/8 playback resumed with the user's other settings. Installed source equality verified. Live diagnostics record Natural, first_audio and12.90ms maximum processing versus46.44ms block allowance; reconstructed live score releases8.03% ordinarily and19.38% at major endings. Full evidence in docs/audit/expression-installed.json. Matched seed2401 Flowing ordinary releases2.73/7.80/12.86%, major releases7.15/20.42/33.69% at Restrained/Natural/Expansive; median phrase velocity contrast14.06/17.33/19.70%. Full117tests,702score cases,30renders, Swift typecheck/build/install and diff whitespace checks passed. App update and percentage-verification goal complete. No plugin state, generated audio or unrelated work committed.
+
+## 2026-09-08 — Auto expression per piece
+
+User requested an automatic/random expression option for variety between tracks. Added **Auto · each piece** to the native picker and `--expression auto` to CLI/API. A separate seeded RNG chooses0/.5/1 once per piece, weighted toward Natural, with steadier Driving/Ground and more expansive lyrical characters. Do not force an alternating cycle: successive pieces can repeat. Auto policy remains in customization and cache identity/continuous settings; `performance` and existing Playing diagnostics contain the resolved label/amount. Native UI shows the current choice, preserves other settings and existing manual defaults, and persists the new policy.
+
+Verification:119tests pass, including Auto/manual full-score equivalence for every resolved level across3characters×3blueprints, seeded variety and continuous policy retention/prepared reuse. Existing manual fingerprints pass unchanged. Swift typecheck passes; installed build and3real Noire renders (each resolved level) verified at the checkpoint below. Docs: docs/EXPRESSION.md; audio evidence: docs/audit/expression-auto.json. No new performance curves or instrument changes.
+
+Auto completion checkpoint: production build/install passes; installed engine matches source.119tests and3fresh Noire renders (resolved Restrained/Natural/Expansive) pass; CLI accepts/dispatches `auto` and rejects invalid values before instrument loading. CUA verified the new picker, selected Auto, and observed real playback with “This piece: Restrained” for an Unfolding track. Saved native preference−1 verified, actual composition diagnostics preserve `expression:"auto"` and resolve Restrained. Other user settings remain Character Auto, Blueprint Random,12/8. Player left idle with Auto selected. Evidence: docs/audit/expression-auto-installed.json. Whitespace check passes; no instrument state or audio committed.
+
+## 2026-09-09 — Local tonal audit of supplied references
+
+User requested a local check of the assumption that their reference set is all
+minor. Added `scripts/tonal_audit.py`, which ranks major/minor tonal-centre
+candidates from harmonic chroma and checks 20-second window agreement. It is
+an acoustic evidence tool only: no reference audio, notes, or progressions are
+used in composition. Full local Austin Farwell recordings show New Home as
+stable F major and Evening Sky as a G-major/B-minor relative-key ambiguity.
+The earlier local previews contain both stable major (notably No6 Sol, F-sharp
+major) and stable minor candidates, plus several appropriately ambiguous
+cases. The full results and method limits are in `docs/audit/TONAL_AUDIT.md`.
+
+Conclusion: “all minor” is disproven; current default automatic playback is
+still nearly all minor because Reverie—the only major grammar—is opt-in. This
+is evidence for considering future original major/modal automatic grammars,
+not authorization to alter default behavior or reproduce reference harmony.
+
+
+## 2026-09-09 — Automatic tonal variety, original modal grammars
+
+The user now explicitly requests the tonal expansion considered by the local
+reference audit. The earlier “not authorization to alter default behavior”
+limit is superseded for this work. Reference assets remain evidence only;
+no generator import, transcription, melody, extracted progression or model
+training uses them. Clarification: the audit's G-major/B-minor ambiguity is
+between competing centres, not a relative-major/minor pair. Acoustic key
+ranking alone does not prove modal composition in those references.
+
+Tonality is independent of performance character, expression and blueprint.
+An isolated `tonality-v1:{seed}` RNG selects minor/major/Dorian/Mixolydian with
+weights 2/2/1/1: equal broad minor, major and modal families, with two modal
+colours. These are design weights, not inferred listener preferences or a
+promise about a short listening session. Consecutive repeats remain possible.
+Resolved mode, scale, policy and grammar version are stored with the score;
+CLI reports and desktop composition diagnostics expose the decision.
+
+The existing original scale-degree themes and structural development remain
+in use. Major uses a major tonic and tonal dominant; Dorian preserves its
+minor third and raised sixth, using major IV–i arrivals; Mixolydian preserves
+its major third and flat seventh, using VII–I arrivals. Dorian ground is
+i–ii–VII–IV; Mixolydian ground is I–vi–IV–VII. No reference progression was
+consulted to create these rules. Modal grammar replaces diminished resting
+chords and raised-leading-tone dominants. These are stable modal pieces,
+not within-piece relative-key modulations. Preserve modal colour in Reverie's
+cadential neighbour and post-meter chord voicing too.
+
+Automatic API character selection, CLI playback/rendering and all desktop
+piece preparation/continuation opt into automatic tonality. Explicit Python
+styles with omitted mode retain their prior tonal behavior for reproducible
+legacy work; pass `mode='auto'` or a named mode for the new behavior. CLI
+`--mode minor` pins the tonal choice, while still using new opening voicing.
+Existing app settings and private instrument state are preserved.
+
+Initial output audit found sparse/pentatonic openings often omitted tonic
+quality, Spacious could omit the penultimate bass, and sparse Dorian ground
+sometimes never sounded its distinguishing sixth. New tonal paths give the
+opening quiet tonic-third/fifth support, sound the final two bass roots, and
+voice the Dorian sixth on its major-IV arrivals. This makes the declared
+mood audible in notes instead of relying on metadata. Existing final collision,
+foreground and hand-span passes still apply. Full matrix, rendered evidence
+and listening results will be recorded below; artistic completion is not yet
+established by these implementation choices.
+
+## 2026-09-09 — Exact replay and resonant-piece feedback
+
+The native app keeps a local listening history for the 25 most recent
+non-favorited performances and every piece explicitly marked **Resonates**.
+History is based on performances that actually begin playing, not merely
+prepared scores. Each entry exposes its character, meter, expression, time,
+and deterministic seed. The current piece can be marked directly beside the
+transport; the History sheet supports marking/unmarking and replay.
+
+Replay loads the archived score itself rather than asking the composer to
+approximate it from controls and a seed. This preserves every note, timing,
+velocity, pedal and resolved automatic choice even if composition defaults
+change later. Archives contain score JSON and composition settings only under
+`~/Library/Application Support/Piano Player/Pieces`; no audio, plug-in state,
+or instrument libraries are copied. Content-derived IDs deduplicate identical
+scores. IDs are strictly validated before file access. Ordinary old scores are
+pruned, while resonant scores remain until unmarked. The resonant flag is
+explicit listener feedback for future personalization; it does not silently
+alter generation yet.
+
+Focused verification covers archive round-trip, path rejection, pruning,
+favorite retention, desktop replay without recomposing the selected score,
+feedback persistence, Swift typechecking, and the complete Python suite.
+
+### Positive, negative and moment-level feedback
+
+The initial heart-only interaction is expanded to mutually exclusive Good and
+Not good ratings. Either rating retains the exact score. A piece may also have
+multiple notes, each containing a position in seconds and a required free-text
+reason. The live Note button captures the current playback position; History
+offers a time slider for feedback added after listening. Notes can be removed.
+Old heart feedback decodes and migrates as Good.
+
+The archive index is the canonical collection source for both directions of
+feedback. `uv run python -m scripts.collect_feedback` emits the rated examples,
+timestamped reasons and exact score paths as JSON, so a later ChatGPT feedback
+collection pass does not need to scrape native preferences or infer sentiment.
+The archive validates rating values, timestamps, note count and reason length.
+Unrated pieces with notes are retained too, since their written feedback may be
+more useful than a whole-piece label.
+
+
+## 2026-09-09 — Tonal verification and listening checkpoint
+
+Final score matrix passes **864/864** cases across all four modes, all six
+characters, three blueprints, three meters, 16/48/49/96 bars and neutral/extreme
+controls. Independent checks inspect emitted tonic quality, characteristic
+colour and cadence bass/lead, alongside existing recurrence, dynamics,
+collision, hand-span and pedal gates. Corruption tests reject false mode
+metadata, a wrong bass arrival and removal of the Dorian sixth. A real
+DesktopEngine composition/continuation test spans 24 automatic pieces.
+Full suite: **124 tests pass**. The later modal story-summary wording correction
+passes all 5 tonality tests and preserves every rendered performance field.
+
+Automatic 600-seed sample: 221 minor, 173 major, 100 Dorian, 106 Mixolydian. The
+transposition-normalized pitch/beat/role signatures have 599 distinct values;
+short-form seeds 409/519 share a signature but differ in tempo/performed
+notes. Original finite thematic grammar can repeat; do not promise unique
+music for every seed. Mode randomness does not consume theme/form RNG state.
+Auto and explicit resolved modes match exactly after normalizing the policy
+field. Python explicit-style legacy paths remain available.
+
+All **12 complete 48-bar Kontakt Noire renders** pass audio, tonal-note and
+structural checks, covering every mode with matched Flowing/Arch/4/4,
+Reverie/Ground/3/4 and Lyrical/Refrain/12/8. Maximum peak 0.303427. Rechecked
+all 12 WAV hashes, current score equality, 36 excerpt hashes and unchanged
+workspace state hash `b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7`.
+The known nonfatal Kontakt PresetSlotManager diagnostic recurred; actual
+render/audio gates passed. Summary-only metadata refresh changed no notes,
+clock, pedals or WAV bytes. Artifacts: docs/audit/TONAL_VARIETY.md,
+tonality-scores.json, tonality-renders.json and tonality-integration.json.
+
+Swift typecheck and production build/install pass. The first build observed a
+source edit during compilation and failed; the stable retry succeeded.
+Installed engine files match current source. CUA found the existing native
+app actively playing MIDI with Character Auto, Blueprint Random, 12/8 and
+Expansive expression. The new executable/engine will load on its next restart;
+no restart/live-new-version claim is made. Native Playing text now includes
+resolved tonal mood. No user settings or instrument state were overwritten.
+
+Matched listening is available at http://127.0.0.1:8766, serving ignored
+renders/tonality/index.html. Four anonymous A–D choices have opening/middle/
+ending excerpts, full Flowing pieces and two alternate-form/meter examples.
+Same seed 2401, C tonic, controls and real Noire state; preserved relative
+levels, 30 ms boundary fades and complete ending tails. The answer key stays
+separate under ignored renders. User feedback has been requested about
+whether the moods are distinct, coherent and satisfying. **The full goal
+remains active pending that musical-satisfaction evidence**; technical gates
+alone are not an artistic verdict. This is a listening question, not a new
+permission requirement. No reference material, generated audio or plugin
+state was committed.
+
+Continuation recheck: all 12 saved scores still match current composition,
+all full WAV hashes match the recorded evidence, installed tonal-engine files
+match source, and the listening page returns HTTP 200. No listener response
+has arrived yet. Musical-satisfaction verification remains pending.
+
+The listening-feedback dependency has persisted through three consecutive
+goal turns without a listener response. Technical work and evidence are
+complete at this checkpoint; additional unchanged checks cannot establish
+musical satisfaction. Mark the goal blocked on A–D listening feedback,
+not complete. Resume when feedback arrives; keep the local samples available.
+
+
+### Tonal listening feedback and completion
+
+User listened to the anonymous samples and identified C as minor, D as
+“minor with a bit of brightness,” A as major, and B as uncertain, adding
+“they definitely sound good!” Verified the saved answer key: A=major,
+B=Mixolydian, C=minor, D=Dorian. The description of D aligns with its minor
+third and raised sixth; B's uncertainty is compatible with its major tonic
+and flat seventh but is not proof of accurate modal identification. This
+provides direct positive listening evidence for these matched samples, not
+a claim that every seed or character has been perceptually validated.
+
+Final completion audit rechecked all 12 current scores and WAV hashes,
+saved-state provenance, passing render reports, the 864-case score audit
+and the recorded 124-test result. With positive listening feedback, the
+original tonal-variety goal is complete. Retain the documented finite-theme
+repetition, stable-mode/no-relative-modulation and short-session distribution
+limits. Installed update still requires restart of any older running app;
+no active MIDI performance was interrupted.
+
+## 2026-09-09 — Auto Smooth Journey and piano handovers
+
+User requested implementation of a smooth automatic journey, comparing the
+idea to DJ harmonic mixing/Camelot. Use the official Mixed In Key same-key,
+relative-major/minor and adjacent-fifth guidance as a starting principle:
+https://mixedinkey.com/workflows/how-to-use-the-camelot-wheel/ . This is not
+beat-matched DJ mixing, and modal keys are not assigned misleading Camelot
+codes. Original composition remains independent of reference assets.
+
+The native Journey picker defaults to Auto · Smooth journey; Shuffle retains
+independent seeded tonal selection. CLI continuous playback defaults to
+`--journey smooth`; `--journey shuffle` opts out. An explicit CLI `--mode`
+pins tonality and uses the legacy session path. Single-piece rendering keeps
+its explicit mode behavior. Existing Python SessionPlanner callers default
+to legacy shuffle; opt into smooth and supply the previous complete score.
+
+Smooth selection jointly chooses tonic and mode. Tonal pairs move by relative
+major/minor or same-mode fifths. Modal moves require at least six shared
+natural-scale pitch classes and a shared tonic-triad tone. The last three
+resolved keys/modes reduce immediate returns and overuse; Mixolydian remains
+available with lower weight. No forced short cycle or promise of a new mode
+every piece. RNG uses planner seed and index. The score stores version,
+relation, history, handover amounts and planner context, so exact replay and
+subsequent continuation remain reproducible.
+
+Automatic character choice favors nearby base pace. Normalize compound-meter
+BPM to its dotted-quarter pulse and remove the user's global pace factor
+before comparing characters; otherwise 12/8 spuriously favors Driving.
+Preserve explicit Character. The next opening eases from a bounded tempo
+adjustment (0.8–1.25×) back to its own performance over eight bars, plus a
+bounded ±8 velocity adjustment that fades through the opening. Theme notes,
+notated rhythm, form and later tempo values remain unchanged. Expression
+metadata describes its original targets; journey metadata records the added
+handover adjustment. Pedal clearances retain millisecond offsets; remapping
+then reapplies held-key collision and left-hand release checks.
+
+Finish all played keys and release sustain before the next opening. Use a
+0.55-second breathing space for tonic triads without cross-chord semitones,
+1.25 seconds when more decay is warranted. Live audio keeps the instrument
+instance and its natural resonance; MIDI follows the same boundary. Desktop
+scheduling rounds up to a processing-block boundary (up to about46ms at
+44.1kHz/2048frames). Offline CLI begins at the corresponding score-end-plus-gap
+point, fading only the remaining released audio tail into the next opening.
+No notes are cut to manufacture a crossfade, no audio time stretching, no
+substitute instrument and no automatic modification of instrument state.
+
+History accepts new six-field settings and old five-field settings. Replaying
+an existing piece retains its exact stored performance. Smooth continuation
+restores the archived planner seed/index/history rather than restarting a
+fresh journey under the replayed piece's seed. Changing Journey while idle
+invalidates incompatible preparation; the selected setting persists. Native
+Playing text shows tonic and mode.
+
+## 2026-09-09 — Full playback transport
+
+Pause is distinct from Stop. Pause releases sustain and held notes while retaining
+the current score and frame cursor; Resume reconstructs the pedal and any notes
+that span the cursor, then continues the same archived piece. Stop retains its
+session-ending meaning, and the following Play uses a newly prepared piece.
+
+The native transport provides Previous/Next, Play/Pause, ten-second rewind/forward,
+and a scrubbable position control. Previous replays the most recent different
+piece from History; Next abandons the current score and generates a fresh piece.
+Seek is absolute and clamped to the current piece.
+Instrument and virtual MIDI output share the same cursor: scheduled MIDI is
+cancelled on pause/seek and rebuilt relative to the new position. Focused engine
+tests cover paused silence, piece identity across resume, seeking, state
+reconstruction, and clamping; Swift typechecking and diff validation pass.
+
+Paused playback unlocks musical parameters (Journey, Character, Blueprint,
+Meter, Expression, and Personalize). Edits are persisted and used by Next or
+the next fresh Play; Resume deliberately continues the saved piece unchanged,
+because its score and performance timing have already been generated. Output
+mode and instrument selection remain locked while a resumable piece is loaded,
+since changing either requires restarting the engine and would discard it.
+
+### Smooth Journey verification and installed checkpoint
+
+The broad audit passes **324/324** current session scores across three seeds,
+three meters, three control levels and twelve-piece sequences. The full suite
+passed137tests; final targeted integration tests passed35tests after the last
+felt-pulse fix and replay/UI changes. Tests cover actual smooth desktop
+composition, mode/tonic compatibility, preparation invalidation/reuse, six-field
+history round-trip, exact resumed continuation, same character route across
+meters, preserved pitch/rhythm/form, clock/hand-span/pedal and foreground safety.
+
+Real saved Noire verification passes **12 full pieces and9continuous-instrument
+handover clips**, covering all four modes and all three meters. Seed2401 gives
+F Mixolydian → B-flat major → G minor → G Dorian. Maximum full-piece peak.414030.
+Final score equality, all21WAV hashes and untouched state hash were rechecked.
+Sources and evidence: docs/JOURNEY.md, scripts/verify_journey.py,
+docs/audit/journey-scores.json, journey-renders.json and journey-installed.json.
+Preview: http://127.0.0.1:8767 (ignored renders/journey/index.html).
+
+Production build/install passed after retrying a build that encountered a
+concurrent Swift source edit. CUA restarted the idle installed app, verified
+Auto · Smooth journey, and observed actual “Driving piano · B♭ Major” playback
+through Kontakt Noire. Live diagnostics record the next G Dorian piece already
+prepared with shared-six-note compatibility and a0.55s boundary gap. Maximum
+observed processing15.68ms versus46.44ms block allowance. The app was stopped
+and left idle with Smooth Journey selected; existing Driving, Random Blueprint,
+12/8, Expansive, Instrument-output and personalization settings are preserved.
+Installed engine source matches the verified workspace files.
+
+This implements the requested automatic journey and handover behavior. Musical
+superiority over Shuffle remains a listening judgment; the preview clips are
+available for feedback. No claim of exact beat matching, all-key compatibility,
+or within-piece modulation is made. Audio, scores and private state remain
+ignored; unrelated ongoing history/transport work is preserved.
+
+
+## 2026-09-09 — Small exploration bias for Smooth Journey
+
+User requested occasional travel to unexplored keys without overengineering.
+Keep the existing candidate compatibility rules, short-term repeat penalties
+and handovers. Add one bounded 16-entry history of parent-major pitch
+collections: relative/modal tonics sharing a collection count as one region.
+Divide each candidate's existing weight by (1 + recent region visits) squared.
+There is no forced route, new control, planner search or global optimization.
+The history is saved in journey metadata (version 2) for seeded reproduction.
+Older scores without it start with their current region; archived performances
+remain unchanged, but new continuations use the updated selection policy.
+
+The same seeds 1/41/2401 now visit 12/9/12 circle positions in their first
+20 pieces, compared with 5/5/4 before; all reach 12 within 100, compared with
+7/9/7. These are measured samples, not a universal coverage guarantee.
+Thirteen targeted journey/session/history tests pass, including compatibility,
+reproducibility, archived continuation and grouping relative/modal regions.
+Evidence and fresh Noire checkpoint: docs/audit/journey-exploration.json.
+
+Fresh checkpoint completed: three full Noire pieces pass audio and score
+checks; two continuous-instrument handovers rendered successfully. Rechecked
+current saved scores, all five WAV hashes and unchanged instrument-state
+hash. Build/install passes and installed journey.py matches source. The app
+is actively playing; this engine update takes effect on its next restart.
+No new UI control or changes to ongoing playback were needed.
+
+## 2026-09-09 — Fixed Mood selector
+
+User requested a specific mood picker alongside Auto, including the original
+minor behavior. Added a persisted native Mood picker: Auto, Minor, Major,
+Dorian and Mixolydian. The selection is part of preparation, playback,
+continuous settings and history. Fixed Mood holds the selected mode for each
+new piece; Smooth Journey still selects compatible, less-recently-visited
+tonic regions and preserves its handover behavior. Auto keeps the existing
+mode-selection behavior. Existing archived five- and six-field settings still
+load; new settings include the seventh mood field.
+
+Verification: full Python suite passes 143 tests; focused planner/history/
+journey/desktop tests cover fixed-mode continuity and archived setting
+round-trip. Swift typechecking and production build/install pass. Installed
+engine sources match the verified workspace. The currently running app is
+left undisturbed; restart it to load the new native picker if it was already
+open during installation.

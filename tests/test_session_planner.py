@@ -45,10 +45,28 @@ class SessionPlannerTests(unittest.TestCase):
         self.assertEqual(plan["metadata"]["style_source"], "explicit")
         self.assertEqual(plan["metadata"]["length_source"], "fixed")
 
+    def test_fixed_mood_is_preserved_while_smooth_journey_moves_keys(self):
+        for mood in ("minor", "major", "dorian", "mixolydian"):
+            planner = SessionPlanner(2401, journey="smooth", mode=mood)
+            previous = None
+            pairs = []
+            for index in range(12):
+                plan = planner.next_piece(index, previous["tonic"] if previous else None,
+                                          previous["character"] if previous else None,
+                                          previous=previous)
+                self.assertEqual(plan["mode"], mood)
+                self.assertIsNotNone(plan["tonic"])
+                pairs.append((plan["tonic"], plan["mode"]))
+                previous = {"tonic": plan["tonic"], "mode": plan["mode"],
+                            "character": plan["style"], "journey": {"recent": [], "regions": []}}
+            self.assertGreater(len(set(pairs)), 2)
+
     def test_invalid_inputs_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "Unknown style"):
             SessionPlanner(1, style="waltz")
         with self.assertRaisesRegex(ValueError, "at least 16"):
             SessionPlanner(1, bars=12)
+        with self.assertRaisesRegex(ValueError, "Unknown mode"):
+            SessionPlanner(1, mode="chromatic")
         with self.assertRaisesRegex(ValueError, "non-negative"):
             SessionPlanner(1).next_piece(-1, None, None)

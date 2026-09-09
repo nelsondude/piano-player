@@ -72,7 +72,9 @@ def support_event(
             stride = max(1, stride - 1)
         return event_index % stride == 0
     if section == "apex":
-        return event_index % (2 if name == "spacious" else 1) == 0
+        # Register and touch carry the climax.  Limit support to a few harmonic
+        # anchors so it cannot compete with the melodic crest as a second solo.
+        return event_index % 4 == 0
     if section == "release":
         # Re-enter after the apex, but leave alternate events as harmonic air.
         return event_index % (2 if name in ("spacious", "unfolding") else 3) == 0

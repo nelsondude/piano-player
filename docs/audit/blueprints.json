@@ -1,0 +1,10088 @@
+{
+  "passed": true,
+  "cases": 1620,
+  "summary": {
+    "developmental_arch": {
+      "cases": 108,
+      "passed": 108
+    },
+    "refrain": {
+      "cases": 756,
+      "passed": 756
+    },
+    "ground": {
+      "cases": 756,
+      "passed": 756
+    }
+  },
+  "parameters": {
+    "seeds": [
+      0,
+      1,
+      42,
+      310,
+      741,
+      2401
+    ],
+    "bars": 48,
+    "extended": true
+  },
+  "interpretation": "Score evidence only; artistic improvement requires blinded listening. The documented legacy alternate-meter migration only shortens overlapping support key durations; all other musical fields remain unchanged.",
+  "foreground_proxy": "Mean motif MIDI velocity is at least mean support velocity in each active bar; this is not an audibility guarantee.",
+  "conditional_check": "Ground support subtraction applies only when accompaniment or flowing-pulse layers are emitted; total-note subtraction and register trajectory always apply.",
+  "failures": [],
+  "representative_scores": [
+    {
+      "blueprint": "developmental_arch",
+      "style": "reverie",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "arch_sounded_crest_then_return": true,
+        "arch_single_apex": true,
+        "arch_return_after_apex": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "question",
+            "start_bar": 0,
+            "bars": 6,
+            "note_count": 54,
+            "support_attacks": 30,
+            "lead_register_mean": 70.083,
+            "lead_velocity_mean": 56.083
+          },
+          {
+            "section": "opening_out",
+            "start_bar": 6,
+            "bars": 6,
+            "note_count": 56,
+            "support_attacks": 30,
+            "lead_register_mean": 73.208,
+            "lead_velocity_mean": 65.333
+          },
+          {
+            "section": "partial_answer",
+            "start_bar": 12,
+            "bars": 4,
+            "note_count": 36,
+            "support_attacks": 20,
+            "lead_register_mean": 69.5,
+            "lead_velocity_mean": 60.75
+          },
+          {
+            "section": "retreat",
+            "start_bar": 16,
+            "bars": 4,
+            "note_count": 1,
+            "support_attacks": 1,
+            "lead_register_mean": null,
+            "lead_velocity_mean": null
+          },
+          {
+            "section": "development",
+            "start_bar": 20,
+            "bars": 11,
+            "note_count": 101,
+            "support_attacks": 56,
+            "lead_register_mean": 70.405,
+            "lead_velocity_mean": 66.405
+          },
+          {
+            "section": "apex",
+            "start_bar": 31,
+            "bars": 1,
+            "note_count": 11,
+            "support_attacks": 9,
+            "lead_register_mean": 81.0,
+            "lead_velocity_mean": 83.0
+          },
+          {
+            "section": "release",
+            "start_bar": 32,
+            "bars": 6,
+            "note_count": 48,
+            "support_attacks": 30,
+            "lead_register_mean": 69.875,
+            "lead_velocity_mean": 66.25
+          },
+          {
+            "section": "changed_return",
+            "start_bar": 38,
+            "bars": 6,
+            "note_count": 56,
+            "support_attacks": 30,
+            "lead_register_mean": 69.167,
+            "lead_velocity_mean": 62.375
+          },
+          {
+            "section": "coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 68.5,
+            "lead_velocity_mean": 54.0
+          }
+        ],
+        "harmony": [
+          "I",
+          "I",
+          "vi",
+          "IV",
+          "IV",
+          "V7",
+          "I",
+          "vi",
+          "iii",
+          "IV",
+          "V7",
+          "I",
+          "I",
+          "I",
+          "I",
+          "I",
+          "vi",
+          "vi",
+          "I",
+          "I",
+          "I",
+          "vi",
+          "IV",
+          "I",
+          "I",
+          "vi",
+          "IV",
+          "I",
+          "I",
+          "V7",
+          "V7",
+          "I",
+          "I",
+          "I",
+          "vi",
+          "vi",
+          "IV",
+          "I",
+          "I",
+          "I",
+          "vi",
+          "IV",
+          "IV",
+          "I",
+          "I",
+          "I",
+          "V7",
+          "I"
+        ],
+        "harmonic_changes": 27,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            32
+          ],
+          [
+            0,
+            38
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            42
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            1,
+            27
+          ],
+          [
+            1,
+            33
+          ],
+          [
+            1,
+            39
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            2,
+            38
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            3,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            3,
+            27
+          ],
+          [
+            3,
+            33
+          ],
+          [
+            3,
+            39
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            4,
+            20
+          ],
+          [
+            4,
+            22
+          ],
+          [
+            4,
+            24
+          ],
+          [
+            4,
+            26
+          ],
+          [
+            4,
+            28
+          ],
+          [
+            4,
+            32
+          ],
+          [
+            4,
+            38
+          ],
+          [
+            4,
+            40
+          ],
+          [
+            4,
+            42
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            20
+          ],
+          [
+            12,
+            22
+          ],
+          [
+            12,
+            24
+          ],
+          [
+            12,
+            26
+          ],
+          [
+            12,
+            28
+          ],
+          [
+            12,
+            32
+          ],
+          [
+            12,
+            38
+          ],
+          [
+            12,
+            40
+          ],
+          [
+            12,
+            42
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            14,
+            20
+          ],
+          [
+            14,
+            22
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            14,
+            32
+          ],
+          [
+            14,
+            38
+          ],
+          [
+            14,
+            40
+          ],
+          [
+            14,
+            42
+          ],
+          [
+            20,
+            22
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            20,
+            32
+          ],
+          [
+            20,
+            38
+          ],
+          [
+            20,
+            40
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            21,
+            23
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            21,
+            33
+          ],
+          [
+            21,
+            39
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            22,
+            32
+          ],
+          [
+            22,
+            38
+          ],
+          [
+            22,
+            40
+          ],
+          [
+            22,
+            42
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            39
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            32
+          ],
+          [
+            24,
+            38
+          ],
+          [
+            24,
+            40
+          ],
+          [
+            24,
+            42
+          ],
+          [
+            25,
+            27
+          ],
+          [
+            25,
+            33
+          ],
+          [
+            25,
+            39
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            26,
+            32
+          ],
+          [
+            26,
+            38
+          ],
+          [
+            26,
+            40
+          ],
+          [
+            26,
+            42
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            27,
+            39
+          ],
+          [
+            28,
+            32
+          ],
+          [
+            28,
+            38
+          ],
+          [
+            28,
+            40
+          ],
+          [
+            28,
+            42
+          ],
+          [
+            32,
+            38
+          ],
+          [
+            32,
+            40
+          ],
+          [
+            32,
+            42
+          ],
+          [
+            33,
+            39
+          ],
+          [
+            34,
+            36
+          ],
+          [
+            35,
+            37
+          ],
+          [
+            38,
+            40
+          ],
+          [
+            38,
+            42
+          ],
+          [
+            40,
+            42
+          ],
+          [
+            41,
+            43
+          ]
+        ],
+        "support_roles": {
+          "bass": 45,
+          "accompaniment-ripple": 87,
+          "accompaniment-rocking": 78
+        },
+        "score_sha256": "c73a9dcc9dddd39e8e8f8b18bd1eb36a0b4076543ea83f60c23dc1e2f8093be6"
+      }
+    },
+    {
+      "blueprint": "developmental_arch",
+      "style": "spacious",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "arch_sounded_crest_then_return": true,
+        "arch_single_apex": true,
+        "arch_return_after_apex": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "question",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 10,
+            "support_attacks": 2,
+            "lead_register_mean": 55.625,
+            "lead_velocity_mean": 52.125
+          },
+          {
+            "section": "opening_out",
+            "start_bar": 4,
+            "bars": 6,
+            "note_count": 17,
+            "support_attacks": 6,
+            "lead_register_mean": 69.818,
+            "lead_velocity_mean": 61.364
+          },
+          {
+            "section": "partial_answer",
+            "start_bar": 10,
+            "bars": 6,
+            "note_count": 19,
+            "support_attacks": 6,
+            "lead_register_mean": 55.462,
+            "lead_velocity_mean": 57.077
+          },
+          {
+            "section": "retreat",
+            "start_bar": 16,
+            "bars": 4,
+            "note_count": 1,
+            "support_attacks": 1,
+            "lead_register_mean": null,
+            "lead_velocity_mean": null
+          },
+          {
+            "section": "development",
+            "start_bar": 20,
+            "bars": 11,
+            "note_count": 35,
+            "support_attacks": 12,
+            "lead_register_mean": 60.391,
+            "lead_velocity_mean": 64.261
+          },
+          {
+            "section": "apex",
+            "start_bar": 31,
+            "bars": 1,
+            "note_count": 9,
+            "support_attacks": 3,
+            "lead_register_mean": 77.0,
+            "lead_velocity_mean": 83.25
+          },
+          {
+            "section": "release",
+            "start_bar": 32,
+            "bars": 4,
+            "note_count": 13,
+            "support_attacks": 3,
+            "lead_register_mean": 55.625,
+            "lead_velocity_mean": 62.5
+          },
+          {
+            "section": "changed_return",
+            "start_bar": 36,
+            "bars": 6,
+            "note_count": 17,
+            "support_attacks": 6,
+            "lead_register_mean": 58.727,
+            "lead_velocity_mean": 60.0
+          },
+          {
+            "section": "coda",
+            "start_bar": 42,
+            "bars": 6,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 67.0,
+            "lead_velocity_mean": 52.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "III",
+          "iv",
+          "V7",
+          "i",
+          "i",
+          "iv",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "VI",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "V7",
+          "V7",
+          "V7",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 21,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            32
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            34
+          ],
+          [
+            2,
+            38
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            3,
+            27
+          ],
+          [
+            3,
+            35
+          ],
+          [
+            3,
+            39
+          ],
+          [
+            4,
+            28
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            32
+          ],
+          [
+            10,
+            36
+          ],
+          [
+            12,
+            22
+          ],
+          [
+            12,
+            26
+          ],
+          [
+            12,
+            34
+          ],
+          [
+            12,
+            38
+          ],
+          [
+            14,
+            20
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            32
+          ],
+          [
+            14,
+            36
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            32
+          ],
+          [
+            20,
+            36
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            34
+          ],
+          [
+            22,
+            38
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            23,
+            35
+          ],
+          [
+            23,
+            39
+          ],
+          [
+            24,
+            32
+          ],
+          [
+            24,
+            36
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            26,
+            38
+          ],
+          [
+            27,
+            35
+          ],
+          [
+            27,
+            39
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            34,
+            38
+          ],
+          [
+            35,
+            39
+          ]
+        ],
+        "support_roles": {
+          "bass": 28,
+          "accompaniment-tolling": 7,
+          "accompaniment-pendulum": 6,
+          "accompaniment-broken": 2
+        },
+        "score_sha256": "e5dbf8abf58d57fece88e47b922a4236b764dc1f5cef2969d49bcab88a206e98"
+      }
+    },
+    {
+      "blueprint": "developmental_arch",
+      "style": "lyrical",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "arch_sounded_crest_then_return": true,
+        "arch_single_apex": true,
+        "arch_return_after_apex": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "question",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 24,
+            "support_attacks": 8,
+            "lead_register_mean": 67.75,
+            "lead_velocity_mean": 55.562
+          },
+          {
+            "section": "opening_out",
+            "start_bar": 4,
+            "bars": 6,
+            "note_count": 36,
+            "support_attacks": 12,
+            "lead_register_mean": 71.25,
+            "lead_velocity_mean": 64.833
+          },
+          {
+            "section": "partial_answer",
+            "start_bar": 10,
+            "bars": 6,
+            "note_count": 36,
+            "support_attacks": 12,
+            "lead_register_mean": 67.25,
+            "lead_velocity_mean": 60.375
+          },
+          {
+            "section": "retreat",
+            "start_bar": 16,
+            "bars": 4,
+            "note_count": 1,
+            "support_attacks": 1,
+            "lead_register_mean": null,
+            "lead_velocity_mean": null
+          },
+          {
+            "section": "development",
+            "start_bar": 20,
+            "bars": 11,
+            "note_count": 87,
+            "support_attacks": 44,
+            "lead_register_mean": 67.837,
+            "lead_velocity_mean": 66.326
+          },
+          {
+            "section": "apex",
+            "start_bar": 31,
+            "bars": 1,
+            "note_count": 9,
+            "support_attacks": 3,
+            "lead_register_mean": 77.0,
+            "lead_velocity_mean": 85.5
+          },
+          {
+            "section": "release",
+            "start_bar": 32,
+            "bars": 6,
+            "note_count": 38,
+            "support_attacks": 18,
+            "lead_register_mean": 67.312,
+            "lead_velocity_mean": 66.0
+          },
+          {
+            "section": "changed_return",
+            "start_bar": 38,
+            "bars": 6,
+            "note_count": 42,
+            "support_attacks": 18,
+            "lead_register_mean": 67.083,
+            "lead_velocity_mean": 61.875
+          },
+          {
+            "section": "coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 67.0,
+            "lead_velocity_mean": 55.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "i",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "III",
+          "iv",
+          "V7",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "VI",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "V7",
+          "V7",
+          "V7",
+          "i",
+          "i",
+          "VI",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 26,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            32
+          ],
+          [
+            0,
+            38
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            42
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            1,
+            27
+          ],
+          [
+            1,
+            33
+          ],
+          [
+            1,
+            39
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            2,
+            38
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            10,
+            22
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            28
+          ],
+          [
+            10,
+            32
+          ],
+          [
+            10,
+            38
+          ],
+          [
+            10,
+            40
+          ],
+          [
+            10,
+            42
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            20
+          ],
+          [
+            12,
+            22
+          ],
+          [
+            12,
+            24
+          ],
+          [
+            12,
+            26
+          ],
+          [
+            12,
+            28
+          ],
+          [
+            12,
+            32
+          ],
+          [
+            12,
+            38
+          ],
+          [
+            12,
+            40
+          ],
+          [
+            12,
+            42
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            14,
+            20
+          ],
+          [
+            14,
+            22
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            14,
+            32
+          ],
+          [
+            14,
+            38
+          ],
+          [
+            14,
+            40
+          ],
+          [
+            14,
+            42
+          ],
+          [
+            20,
+            22
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            20,
+            32
+          ],
+          [
+            20,
+            38
+          ],
+          [
+            20,
+            40
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            21,
+            23
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            21,
+            33
+          ],
+          [
+            21,
+            39
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            22,
+            32
+          ],
+          [
+            22,
+            38
+          ],
+          [
+            22,
+            40
+          ],
+          [
+            22,
+            42
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            39
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            32
+          ],
+          [
+            24,
+            38
+          ],
+          [
+            24,
+            40
+          ],
+          [
+            24,
+            42
+          ],
+          [
+            25,
+            27
+          ],
+          [
+            25,
+            33
+          ],
+          [
+            25,
+            39
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            26,
+            32
+          ],
+          [
+            26,
+            38
+          ],
+          [
+            26,
+            40
+          ],
+          [
+            26,
+            42
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            27,
+            39
+          ],
+          [
+            28,
+            32
+          ],
+          [
+            28,
+            38
+          ],
+          [
+            28,
+            40
+          ],
+          [
+            28,
+            42
+          ],
+          [
+            32,
+            38
+          ],
+          [
+            32,
+            40
+          ],
+          [
+            32,
+            42
+          ],
+          [
+            33,
+            39
+          ],
+          [
+            34,
+            36
+          ],
+          [
+            35,
+            37
+          ],
+          [
+            38,
+            40
+          ],
+          [
+            38,
+            42
+          ],
+          [
+            40,
+            42
+          ]
+        ],
+        "support_roles": {
+          "bass": 45,
+          "accompaniment-pendulum": 40,
+          "accompaniment-broken": 33,
+          "accompaniment-eighths": 2
+        },
+        "score_sha256": "21e413186d6a07127b1abc04ea9f5f2be2acd27e8597a1fc1f4880265c8df936"
+      }
+    },
+    {
+      "blueprint": "developmental_arch",
+      "style": "flowing",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "arch_sounded_crest_then_return": true,
+        "arch_single_apex": true,
+        "arch_return_after_apex": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "question",
+            "start_bar": 0,
+            "bars": 6,
+            "note_count": 42,
+            "support_attacks": 18,
+            "lead_register_mean": 67.417,
+            "lead_velocity_mean": 57.583
+          },
+          {
+            "section": "opening_out",
+            "start_bar": 6,
+            "bars": 10,
+            "note_count": 70,
+            "support_attacks": 30,
+            "lead_register_mean": 70.675,
+            "lead_velocity_mean": 66.65
+          },
+          {
+            "section": "partial_answer",
+            "start_bar": 16,
+            "bars": 4,
+            "note_count": 28,
+            "support_attacks": 12,
+            "lead_register_mean": 67.25,
+            "lead_velocity_mean": 62.25
+          },
+          {
+            "section": "retreat",
+            "start_bar": 20,
+            "bars": 4,
+            "note_count": 1,
+            "support_attacks": 1,
+            "lead_register_mean": null,
+            "lead_velocity_mean": null
+          },
+          {
+            "section": "development",
+            "start_bar": 24,
+            "bars": 11,
+            "note_count": 101,
+            "support_attacks": 56,
+            "lead_register_mean": 67.791,
+            "lead_velocity_mean": 68.326
+          },
+          {
+            "section": "apex",
+            "start_bar": 35,
+            "bars": 1,
+            "note_count": 10,
+            "support_attacks": 4,
+            "lead_register_mean": 77.0,
+            "lead_velocity_mean": 87.0
+          },
+          {
+            "section": "release",
+            "start_bar": 36,
+            "bars": 4,
+            "note_count": 26,
+            "support_attacks": 12,
+            "lead_register_mean": 67.417,
+            "lead_velocity_mean": 67.833
+          },
+          {
+            "section": "changed_return",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 32,
+            "support_attacks": 16,
+            "lead_register_mean": 67.125,
+            "lead_velocity_mean": 63.625
+          },
+          {
+            "section": "coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 67.0,
+            "lead_velocity_mean": 57.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "VI",
+          "III",
+          "III",
+          "iv",
+          "iv",
+          "V7",
+          "V7",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "VI",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "V7",
+          "V7",
+          "V7",
+          "i",
+          "i",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 25,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            32
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            42
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            1,
+            27
+          ],
+          [
+            1,
+            29
+          ],
+          [
+            1,
+            31
+          ],
+          [
+            1,
+            37
+          ],
+          [
+            1,
+            41
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            2,
+            18
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            2,
+            36
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            3,
+            27
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            3,
+            37
+          ],
+          [
+            3,
+            41
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            4,
+            24
+          ],
+          [
+            4,
+            26
+          ],
+          [
+            4,
+            28
+          ],
+          [
+            4,
+            30
+          ],
+          [
+            4,
+            32
+          ],
+          [
+            4,
+            36
+          ],
+          [
+            4,
+            40
+          ],
+          [
+            4,
+            42
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            16,
+            18
+          ],
+          [
+            16,
+            24
+          ],
+          [
+            16,
+            26
+          ],
+          [
+            16,
+            28
+          ],
+          [
+            16,
+            30
+          ],
+          [
+            16,
+            32
+          ],
+          [
+            16,
+            36
+          ],
+          [
+            16,
+            40
+          ],
+          [
+            16,
+            42
+          ],
+          [
+            17,
+            19
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            30
+          ],
+          [
+            18,
+            32
+          ],
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            40
+          ],
+          [
+            18,
+            42
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            30
+          ],
+          [
+            24,
+            32
+          ],
+          [
+            24,
+            36
+          ],
+          [
+            24,
+            40
+          ],
+          [
+            24,
+            42
+          ],
+          [
+            25,
+            27
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            25,
+            31
+          ],
+          [
+            25,
+            37
+          ],
+          [
+            25,
+            41
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            32
+          ],
+          [
+            26,
+            36
+          ],
+          [
+            26,
+            40
+          ],
+          [
+            26,
+            42
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            27,
+            31
+          ],
+          [
+            27,
+            37
+          ],
+          [
+            27,
+            41
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            28,
+            32
+          ],
+          [
+            28,
+            36
+          ],
+          [
+            28,
+            40
+          ],
+          [
+            28,
+            42
+          ],
+          [
+            29,
+            31
+          ],
+          [
+            29,
+            37
+          ],
+          [
+            29,
+            41
+          ],
+          [
+            30,
+            32
+          ],
+          [
+            30,
+            36
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            30,
+            42
+          ],
+          [
+            31,
+            37
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            32,
+            40
+          ],
+          [
+            32,
+            42
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            36,
+            42
+          ],
+          [
+            37,
+            41
+          ],
+          [
+            40,
+            42
+          ]
+        ],
+        "support_roles": {
+          "bass": 45,
+          "accompaniment-broken": 60,
+          "flowing-pulse": 45,
+          "accompaniment-triplets": 3
+        },
+        "score_sha256": "6e1219a6128079db1c76732f1a5881ce673e680b0b0b65dac27a005199777fc9"
+      }
+    },
+    {
+      "blueprint": "developmental_arch",
+      "style": "driving",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "arch_sounded_crest_then_return": true,
+        "arch_single_apex": true,
+        "arch_return_after_apex": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "question",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 30,
+            "support_attacks": 14,
+            "lead_register_mean": 56.062,
+            "lead_velocity_mean": 60.562
+          },
+          {
+            "section": "opening_out",
+            "start_bar": 4,
+            "bars": 10,
+            "note_count": 80,
+            "support_attacks": 40,
+            "lead_register_mean": 70.675,
+            "lead_velocity_mean": 69.65
+          },
+          {
+            "section": "partial_answer",
+            "start_bar": 14,
+            "bars": 4,
+            "note_count": 32,
+            "support_attacks": 16,
+            "lead_register_mean": 62.75,
+            "lead_velocity_mean": 65.25
+          },
+          {
+            "section": "retreat",
+            "start_bar": 18,
+            "bars": 4,
+            "note_count": 1,
+            "support_attacks": 1,
+            "lead_register_mean": null,
+            "lead_velocity_mean": null
+          },
+          {
+            "section": "development",
+            "start_bar": 22,
+            "bars": 11,
+            "note_count": 101,
+            "support_attacks": 56,
+            "lead_register_mean": 61.419,
+            "lead_velocity_mean": 71.326
+          },
+          {
+            "section": "apex",
+            "start_bar": 33,
+            "bars": 1,
+            "note_count": 10,
+            "support_attacks": 4,
+            "lead_register_mean": 77.0,
+            "lead_velocity_mean": 89.25
+          },
+          {
+            "section": "release",
+            "start_bar": 34,
+            "bars": 6,
+            "note_count": 43,
+            "support_attacks": 23,
+            "lead_register_mean": 61.312,
+            "lead_velocity_mean": 71.0
+          },
+          {
+            "section": "changed_return",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 35,
+            "support_attacks": 19,
+            "lead_register_mean": 61.125,
+            "lead_velocity_mean": 66.625
+          },
+          {
+            "section": "coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 67.0,
+            "lead_velocity_mean": 60.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "i",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "VI",
+          "III",
+          "III",
+          "iv",
+          "iv",
+          "V7",
+          "V7",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "VI",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "V7",
+          "V7",
+          "V7",
+          "i",
+          "i",
+          "VI",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 25,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            34
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            1,
+            27
+          ],
+          [
+            1,
+            29
+          ],
+          [
+            1,
+            35
+          ],
+          [
+            1,
+            41
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            2,
+            34
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            14,
+            22
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            14,
+            34
+          ],
+          [
+            14,
+            40
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            16,
+            22
+          ],
+          [
+            16,
+            24
+          ],
+          [
+            16,
+            26
+          ],
+          [
+            16,
+            28
+          ],
+          [
+            16,
+            34
+          ],
+          [
+            16,
+            40
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            22,
+            34
+          ],
+          [
+            22,
+            40
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            23,
+            29
+          ],
+          [
+            23,
+            35
+          ],
+          [
+            23,
+            41
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            34
+          ],
+          [
+            24,
+            40
+          ],
+          [
+            25,
+            27
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            25,
+            35
+          ],
+          [
+            25,
+            41
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            26,
+            40
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            27,
+            35
+          ],
+          [
+            27,
+            41
+          ],
+          [
+            28,
+            34
+          ],
+          [
+            28,
+            40
+          ],
+          [
+            29,
+            35
+          ],
+          [
+            29,
+            41
+          ],
+          [
+            34,
+            40
+          ],
+          [
+            35,
+            41
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            37,
+            39
+          ]
+        ],
+        "support_roles": {
+          "bass": 45,
+          "accompaniment-eighths": 84,
+          "accompaniment-driving": 45,
+          "accompaniment-triplets": 3
+        },
+        "score_sha256": "a7fc0cdf80fe81fdbcd257e66dca49a250ff5af54306808aec390363d0d2a365"
+      }
+    },
+    {
+      "blueprint": "developmental_arch",
+      "style": "unfolding",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "arch_sounded_crest_then_return": true,
+        "arch_single_apex": true,
+        "arch_return_after_apex": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "question",
+            "start_bar": 0,
+            "bars": 6,
+            "note_count": 21,
+            "support_attacks": 10,
+            "lead_register_mean": 55.455,
+            "lead_velocity_mean": 57.091
+          },
+          {
+            "section": "opening_out",
+            "start_bar": 6,
+            "bars": 8,
+            "note_count": 32,
+            "support_attacks": 16,
+            "lead_register_mean": 59.438,
+            "lead_velocity_mean": 66.625
+          },
+          {
+            "section": "partial_answer",
+            "start_bar": 14,
+            "bars": 4,
+            "note_count": 15,
+            "support_attacks": 6,
+            "lead_register_mean": 55.444,
+            "lead_velocity_mean": 62.111
+          },
+          {
+            "section": "retreat",
+            "start_bar": 18,
+            "bars": 4,
+            "note_count": 1,
+            "support_attacks": 1,
+            "lead_register_mean": null,
+            "lead_velocity_mean": null
+          },
+          {
+            "section": "development",
+            "start_bar": 22,
+            "bars": 11,
+            "note_count": 99,
+            "support_attacks": 76,
+            "lead_register_mean": 62.13,
+            "lead_velocity_mean": 69.261
+          },
+          {
+            "section": "apex",
+            "start_bar": 33,
+            "bars": 1,
+            "note_count": 9,
+            "support_attacks": 3,
+            "lead_register_mean": 78.0,
+            "lead_velocity_mean": 87.0
+          },
+          {
+            "section": "release",
+            "start_bar": 34,
+            "bars": 6,
+            "note_count": 23,
+            "support_attacks": 11,
+            "lead_register_mean": 58.1,
+            "lead_velocity_mean": 68.3
+          },
+          {
+            "section": "changed_return",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 15,
+            "support_attacks": 7,
+            "lead_register_mean": 55.625,
+            "lead_velocity_mean": 64.25
+          },
+          {
+            "section": "coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 67.0,
+            "lead_velocity_mean": 57.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "i",
+          "i",
+          "i",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "VI",
+          "III",
+          "iv",
+          "V7",
+          "V7",
+          "i",
+          "i",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "VI",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "V7",
+          "V7",
+          "V7",
+          "i",
+          "i",
+          "i",
+          "i",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 24,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            34
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            2,
+            36
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            37
+          ],
+          [
+            3,
+            43
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            4,
+            22
+          ],
+          [
+            4,
+            26
+          ],
+          [
+            4,
+            34
+          ],
+          [
+            4,
+            40
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            25
+          ],
+          [
+            9,
+            29
+          ],
+          [
+            9,
+            37
+          ],
+          [
+            9,
+            43
+          ],
+          [
+            13,
+            25
+          ],
+          [
+            13,
+            29
+          ],
+          [
+            13,
+            37
+          ],
+          [
+            13,
+            43
+          ],
+          [
+            14,
+            22
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            34
+          ],
+          [
+            14,
+            40
+          ],
+          [
+            16,
+            24
+          ],
+          [
+            16,
+            28
+          ],
+          [
+            16,
+            36
+          ],
+          [
+            16,
+            42
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            34
+          ],
+          [
+            22,
+            40
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            36
+          ],
+          [
+            24,
+            42
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            25,
+            37
+          ],
+          [
+            25,
+            43
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            26,
+            40
+          ],
+          [
+            28,
+            36
+          ],
+          [
+            28,
+            42
+          ],
+          [
+            29,
+            37
+          ],
+          [
+            29,
+            43
+          ],
+          [
+            34,
+            40
+          ],
+          [
+            36,
+            42
+          ],
+          [
+            37,
+            43
+          ]
+        ],
+        "support_roles": {
+          "bass": 45,
+          "accompaniment-tolling": 22,
+          "accompaniment-triplets": 65,
+          "accompaniment-driving": 2
+        },
+        "score_sha256": "e2de2a415497d4f8e2b601a590112fea369a9354b1d989e006f6efeb94a80aca"
+      }
+    },
+    {
+      "blueprint": "refrain",
+      "style": "reverie",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "no_developmental_apex": true,
+        "refrain_form": true,
+        "refrain_sounded_return": true,
+        "refrain_support_reset": true,
+        "refrain_local_tonic_arrivals": true,
+        "refrain_harmonic_reset": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "refrain-a1",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 36,
+            "support_attacks": 20,
+            "lead_register_mean": 70.0,
+            "lead_velocity_mean": 53.625
+          },
+          {
+            "section": "episode-b",
+            "start_bar": 4,
+            "bars": 16,
+            "note_count": 148,
+            "support_attacks": 80,
+            "lead_register_mean": 73.25,
+            "lead_velocity_mean": 63.531
+          },
+          {
+            "section": "refrain-a2",
+            "start_bar": 20,
+            "bars": 4,
+            "note_count": 37,
+            "support_attacks": 20,
+            "lead_register_mean": 70.0,
+            "lead_velocity_mean": 56.75
+          },
+          {
+            "section": "episode-c",
+            "start_bar": 24,
+            "bars": 16,
+            "note_count": 144,
+            "support_attacks": 76,
+            "lead_register_mean": 76.0,
+            "lead_velocity_mean": 66.594
+          },
+          {
+            "section": "refrain-a3",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 37,
+            "support_attacks": 20,
+            "lead_register_mean": 70.0,
+            "lead_velocity_mean": 54.875
+          },
+          {
+            "section": "coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 68.5,
+            "lead_velocity_mean": 53.0
+          }
+        ],
+        "harmony": [
+          "I",
+          "I",
+          "I",
+          "I",
+          "I",
+          "I",
+          "vi",
+          "vi",
+          "vi",
+          "iii",
+          "iii",
+          "iii",
+          "IV",
+          "IV",
+          "IV",
+          "V7",
+          "V7",
+          "V7",
+          "I",
+          "I",
+          "I",
+          "I",
+          "I",
+          "I",
+          "I",
+          "vi",
+          "IV",
+          "I",
+          "I",
+          "vi",
+          "IV",
+          "I",
+          "I",
+          "vi",
+          "IV",
+          "I",
+          "vi",
+          "vi",
+          "IV",
+          "I",
+          "I",
+          "I",
+          "I",
+          "I",
+          "I",
+          "I",
+          "V7",
+          "I"
+        ],
+        "harmonic_changes": 19,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            42
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            1,
+            27
+          ],
+          [
+            1,
+            29
+          ],
+          [
+            1,
+            31
+          ],
+          [
+            1,
+            41
+          ],
+          [
+            1,
+            43
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            3,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            3,
+            27
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            3,
+            41
+          ],
+          [
+            3,
+            43
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            19
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            18
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            19
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            19
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            20,
+            22
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            20,
+            40
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            21,
+            23
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            21,
+            29
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            21,
+            41
+          ],
+          [
+            21,
+            43
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            40
+          ],
+          [
+            22,
+            42
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            23,
+            29
+          ],
+          [
+            23,
+            31
+          ],
+          [
+            23,
+            41
+          ],
+          [
+            23,
+            43
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            30
+          ],
+          [
+            24,
+            40
+          ],
+          [
+            24,
+            42
+          ],
+          [
+            25,
+            27
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            25,
+            31
+          ],
+          [
+            25,
+            41
+          ],
+          [
+            25,
+            43
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            40
+          ],
+          [
+            26,
+            42
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            27,
+            31
+          ],
+          [
+            27,
+            41
+          ],
+          [
+            27,
+            43
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            28,
+            40
+          ],
+          [
+            28,
+            42
+          ],
+          [
+            29,
+            31
+          ],
+          [
+            29,
+            41
+          ],
+          [
+            29,
+            43
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            30,
+            42
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            31,
+            43
+          ],
+          [
+            32,
+            34
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            32,
+            38
+          ],
+          [
+            33,
+            35
+          ],
+          [
+            33,
+            37
+          ],
+          [
+            33,
+            39
+          ],
+          [
+            34,
+            36
+          ],
+          [
+            34,
+            38
+          ],
+          [
+            35,
+            37
+          ],
+          [
+            35,
+            39
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            37,
+            39
+          ],
+          [
+            40,
+            42
+          ],
+          [
+            41,
+            43
+          ]
+        ],
+        "support_roles": {
+          "bass": 48,
+          "accompaniment-ripple": 86,
+          "accompaniment-rocking": 86
+        },
+        "score_sha256": "95c4244bfae761d8ab218db5f53f184defe22aeaa3486d56e3268c69b76ff4cc"
+      }
+    },
+    {
+      "blueprint": "refrain",
+      "style": "spacious",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "no_developmental_apex": true,
+        "refrain_form": true,
+        "refrain_sounded_return": true,
+        "refrain_support_reset": true,
+        "refrain_local_tonic_arrivals": true,
+        "refrain_harmonic_reset": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "refrain-a1",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 10,
+            "support_attacks": 2,
+            "lead_register_mean": 55.625,
+            "lead_velocity_mean": 50.125
+          },
+          {
+            "section": "episode-b",
+            "start_bar": 4,
+            "bars": 16,
+            "note_count": 44,
+            "support_attacks": 12,
+            "lead_register_mean": 70.188,
+            "lead_velocity_mean": 59.844
+          },
+          {
+            "section": "refrain-a2",
+            "start_bar": 20,
+            "bars": 4,
+            "note_count": 11,
+            "support_attacks": 3,
+            "lead_register_mean": 55.625,
+            "lead_velocity_mean": 53.25
+          },
+          {
+            "section": "episode-c",
+            "start_bar": 24,
+            "bars": 16,
+            "note_count": 48,
+            "support_attacks": 16,
+            "lead_register_mean": 61.625,
+            "lead_velocity_mean": 62.844
+          },
+          {
+            "section": "refrain-a3",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 11,
+            "support_attacks": 3,
+            "lead_register_mean": 55.625,
+            "lead_velocity_mean": 51.375
+          },
+          {
+            "section": "coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 5,
+            "support_attacks": 2,
+            "lead_register_mean": 67.0,
+            "lead_velocity_mean": 51.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "VI",
+          "VI",
+          "III",
+          "III",
+          "III",
+          "iv",
+          "iv",
+          "iv",
+          "V7",
+          "V7",
+          "V7",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "VI",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 19,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            3,
+            27
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            3,
+            43
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            18
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            19
+          ],
+          [
+            7,
+            35
+          ],
+          [
+            7,
+            39
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            11,
+            35
+          ],
+          [
+            11,
+            39
+          ],
+          [
+            19,
+            35
+          ],
+          [
+            19,
+            39
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            20,
+            40
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            42
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            23,
+            31
+          ],
+          [
+            23,
+            43
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            40
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            42
+          ],
+          [
+            27,
+            31
+          ],
+          [
+            27,
+            43
+          ],
+          [
+            28,
+            40
+          ],
+          [
+            30,
+            42
+          ],
+          [
+            31,
+            43
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            34,
+            38
+          ],
+          [
+            35,
+            39
+          ]
+        ],
+        "support_roles": {
+          "bass": 24,
+          "accompaniment-tolling": 6,
+          "accompaniment-pendulum": 8
+        },
+        "score_sha256": "738145942b5552416b0d400fa0c39fb3062d4329ee1826f73cc6984392a50e21"
+      }
+    },
+    {
+      "blueprint": "refrain",
+      "style": "lyrical",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "no_developmental_apex": true,
+        "refrain_form": true,
+        "refrain_sounded_return": true,
+        "refrain_support_reset": true,
+        "refrain_local_tonic_arrivals": true,
+        "refrain_harmonic_reset": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "refrain-a1",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 24,
+            "support_attacks": 8,
+            "lead_register_mean": 67.625,
+            "lead_velocity_mean": 53.125
+          },
+          {
+            "section": "episode-b",
+            "start_bar": 4,
+            "bars": 16,
+            "note_count": 96,
+            "support_attacks": 32,
+            "lead_register_mean": 71.297,
+            "lead_velocity_mean": 63.031
+          },
+          {
+            "section": "refrain-a2",
+            "start_bar": 20,
+            "bars": 4,
+            "note_count": 28,
+            "support_attacks": 12,
+            "lead_register_mean": 67.625,
+            "lead_velocity_mean": 56.25
+          },
+          {
+            "section": "episode-c",
+            "start_bar": 24,
+            "bars": 16,
+            "note_count": 124,
+            "support_attacks": 60,
+            "lead_register_mean": 73.625,
+            "lead_velocity_mean": 66.094
+          },
+          {
+            "section": "refrain-a3",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 28,
+            "support_attacks": 12,
+            "lead_register_mean": 67.625,
+            "lead_velocity_mean": 54.375
+          },
+          {
+            "section": "coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 67.0,
+            "lead_velocity_mean": 54.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "VI",
+          "VI",
+          "III",
+          "III",
+          "III",
+          "iv",
+          "iv",
+          "iv",
+          "V7",
+          "V7",
+          "V7",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "VI",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 19,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            42
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            1,
+            27
+          ],
+          [
+            1,
+            29
+          ],
+          [
+            1,
+            31
+          ],
+          [
+            1,
+            41
+          ],
+          [
+            1,
+            43
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            3,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            3,
+            27
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            3,
+            41
+          ],
+          [
+            3,
+            43
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            19
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            18
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            19
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            19
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            20,
+            22
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            20,
+            40
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            21,
+            23
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            21,
+            29
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            21,
+            41
+          ],
+          [
+            21,
+            43
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            40
+          ],
+          [
+            22,
+            42
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            23,
+            29
+          ],
+          [
+            23,
+            31
+          ],
+          [
+            23,
+            41
+          ],
+          [
+            23,
+            43
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            30
+          ],
+          [
+            24,
+            40
+          ],
+          [
+            24,
+            42
+          ],
+          [
+            25,
+            27
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            25,
+            31
+          ],
+          [
+            25,
+            41
+          ],
+          [
+            25,
+            43
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            40
+          ],
+          [
+            26,
+            42
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            27,
+            31
+          ],
+          [
+            27,
+            41
+          ],
+          [
+            27,
+            43
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            28,
+            40
+          ],
+          [
+            28,
+            42
+          ],
+          [
+            29,
+            31
+          ],
+          [
+            29,
+            41
+          ],
+          [
+            29,
+            43
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            30,
+            42
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            31,
+            43
+          ],
+          [
+            32,
+            34
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            32,
+            38
+          ],
+          [
+            33,
+            35
+          ],
+          [
+            33,
+            37
+          ],
+          [
+            33,
+            39
+          ],
+          [
+            34,
+            36
+          ],
+          [
+            34,
+            38
+          ],
+          [
+            35,
+            37
+          ],
+          [
+            35,
+            39
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            37,
+            39
+          ],
+          [
+            40,
+            42
+          ],
+          [
+            41,
+            43
+          ]
+        ],
+        "support_roles": {
+          "bass": 48,
+          "accompaniment-pendulum": 36,
+          "accompaniment-broken": 44
+        },
+        "score_sha256": "726d7fd4f9794c7aeb2344cd34653413885d53d33bc87435cd2b6a0f2f380469"
+      }
+    },
+    {
+      "blueprint": "refrain",
+      "style": "flowing",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "no_developmental_apex": true,
+        "refrain_form": true,
+        "refrain_sounded_return": true,
+        "refrain_support_reset": true,
+        "refrain_local_tonic_arrivals": true,
+        "refrain_harmonic_reset": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "refrain-a1",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 28,
+            "support_attacks": 12,
+            "lead_register_mean": 67.625,
+            "lead_velocity_mean": 55.125
+          },
+          {
+            "section": "episode-b",
+            "start_bar": 4,
+            "bars": 16,
+            "note_count": 112,
+            "support_attacks": 48,
+            "lead_register_mean": 70.688,
+            "lead_velocity_mean": 65.031
+          },
+          {
+            "section": "refrain-a2",
+            "start_bar": 20,
+            "bars": 4,
+            "note_count": 32,
+            "support_attacks": 16,
+            "lead_register_mean": 67.625,
+            "lead_velocity_mean": 58.25
+          },
+          {
+            "section": "episode-c",
+            "start_bar": 24,
+            "bars": 16,
+            "note_count": 140,
+            "support_attacks": 76,
+            "lead_register_mean": 73.625,
+            "lead_velocity_mean": 68.094
+          },
+          {
+            "section": "refrain-a3",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 32,
+            "support_attacks": 16,
+            "lead_register_mean": 67.625,
+            "lead_velocity_mean": 56.375
+          },
+          {
+            "section": "coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 67.0,
+            "lead_velocity_mean": 56.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "VI",
+          "VI",
+          "III",
+          "III",
+          "III",
+          "iv",
+          "iv",
+          "iv",
+          "V7",
+          "V7",
+          "V7",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "VI",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 19,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            42
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            1,
+            27
+          ],
+          [
+            1,
+            29
+          ],
+          [
+            1,
+            31
+          ],
+          [
+            1,
+            41
+          ],
+          [
+            1,
+            43
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            3,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            3,
+            27
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            3,
+            41
+          ],
+          [
+            3,
+            43
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            19
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            18
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            19
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            19
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            20,
+            22
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            20,
+            40
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            21,
+            23
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            21,
+            29
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            21,
+            41
+          ],
+          [
+            21,
+            43
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            40
+          ],
+          [
+            22,
+            42
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            23,
+            29
+          ],
+          [
+            23,
+            31
+          ],
+          [
+            23,
+            41
+          ],
+          [
+            23,
+            43
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            30
+          ],
+          [
+            24,
+            40
+          ],
+          [
+            24,
+            42
+          ],
+          [
+            25,
+            27
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            25,
+            31
+          ],
+          [
+            25,
+            41
+          ],
+          [
+            25,
+            43
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            40
+          ],
+          [
+            26,
+            42
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            27,
+            31
+          ],
+          [
+            27,
+            41
+          ],
+          [
+            27,
+            43
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            28,
+            40
+          ],
+          [
+            28,
+            42
+          ],
+          [
+            29,
+            31
+          ],
+          [
+            29,
+            41
+          ],
+          [
+            29,
+            43
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            30,
+            42
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            31,
+            43
+          ],
+          [
+            32,
+            34
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            32,
+            38
+          ],
+          [
+            33,
+            35
+          ],
+          [
+            33,
+            37
+          ],
+          [
+            33,
+            39
+          ],
+          [
+            34,
+            36
+          ],
+          [
+            34,
+            38
+          ],
+          [
+            35,
+            37
+          ],
+          [
+            35,
+            39
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            37,
+            39
+          ],
+          [
+            40,
+            42
+          ],
+          [
+            41,
+            43
+          ]
+        ],
+        "support_roles": {
+          "bass": 48,
+          "accompaniment-broken": 64,
+          "flowing-pulse": 60
+        },
+        "score_sha256": "fdb6bc3f1c9e2e1778ede4ca2eea2d0e4e203748cc4cceab2c4b500ae5272807"
+      }
+    },
+    {
+      "blueprint": "refrain",
+      "style": "driving",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "no_developmental_apex": true,
+        "refrain_form": true,
+        "refrain_sounded_return": true,
+        "refrain_support_reset": true,
+        "refrain_local_tonic_arrivals": true,
+        "refrain_harmonic_reset": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "refrain-a1",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 29,
+            "support_attacks": 13,
+            "lead_register_mean": 55.625,
+            "lead_velocity_mean": 58.125
+          },
+          {
+            "section": "episode-b",
+            "start_bar": 4,
+            "bars": 16,
+            "note_count": 128,
+            "support_attacks": 64,
+            "lead_register_mean": 70.688,
+            "lead_velocity_mean": 68.031
+          },
+          {
+            "section": "refrain-a2",
+            "start_bar": 20,
+            "bars": 4,
+            "note_count": 34,
+            "support_attacks": 18,
+            "lead_register_mean": 55.625,
+            "lead_velocity_mean": 61.25
+          },
+          {
+            "section": "episode-c",
+            "start_bar": 24,
+            "bars": 16,
+            "note_count": 140,
+            "support_attacks": 76,
+            "lead_register_mean": 61.625,
+            "lead_velocity_mean": 71.094
+          },
+          {
+            "section": "refrain-a3",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 34,
+            "support_attacks": 18,
+            "lead_register_mean": 55.625,
+            "lead_velocity_mean": 59.375
+          },
+          {
+            "section": "coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 67.0,
+            "lead_velocity_mean": 59.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "VI",
+          "VI",
+          "III",
+          "III",
+          "III",
+          "iv",
+          "iv",
+          "iv",
+          "V7",
+          "V7",
+          "V7",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "VI",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 19,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            42
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            1,
+            27
+          ],
+          [
+            1,
+            29
+          ],
+          [
+            1,
+            31
+          ],
+          [
+            1,
+            41
+          ],
+          [
+            1,
+            43
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            3,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            3,
+            27
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            3,
+            41
+          ],
+          [
+            3,
+            43
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            19
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            18
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            19
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            19
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            20,
+            22
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            20,
+            40
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            21,
+            23
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            21,
+            29
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            21,
+            41
+          ],
+          [
+            21,
+            43
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            40
+          ],
+          [
+            22,
+            42
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            23,
+            29
+          ],
+          [
+            23,
+            31
+          ],
+          [
+            23,
+            41
+          ],
+          [
+            23,
+            43
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            30
+          ],
+          [
+            24,
+            40
+          ],
+          [
+            24,
+            42
+          ],
+          [
+            25,
+            27
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            25,
+            31
+          ],
+          [
+            25,
+            41
+          ],
+          [
+            25,
+            43
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            40
+          ],
+          [
+            26,
+            42
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            27,
+            31
+          ],
+          [
+            27,
+            41
+          ],
+          [
+            27,
+            43
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            28,
+            40
+          ],
+          [
+            28,
+            42
+          ],
+          [
+            29,
+            31
+          ],
+          [
+            29,
+            41
+          ],
+          [
+            29,
+            43
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            30,
+            42
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            31,
+            43
+          ],
+          [
+            32,
+            34
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            32,
+            38
+          ],
+          [
+            33,
+            35
+          ],
+          [
+            33,
+            37
+          ],
+          [
+            33,
+            39
+          ],
+          [
+            34,
+            36
+          ],
+          [
+            34,
+            38
+          ],
+          [
+            35,
+            37
+          ],
+          [
+            35,
+            39
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            37,
+            39
+          ],
+          [
+            40,
+            42
+          ],
+          [
+            41,
+            43
+          ]
+        ],
+        "support_roles": {
+          "bass": 48,
+          "accompaniment-eighths": 85,
+          "accompaniment-driving": 60
+        },
+        "score_sha256": "7e7500b80f9c644bbf77a70dce1fcdf480fde4bf559ef430eaf2f279b2b42a11"
+      }
+    },
+    {
+      "blueprint": "refrain",
+      "style": "unfolding",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "no_developmental_apex": true,
+        "refrain_form": true,
+        "refrain_sounded_return": true,
+        "refrain_support_reset": true,
+        "refrain_local_tonic_arrivals": true,
+        "refrain_harmonic_reset": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "refrain-a1",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 14,
+            "support_attacks": 6,
+            "lead_register_mean": 55.625,
+            "lead_velocity_mean": 55.125
+          },
+          {
+            "section": "episode-b",
+            "start_bar": 4,
+            "bars": 16,
+            "note_count": 64,
+            "support_attacks": 32,
+            "lead_register_mean": 59.438,
+            "lead_velocity_mean": 64.844
+          },
+          {
+            "section": "refrain-a2",
+            "start_bar": 20,
+            "bars": 4,
+            "note_count": 15,
+            "support_attacks": 7,
+            "lead_register_mean": 55.625,
+            "lead_velocity_mean": 58.25
+          },
+          {
+            "section": "episode-c",
+            "start_bar": 24,
+            "bars": 16,
+            "note_count": 136,
+            "support_attacks": 104,
+            "lead_register_mean": 61.625,
+            "lead_velocity_mean": 67.844
+          },
+          {
+            "section": "refrain-a3",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 15,
+            "support_attacks": 7,
+            "lead_register_mean": 55.625,
+            "lead_velocity_mean": 56.375
+          },
+          {
+            "section": "coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 67.0,
+            "lead_velocity_mean": 56.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "VI",
+          "VI",
+          "III",
+          "III",
+          "III",
+          "iv",
+          "iv",
+          "iv",
+          "V7",
+          "V7",
+          "V7",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "VI",
+          "iv",
+          "i",
+          "VI",
+          "VI",
+          "iv",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "i",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 19,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            3,
+            19
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            3,
+            27
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            3,
+            43
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            18
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            19
+          ],
+          [
+            7,
+            23
+          ],
+          [
+            7,
+            27
+          ],
+          [
+            7,
+            31
+          ],
+          [
+            7,
+            43
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            11,
+            23
+          ],
+          [
+            11,
+            27
+          ],
+          [
+            11,
+            31
+          ],
+          [
+            11,
+            43
+          ],
+          [
+            19,
+            23
+          ],
+          [
+            19,
+            27
+          ],
+          [
+            19,
+            31
+          ],
+          [
+            19,
+            43
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            20,
+            40
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            42
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            23,
+            31
+          ],
+          [
+            23,
+            43
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            40
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            42
+          ],
+          [
+            27,
+            31
+          ],
+          [
+            27,
+            43
+          ],
+          [
+            28,
+            40
+          ],
+          [
+            30,
+            42
+          ],
+          [
+            31,
+            43
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            34,
+            38
+          ],
+          [
+            35,
+            39
+          ]
+        ],
+        "support_roles": {
+          "bass": 48,
+          "accompaniment-tolling": 24,
+          "accompaniment-triplets": 88
+        },
+        "score_sha256": "35fbaa9406c3389d3aca2474a8203023db50fb2cdf8d8cd139c9bb9368b18394"
+      }
+    },
+    {
+      "blueprint": "ground",
+      "style": "reverie",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "no_developmental_apex": true,
+        "ground_harmonic_cycle": true,
+        "ground_emitted_subtraction": true,
+        "ground_emitted_register_trajectory": true,
+        "ground_sounded_bass_cycle": true,
+        "ground_support_subtraction": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "ground-1",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 32,
+            "support_attacks": 16,
+            "lead_register_mean": 70.125,
+            "lead_velocity_mean": 57.125
+          },
+          {
+            "section": "ground-2",
+            "start_bar": 4,
+            "bars": 4,
+            "note_count": 30,
+            "support_attacks": 16,
+            "lead_register_mean": 69.455,
+            "lead_velocity_mean": 61.727
+          },
+          {
+            "section": "ground-3",
+            "start_bar": 8,
+            "bars": 4,
+            "note_count": 30,
+            "support_attacks": 16,
+            "lead_register_mean": 69.455,
+            "lead_velocity_mean": 66.273
+          },
+          {
+            "section": "ground-4",
+            "start_bar": 12,
+            "bars": 4,
+            "note_count": 32,
+            "support_attacks": 20,
+            "lead_register_mean": 72.727,
+            "lead_velocity_mean": 69.545
+          },
+          {
+            "section": "ground-5",
+            "start_bar": 16,
+            "bars": 4,
+            "note_count": 32,
+            "support_attacks": 20,
+            "lead_register_mean": 81.455,
+            "lead_velocity_mean": 71.636
+          },
+          {
+            "section": "ground-6",
+            "start_bar": 20,
+            "bars": 4,
+            "note_count": 32,
+            "support_attacks": 20,
+            "lead_register_mean": 81.455,
+            "lead_velocity_mean": 71.727
+          },
+          {
+            "section": "ground-7",
+            "start_bar": 24,
+            "bars": 4,
+            "note_count": 48,
+            "support_attacks": 36,
+            "lead_register_mean": 81.455,
+            "lead_velocity_mean": 69.909
+          },
+          {
+            "section": "ground-8",
+            "start_bar": 28,
+            "bars": 4,
+            "note_count": 48,
+            "support_attacks": 36,
+            "lead_register_mean": 81.455,
+            "lead_velocity_mean": 66.818
+          },
+          {
+            "section": "ground-9",
+            "start_bar": 32,
+            "bars": 4,
+            "note_count": 38,
+            "support_attacks": 26,
+            "lead_register_mean": 81.455,
+            "lead_velocity_mean": 62.364
+          },
+          {
+            "section": "ground-10",
+            "start_bar": 36,
+            "bars": 4,
+            "note_count": 22,
+            "support_attacks": 10,
+            "lead_register_mean": 69.455,
+            "lead_velocity_mean": 57.091
+          },
+          {
+            "section": "ground-11",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 16,
+            "support_attacks": 4,
+            "lead_register_mean": 69.455,
+            "lead_velocity_mean": 54.909
+          },
+          {
+            "section": "subtractive-coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 68.5,
+            "lead_velocity_mean": 53.0
+          }
+        ],
+        "harmony": [
+          "I",
+          "vi",
+          "IV",
+          "V7",
+          "I",
+          "vi",
+          "IV",
+          "V7",
+          "I",
+          "vi",
+          "IV",
+          "V7",
+          "I",
+          "vi",
+          "IV",
+          "V7",
+          "I",
+          "vi",
+          "IV",
+          "V7",
+          "I",
+          "vi",
+          "IV",
+          "V7",
+          "I",
+          "vi",
+          "IV",
+          "V7",
+          "I",
+          "vi",
+          "IV",
+          "V7",
+          "I",
+          "vi",
+          "IV",
+          "V7",
+          "I",
+          "vi",
+          "IV",
+          "V7",
+          "I",
+          "vi",
+          "IV",
+          "V7",
+          "I",
+          "vi",
+          "V7",
+          "I"
+        ],
+        "harmonic_changes": 47,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            38
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            42
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            36
+          ],
+          [
+            2,
+            38
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            36
+          ],
+          [
+            4,
+            38
+          ],
+          [
+            4,
+            40
+          ],
+          [
+            4,
+            42
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            37
+          ],
+          [
+            5,
+            41
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            36
+          ],
+          [
+            6,
+            38
+          ],
+          [
+            6,
+            40
+          ],
+          [
+            6,
+            42
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            36
+          ],
+          [
+            8,
+            38
+          ],
+          [
+            8,
+            40
+          ],
+          [
+            8,
+            42
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            37
+          ],
+          [
+            9,
+            41
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            36
+          ],
+          [
+            10,
+            38
+          ],
+          [
+            10,
+            40
+          ],
+          [
+            10,
+            42
+          ],
+          [
+            12,
+            36
+          ],
+          [
+            12,
+            38
+          ],
+          [
+            12,
+            40
+          ],
+          [
+            12,
+            42
+          ],
+          [
+            13,
+            37
+          ],
+          [
+            13,
+            41
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            14,
+            18
+          ],
+          [
+            14,
+            20
+          ],
+          [
+            14,
+            22
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            14,
+            30
+          ],
+          [
+            14,
+            32
+          ],
+          [
+            14,
+            34
+          ],
+          [
+            16,
+            18
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            16,
+            22
+          ],
+          [
+            16,
+            24
+          ],
+          [
+            16,
+            26
+          ],
+          [
+            16,
+            28
+          ],
+          [
+            16,
+            30
+          ],
+          [
+            16,
+            32
+          ],
+          [
+            16,
+            34
+          ],
+          [
+            17,
+            21
+          ],
+          [
+            17,
+            25
+          ],
+          [
+            17,
+            29
+          ],
+          [
+            17,
+            33
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            30
+          ],
+          [
+            18,
+            32
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            20,
+            22
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            20,
+            32
+          ],
+          [
+            20,
+            34
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            29
+          ],
+          [
+            21,
+            33
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            32
+          ],
+          [
+            22,
+            34
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            30
+          ],
+          [
+            24,
+            32
+          ],
+          [
+            24,
+            34
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            25,
+            33
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            32
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            28,
+            32
+          ],
+          [
+            28,
+            34
+          ],
+          [
+            29,
+            33
+          ],
+          [
+            30,
+            32
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            32,
+            34
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            36,
+            42
+          ],
+          [
+            37,
+            41
+          ],
+          [
+            38,
+            40
+          ],
+          [
+            38,
+            42
+          ],
+          [
+            40,
+            42
+          ]
+        ],
+        "support_roles": {
+          "bass": 48,
+          "accompaniment-ripple": 88,
+          "accompaniment-rocking": 88
+        },
+        "score_sha256": "01e3a71ea1c0d65203af63a0c5083f2cdafbe2e7baa1ac6f3ccea6fffeaf8805"
+      }
+    },
+    {
+      "blueprint": "ground",
+      "style": "spacious",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "no_developmental_apex": true,
+        "ground_harmonic_cycle": true,
+        "ground_emitted_subtraction": true,
+        "ground_emitted_register_trajectory": true,
+        "ground_sounded_bass_cycle": true,
+        "ground_support_subtraction": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "ground-1",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 12,
+            "support_attacks": 4,
+            "lead_register_mean": 56.125,
+            "lead_velocity_mean": 53.25
+          },
+          {
+            "section": "ground-2",
+            "start_bar": 4,
+            "bars": 4,
+            "note_count": 16,
+            "support_attacks": 6,
+            "lead_register_mean": 67.5,
+            "lead_velocity_mean": 58.75
+          },
+          {
+            "section": "ground-3",
+            "start_bar": 8,
+            "bars": 4,
+            "note_count": 14,
+            "support_attacks": 6,
+            "lead_register_mean": 67.5,
+            "lead_velocity_mean": 63.25
+          },
+          {
+            "section": "ground-4",
+            "start_bar": 12,
+            "bars": 4,
+            "note_count": 14,
+            "support_attacks": 6,
+            "lead_register_mean": 74.625,
+            "lead_velocity_mean": 66.375
+          },
+          {
+            "section": "ground-5",
+            "start_bar": 16,
+            "bars": 4,
+            "note_count": 16,
+            "support_attacks": 6,
+            "lead_register_mean": 74.625,
+            "lead_velocity_mean": 68.125
+          },
+          {
+            "section": "ground-6",
+            "start_bar": 20,
+            "bars": 4,
+            "note_count": 14,
+            "support_attacks": 6,
+            "lead_register_mean": 74.625,
+            "lead_velocity_mean": 68.0
+          },
+          {
+            "section": "ground-7",
+            "start_bar": 24,
+            "bars": 4,
+            "note_count": 16,
+            "support_attacks": 8,
+            "lead_register_mean": 74.625,
+            "lead_velocity_mean": 66.375
+          },
+          {
+            "section": "ground-8",
+            "start_bar": 28,
+            "bars": 4,
+            "note_count": 16,
+            "support_attacks": 8,
+            "lead_register_mean": 79.5,
+            "lead_velocity_mean": 62.875
+          },
+          {
+            "section": "ground-9",
+            "start_bar": 32,
+            "bars": 4,
+            "note_count": 16,
+            "support_attacks": 8,
+            "lead_register_mean": 79.5,
+            "lead_velocity_mean": 58.375
+          },
+          {
+            "section": "ground-10",
+            "start_bar": 36,
+            "bars": 4,
+            "note_count": 14,
+            "support_attacks": 6,
+            "lead_register_mean": 62.625,
+            "lead_velocity_mean": 53.25
+          },
+          {
+            "section": "ground-11",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 12,
+            "support_attacks": 4,
+            "lead_register_mean": 62.625,
+            "lead_velocity_mean": 51.375
+          },
+          {
+            "section": "subtractive-coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 55.0,
+            "lead_velocity_mean": 51.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 47,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            20
+          ],
+          [
+            4,
+            24
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            38
+          ],
+          [
+            6,
+            42
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            20
+          ],
+          [
+            8,
+            24
+          ],
+          [
+            10,
+            38
+          ],
+          [
+            10,
+            42
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            20
+          ],
+          [
+            12,
+            24
+          ],
+          [
+            14,
+            18
+          ],
+          [
+            14,
+            22
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            30
+          ],
+          [
+            14,
+            34
+          ],
+          [
+            15,
+            19
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            15,
+            27
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            16,
+            24
+          ],
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            30
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            19,
+            23
+          ],
+          [
+            19,
+            27
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            34
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            28,
+            32
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            31,
+            35
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            38,
+            42
+          ],
+          [
+            39,
+            43
+          ]
+        ],
+        "support_roles": {
+          "bass": 48,
+          "accompaniment-pendulum": 24
+        },
+        "score_sha256": "942ab13aa762901205543e4905b3a21035b50e93d799cfa1121556cc3c65105f"
+      }
+    },
+    {
+      "blueprint": "ground",
+      "style": "lyrical",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "no_developmental_apex": true,
+        "ground_harmonic_cycle": true,
+        "ground_emitted_subtraction": true,
+        "ground_emitted_register_trajectory": true,
+        "ground_sounded_bass_cycle": true,
+        "ground_support_subtraction": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "ground-1",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 28,
+            "support_attacks": 12,
+            "lead_register_mean": 67.75,
+            "lead_velocity_mean": 56.625
+          },
+          {
+            "section": "ground-2",
+            "start_bar": 4,
+            "bars": 4,
+            "note_count": 25,
+            "support_attacks": 12,
+            "lead_register_mean": 67.182,
+            "lead_velocity_mean": 61.545
+          },
+          {
+            "section": "ground-3",
+            "start_bar": 8,
+            "bars": 4,
+            "note_count": 25,
+            "support_attacks": 12,
+            "lead_register_mean": 67.182,
+            "lead_velocity_mean": 66.091
+          },
+          {
+            "section": "ground-4",
+            "start_bar": 12,
+            "bars": 4,
+            "note_count": 27,
+            "support_attacks": 16,
+            "lead_register_mean": 70.455,
+            "lead_velocity_mean": 69.364
+          },
+          {
+            "section": "ground-5",
+            "start_bar": 16,
+            "bars": 4,
+            "note_count": 27,
+            "support_attacks": 16,
+            "lead_register_mean": 79.182,
+            "lead_velocity_mean": 71.455
+          },
+          {
+            "section": "ground-6",
+            "start_bar": 20,
+            "bars": 4,
+            "note_count": 27,
+            "support_attacks": 16,
+            "lead_register_mean": 79.182,
+            "lead_velocity_mean": 71.545
+          },
+          {
+            "section": "ground-7",
+            "start_bar": 24,
+            "bars": 4,
+            "note_count": 39,
+            "support_attacks": 28,
+            "lead_register_mean": 79.182,
+            "lead_velocity_mean": 69.727
+          },
+          {
+            "section": "ground-8",
+            "start_bar": 28,
+            "bars": 4,
+            "note_count": 39,
+            "support_attacks": 28,
+            "lead_register_mean": 79.182,
+            "lead_velocity_mean": 66.636
+          },
+          {
+            "section": "ground-9",
+            "start_bar": 32,
+            "bars": 4,
+            "note_count": 31,
+            "support_attacks": 20,
+            "lead_register_mean": 79.182,
+            "lead_velocity_mean": 62.182
+          },
+          {
+            "section": "ground-10",
+            "start_bar": 36,
+            "bars": 4,
+            "note_count": 19,
+            "support_attacks": 8,
+            "lead_register_mean": 67.182,
+            "lead_velocity_mean": 56.909
+          },
+          {
+            "section": "ground-11",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 15,
+            "support_attacks": 4,
+            "lead_register_mean": 67.182,
+            "lead_velocity_mean": 54.727
+          },
+          {
+            "section": "subtractive-coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 67.0,
+            "lead_velocity_mean": 54.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 47,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            38
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            42
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            36
+          ],
+          [
+            2,
+            38
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            36
+          ],
+          [
+            4,
+            38
+          ],
+          [
+            4,
+            40
+          ],
+          [
+            4,
+            42
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            37
+          ],
+          [
+            5,
+            41
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            36
+          ],
+          [
+            6,
+            38
+          ],
+          [
+            6,
+            40
+          ],
+          [
+            6,
+            42
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            36
+          ],
+          [
+            8,
+            38
+          ],
+          [
+            8,
+            40
+          ],
+          [
+            8,
+            42
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            37
+          ],
+          [
+            9,
+            41
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            36
+          ],
+          [
+            10,
+            38
+          ],
+          [
+            10,
+            40
+          ],
+          [
+            10,
+            42
+          ],
+          [
+            12,
+            36
+          ],
+          [
+            12,
+            38
+          ],
+          [
+            12,
+            40
+          ],
+          [
+            12,
+            42
+          ],
+          [
+            13,
+            37
+          ],
+          [
+            13,
+            41
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            14,
+            18
+          ],
+          [
+            14,
+            20
+          ],
+          [
+            14,
+            22
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            14,
+            30
+          ],
+          [
+            14,
+            32
+          ],
+          [
+            14,
+            34
+          ],
+          [
+            16,
+            18
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            16,
+            22
+          ],
+          [
+            16,
+            24
+          ],
+          [
+            16,
+            26
+          ],
+          [
+            16,
+            28
+          ],
+          [
+            16,
+            30
+          ],
+          [
+            16,
+            32
+          ],
+          [
+            16,
+            34
+          ],
+          [
+            17,
+            21
+          ],
+          [
+            17,
+            25
+          ],
+          [
+            17,
+            29
+          ],
+          [
+            17,
+            33
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            30
+          ],
+          [
+            18,
+            32
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            20,
+            22
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            20,
+            32
+          ],
+          [
+            20,
+            34
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            29
+          ],
+          [
+            21,
+            33
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            32
+          ],
+          [
+            22,
+            34
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            30
+          ],
+          [
+            24,
+            32
+          ],
+          [
+            24,
+            34
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            25,
+            33
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            32
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            28,
+            32
+          ],
+          [
+            28,
+            34
+          ],
+          [
+            29,
+            33
+          ],
+          [
+            30,
+            32
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            32,
+            34
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            36,
+            42
+          ],
+          [
+            37,
+            41
+          ],
+          [
+            38,
+            40
+          ],
+          [
+            38,
+            42
+          ],
+          [
+            40,
+            42
+          ]
+        ],
+        "support_roles": {
+          "bass": 48,
+          "accompaniment-pendulum": 8,
+          "accompaniment-broken": 120
+        },
+        "score_sha256": "f68ddab2e6af462f3299b4a7af8e2e2acea65a2f9b9f53480fbc1b49ca727099"
+      }
+    },
+    {
+      "blueprint": "ground",
+      "style": "flowing",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "no_developmental_apex": true,
+        "ground_harmonic_cycle": true,
+        "ground_emitted_subtraction": true,
+        "ground_emitted_register_trajectory": true,
+        "ground_sounded_bass_cycle": true,
+        "ground_support_subtraction": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "ground-1",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 28,
+            "support_attacks": 12,
+            "lead_register_mean": 67.312,
+            "lead_velocity_mean": 58.625
+          },
+          {
+            "section": "ground-2",
+            "start_bar": 4,
+            "bars": 4,
+            "note_count": 29,
+            "support_attacks": 16,
+            "lead_register_mean": 67.182,
+            "lead_velocity_mean": 63.545
+          },
+          {
+            "section": "ground-3",
+            "start_bar": 8,
+            "bars": 4,
+            "note_count": 29,
+            "support_attacks": 16,
+            "lead_register_mean": 67.182,
+            "lead_velocity_mean": 68.091
+          },
+          {
+            "section": "ground-4",
+            "start_bar": 12,
+            "bars": 4,
+            "note_count": 31,
+            "support_attacks": 20,
+            "lead_register_mean": 70.455,
+            "lead_velocity_mean": 71.364
+          },
+          {
+            "section": "ground-5",
+            "start_bar": 16,
+            "bars": 4,
+            "note_count": 31,
+            "support_attacks": 20,
+            "lead_register_mean": 75.909,
+            "lead_velocity_mean": 73.455
+          },
+          {
+            "section": "ground-6",
+            "start_bar": 20,
+            "bars": 4,
+            "note_count": 31,
+            "support_attacks": 20,
+            "lead_register_mean": 75.909,
+            "lead_velocity_mean": 73.545
+          },
+          {
+            "section": "ground-7",
+            "start_bar": 24,
+            "bars": 4,
+            "note_count": 47,
+            "support_attacks": 36,
+            "lead_register_mean": 75.909,
+            "lead_velocity_mean": 71.727
+          },
+          {
+            "section": "ground-8",
+            "start_bar": 28,
+            "bars": 4,
+            "note_count": 47,
+            "support_attacks": 36,
+            "lead_register_mean": 79.182,
+            "lead_velocity_mean": 68.636
+          },
+          {
+            "section": "ground-9",
+            "start_bar": 32,
+            "bars": 4,
+            "note_count": 37,
+            "support_attacks": 26,
+            "lead_register_mean": 79.182,
+            "lead_velocity_mean": 64.182
+          },
+          {
+            "section": "ground-10",
+            "start_bar": 36,
+            "bars": 4,
+            "note_count": 21,
+            "support_attacks": 10,
+            "lead_register_mean": 63.909,
+            "lead_velocity_mean": 58.909
+          },
+          {
+            "section": "ground-11",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 15,
+            "support_attacks": 4,
+            "lead_register_mean": 63.909,
+            "lead_velocity_mean": 56.727
+          },
+          {
+            "section": "subtractive-coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 55.0,
+            "lead_velocity_mean": 56.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 47,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            38
+          ],
+          [
+            0,
+            42
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            38
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            20
+          ],
+          [
+            4,
+            24
+          ],
+          [
+            4,
+            38
+          ],
+          [
+            4,
+            42
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            37
+          ],
+          [
+            5,
+            41
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            16
+          ],
+          [
+            6,
+            20
+          ],
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            38
+          ],
+          [
+            6,
+            42
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            20
+          ],
+          [
+            8,
+            24
+          ],
+          [
+            8,
+            38
+          ],
+          [
+            8,
+            42
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            37
+          ],
+          [
+            9,
+            41
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            38
+          ],
+          [
+            10,
+            42
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            20
+          ],
+          [
+            12,
+            24
+          ],
+          [
+            12,
+            38
+          ],
+          [
+            12,
+            42
+          ],
+          [
+            13,
+            37
+          ],
+          [
+            13,
+            41
+          ],
+          [
+            14,
+            18
+          ],
+          [
+            14,
+            22
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            14,
+            30
+          ],
+          [
+            14,
+            32
+          ],
+          [
+            14,
+            34
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            16,
+            24
+          ],
+          [
+            16,
+            38
+          ],
+          [
+            16,
+            42
+          ],
+          [
+            17,
+            21
+          ],
+          [
+            17,
+            25
+          ],
+          [
+            17,
+            29
+          ],
+          [
+            17,
+            33
+          ],
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            30
+          ],
+          [
+            18,
+            32
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            38
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            29
+          ],
+          [
+            21,
+            33
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            32
+          ],
+          [
+            22,
+            34
+          ],
+          [
+            24,
+            38
+          ],
+          [
+            24,
+            42
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            25,
+            33
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            32
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            28,
+            32
+          ],
+          [
+            28,
+            34
+          ],
+          [
+            29,
+            33
+          ],
+          [
+            30,
+            32
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            32,
+            34
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            37,
+            41
+          ],
+          [
+            38,
+            42
+          ]
+        ],
+        "support_roles": {
+          "bass": 48,
+          "accompaniment-broken": 8,
+          "flowing-pulse": 164
+        },
+        "score_sha256": "65f0ee3605c54582a6ea344ad67f3167b9c98a29ffb4b98560ac2a6d77add5d2"
+      }
+    },
+    {
+      "blueprint": "ground",
+      "style": "driving",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "no_developmental_apex": true,
+        "ground_harmonic_cycle": true,
+        "ground_emitted_subtraction": true,
+        "ground_emitted_register_trajectory": true,
+        "ground_sounded_bass_cycle": true,
+        "ground_support_subtraction": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "ground-1",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 31,
+            "support_attacks": 15,
+            "lead_register_mean": 56.062,
+            "lead_velocity_mean": 61.625
+          },
+          {
+            "section": "ground-2",
+            "start_bar": 4,
+            "bars": 4,
+            "note_count": 29,
+            "support_attacks": 16,
+            "lead_register_mean": 67.182,
+            "lead_velocity_mean": 66.545
+          },
+          {
+            "section": "ground-3",
+            "start_bar": 8,
+            "bars": 4,
+            "note_count": 29,
+            "support_attacks": 16,
+            "lead_register_mean": 67.182,
+            "lead_velocity_mean": 71.091
+          },
+          {
+            "section": "ground-4",
+            "start_bar": 12,
+            "bars": 4,
+            "note_count": 31,
+            "support_attacks": 20,
+            "lead_register_mean": 70.455,
+            "lead_velocity_mean": 74.364
+          },
+          {
+            "section": "ground-5",
+            "start_bar": 16,
+            "bars": 4,
+            "note_count": 31,
+            "support_attacks": 20,
+            "lead_register_mean": 75.909,
+            "lead_velocity_mean": 76.455
+          },
+          {
+            "section": "ground-6",
+            "start_bar": 20,
+            "bars": 4,
+            "note_count": 31,
+            "support_attacks": 20,
+            "lead_register_mean": 75.909,
+            "lead_velocity_mean": 76.545
+          },
+          {
+            "section": "ground-7",
+            "start_bar": 24,
+            "bars": 4,
+            "note_count": 47,
+            "support_attacks": 36,
+            "lead_register_mean": 75.909,
+            "lead_velocity_mean": 74.727
+          },
+          {
+            "section": "ground-8",
+            "start_bar": 28,
+            "bars": 4,
+            "note_count": 47,
+            "support_attacks": 36,
+            "lead_register_mean": 79.182,
+            "lead_velocity_mean": 71.636
+          },
+          {
+            "section": "ground-9",
+            "start_bar": 32,
+            "bars": 4,
+            "note_count": 37,
+            "support_attacks": 26,
+            "lead_register_mean": 79.182,
+            "lead_velocity_mean": 67.182
+          },
+          {
+            "section": "ground-10",
+            "start_bar": 36,
+            "bars": 4,
+            "note_count": 23,
+            "support_attacks": 12,
+            "lead_register_mean": 63.909,
+            "lead_velocity_mean": 61.909
+          },
+          {
+            "section": "ground-11",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 19,
+            "support_attacks": 8,
+            "lead_register_mean": 63.909,
+            "lead_velocity_mean": 59.727
+          },
+          {
+            "section": "subtractive-coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 55.0,
+            "lead_velocity_mean": 59.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 47,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            2,
+            36
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            20
+          ],
+          [
+            4,
+            24
+          ],
+          [
+            4,
+            38
+          ],
+          [
+            4,
+            42
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            37
+          ],
+          [
+            5,
+            41
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            16
+          ],
+          [
+            6,
+            20
+          ],
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            38
+          ],
+          [
+            6,
+            42
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            20
+          ],
+          [
+            8,
+            24
+          ],
+          [
+            8,
+            38
+          ],
+          [
+            8,
+            42
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            37
+          ],
+          [
+            9,
+            41
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            38
+          ],
+          [
+            10,
+            42
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            20
+          ],
+          [
+            12,
+            24
+          ],
+          [
+            12,
+            38
+          ],
+          [
+            12,
+            42
+          ],
+          [
+            13,
+            37
+          ],
+          [
+            13,
+            41
+          ],
+          [
+            14,
+            18
+          ],
+          [
+            14,
+            22
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            14,
+            30
+          ],
+          [
+            14,
+            32
+          ],
+          [
+            14,
+            34
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            16,
+            24
+          ],
+          [
+            16,
+            38
+          ],
+          [
+            16,
+            42
+          ],
+          [
+            17,
+            21
+          ],
+          [
+            17,
+            25
+          ],
+          [
+            17,
+            29
+          ],
+          [
+            17,
+            33
+          ],
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            30
+          ],
+          [
+            18,
+            32
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            38
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            29
+          ],
+          [
+            21,
+            33
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            32
+          ],
+          [
+            22,
+            34
+          ],
+          [
+            24,
+            38
+          ],
+          [
+            24,
+            42
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            25,
+            33
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            32
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            28,
+            32
+          ],
+          [
+            28,
+            34
+          ],
+          [
+            29,
+            33
+          ],
+          [
+            30,
+            32
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            32,
+            34
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            37,
+            41
+          ],
+          [
+            38,
+            42
+          ]
+        ],
+        "support_roles": {
+          "bass": 48,
+          "accompaniment-eighths": 11,
+          "accompaniment-driving": 170
+        },
+        "score_sha256": "9b781be93dfee982325b7ece1a2b4e215bceea9163327a28d7b2b86a34f2a21b"
+      }
+    },
+    {
+      "blueprint": "ground",
+      "style": "unfolding",
+      "meter": "4/4",
+      "seed": 0,
+      "passed": true,
+      "checks": {
+        "declared_meter_matches_score": true,
+        "four_beats_per_bar": true,
+        "notes_in_assigned_bars": true,
+        "regular_melody_subdivisions": true,
+        "intentional_subdivisions": true,
+        "performance_follows_score_clock": true,
+        "bass_marks_downbeats": true,
+        "ordered_notes": true,
+        "bounded_notes": true,
+        "no_pitch_collisions": true,
+        "left_hand_span": true,
+        "right_hand_span": true,
+        "pedal_bounds_and_release": true,
+        "pedal_clears_harmony": true,
+        "final_cadence": true,
+        "velocity_variety": true,
+        "structure_drives_dynamics": true,
+        "melody_foreground": true,
+        "no_developmental_apex": true,
+        "ground_harmonic_cycle": true,
+        "ground_emitted_subtraction": true,
+        "ground_emitted_register_trajectory": true,
+        "ground_sounded_bass_cycle": true,
+        "ground_support_subtraction": true
+      },
+      "structure": {
+        "support_subtraction_applicable": true,
+        "support_subtraction_applicability_note": "Only bass remains when texture suppresses accompaniment; total-note subtraction remains mandatory.",
+        "blocks": [
+          {
+            "section": "ground-1",
+            "start_bar": 0,
+            "bars": 4,
+            "note_count": 15,
+            "support_attacks": 7,
+            "lead_register_mean": 55.875,
+            "lead_velocity_mean": 58.25
+          },
+          {
+            "section": "ground-2",
+            "start_bar": 4,
+            "bars": 4,
+            "note_count": 30,
+            "support_attacks": 20,
+            "lead_register_mean": 63.625,
+            "lead_velocity_mean": 63.75
+          },
+          {
+            "section": "ground-3",
+            "start_bar": 8,
+            "bars": 4,
+            "note_count": 28,
+            "support_attacks": 20,
+            "lead_register_mean": 63.625,
+            "lead_velocity_mean": 68.25
+          },
+          {
+            "section": "ground-4",
+            "start_bar": 12,
+            "bars": 4,
+            "note_count": 36,
+            "support_attacks": 28,
+            "lead_register_mean": 70.5,
+            "lead_velocity_mean": 71.375
+          },
+          {
+            "section": "ground-5",
+            "start_bar": 16,
+            "bars": 4,
+            "note_count": 38,
+            "support_attacks": 28,
+            "lead_register_mean": 75.0,
+            "lead_velocity_mean": 73.125
+          },
+          {
+            "section": "ground-6",
+            "start_bar": 20,
+            "bars": 4,
+            "note_count": 36,
+            "support_attacks": 28,
+            "lead_register_mean": 75.0,
+            "lead_velocity_mean": 73.0
+          },
+          {
+            "section": "ground-7",
+            "start_bar": 24,
+            "bars": 4,
+            "note_count": 60,
+            "support_attacks": 52,
+            "lead_register_mean": 75.0,
+            "lead_velocity_mean": 71.375
+          },
+          {
+            "section": "ground-8",
+            "start_bar": 28,
+            "bars": 4,
+            "note_count": 60,
+            "support_attacks": 52,
+            "lead_register_mean": 75.625,
+            "lead_velocity_mean": 67.875
+          },
+          {
+            "section": "ground-9",
+            "start_bar": 32,
+            "bars": 4,
+            "note_count": 44,
+            "support_attacks": 36,
+            "lead_register_mean": 75.625,
+            "lead_velocity_mean": 63.375
+          },
+          {
+            "section": "ground-10",
+            "start_bar": 36,
+            "bars": 4,
+            "note_count": 20,
+            "support_attacks": 12,
+            "lead_register_mean": 63.0,
+            "lead_velocity_mean": 58.25
+          },
+          {
+            "section": "ground-11",
+            "start_bar": 40,
+            "bars": 4,
+            "note_count": 12,
+            "support_attacks": 4,
+            "lead_register_mean": 63.0,
+            "lead_velocity_mean": 56.375
+          },
+          {
+            "section": "subtractive-coda",
+            "start_bar": 44,
+            "bars": 4,
+            "note_count": 7,
+            "support_attacks": 4,
+            "lead_register_mean": 55.0,
+            "lead_velocity_mean": 56.5
+          }
+        ],
+        "harmony": [
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "iv",
+          "V7",
+          "i",
+          "VI",
+          "V7",
+          "i"
+        ],
+        "harmonic_changes": 47,
+        "exact_melody_bar_recurrences": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            36
+          ],
+          [
+            4,
+            40
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            38
+          ],
+          [
+            6,
+            42
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            36
+          ],
+          [
+            8,
+            40
+          ],
+          [
+            10,
+            38
+          ],
+          [
+            10,
+            42
+          ],
+          [
+            12,
+            36
+          ],
+          [
+            12,
+            40
+          ],
+          [
+            14,
+            18
+          ],
+          [
+            14,
+            22
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            30
+          ],
+          [
+            14,
+            34
+          ],
+          [
+            15,
+            19
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            15,
+            27
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            16,
+            24
+          ],
+          [
+            16,
+            28
+          ],
+          [
+            16,
+            32
+          ],
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            30
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            19,
+            23
+          ],
+          [
+            19,
+            27
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            20,
+            32
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            34
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            32
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            28,
+            32
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            31,
+            35
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            38,
+            42
+          ],
+          [
+            39,
+            43
+          ]
+        ],
+        "support_roles": {
+          "bass": 48,
+          "accompaniment-tolling": 3,
+          "accompaniment-triplets": 240
+        },
+        "score_sha256": "d18bc3c26d831b3aeeeb4c6f321012a4c1d5789b4cd5666f1b42b033bf858a91"
+      }
+    }
+  ]
+}

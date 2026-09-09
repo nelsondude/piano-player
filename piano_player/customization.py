@@ -1,16 +1,19 @@
 """Small, bounded musical controls shared by CLI and desktop cache keys."""
 import math
 
-DEFAULTS = {"pace": .5, "texture": .5, "touch": .5}
+DEFAULTS = {"pace": .5, "texture": .5, "touch": .5, "expression": .5}
 
 
 def normalize(value=None):
     if value is None:
         return dict(DEFAULTS)
     if not isinstance(value, dict) or set(value) - DEFAULTS.keys():
-        raise ValueError("Customization must contain only pace, texture and touch")
+        raise ValueError("Customization must contain only pace, texture, touch and expression")
     result = dict(DEFAULTS)
     for key, number in value.items():
+        if key == "expression" and number == "auto":
+            result[key] = "auto"
+            continue
         if (isinstance(number, bool) or not isinstance(number, (int, float))
                 or not math.isfinite(number) or not 0 <= number <= 1):
             raise ValueError(f"{key.capitalize()} must be a finite number between 0 and 1")
