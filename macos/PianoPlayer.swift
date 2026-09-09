@@ -128,11 +128,19 @@ final class Player: ObservableObject {
     private var keyboardGeneration = 0
     private var currentPieceStartedAt: Date?
     private var playbackOffset = 0.0
+    private let logURL: URL
     init() {
+        let library = try? FileManager.default.url(for: .libraryDirectory, in: .userDomainMask,
+                                                    appropriateFor: nil, create: true)
+        let logs = library?.appendingPathComponent("Logs/Piano Player", isDirectory: true)
+            ?? FileManager.default.temporaryDirectory.appendingPathComponent("Piano Player Logs", isDirectory: true)
+        try? FileManager.default.createDirectory(at: logs, withIntermediateDirectories: true)
+        logURL = logs.appendingPathComponent("app.log")
         pluginPath = UserDefaults.standard.string(forKey: "pluginPath")
             ?? "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3"
         availablePluginPaths = Self.installedVST3Plugins()
         if !availablePluginPaths.contains(pluginPath) { availablePluginPaths.insert(pluginPath, at: 0) }
+        appendLog("app_launch plugin=\(pluginPath) bundle=\(Bundle.main.bundlePath)")
     }
     var active: Bool { ["loading", "playing", "paused", "stopping"].contains(state) }
     var parametersLocked: Bool { ["loading", "playing", "preparing", "stopping"].contains(state) }
@@ -179,8 +187,14 @@ final class Player: ObservableObject {
     private func startEngine() throws {
         if process?.isRunning == true { return }
         let root = try engineRoot()
+        let python = root + "/.venv/bin/python"
+        guard FileManager.default.isExecutableFile(atPath: python) else {
+            appendLog("engine_missing python=\(python)")
+            throw NSError(domain: "Player", code: 2, userInfo: [NSLocalizedDescriptionKey:
+                "The bundled playback engine is missing. Reveal Logs for details."])
+        }
         let child = Process()
-        child.executableURL = URL(fileURLWithPath: root + "/.venv/bin/python")
+        child.executableURL = URL(fileURLWithPath: python)
         child.arguments = ["-u", "-m", "piano_player.desktop", "--plugin", pluginPath,
                            "--state", statePath(for: pluginPath)]
         child.currentDirectoryURL = URL(fileURLWithPath: root)
@@ -188,6 +202,7 @@ final class Player: ObservableObject {
         child.standardInput = incoming
         child.standardOutput = outgoing
         child.standardError = outgoing
+        appendLog("engine_start python=\(python) plugin=\(pluginPath) state=\(statePath(for: pluginPath))")
         let token = UUID()
         engineID = token
         pending.removeAll()
@@ -196,6 +211,7 @@ final class Player: ObservableObject {
             guard !data.isEmpty else { return }
             Task { @MainActor [weak self] in
                 guard let self, self.engineID == token else { return }
+                self.appendLog("engine_output \(String(decoding: data, as: UTF8.self).trimmingCharacters(in: .newlines))")
                 self.receive(data)
             }
         }
@@ -222,11 +238,17 @@ final class Player: ObservableObject {
                     self.prepare()
                 } else {
                     self.state = child.terminationStatus == 0 ? "idle" : "error"
-                    self.detail = child.terminationStatus == 0 ? "Ready for another piece." : "Audio engine stopped. Press Play to retry."
+                    self.appendLog("engine_exit status=\(child.terminationStatus) reason=\(child.terminationReason.rawValue)")
+                    self.detail = child.terminationStatus == 0 ? "Ready for another piece." : "Audio engine stopped (code \(child.terminationStatus)). Reveal Logs for details."
                 }
             }
         }
-        try child.run()
+        do {
+            try child.run()
+        } catch {
+            appendLog("engine_launch_error \(error.localizedDescription)")
+            throw error
+        }
         process = child
         input = incoming.fileHandleForWriting
         output = outgoing
@@ -263,6 +285,29 @@ final class Player: ObservableObject {
         ).appendingPathComponent("Piano Player", isDirectory: true)
         try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
         return base.path
+    }
+
+    private func appendLog(_ message: String) {
+        let line = "\(ISO8601DateFormatter().string(from: Date())) \(message)\n"
+        guard let data = line.data(using: .utf8) else { return }
+        if FileManager.default.fileExists(atPath: logURL.path) {
+            if let handle = try? FileHandle(forWritingTo: logURL) {
+                defer { try? handle.close() }
+                _ = try? handle.seekToEnd()
+                try? handle.write(contentsOf: data)
+            }
+        } else {
+            try? data.write(to: logURL, options: .atomic)
+        }
+    }
+
+    func revealLogs() {
+        let engineLog = FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library/Logs/Piano Player/engine.jsonl")
+        appendLog("reveal_logs")
+        NSWorkspace.shared.activateFileViewerSelecting([logURL, engineLog].filter {
+            FileManager.default.fileExists(atPath: $0.path)
+        })
     }
 
     private func openSelectedInstrument() {
@@ -1111,6 +1156,10 @@ struct PlayerView: View {
                     .multilineTextAlignment(.center).lineLimit(3)
                     .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
+                if player.state == "error" {
+                    Button("Reveal Logs") { player.revealLogs() }
+                        .font(.caption)
+                }
             }
             volumeControl
         }

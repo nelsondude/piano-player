@@ -14,6 +14,7 @@ import secrets
 import sys
 import threading
 import time
+import traceback
 
 import mido
 import numpy as np
@@ -526,10 +527,10 @@ class DesktopEngine:
                     except Exception as close_error:
                         self.diagnose('output_close_error', message=str(close_error))
                     current = prepared = sequence = None
-                    self.diagnose('error', message=str(exc))
+                    self.diagnose('error', message=str(exc), traceback=traceback.format_exc())
                     self.emit('error', message=str(exc))
         except Exception as exc:
-            self.diagnose('error', message=str(exc))
+            self.diagnose('error', message=str(exc), traceback=traceback.format_exc())
             self.emit('error', message=str(exc))
         finally:
             try:
@@ -590,7 +591,7 @@ class DesktopEngine:
                             self.emit()
                 except Exception as exc:
                     self.emit('error', message=str(exc))
-                    self.diagnose('error', message=str(exc))
+                    self.diagnose('error', message=str(exc), traceback=traceback.format_exc())
         finally:
             self.quit_requested.set()
             self.editor_close_requested.set()

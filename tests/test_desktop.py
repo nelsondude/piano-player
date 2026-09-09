@@ -399,6 +399,8 @@ class DesktopEngineTests(unittest.TestCase):
             engine = DesktopEngine(diagnostics_path=path)
             engine.diagnose('composition', seed=42, customization={'pace': .7})
             self.assertEqual(json.loads(path.read_text())['seed'], 42)
+            engine.diagnose('error', message='plugin failed', traceback='Traceback: test failure')
+            self.assertEqual(json.loads(path.read_text().splitlines()[-1])['traceback'], 'Traceback: test failure')
             engine.close_diagnostics()
         with patch('piano_player.desktop.RotatingFileHandler', side_effect=OSError('read-only volume')):
             engine = DesktopEngine(diagnostics_path='/tmp/unused-engine.jsonl')
