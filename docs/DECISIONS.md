@@ -1,5 +1,10 @@
 # Decision log
 
+## 2026-09-10 — Show the meter currently being heard
+
+- The live transport status now shows the resolved meter from the active piece record, including the concrete value selected by **Auto · Varied**. It remains visible while paused, so it describes the retained playhead rather than the editable preference for a subsequent piece.
+- This is a presentation-only change: playback, score generation, persisted meter preference, and history data remain unchanged.
+
 ## 2026-09-10 — Automatic meter variety between pieces
 
 - Add a persisted **Auto · Varied** meter choice to the native player. Resolve it independently for each seeded piece, including anticipated continuous-play pieces, while allowing the same meter to recur at a song boundary.

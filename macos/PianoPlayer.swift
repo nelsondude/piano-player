@@ -190,6 +190,10 @@ final class Player: ObservableObject {
         guard let id = currentPieceID else { return 0 }
         return history.first(where: { $0.id == id })?.duration ?? 0
     }
+    var currentMeter: String? {
+        guard let id = currentPieceID else { return nil }
+        return history.first(where: { $0.id == id })?.meter
+    }
     var previousPieceID: String? {
         history.first(where: { $0.id != currentPieceID })?.id
     }
@@ -1306,6 +1310,12 @@ struct PlayerView: View {
                     }
                     Text(player.state == "playing" ? "Playing" : player.state == "paused" ? "Paused" : player.state == "loading" ? "Getting ready" : player.state == "preparing" ? "Warming up" : player.state == "error" ? "Something needs attention" : player.state == "stopping" ? "Stopping" : "Ready when you are")
                         .font(.subheadline.weight(.medium))
+                }
+                if (player.state == "playing" || player.state == "paused"), let meter = player.currentMeter {
+                    Text("Meter · \(meter)")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel("Current meter: \(meter)")
                 }
                 Text(player.detail).font(.caption).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center).lineLimit(3)
