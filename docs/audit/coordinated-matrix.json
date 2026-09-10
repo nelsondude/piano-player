@@ -1,0 +1,453 @@
+{
+  "method": "864 explicit score cases: 6 styles x 3 blueprints x 3 meters x 4 modes x 4 profiles.",
+  "passed": false,
+  "cases": 864,
+  "expected_cases": 864,
+  "profiles": [
+    {
+      "name": "short16",
+      "bars": 16,
+      "coherence": 0.0,
+      "texture": 0.0,
+      "seed": 41,
+      "tonic": 0
+    },
+    {
+      "name": "normal48",
+      "bars": 48,
+      "coherence": 0.7,
+      "texture": 0.5,
+      "seed": 310,
+      "tonic": 5
+    },
+    {
+      "name": "long96",
+      "bars": 96,
+      "coherence": 1.0,
+      "texture": 1.0,
+      "seed": 2401,
+      "tonic": 9
+    },
+    {
+      "name": "odd49",
+      "bars": 49,
+      "coherence": 0.7,
+      "texture": 0.5,
+      "seed": 1703,
+      "tonic": 2
+    }
+  ],
+  "strict_summary": [
+    {
+      "profile": "short16",
+      "mode": "minor",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "short16",
+      "mode": "major",
+      "cases": 54,
+      "passed": 51
+    },
+    {
+      "profile": "short16",
+      "mode": "dorian",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "short16",
+      "mode": "mixolydian",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "normal48",
+      "mode": "minor",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "normal48",
+      "mode": "major",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "normal48",
+      "mode": "dorian",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "normal48",
+      "mode": "mixolydian",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "long96",
+      "mode": "minor",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "long96",
+      "mode": "major",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "long96",
+      "mode": "dorian",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "long96",
+      "mode": "mixolydian",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "odd49",
+      "mode": "minor",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "odd49",
+      "mode": "major",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "odd49",
+      "mode": "dorian",
+      "cases": 54,
+      "passed": 54
+    },
+    {
+      "profile": "odd49",
+      "mode": "mixolydian",
+      "cases": 54,
+      "passed": 54
+    }
+  ],
+  "recurrence_summary": [
+    {
+      "profile": "short16",
+      "blueprint": "developmental_arch",
+      "cases": 72,
+      "duplicate_exact": 76,
+      "duplicate_transposed": 78,
+      "duplicate_rhythm": 252,
+      "development_pairs": 0,
+      "development_same_pitches": 0,
+      "development_same_shape": 0,
+      "development_same_rhythm": 0
+    },
+    {
+      "profile": "short16",
+      "blueprint": "refrain",
+      "cases": 72,
+      "duplicate_exact": 240,
+      "duplicate_transposed": 240,
+      "duplicate_rhythm": 360,
+      "development_pairs": 0,
+      "development_same_pitches": 0,
+      "development_same_shape": 0,
+      "development_same_rhythm": 0
+    },
+    {
+      "profile": "short16",
+      "blueprint": "ground",
+      "cases": 72,
+      "duplicate_exact": 78,
+      "duplicate_transposed": 153,
+      "duplicate_rhythm": 288,
+      "development_pairs": 72,
+      "development_same_pitches": 9,
+      "development_same_shape": 9,
+      "development_same_rhythm": 72
+    },
+    {
+      "profile": "normal48",
+      "blueprint": "developmental_arch",
+      "cases": 72,
+      "duplicate_exact": 528,
+      "duplicate_transposed": 540,
+      "duplicate_rhythm": 944,
+      "development_pairs": 84,
+      "development_same_pitches": 12,
+      "development_same_shape": 12,
+      "development_same_rhythm": 84
+    },
+    {
+      "profile": "normal48",
+      "blueprint": "refrain",
+      "cases": 72,
+      "duplicate_exact": 927,
+      "duplicate_transposed": 927,
+      "duplicate_rhythm": 1248,
+      "development_pairs": 216,
+      "development_same_pitches": 144,
+      "development_same_shape": 144,
+      "development_same_rhythm": 216
+    },
+    {
+      "profile": "normal48",
+      "blueprint": "ground",
+      "cases": 72,
+      "duplicate_exact": 402,
+      "duplicate_transposed": 771,
+      "duplicate_rhythm": 1176,
+      "development_pairs": 648,
+      "development_same_pitches": 81,
+      "development_same_shape": 99,
+      "development_same_rhythm": 432
+    },
+    {
+      "profile": "long96",
+      "blueprint": "developmental_arch",
+      "cases": 72,
+      "duplicate_exact": 1391,
+      "duplicate_transposed": 1420,
+      "duplicate_rhythm": 2056,
+      "development_pairs": 264,
+      "development_same_pitches": 132,
+      "development_same_shape": 156,
+      "development_same_rhythm": 236
+    },
+    {
+      "profile": "long96",
+      "blueprint": "refrain",
+      "cases": 72,
+      "duplicate_exact": 1884,
+      "duplicate_transposed": 2005,
+      "duplicate_rhythm": 2628,
+      "development_pairs": 648,
+      "development_same_pitches": 333,
+      "development_same_shape": 381,
+      "development_same_rhythm": 528
+    },
+    {
+      "profile": "long96",
+      "blueprint": "ground",
+      "cases": 72,
+      "duplicate_exact": 1383,
+      "duplicate_transposed": 2030,
+      "duplicate_rhythm": 2628,
+      "development_pairs": 1512,
+      "development_same_pitches": 336,
+      "development_same_shape": 336,
+      "development_same_rhythm": 972
+    },
+    {
+      "profile": "odd49",
+      "blueprint": "developmental_arch",
+      "cases": 72,
+      "duplicate_exact": 450,
+      "duplicate_transposed": 450,
+      "duplicate_rhythm": 956,
+      "development_pairs": 72,
+      "development_same_pitches": 0,
+      "development_same_shape": 0,
+      "development_same_rhythm": 72
+    },
+    {
+      "profile": "odd49",
+      "blueprint": "refrain",
+      "cases": 72,
+      "duplicate_exact": 828,
+      "duplicate_transposed": 828,
+      "duplicate_rhythm": 1248,
+      "development_pairs": 216,
+      "development_same_pitches": 144,
+      "development_same_shape": 144,
+      "development_same_rhythm": 216
+    },
+    {
+      "profile": "odd49",
+      "blueprint": "ground",
+      "cases": 72,
+      "duplicate_exact": 186,
+      "duplicate_transposed": 525,
+      "duplicate_rhythm": 1176,
+      "development_pairs": 648,
+      "development_same_pitches": 84,
+      "development_same_shape": 96,
+      "development_same_rhythm": 432
+    }
+  ],
+  "determinism": {
+    "cases": 4,
+    "passed": true,
+    "rows": [
+      {
+        "seed": 41,
+        "bars": 16,
+        "style": "reverie",
+        "blueprint": "developmental_arch",
+        "meter": "4/4",
+        "mode": "minor",
+        "tonic": 0,
+        "same": true,
+        "sha256": "4a4851953d1445deee89bbac698f1fcff29b97bd5849317fad02c38a5e78b1d7"
+      },
+      {
+        "seed": 310,
+        "bars": 48,
+        "style": "flowing",
+        "blueprint": "refrain",
+        "meter": "3/4",
+        "mode": "major",
+        "tonic": 5,
+        "same": true,
+        "sha256": "c041a886bf95d763d0bcee0c0f359b6c4932561086c1ab738025a535437c69c9"
+      },
+      {
+        "seed": 2401,
+        "bars": 96,
+        "style": "driving",
+        "blueprint": "ground",
+        "meter": "12/8",
+        "mode": "dorian",
+        "tonic": 9,
+        "same": true,
+        "sha256": "c323fc4f7bf913cc3031beb5cfb1e7219d0837c9bb7005e4a51da18435b602c6"
+      },
+      {
+        "seed": 1703,
+        "bars": 49,
+        "style": "unfolding",
+        "blueprint": "ground",
+        "meter": "4/4",
+        "mode": "mixolydian",
+        "tonic": 2,
+        "same": true,
+        "sha256": "337177ff62157e634282855e4ed85c62628180fbf1394c9a620208b969e7decb"
+      }
+    ]
+  },
+  "baseline_comparison": {
+    "available": true,
+    "baseline_cases": 3,
+    "preexisting_cases": [
+      {
+        "style": "reverie",
+        "blueprint": "ground",
+        "meter": "12/8",
+        "mode": "major",
+        "seed": 41,
+        "bars": 16,
+        "tonic": 0,
+        "profile": "short16"
+      },
+      {
+        "style": "reverie",
+        "blueprint": "ground",
+        "meter": "3/4",
+        "mode": "major",
+        "seed": 41,
+        "bars": 16,
+        "tonic": 0,
+        "profile": "short16"
+      },
+      {
+        "style": "reverie",
+        "blueprint": "ground",
+        "meter": "4/4",
+        "mode": "major",
+        "seed": 41,
+        "bars": 16,
+        "tonic": 0,
+        "profile": "short16"
+      }
+    ],
+    "current_regression_cases": [],
+    "baseline_failures": [
+      {
+        "failed_structure": [],
+        "failed_tonality": [
+          "characteristic_colour_sounds"
+        ],
+        "cases": [
+          {
+            "style": "reverie",
+            "blueprint": "ground",
+            "meter": "4/4",
+            "mode": "major",
+            "seed": 41,
+            "bars": 16,
+            "tonic": 0,
+            "profile": "short16"
+          },
+          {
+            "style": "reverie",
+            "blueprint": "ground",
+            "meter": "3/4",
+            "mode": "major",
+            "seed": 41,
+            "bars": 16,
+            "tonic": 0,
+            "profile": "short16"
+          },
+          {
+            "style": "reverie",
+            "blueprint": "ground",
+            "meter": "12/8",
+            "mode": "major",
+            "seed": 41,
+            "bars": 16,
+            "tonic": 0,
+            "profile": "short16"
+          }
+        ]
+      }
+    ]
+  },
+  "interpretation": "Structural and tonal checks are regression gates. Recurrence measurements describe literal and transposed returns and do not reject a case; recognizable repetition is intentional in refrain and ground.",
+  "baseline_provenance": "Baseline was generated from original .local/repetition-before/composition.py and ideas.py substituted into a temporary copy of piano_player; all other support modules were unchanged.",
+  "failures": [
+    {
+      "failed_structure": [],
+      "failed_tonality": [
+        "characteristic_colour_sounds"
+      ],
+      "cases": [
+        {
+          "style": "reverie",
+          "blueprint": "ground",
+          "meter": "4/4",
+          "mode": "major",
+          "seed": 41,
+          "bars": 16,
+          "tonic": 0,
+          "profile": "short16"
+        },
+        {
+          "style": "reverie",
+          "blueprint": "ground",
+          "meter": "3/4",
+          "mode": "major",
+          "seed": 41,
+          "bars": 16,
+          "tonic": 0,
+          "profile": "short16"
+        },
+        {
+          "style": "reverie",
+          "blueprint": "ground",
+          "meter": "12/8",
+          "mode": "major",
+          "seed": 41,
+          "bars": 16,
+          "tonic": 0,
+          "profile": "short16"
+        }
+      ]
+    }
+  ]
+}

@@ -3,12 +3,37 @@ import math
 import numpy as np
 
 METERS = {'4/4': (4, 4), '3/4': (3, 4), '12/8': (12, 8)}
+METER_PREFERENCES = ('auto', *METERS)
 
 
 def normalize_meter(value):
     if not isinstance(value, str) or value not in METERS:
         raise ValueError('Meter must be 4/4, 3/4 or 12/8')
     return value
+
+
+def normalize_meter_preference(value):
+    """Validate the desktop preference without passing ``auto`` to composition."""
+    if not isinstance(value, str) or value not in METER_PREFERENCES:
+        raise ValueError('Meter must be auto, 4/4, 3/4 or 12/8')
+    return value
+
+
+def resolve_meter(value, seed):
+    """Resolve Auto reproducibly for one piece, favoring familiar 4/4.
+
+    The integer mixer avoids a forced rotation: neighboring piece seeds can
+    retain a meter or change it. Half the buckets are 4/4 and a quarter each
+    are 3/4 and 12/8.
+    """
+    value = normalize_meter_preference(value)
+    if value != 'auto':
+        return value
+    mixed = int(seed) & 0xffffffff
+    mixed = ((mixed ^ (mixed >> 16)) * 0x45D9F3B) & 0xffffffff
+    mixed = ((mixed ^ (mixed >> 16)) * 0x45D9F3B) & 0xffffffff
+    bucket = (mixed ^ (mixed >> 16)) % 8
+    return ('4/4', '4/4', '4/4', '4/4', '3/4', '3/4', '12/8', '12/8')[bucket]
 
 
 def realize_meter(piece, meter):
@@ -100,7 +125,7 @@ def realize_meter(piece, meter):
         # quieter opening/retreat/coda retain space; a build gains motion.
         additions = []
         for i, bar in enumerate(piece['bars']):
-            if bar['section'] not in ('opening_out', 'development', 'apex'):
+            if bar['section'] not in ('opening_out', 'development'):
                 continue
             support = [n for n in piece['notes'] if n['bar'] == i and
                        n['role'] == 'accompaniment-compound']

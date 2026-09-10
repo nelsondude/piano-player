@@ -1,0 +1,1734 @@
+{
+  "cases": 216,
+  "clashes": 0,
+  "records": [
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "minor",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "major",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "major",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "major",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "dorian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "seed": 41,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "seed": 310,
+      "clashes": 0
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "seed": 2401,
+      "clashes": 0
+    }
+  ]
+}

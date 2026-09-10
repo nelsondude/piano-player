@@ -23,7 +23,7 @@ def normalize(value=None):
 
 def texture_event(base, amount, section, local, length, index, beat):
     # Keep real rests, the coda, and the breath immediately before the apex.
-    if section in ("retreat", "coda") or (section == "development" and local == length - 1):
+    if section in ("retreat", "apex", "coda") or (section == "development" and local == length - 1):
         return base and amount > 0
     if amount == .5:
         return base

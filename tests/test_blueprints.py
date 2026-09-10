@@ -1,6 +1,5 @@
 """Blueprint evidence is deliberately checked on emitted scores, not labels alone."""
 import copy
-import hashlib
 import json
 import unittest
 from unittest.mock import patch
@@ -10,35 +9,26 @@ from piano_player.styles import STYLES
 from scripts.audit_blueprints import audit_piece, blueprint_checks, safety_checks
 
 
-def legacy_payload(piece):
-    result = copy.deepcopy(piece)
-    result.pop('blueprint', None)
-    result['story'].pop('blueprint', None)
-    result['story'].pop('blueprint_spec', None)
-    for bar in result['bars'] + result['story']['plan']:
-        bar.pop('blueprint_section', None)
-        bar.pop('recurrence_class', None)
-    return result
-
-
 class BlueprintTests(unittest.TestCase):
-    def test_default_fingerprints_after_expression_migration(self):
-        # Frozen sorted-key compact JSON after the intentional Expression default
-        # migration. Note identity and meter safety are checked independently.
+    def test_default_arch_is_deterministic_and_sounding_safe(self):
+        # Whole-score hashes are intentionally not frozen: musical variation is
+        # allowed to evolve while these emitted-note and structure contracts
+        # remain stable.
         fixtures = [
-            ('flowing', '4/4', 42, 48, '62ed1b1d2d713fa590713e4b9bb59ad5f8d950698efe18c52f75fe7fd05e5778'),
-            ('reverie', '3/4', 0, 16, 'bd240e4dd11984471d14dfbc2da83a0f0a810a3fa141486724486cbc1e2dd3df'),
-            ('driving', '12/8', 2102, 96, '8e12598352bc206d4c795056840c2d459b45a5c4df3b544f5b974829c024ff40'),
+            ('flowing', '4/4', 42, 48),
+            ('reverie', '3/4', 0, 16),
+            ('driving', '12/8', 2102, 96),
         ]
-        for style, meter, seed, bars, expected in fixtures:
-            piece = compose(seed, bars, style=style, meter=meter)
-            payload = legacy_payload(piece)
-            if meter != '4/4':
-                for note in payload['notes']:
-                    note.pop('duration')
-            data = json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()
-            self.assertEqual(hashlib.sha256(data).hexdigest(), expected)
-            self.assertEqual(piece, compose(seed, bars, style=style, meter=meter, blueprint='developmental_arch'))
+        for style, meter, seed, bars in fixtures:
+            with self.subTest(style=style, meter=meter, seed=seed, bars=bars):
+                piece = compose(seed, bars, style=style, meter=meter)
+                explicit = compose(seed, bars, style=style, meter=meter,
+                                   blueprint='developmental_arch')
+                self.assertEqual(piece, explicit)
+                self.assertTrue(all(safety_checks(piece).values()))
+                self.assertTrue(all(blueprint_checks(piece).values()))
+                self.assertTrue(piece['notes'])
+                self.assertEqual(piece, compose(seed, bars, style=style, meter=meter))
 
     def test_repeatable_selection_and_metadata(self):
         selected = set()
@@ -49,7 +39,7 @@ class BlueprintTests(unittest.TestCase):
             self.assertEqual(piece['blueprint'], piece['story']['blueprint'])
             json.dumps(audit_piece(piece))
             self.assertTrue(all('blueprint_section' in b for b in piece['bars']))
-        self.assertEqual(selected, {'developmental_arch', 'refrain', 'ground'})
+        self.assertEqual(selected, {'developmental_arch', 'refrain'})
         for invalid in ('unknown', '', 4):
             with self.assertRaises(ValueError):
                 compose(42, blueprint=invalid)
@@ -134,3 +124,17 @@ class BlueprintTests(unittest.TestCase):
                 self.assertEqual(old, new)
                 self.assertTrue(safety_checks(new)['left_hand_span'])
         self.assertGreater(changes, 0)
+
+
+class AutoFormFeedbackTests(unittest.TestCase):
+    def test_0102_auto_does_not_choose_invariant_harmony(self):
+        from piano_player.blueprints import resolve_blueprint
+        for seed in range(1000):
+            self.assertNotEqual(resolve_blueprint(seed, 'auto'), 'ground')
+        args = dict(style='driving', tonic=1, mode='dorian', meter='12/8', coherence=1)
+        p = compose(1315974574, 96, blueprint='auto', **args)
+        cycles = [tuple(b['chord'] for b in p['bars'][i:i+4]) for i in range(4,28,4)]
+        self.assertGreater(len(set(cycles)), 1)
+        # Explicit ground remains an honest invariant-ground form.
+        p = compose(1315974574, 96, blueprint='ground', **args)
+        self.assertEqual(len({tuple(b['chord'] for b in p['bars'][i:i+4]) for i in range(0,92,4)}), 1)

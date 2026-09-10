@@ -1,0 +1,17 @@
+{
+  "method": "Same 864-case score matrix as repetition-matrix.json.",
+  "passed": false,
+  "cases": 864,
+  "provenance": "Original .local/repetition-before/composition.py and ideas.py substituted into a temporary copy of piano_player; all other support modules unchanged.",
+  "failures": [
+    {
+      "failed_structure": [],
+      "failed_tonality": ["characteristic_colour_sounds"],
+      "cases": [
+        {"style": "reverie", "blueprint": "ground", "meter": "4/4", "mode": "major", "seed": 41, "bars": 16, "tonic": 0, "profile": "short16"},
+        {"style": "reverie", "blueprint": "ground", "meter": "3/4", "mode": "major", "seed": 41, "bars": 16, "tonic": 0, "profile": "short16"},
+        {"style": "reverie", "blueprint": "ground", "meter": "12/8", "mode": "major", "seed": 41, "bars": 16, "tonic": 0, "profile": "short16"}
+      ]
+    }
+  ]
+}

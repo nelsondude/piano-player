@@ -88,21 +88,24 @@ def blueprint_checks(piece):
                 'arch_return_after_apex': bool(apex) and any(b['section'] == 'changed_return' for b in bars[apex[0] + 1:])}
     checks = {'no_developmental_apex': all(b['section'] != 'apex' for b in bars)}
     if name == 'refrain':
-        expected = ['refrain-a1', 'episode-b', 'refrain-a2', 'episode-c', 'refrain-a3', 'coda']
         blocks = [x for i,x in enumerate(labels) if i == 0 or labels[i-1] != x]
-        checks['refrain_form'] = blocks == expected
-        starts = [labels.index(label) for label in expected[::2] if label in labels]
+        refrains = blocks[:-1:2]
+        episodes = blocks[1:-1:2]
+        checks['refrain_form'] = (len(refrains) >= 3 and len(episodes) == len(refrains)-1
+            and blocks[-1] == 'coda' and all(x == f'refrain-a{i+1}' for i,x in enumerate(refrains))
+            and all(x.startswith('episode-') for x in episodes) and len(set(blocks))==len(blocks))
+        starts = [labels.index(label) for label in refrains]
         span = labels.count('refrain-a1')
-        checks['refrain_sounded_return'] = len(starts) == 3 and all(labels.count(label) == span for label in expected[::2]) and bool(phrase(0, span)) and all(phrase(i, span) == phrase(0, span) for i in starts)
+        checks['refrain_sounded_return'] = len(starts) >= 3 and all(labels.count(label) == span for label in refrains) and bool(phrase(0, span)) and all(phrase(i, span) == phrase(0, span) for i in starts)
         def support(start):
             # Bass octave alternation and hand-span cleanup can alter voicing.
             # The return must recover the same pulse grid and harmonic palette.
             ns = [n for n in notes if start <= n['bar'] < start + 2 and n['role'] not in LEAD | SECONDARY]
             return ({round(n['beat'] - start * width, 4) for n in ns},
                     {n['pitch'] % 12 for n in ns}, {n['role'] for n in ns})
-        checks['refrain_support_reset'] = len(starts) == 3 and bool(support(starts[1])) and support(starts[1]) == support(starts[2])
-        checks['refrain_local_tonic_arrivals'] = len(starts) == 3 and all(bars[i]['root'] == piece['tonic'] and bars[i]['chord'] in ('i', 'I') and any(n['bar'] == i and n['role'] == 'bass' and n['pitch'] % 12 == piece['tonic'] for n in notes) for i in starts[1:])
-        checks['refrain_harmonic_reset'] = len(starts) == 3 and all(
+        checks['refrain_support_reset'] = len(starts) >= 3 and bool(support(starts[1])) and all(support(starts[1]) == support(i) for i in starts[2:])
+        checks['refrain_local_tonic_arrivals'] = len(starts) >= 3 and all(bars[i]['root'] == piece['tonic'] and bars[i]['chord'] in ('i', 'I') and any(n['bar'] == i and n['role'] == 'bass' and n['pitch'] % 12 == piece['tonic'] for n in notes) for i in starts[1:])
+        checks['refrain_harmonic_reset'] = len(starts) >= 3 and all(
             [(b['root'], b['chord']) for b in bars[i:i+2]] == [(b['root'],b['chord']) for b in bars[:2]] for i in starts)
     elif name == 'ground':
         cycle = {'major': ['I', 'vi', 'IV', 'V7'], 'minor': ['i', 'VI', 'iv', 'V7'],

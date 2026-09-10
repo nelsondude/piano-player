@@ -8,6 +8,9 @@ melody, voicing, articulation, or instrument policy.
 from __future__ import annotations
 
 import random
+import math
+
+from .episodes import MAX_EPISODE_BARS, episode_label
 from typing import Any
 
 
@@ -21,8 +24,8 @@ BLUEPRINTS = {
         "payoff_strategy": "single earned apex followed by changed return",
     },
     "refrain": {
-        "form": "A-B-A-C-A-coda",
-        "recurrence": "three literal refrain entries separated by contrasting episodes",
+        "form": "refrains alternate with bounded episodes, then coda",
+        "recurrence": "literal refrain returns between complete contrasting episodes",
         "harmonic_pacing": "stable refrain, mobile episodes, tonic close",
         "accompaniment_policy": "reset at each refrain and intensify episodes locally",
         "register_density_trajectory": "three local waves without a global apex",
@@ -39,13 +42,18 @@ BLUEPRINTS = {
 }
 
 
+# Auto promises harmonic travel. A deliberately invariant ground is opt-in;
+# its variation contract is different from either developing narrative.
+AUTO_BLUEPRINT_WEIGHTS = {"developmental_arch": 4, "refrain": 2}
+
+
 def resolve_blueprint(seed: int, requested: str | None) -> str:
     """Resolve an override without consuming the composition RNG stream."""
     if requested is None:
         return "developmental_arch"
     if requested == "auto":
         return random.Random(f"blueprint:{seed}").choices(
-            tuple(BLUEPRINTS), weights=(4, 2, 2), k=1)[0]
+            tuple(AUTO_BLUEPRINT_WEIGHTS), weights=tuple(AUTO_BLUEPRINT_WEIGHTS.values()), k=1)[0]
     if not isinstance(requested, str) or requested not in BLUEPRINTS:
         raise ValueError(f"Unknown blueprint {requested!r}; choose " + ", ".join(BLUEPRINTS))
     return requested
@@ -54,22 +62,35 @@ def resolve_blueprint(seed: int, requested: str | None) -> str:
 def section_plan(name: str, bars: int) -> list[dict[str, Any]]:
     """Return public section identity plus compatible realization roles."""
     if name == "refrain":
-        labels = ("refrain-a1", "episode-b", "refrain-a2", "episode-c", "refrain-a3", "coda")
-        roles = ("question", "opening_out", "changed_return", "development", "changed_return", "coda")
-        refrain_bars = 4 if bars >= 24 else 2
-        coda_bars = 4 if bars >= 24 else 2
-        episode_bars = bars - refrain_bars * 3 - coda_bars
-        episode_b = episode_bars // 2
-        episode_c = episode_bars - episode_b
-        lengths = (refrain_bars, episode_b, refrain_bars, episode_c,
-                   refrain_bars, coda_bars)
-        return [dict(blueprint_section=label, section=role, length=length,
-                     recurrence="A" if label.startswith("refrain") else None)
-                for label, role, length in zip(labels, roles, lengths)]
+        if bars < 24:
+            refrain_bars, coda_bars, count = 2, 2, 2
+            remaining = bars - 3 * refrain_bars - coda_bars
+            lengths = [remaining // 2, remaining - remaining // 2]
+        else:
+            refrain_bars, coda_bars = 4, 4 + bars % 4
+            # Each extra episode brings its own return to A. Preserve exact
+            # requested length without pouring residual bars into B/C or coda.
+            count = max(2, math.ceil((bars - coda_bars - refrain_bars) /
+                                     (MAX_EPISODE_BARS + refrain_bars)))
+            units = (bars - coda_bars - (count + 1) * refrain_bars) // 4
+            lengths = [4 * (units // count + (i < units % count)) for i in range(count)]
+        specs = []
+        for i in range(count + 1):
+            specs.append(dict(blueprint_section=f"refrain-a{i+1}",
+                              section="question" if i == 0 else "changed_return",
+                              length=refrain_bars, recurrence="A"))
+            if i < count:
+                specs.append(dict(blueprint_section=episode_label(i),
+                                  section="opening_out" if i % 2 == 0 else "development",
+                                  length=lengths[i], recurrence=None))
+        specs.append(dict(blueprint_section="coda", section="coda", length=coda_bars, recurrence=None))
+        return specs
     if name == "ground":
         # Four-bar units make the invariant ground directly auditable. Any odd
         # tail belongs to the final subtractive cycle rather than a new form.
-        body = max(8, bars - 4)
+        # Keep every invariant-ground segment four bars long.  The final
+        # partial cycle is an ending extension, never a new harmonic unit.
+        body = max(8, ((bars - 4) // 4) * 4)
         sections = []
         cursor = 0
         cycle = 1

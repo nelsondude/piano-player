@@ -6,6 +6,8 @@ timing and touch share a phrase envelope instead of independent random jitter.
 import math
 import random
 
+from .ideas import vary_opening
+
 MAJOR = (0, 2, 4, 5, 7, 9, 11)
 
 
@@ -41,7 +43,7 @@ def theme(seed, source):
                   beats=hook + [4 + x for x in hook] + [5.75, 6],
                   durations=[first * .94, .22, .24] * 2 + [.18, 1.8],
                   question_end_degree=2, id=f'reverie-{seed}')
-    return result
+    return vary_opening(result, seed)
 
 
 def pattern(item, seed):
@@ -62,6 +64,7 @@ def voice(piece):
     scale = SCALES[piece.get('mode', 'major')]
     notes = piece['notes']
     texture = piece['customization']['texture']
+    pace_scale = .8 + .4 * piece['customization']['pace']
     # Refresh even repeated harmony: full pedal over several bars accumulates
     # low/middle-register resonance and blurs the otherwise clean attacks.
     piece['pedals'] = [{'time': .115, 'value': 127}]
@@ -111,7 +114,9 @@ def voice(piece):
     for lead in list(notes):
         bar = lead['bar']
         item = piece['story']['plan'][bar]
-        if (lead['role'] != 'motif' or lead['duration'] < .35
+        # Classify a held melodic note at neutral Pace. Changing playback pace
+        # must not add or remove the supporting voice of the composition.
+        if (lead['role'] != 'motif' or lead['duration'] * pace_scale < .35
                 or item['section'] not in ('opening_out', 'development', 'apex', 'changed_return')
                 or (texture <= .65 and item['section'] != 'apex' and item['local'] % 4 != 0)):
             continue

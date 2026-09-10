@@ -1,0 +1,83 @@
+{
+  "module_hashes_match": {
+    "playback.py": true,
+    "midi_output.py": true,
+    "meter.py": true,
+    "render.py": true,
+    "session.py": true,
+    "__init__.py": true,
+    "blueprints.py": true,
+    "harmony.py": true,
+    "validate.py": true,
+    "form.py": true,
+    "cli.py": true,
+    "tonality.py": true,
+    "ideas.py": true,
+    "journey.py": true,
+    "styles.py": true,
+    "live.py": true,
+    "reverie.py": true,
+    "composition.py": true,
+    "episodes.py": true,
+    "system_audio.py": true,
+    "expression.py": true,
+    "customization.py": true,
+    "__main__.py": true,
+    "voicing.py": true,
+    "impact.py": true,
+    "desktop.py": true,
+    "history.py": true
+  },
+  "score_parity": [
+    {
+      "name": "1178b098f680f8f25efa702e-after",
+      "identical": true
+    },
+    {
+      "name": "148e6021084c1ddf1f9f230f-after",
+      "identical": true
+    },
+    {
+      "name": "b33f38fdd3ced690f4e42c15-after",
+      "identical": true
+    },
+    {
+      "name": "e9781b0e9aa53574b26f2099-after",
+      "identical": true
+    },
+    {
+      "name": "eb3e61eb89142d4a39b448fd-after",
+      "identical": true
+    },
+    {
+      "name": "reverie",
+      "identical": true,
+      "input_note": "Uses original generation arguments, including automatic tonic; supplying resolved tonic changes RNG consumption."
+    },
+    {
+      "name": "spacious",
+      "identical": true,
+      "input_note": "Uses original generation arguments, including automatic tonic; supplying resolved tonic changes RNG consumption."
+    },
+    {
+      "name": "lyrical",
+      "identical": true,
+      "input_note": "Uses original generation arguments, including automatic tonic; supplying resolved tonic changes RNG consumption."
+    },
+    {
+      "name": "flowing",
+      "identical": true,
+      "input_note": "Uses original generation arguments, including automatic tonic; supplying resolved tonic changes RNG consumption."
+    },
+    {
+      "name": "driving",
+      "identical": true,
+      "input_note": "Uses original generation arguments, including automatic tonic; supplying resolved tonic changes RNG consumption."
+    },
+    {
+      "name": "unfolding",
+      "identical": true,
+      "input_note": "Uses original generation arguments, including automatic tonic; supplying resolved tonic changes RNG consumption."
+    }
+  ]
+}

@@ -21,7 +21,7 @@ import numpy as np
 from .composition import compose
 from .blueprints import BLUEPRINTS
 from .customization import normalize
-from .meter import normalize_meter
+from .meter import normalize_meter_preference, resolve_meter
 from .live import MidiSequence, Headroom
 from .render import DEFAULT_PLUGIN, DEFAULT_STATE, Renderer, messages
 from .midi_output import VirtualMidiOutput
@@ -31,6 +31,47 @@ from .styles import STYLES
 
 PREFIX = "PLAYER_EVENT "
 KEY_PREFIX = "PLAYER_KEYS "
+
+
+def piece_sections(piece):
+    """Compact structural spans from the exact performed score clock."""
+    sections = []
+    for index, bar in enumerate(piece.get('bars', [])):
+        key = bar.get('blueprint_section') or bar['section']
+        if not sections or sections[-1]['key'] != key:
+            sections.append(dict(key=key, start=bar['start'], end=bar['end'],
+                                 first_bar=index + 1, last_bar=index + 1))
+        else:
+            sections[-1].update(end=bar['end'], last_bar=index + 1)
+    for span in sections:
+        bars = piece['bars'][span['first_bar'] - 1:span['last_bar']]
+        def values(field):
+            return list(dict.fromkeys(b[field] for b in bars if field in b))
+        span['role'] = bars[0]['section']
+        details = []
+        operations = values('theme_operation') or values('motif_operation')
+        if operations:
+            details.append('Motif: ' + ' → '.join(operations))
+        axes = values('variation_axis')
+        if axes:
+            details.append('Development: ' + ' → '.join(axes))
+        variants = values('melody_variant') or values('episode_variant')
+        if variants:
+            # Archived engines used different variant families; expose the
+            # recorded ID without assigning today's meaning to an old score.
+            details.append('Phrase variant: ' + ' → '.join(str(v) for v in variants))
+        chords = [b['chord'] for b in bars if 'chord' in b]
+        # Show one cycle when it repeats exactly, preserving chord order.
+        for length in range(1, len(chords) + 1):
+            if len(chords) % length == 0 and all(chord == chords[i % length] for i, chord in enumerate(chords)):
+                repeats = len(chords) // length if len(chords) % length == 0 else 1
+                details.append('Harmony: ' + '–'.join(chords[:length]) + (f' ×{repeats}' if repeats > 1 else ''))
+                break
+        register = values('blueprint_register') if piece.get('blueprint') == 'ground' else values('melody_register')
+        if register:
+            details.append('Register offset: ' + ' → '.join(f'{v:+d}' for v in register) + ' semitones')
+        span['details'] = details
+    return sections
 
 
 class DesktopEngine:
@@ -96,7 +137,7 @@ class DesktopEngine:
             with self._output_lock:
                 print(PREFIX + message, file=self.stdout, flush=True)
 
-    def emit_note_events(self, events):
+    def emit_note_events(self, events, visual_delay=0):
         """Forward the performed key motion, including offsets within this audio block."""
         keys = []
         for message in events:
@@ -107,7 +148,7 @@ class DesktopEngine:
                          'offset': message.time})
         if keys:
             with self._output_lock:
-                print(KEY_PREFIX + json.dumps({'keys': keys}, separators=(',', ':')),
+                print(KEY_PREFIX + json.dumps({'keys': keys, 'visual_delay': visual_delay}, separators=(',', ':')),
                       file=self.stdout, flush=True)
 
     def _read_commands(self):
@@ -165,7 +206,7 @@ class DesktopEngine:
                     command = dict(command, style=style, coherence=float(coherence),
                                    blueprint=blueprint, journey=journey, mode=mode,
                                    customization=normalize(command.get('customization')),
-                                   meter=normalize_meter(command.get('meter', '4/4')))
+                                   meter=normalize_meter_preference(command.get('meter', '4/4')))
                     output_mode = command.get('output_mode', 'instrument')
                     if output_mode not in ('instrument', 'midi', 'both'):
                         raise ValueError(f'Unknown output mode: {output_mode}')
@@ -246,6 +287,10 @@ class DesktopEngine:
         try:
             context, stream = attempt(device)
             self._opened_output_route = route
+            from .system_audio import output_transport, visual_output_delay
+            self._visual_delay = visual_output_delay(
+                getattr(stream, 'latency', 0), output_transport(route), name)
+            self.diagnose('visual_sync', device=name, seconds=self._visual_delay)
             return context, stream, device, name
         except Exception as exc:
             raise RuntimeError(f'Audio output failed for {name}: {exc}') from exc
@@ -255,18 +300,20 @@ class DesktopEngine:
         journey = settings[5] if len(settings)>5 else 'shuffle'
         mode = settings[6] if len(settings)>6 else 'auto'
         seed = secrets.randbelow(2**31) if seed is None else seed
+        resolved_meter = resolve_meter(meter, seed)
         planner = planner or SessionPlanner(seed, bars=None, style=style, journey=journey, mode=mode)
         plan = planner.next_piece(index, previous['tonic'] if previous else None,
                                   previous['character'] if previous else None, previous=previous)
         started = time.monotonic()
         piece = self.compose(seed, plan['bars'], plan['tonic'], style=plan['style'],
-                             coherence=coherence, customization=customization, meter=meter,
+                             coherence=coherence, customization=customization, meter=resolved_meter,
                              blueprint=blueprint, mode=plan['mode'])
         if journey == 'smooth':
             from .journey import prepare
             piece = prepare(piece, previous, plan['journey'], planner.seed, index)
         self.diagnose('composition', seconds=time.monotonic()-started, seed=seed,
-                      style=plan['style'], coherence=coherence, customization=customization, meter=meter,
+                      style=plan['style'], coherence=coherence, customization=customization,
+                      meter=resolved_meter, meter_preference=meter,
                       bars=plan['bars'], tonic=piece['tonic'], mode=piece.get('mode'),
                       journey=piece.get('journey'),
                       blueprint=piece.get('blueprint', 'developmental_arch'),
@@ -469,7 +516,6 @@ class DesktopEngine:
                         continue
                     started = time.monotonic()
                     block_events = sequence.take(2048)
-                    self.emit_note_events(block_events)
                     if output_mode in ('instrument', 'both'):
                         audio = headroom.apply(renderer.live_block(block_events))
                     else:
@@ -481,6 +527,8 @@ class DesktopEngine:
                     # without reloading the instrument or interrupting MIDI.
                     if output_mode in ('instrument', 'both') and (blocks == 1 or blocks % 16 == 0):
                         switch_output_if_needed()
+                    self.emit_note_events(block_events, self._visual_delay
+                                          if stream is not None else 0)
                     if blocks == 128:
                         self.diagnose('live_health', seed=current[0]['seed'],
                                       max_process_seconds=max_process, block_seconds=2048/rate,
@@ -494,12 +542,16 @@ class DesktopEngine:
                         self.quit_requested.wait(2048 / rate)
                     if not announced:
                         history = self.history.remember(current[0], current[3])
+                        score_meter = current[0].get('meter', {})
+                        resolved_meter = (f"{score_meter.get('numerator')}/{score_meter.get('denominator')}"
+                                          if isinstance(score_meter, dict) and score_meter else current[3][3])
                         playing_details = dict(style=current[0]['character'], seed=current[0]['seed'],
                                                blueprint=current[0]['blueprint'], mode=current[0].get('mode', 'minor'),
                                   tonic=current[0]['tonic'],
                                                expression=current[0].get('performance', {}).get('label', 'Natural'),
-                                               meter=current[3][3], piece_id=history['id'],
+                                               meter=resolved_meter, piece_id=history['id'],
                                                duration=current[0]['duration'], heard_at=history['heard_at'],
+                                               sections=piece_sections(current[0]),
                                                rating=history['rating'], notes=history['notes'])
                         self.emit('playing', position=0, **playing_details)
                         self.diagnose('first_audio', style=current[0]['character'], seed=current[0]['seed'],

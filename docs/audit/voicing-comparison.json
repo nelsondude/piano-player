@@ -1,0 +1,2169 @@
+{
+  "cases": 216,
+  "before_clashes": 737,
+  "after_clashes": 0,
+  "lead_unchanged": true,
+  "records": [
+    {
+      "seed": 41,
+      "style": "reverie",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "reverie",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "reverie",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 41,
+      "style": "reverie",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "reverie",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "reverie",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "reverie",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "reverie",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "reverie",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 41,
+      "style": "reverie",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "reverie",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "reverie",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "reverie",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 2
+    },
+    {
+      "seed": 310,
+      "style": "reverie",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "reverie",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 41,
+      "style": "reverie",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "reverie",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 2401,
+      "style": "reverie",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "reverie",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 310,
+      "style": "reverie",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "reverie",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 2
+    },
+    {
+      "seed": 41,
+      "style": "reverie",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 310,
+      "style": "reverie",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "reverie",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "reverie",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "reverie",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "reverie",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 7,
+      "after_clashes": 0,
+      "removed_notes": 7
+    },
+    {
+      "seed": 41,
+      "style": "reverie",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "reverie",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "reverie",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "reverie",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "reverie",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "reverie",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 7,
+      "after_clashes": 0,
+      "removed_notes": 7
+    },
+    {
+      "seed": 41,
+      "style": "reverie",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "reverie",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "reverie",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "spacious",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 5,
+      "after_clashes": 0,
+      "removed_notes": 4
+    },
+    {
+      "seed": 310,
+      "style": "spacious",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "spacious",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "spacious",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 17,
+      "after_clashes": 0,
+      "removed_notes": 3
+    },
+    {
+      "seed": 310,
+      "style": "spacious",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "spacious",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "spacious",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 3,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 310,
+      "style": "spacious",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "spacious",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "spacious",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "spacious",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "spacious",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "spacious",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 5,
+      "after_clashes": 0,
+      "removed_notes": 4
+    },
+    {
+      "seed": 310,
+      "style": "spacious",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "spacious",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "spacious",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 12,
+      "after_clashes": 0,
+      "removed_notes": 3
+    },
+    {
+      "seed": 310,
+      "style": "spacious",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "spacious",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "spacious",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "spacious",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "spacious",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "spacious",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "spacious",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "spacious",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "spacious",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "spacious",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "spacious",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "spacious",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 2
+    },
+    {
+      "seed": 310,
+      "style": "spacious",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 2401,
+      "style": "spacious",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "spacious",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "spacious",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "spacious",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "spacious",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "spacious",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "spacious",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "lyrical",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "lyrical",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "lyrical",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "lyrical",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "lyrical",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "lyrical",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "lyrical",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 310,
+      "style": "lyrical",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "lyrical",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "lyrical",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "lyrical",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "lyrical",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "lyrical",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "lyrical",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "lyrical",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "lyrical",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "lyrical",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "lyrical",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "lyrical",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "lyrical",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "lyrical",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "lyrical",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "lyrical",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "lyrical",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "lyrical",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "lyrical",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "lyrical",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "lyrical",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "lyrical",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "lyrical",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "lyrical",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "lyrical",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "lyrical",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "lyrical",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "lyrical",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "lyrical",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "flowing",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "flowing",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "flowing",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "flowing",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "flowing",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "flowing",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "flowing",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 310,
+      "style": "flowing",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "flowing",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 41,
+      "style": "flowing",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "flowing",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "flowing",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "flowing",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "flowing",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "flowing",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "flowing",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "flowing",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "flowing",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "flowing",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "flowing",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "flowing",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "flowing",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "flowing",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "flowing",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "flowing",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "flowing",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "flowing",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "flowing",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 2
+    },
+    {
+      "seed": 310,
+      "style": "flowing",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 2401,
+      "style": "flowing",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "flowing",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "flowing",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "flowing",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "flowing",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "flowing",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "flowing",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "driving",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 5,
+      "after_clashes": 0,
+      "removed_notes": 5
+    },
+    {
+      "seed": 310,
+      "style": "driving",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "driving",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "driving",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 86,
+      "after_clashes": 0,
+      "removed_notes": 25
+    },
+    {
+      "seed": 310,
+      "style": "driving",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 3,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 2401,
+      "style": "driving",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 2
+    },
+    {
+      "seed": 41,
+      "style": "driving",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 8,
+      "after_clashes": 0,
+      "removed_notes": 5
+    },
+    {
+      "seed": 310,
+      "style": "driving",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 2401,
+      "style": "driving",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 41,
+      "style": "driving",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 310,
+      "style": "driving",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 11,
+      "after_clashes": 0,
+      "removed_notes": 7
+    },
+    {
+      "seed": 2401,
+      "style": "driving",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 3,
+      "after_clashes": 0,
+      "removed_notes": 3
+    },
+    {
+      "seed": 41,
+      "style": "driving",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 10,
+      "after_clashes": 0,
+      "removed_notes": 7
+    },
+    {
+      "seed": 310,
+      "style": "driving",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "driving",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "driving",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 248,
+      "after_clashes": 0,
+      "removed_notes": 31
+    },
+    {
+      "seed": 310,
+      "style": "driving",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "driving",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 41,
+      "style": "driving",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 2
+    },
+    {
+      "seed": 310,
+      "style": "driving",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "driving",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "driving",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "driving",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 5,
+      "after_clashes": 0,
+      "removed_notes": 5
+    },
+    {
+      "seed": 2401,
+      "style": "driving",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 3,
+      "after_clashes": 0,
+      "removed_notes": 3
+    },
+    {
+      "seed": 41,
+      "style": "driving",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 310,
+      "style": "driving",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 2401,
+      "style": "driving",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 41,
+      "style": "driving",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 8,
+      "after_clashes": 0,
+      "removed_notes": 5
+    },
+    {
+      "seed": 310,
+      "style": "driving",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 3,
+      "after_clashes": 0,
+      "removed_notes": 2
+    },
+    {
+      "seed": 2401,
+      "style": "driving",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 41,
+      "style": "driving",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 8,
+      "after_clashes": 0,
+      "removed_notes": 6
+    },
+    {
+      "seed": 310,
+      "style": "driving",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 4,
+      "after_clashes": 0,
+      "removed_notes": 3
+    },
+    {
+      "seed": 2401,
+      "style": "driving",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 5,
+      "after_clashes": 0,
+      "removed_notes": 4
+    },
+    {
+      "seed": 41,
+      "style": "driving",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 6,
+      "after_clashes": 0,
+      "removed_notes": 3
+    },
+    {
+      "seed": 310,
+      "style": "driving",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 4,
+      "after_clashes": 0,
+      "removed_notes": 3
+    },
+    {
+      "seed": 2401,
+      "style": "driving",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 3,
+      "after_clashes": 0,
+      "removed_notes": 3
+    },
+    {
+      "seed": 41,
+      "style": "unfolding",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 11,
+      "after_clashes": 0,
+      "removed_notes": 10
+    },
+    {
+      "seed": 310,
+      "style": "unfolding",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "unfolding",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "unfolding",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 80,
+      "after_clashes": 0,
+      "removed_notes": 14
+    },
+    {
+      "seed": 310,
+      "style": "unfolding",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "unfolding",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 2
+    },
+    {
+      "seed": 41,
+      "style": "unfolding",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 3,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 310,
+      "style": "unfolding",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 2401,
+      "style": "unfolding",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "unfolding",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "unfolding",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 4,
+      "after_clashes": 0,
+      "removed_notes": 4
+    },
+    {
+      "seed": 2401,
+      "style": "unfolding",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 2
+    },
+    {
+      "seed": 41,
+      "style": "unfolding",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 20,
+      "after_clashes": 0,
+      "removed_notes": 16
+    },
+    {
+      "seed": 310,
+      "style": "unfolding",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "unfolding",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "unfolding",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 60,
+      "after_clashes": 0,
+      "removed_notes": 15
+    },
+    {
+      "seed": 310,
+      "style": "unfolding",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "unfolding",
+      "blueprint": "refrain",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 2
+    },
+    {
+      "seed": 41,
+      "style": "unfolding",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 3,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "unfolding",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "unfolding",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "unfolding",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "unfolding",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 4,
+      "after_clashes": 0,
+      "removed_notes": 4
+    },
+    {
+      "seed": 2401,
+      "style": "unfolding",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 2
+    },
+    {
+      "seed": 41,
+      "style": "unfolding",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "4/4",
+      "before_clashes": 5,
+      "after_clashes": 0,
+      "removed_notes": 4
+    },
+    {
+      "seed": 310,
+      "style": "unfolding",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "unfolding",
+      "blueprint": "ground",
+      "mode": "minor",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "unfolding",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "4/4",
+      "before_clashes": 14,
+      "after_clashes": 0,
+      "removed_notes": 14
+    },
+    {
+      "seed": 310,
+      "style": "unfolding",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "3/4",
+      "before_clashes": 6,
+      "after_clashes": 0,
+      "removed_notes": 6
+    },
+    {
+      "seed": 2401,
+      "style": "unfolding",
+      "blueprint": "ground",
+      "mode": "major",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "unfolding",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "4/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 310,
+      "style": "unfolding",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "3/4",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 2401,
+      "style": "unfolding",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    },
+    {
+      "seed": 41,
+      "style": "unfolding",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "4/4",
+      "before_clashes": 2,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 310,
+      "style": "unfolding",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "3/4",
+      "before_clashes": 1,
+      "after_clashes": 0,
+      "removed_notes": 1
+    },
+    {
+      "seed": 2401,
+      "style": "unfolding",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "meter": "12/8",
+      "before_clashes": 0,
+      "after_clashes": 0,
+      "removed_notes": 0
+    }
+  ],
+  "scope": "Direct one-semitone lead/optional-support overlap lasting at least 120 ms, including CC64 sustain; excludes acoustic release tails and intended melodic/ornamental intervals."
+}

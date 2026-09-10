@@ -1,0 +1,549 @@
+{
+  "baseline_commit": "eec86e2595a9c344b0a7a4d8d9878bb8c917c2f5",
+  "scope": "Reverie objective4, six lengths x three coherence x three textures x seeds0/1/2",
+  "cases": 162,
+  "failed_cases": 54,
+  "failure_count": 108,
+  "failures": [
+    {
+      "seed": 1,
+      "bars": 16,
+      "coherence": 0,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 16,
+      "coherence": 0,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 16,
+      "coherence": 0,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 16,
+      "coherence": 0.7,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 16,
+      "coherence": 0.7,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 16,
+      "coherence": 0.7,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 16,
+      "coherence": 1,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 16,
+      "coherence": 1,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 16,
+      "coherence": 1,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 24,
+      "coherence": 0,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 24,
+      "coherence": 0,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 24,
+      "coherence": 0,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 24,
+      "coherence": 0.7,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 24,
+      "coherence": 0.7,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 24,
+      "coherence": 0.7,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 24,
+      "coherence": 1,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 24,
+      "coherence": 1,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 24,
+      "coherence": 1,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 32,
+      "coherence": 0,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 32,
+      "coherence": 0,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 32,
+      "coherence": 0,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 32,
+      "coherence": 0.7,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 32,
+      "coherence": 0.7,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 32,
+      "coherence": 0.7,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 32,
+      "coherence": 1,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 32,
+      "coherence": 1,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 32,
+      "coherence": 1,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 48,
+      "coherence": 0,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 48,
+      "coherence": 0,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 48,
+      "coherence": 0,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 48,
+      "coherence": 0.7,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 48,
+      "coherence": 0.7,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 48,
+      "coherence": 0.7,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 48,
+      "coherence": 1,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 48,
+      "coherence": 1,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 48,
+      "coherence": 1,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 80,
+      "coherence": 0,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 80,
+      "coherence": 0,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 80,
+      "coherence": 0,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 80,
+      "coherence": 0.7,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 80,
+      "coherence": 0.7,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 80,
+      "coherence": 0.7,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 80,
+      "coherence": 1,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 80,
+      "coherence": 1,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 80,
+      "coherence": 1,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 96,
+      "coherence": 0,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 96,
+      "coherence": 0,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 96,
+      "coherence": 0,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 96,
+      "coherence": 0.7,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 96,
+      "coherence": 0.7,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 96,
+      "coherence": 0.7,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 96,
+      "coherence": 1,
+      "texture": 0,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 96,
+      "coherence": 1,
+      "texture": 0.5,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    },
+    {
+      "seed": 1,
+      "bars": 96,
+      "coherence": 1,
+      "texture": 1,
+      "failures": [
+        "changed return does not release below apex motif register",
+        "changed return retains or exceeds the apex's melodic ceiling"
+      ]
+    }
+  ]
+}

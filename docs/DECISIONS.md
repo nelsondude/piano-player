@@ -1,5 +1,11 @@
 # Decision log
 
+## 2026-09-10 — Automatic meter variety between pieces
+
+- Add a persisted **Auto · Varied** meter choice to the native player. Resolve it independently for each seeded piece, including anticipated continuous-play pieces, while allowing the same meter to recur at a song boundary.
+- Weight the deterministic selection toward 4/4 (50%), with 3/4 and 12/8 at 25% each. Keep the saved setting and preparation identity as `auto`, but send only a supported concrete meter into composition and record/display the meter actually heard in history.
+- Fixed meter choices remain unchanged. The feature changes no notes, instrument state, or renderer behavior outside scores explicitly requested with automatic meter.
+
 ## 2026-09-09 — Responsive native listening layout
 
 - Replace the fixed-width, two-axis scrolling shell with a flexible listening area and independently scrolling 350-point settings sidebar at widths of 860 points or more. Center playback and volume together; scale the keyboard with available width and preserve its proportions. Bound the stage content on large displays.
@@ -548,6 +554,16 @@ The archive validates rating values, timestamps, note count and reason length.
 Unrated pieces with notes are retained too, since their written feedback may be
 more useful than a whole-piece label.
 
+### Stable song references
+
+Every History entry and the current performance expose a copyable `PP-…`
+reference derived from the archived score's content ID. The visible label may
+be shortened, but Copy always places the full reference on the clipboard.
+`uv run python -m scripts.collect_feedback --piece PP-…` resolves it to the
+exact archived score, generation settings, seed and feedback. References are
+case-insensitive, strictly validated and remain tied to the archived
+performance even when later composition defaults change.
+
 
 ## 2026-09-09 — Tonal verification and listening checkpoint
 
@@ -784,3 +800,384 @@ round-trip. Swift typechecking and production build/install pass. Installed
 engine sources match the verified workspace. The currently running app is
 left undisturbed; restart it to load the new native picker if it was already
 open during installation.
+
+
+## 2026-09-10 — Repetition research, no app changes
+
+User and wife find the otherwise pleasing music often repetitive. User explicitly
+requested exploration and reference research before application changes. Added
+only a descriptive recurrence audit and docs/REPETITION_RESEARCH.md. Inspected
+nine publisher score samples across Austin Farwell and Ludovico Einaudi, plus
+composer interviews and phrase-development theory. The 162-score fresh matrix
+shows invariant melodic rhythm through all measured adjacent development
+windows; 54/54 arch comparisons also retain exact pitches. The same grammar
+creates every initial theme, and complete development units override melodic
+transformation choices. These facts establish recurrence, not boredom.
+
+Leading experiments: related continuations; varied phrase construction and
+closure; one meaningful contrasting passage before return. Longer motifs alone
+are not yet supported as the best intervention. Preserve identity and test
+isolated variants through real Noire audio before any implementation decision.
+No new audio or subjective listening verdict was produced in this research.
+Evidence: docs/audit/repetition-baseline.json; run
+uv run python -m scripts.audit_repetition. Existing unrelated edits preserved.
+
+## 2026-09-10 — Related phrase continuations reduce mechanical repetition
+
+User authorized implementation and requested Luna delegation. Three Luna
+subtasks handled composition, independent test adaptation and the score matrix;
+the orchestrator integrated the work and ran real Kontakt Noire verification.
+
+Choose among three deterministic opening constructions and four related
+continuations. Keep identifying heads and essential literal returns, while
+varying development rhythm, note count and arrival shape in all three
+blueprints and all six characters. Ground retains its harmonic cycle and
+register/support trajectory. No additional controls or reference melodies.
+Reverie's Pace-sensitive support eligibility and sparse-melody foreground
+balance were corrected after integration checks exposed those interactions.
+
+The fixed 162-score comparison reduces identical adjacent development rhythms
+from 54/54, 162/162 and 486/486 to zero in arch, refrain and ground respectively.
+This measures recurrence, not listener preference. Full Python suite: 150 pass;
+independent 324-piece identity audit passes; 864-case score matrix has zero new
+regressions and three reproduced existing colour failures. A larger three-seed
+identity sweep also reproduces existing Reverie seed-1 apex/return register
+failures; these are recorded, not counted as passes.
+
+Implementation, baseline provenance, verification limitations and six matched
+before/after listening comparisons: docs/REPETITION_IMPLEMENTATION.md.
+Saved score replay remains intact; newly composed tracks use the new policy.
+
+Completion: 60 character and 204 Coherence/length Noire renders pass, plus six
+full before/after pairs and 18 style listening excerpts. Instrument state is
+unchanged. Production build/install succeeds; all 23 installed Python modules
+match the workspace. Final evidence: docs/audit/repetition-verification.json.
+Listener preference remains to be judged using the matched audio comparisons.
+
+## 2026-09-10 — Fix off-sounding dominant and crest in varied Flowing excerpt
+
+User reports less repetition but off notes at excerpt 0:32 and 0:37. Exact score
+inspection identifies natural/raised seventh conflicts, a long unresolved fourth
+over V7, a held key surviving a chord-change pedal clear, and a crest neighbor
+remaining under sustain after its resolution. Added four failing regressions,
+then contextual minor-dominant pitch selection, pre-dominant key release and a
+crest resolution pedal clear. Preserve all motif onsets and phrase/form timing
+in the reported Flowing score. Full 154 tests and 324-piece identity audit pass;
+864-case matrix has no new regressions. Evidence, exact timestamps and preserved
+reported/corrected audio: docs/HARMONIC_CONTEXT_FIX.md. This addresses emitted
+musical conflicts, not proof of subjective preference.
+
+Completion: corrected Flowing 4/4 plus Driving 12/8 and Spacious 3/4 Noire renders
+pass, instrument state unchanged. Build/install succeeds and installed engine
+matches workspace. Original flagged excerpt remains preserved.
+
+## 2026-09-10 — Shared voicing safeguard and new refrain feedback
+
+Added a sustain-aware shared lead/support separation stage. Preserve melody and
+written ornaments; omit optional neighboring tones or lower the tonal-support
+voicing as a group while respecting clearance and hand span. Decisions use a
+common slow-Pace reference, preserving note selection under the speed control.
+158 tests pass; 864-case matrix has no new regressions; 216 matched compositions
+reduce independently audited lingering lead/support semitone pairs from 737 to
+zero with every lead note unchanged. Six final Noire renders pass. Scope and
+limits: docs/VOICING_SAFETY.md.
+
+New feedback PP-29f1d38f6915630618bac75b at 23.545s confirms excessive repetition:
+its 28-bar B episode repeats the same rhythmic idea fourteen times, including
+five identical phrases followed by five with only a different first pitch.
+B is internally opening_out, so the new development-only continuation policy
+missed it. This remains a separate, unfixed phrase/form issue; evidence and the
+next intervention are recorded in docs/FEEDBACK_PP-29f1d38f6915630618bac75b.md.
+
+Completion: voicing safeguard built/installed; all 24 installed Python modules
+match the workspace. Noire state unchanged. Archived PP feedback score unmodified.
+
+## 2026-09-10 — Develop extended episodes and carry phrase history across boundaries
+
+User explicitly requested fixing the PP-29f1d38f6915630618bac75b repetition gap.
+Extended opening_out episodes now retain their own transformed idea but vary its
+continuation after two statements. Groups earn local-harmony arrivals and space.
+Development no longer starts with a third literal source statement immediately
+after two refrains. Preserve A returns, section lengths, meter and track duration.
+
+In the archived 72-bar case, B's repeated rhythm run falls from 14 to 2; distinct
+B rhythms rise from 1 to 5; whole-track identical melody runs fall from 5 to 2.
+Duration remains 105.502552s. Full 160 tests pass, 324-piece identity audit passes,
+864-case matrix has no new regressions, and four full Noire renders pass.
+Evidence and listening links: docs/FEEDBACK_PP-29f1d38f6915630618bac75b.md.
+This supersedes the earlier note that its phrase/form issue remained unfixed.
+
+Completion: production build/install succeeds; installed modules match workspace,
+corrected rendered score matches current generator, and Noire state is unchanged.
+
+## 2026-09-10 — Reassess novelty against continuity using complementary feedback
+
+PP-3b68984f34aafcdb75709209 is reported as insufficiently repetitive at Coherence
+1.0. Exact archived score shows simultaneous melodic, harmonic and register
+changes, plus a canonical-head / section-tail octave mismatch. Its larger form
+uses six-/ten-bar groups and a nineteen-bar build, although most phrases are
+two bars. The user prefers a familiar melody when bass changes, and small melodic
+variation when bass is stable. This supersedes treating low melodic duplication
+or a blanket two-repeat limit as sufficient evidence of improvement.
+
+Next design: coordinated change in regular four-/eight-bar groups, smaller
+phrase-family variations and consistent register within a phrase. Preserve both
+this continuity case and the earlier excessive-loop case as complementary
+regressions. No code retuning in this diagnostic turn. Details:
+docs/FEEDBACK_PP-3b68984f34aafcdb75709209.md.
+
+## 2026-09-10 — Implement coordinated variation and regular grouping
+
+User approved all three changes and required verification across generated tracks.
+Implemented shared four-bar layer coordination, whole-phrase variants with one
+small tail edit, and regular larger body groups with explicit compact-form/coda
+exceptions. Development and partial-answer tails now share the realized head's
+register. This supersedes the blanket two-repeat rule and independent per-unit
+melodic novelty from the previous repetition fixes. Harmonic and semitone guards
+remain active. Luna agents implemented grouping and independent checks; root
+integrated the scheduling/phrase changes and verified rendered output.
+
+Verification complete: 169 tests pass; 864-case matrix has zero new regressions
+(three recorded pre-existing sparse Reverie colour omissions); 324-piece theme
+audit and 108-piece coordinated audit pass; 216 sustain-aware voicing cases have
+zero optional-support semitone clashes. Twenty-two full owned Kontakt Noire
+renders pass audio checks, including both archived originals, both corrected
+tracks, and every character/form combination. Noire state unchanged. All twenty
+new rendered scores match the final generator. Production build/install done;
+all 24 bundled modules match workspace. An open app needs restart to load them.
+
+Report, exact comparison windows and limits: docs/COORDINATED_VARIATION.md.
+Audio remains local; no archive rewritten and no generated audio committed.
+
+## 2026-09-10 — Show the performed piece's structure in the player
+
+Added a responsive section list below playback controls, independent of keyboard
+visibility. Each item shows its name, bar range and performed start time. The
+current section follows playback, pause and seeking; clicking a section uses the
+existing seek command. Structure comes from contiguous blueprint-section spans
+in the exact playing score, preserving separate refrain returns and ground cycles.
+It refreshes at each piece/replay and never uses the next-piece settings to infer
+the current form. No composition/audio changes.
+
+Validated score-clock coverage for all three forms and meters, legacy/empty
+scores, and desktop lifecycle tests (27 passing). Built the Swift app and checked
+rendered wide and narrow layouts using a local preview harness without starting
+the audio engine. Installed build; an already-open app requires restart.
+
+## 2026-09-10 — Move structure into an optional left pane
+
+At widths of 1120 points and above, structure occupies an independently scrollable
+250-point left pane, leaving playback/keyboard centered and settings on the right.
+Narrower windows retain the inline structure layout. A toolbar sidebar button
+shows/hides structure in both layouts, persisted with AppStorage (`showStructure`).
+An empty pane explains that sections appear after starting a piece. Current-section
+highlighting and section seeking remain unchanged.
+
+Built and installed successfully. Visually checked an 80-bar ground fixture in
+wide shown/hidden states and the narrow fallback using the local SwiftUI preview
+harness. No engine or composition changes; no audio rerender needed for this
+layout-only change.
+
+## 2026-09-10 — Expose section roles and score details
+
+Ground cards now say Opening idea or Development rather than generic Variation.
+Every card includes its internal role/blueprint-section ID plus recorded motif
+operation, development axis, phrase variant IDs, chord sequence and register
+offset when available. Motif labels prefer the realized theme_operation over
+the earlier planned motif_operation. Variant IDs remain raw because archived
+engines used different variant families. Chord cycles are compressed only when
+the complete sequence repeats exactly. Sidebar widened to 280 points for details.
+
+Validated 28 section/desktop tests, built and installed, and inspected the wide
+SwiftUI ground-form preview. Composition and audio generation remain unchanged.
+
+## 2026-09-10 — Diagnose PP85 episode harmonic pacing
+
+Exact archived PP-85fb450839cf93b4d707931e confirms B's six-chord progression
+is stretched across 36 bars (4/7/7/7/7/4), while C repeats two near-identical
+Dorian cycles. B's shifted chord boundaries also keep every melodic variant at
+zero under the recent coordination policy. Proposed next change: phrase-based,
+mode-aware harmonic planning with explicit arrivals, followed by coordinated
+melody and real Noire listening comparisons. Diagnosis and acceptance plan in
+docs/FEEDBACK_PP-85fb450839cf93b4d707931e.md. Proposal only; engine unchanged.
+
+## 2026-09-10 — Implement a single harmonic-plan owner
+
+Selected a phrase-role graph with mode-native phrase families inside a deep
+harmonic planner, rather than a chord random walk. Added frozen plans and phrases,
+coverage/cadence/ground/role validation, and generated per-bar provenance.
+Removed downstream recall, development and modal chord overwrites from composition.
+B/C use related, distinct phrase families; mobile duration grows through complete
+phrases rather than stretched chords. Exact PP85 regression now exercises the
+public compose seam. ADR: docs/adr/0001-harmonic-plan-ownership.md.
+
+Integration caught an empty optional-support candidate set; optional support now
+yields when no safe note fits. Foreground balancing now bounds each support voice
+so later removal of a quiet voice cannot expose a bass louder than the melody.
+Verification in progress: full tests, 864-case structure/tonality matrix, 216
+independent familiarity/voicing scores and owned-Noire comparisons. Generated
+scores/audio stay private in renders/harmonic-planner.
+
+Verification complete: 176 tests pass; 864 score cases have no new regressions
+(three previously recorded sparse 16-bar Reverie/major/ground colour failures
+remain). An additional 216 scores pass independent emitted-note familiarity,
+sustain-aware voicing and mobile chord-run checks. Eighteen full owned-Kontakt
+Noire renders pass audio checks: three archived before/after pairs plus 12 fresh
+examples covering all six characters, four modes and three forms. All 15 revised
+renders have zero audited support semitone clashes and no familiarity failures.
+The saved Noire state hash is unchanged. These are objective checks, not a claim
+of listener preference.
+
+Built and installed. All 25 installed Python modules match the workspace; the
+installed engine reproduces all 15 revised rendered scores exactly from their
+original requests. Fresh matrix requests used automatic tonic; archived
+comparisons used explicit archived tonic. Restart an already-open app to load
+new generation code. Archived replays retain their original score.
+
+Evidence: docs/audit/harmonic-planner-{matrix,scores,audio,install}.json.
+PP85 B's longest chord hold changes from seven bars to two; C now develops four
+four-bar cycles rather than two. Full matched B and C excerpts are in
+renders/harmonic-planner/85-{before,after}-{opening_out,development}.wav.
+No generated audio or instrument state is committed. No commit was made.
+
+## 2026-09-10 — Research phrase function after PP358 repetition feedback
+
+User finds the new-planner PP358 episode B repetitive over its 40 bars/~71s.
+Open Music Theory research supports revisiting form allocation and audible
+continuation, not adding more chord tuples alone. Current role labels do not
+change harmonic rhythm; the graph restarts departure to fill residual episode
+bars. Keep single ownership, but investigate bounded complete episode arcs,
+explicit extensions, and realized developmental mechanisms. Proposed controlled
+listening experiments and cited sources: docs/OMT_EPISODE_RESEARCH.md.
+No new engine change in this research task. Earlier structural passes should
+not be interpreted as evidence of listener preference or earned duration.
+
+## 2026-09-10 — Proceed with finite refrain episode arcs
+
+Implemented planner version 2 after user authorized proceeding from OMT research.
+An immutable EpisodeArc is shared between form allocation and harmonic planning.
+Refrain episodes are bounded to 24 bars and end rather than cycling back to their
+opening. Additional requested duration adds A/episode alternations; exact total
+bar count and a short coda remain. Presentation uses two-bar harmonic spans,
+continuation one-bar spans. Existing arch and ground policies are retained.
+Each C/E/etc. development passage resets its local variation schedule. Native
+structure titles support D/E and later episodes; audits inspect all A returns.
+
+PP358 now has 20-bar B (~35.7s), 20-bar C (~36.5s), and 16-bar D/E episodes with
+A returns between them, still totaling 96 bars. Its archived B lasted ~71.2s.
+The user-owned archived score remains unchanged. A private version-1 planner
+snapshot supports a shorter-form-only comparison alongside the final combined
+form/harmonic-rhythm revision. Listening artifacts: renders/episode-arcs.
+
+179-test full suite passed, followed by five focused arc tests including three
+additional coverage/state-reset tests. 864-case matrix has no new regressions;
+216 independent familiarity, voicing and chord-run checks pass. The three known
+sparse Reverie/major/ground colour failures remain. Real Noire comparisons and
+installation verification are in progress; subjective preference is not inferred
+from the structural passes.
+
+Completed: 21 full Noire renders pass audio checks, including PP358 archive,
+shorter-form-only control and combined revision, prior PP85/PP29/PP3b comparisons,
+and 12 fresh character/mode/form cases. All revised/control scores pass the
+independent familiarity and support-clash checks. Saved Noire state is unchanged.
+Built and installed successfully: all 26 installed modules match, and all 16
+final revised rendered scores reproduce exactly in the installed engine. The
+form-only experimental control deliberately uses the private version-1 planner
+and is excluded from installed version-2 score parity. Evidence files are
+`docs/audit/episode-arcs-{matrix,scores,audio,install}.json`.
+
+PP358 listening excerpts include the entire first B/C episode and following A,
+so its return is audible. Final example: renders/episode-arcs/358-after.wav;
+B plus A: renders/episode-arcs/358-after-opening_out.wav. Restart an already-open
+app to load the installed code for new generations. Archived scores are unchanged.
+No commit was made. Render success and structural evidence do not establish
+subjective preference; the full episode comparisons are available for listening.
+
+### 2026-09-10 — PPbe89 Answer/Retreat plateau, planner v3
+
+Exact archived evidence preserved privately at renders/role-contracts/be89-before.json.
+The user reports both passages sound excessively repetitive. Seed 2044138302,
+Driving/Dorian/12-8, developmental arch/echo, 96 bars: Answer 12 tonic bars followed
+by Retreat 12 tonic bars. The two-bar theme endpoint overwrite explains Answer;
+static Retreat plus unconstrained arch growth explains the adjoining plateau.
+
+Implemented role capacities in form.py and complete post-constraint harmonic
+validation. Tonic melody no longer requires tonic harmony at every phrase end.
+The revised Answer is eight bars (i–IV–i–i | IV–IV–i–i); Retreat is four bars
+(IV–IV–i–i). Exact total length remains 96. Arch development uses a finite
+extension/arrival path rather than restarting departure to fill its capacity.
+See ADR 0001 amendment for supported lengths and ownership.
+
+Verification so far: full 184-test suite passes plus four additional role contract
+tests (six role tests total); all lengths 16–99 allocate across all characters and
+arrangements. 864 matrix cases have no new regressions, and 216 independent scores
+pass familiarity, voicing and mobile harmony checks. Three pre-existing sparse
+Reverie/major/ground colour audit failures remain. Owned-Noire rendering and
+installed-engine verification are in progress. Do not infer listening preference
+from these objective checks.
+
+Completed v3 verification: 20 full owned-Noire renders passed audio checks;
+all 16 revised scores passed familiarity and support-clash checks. Installed
+successfully; all 27 engine modules match source hashes and all 16 revised
+rendered scores reproduce exactly in the installed interpreter. Evidence:
+`docs/audit/role-contracts-{matrix,scores,audio,install}.json`. Full 184-test
+suite plus five subsequently added regression tests passed (seven role contract
+tests total). Working diff whitespace check passes. No commit made.
+
+Exact revised durations: Answer 8 bars / 14.9 seconds (previously 12 / 22.1),
+Retreat 4 / 7.7 (previously 12 / 22.4), development 35 / 63.1 (previously 27 / 48.9).
+The complete piece remains 96 bars / 176.5 seconds. Longer development is a
+material listening tradeoff of retaining exact total length, despite its finite
+harmonic trajectory. Full original/revised recordings and entire Answer, Retreat
+and development excerpts are at `renders/role-contracts/be89-{before,after}*.wav`.
+Restart an already-open app for new generations. Archived scores are unchanged.
+
+### 2026-09-10 — PP0102: Auto must offer harmonic development
+
+Exact archive/settings establish Auto selected Ground for the reported identical
+Developments 2–7. All 23 body cycles repeat i–ii–VII–IV; melodic variants advance
+but harmony is intentionally invariant. The earlier fixes excluded this deliberate
+Ground contract. Changed Auto eligibility to arch/refrain, retaining explicit
+Ground. UI labels Ground statement/variation and describes Auto's candidates.
+See docs/FEEDBACK_PP-0102ea2b49a52965ac6e934a.md. 17 blueprint/journey tests pass.
+
+Completed PP0102: both full Noire recordings pass audio, support-clash and theme
+checks (`docs/audit/auto-form-audio.json`). Built and installed successfully;
+all installed Python modules match the workspace, and the revised Auto score
+reproduces exactly in the installed interpreter. Restart the app for new Auto
+selections. Archived Ground playback remains unchanged. No commit made.
+
+### 2026-09-10 — audible retreat and supported climax
+
+User reports bass-only retreats and unpleasant climaxes across recent arches.
+Reviewed four newest exact archives plus the latest positively rated archive;
+all five share bass-only four-bar Retreat and a VII climax with 12 support
+attacks at Texture 1 in compound meter. See docs/ARCH_RETREAT_AND_CLIMAX.md.
+
+Retreat now keeps a quiet thematic echo. Climax resolves through the harmonic
+planner to a sustained tonic near the preceding melody, removes its extra
+appoggiatura, and preserves sparse support through Texture and meter conversion.
+Keep these improved roles in Arch; use the already-supported Refrain/Auto paths
+for pieces without mandatory retreat/climax. No speculative form redistribution.
+
+New failing-before/passing-after score regressions cover all characters/meters
+and Texture extrema. 864-case matrix has no new regressions (three previously
+known Ground colour failures remain). 16 full owned-Noire renders pass, all 11
+revised scores pass support-clash/familiarity checks, saved instrument state is
+unchanged, and all five revised archives reproduce exactly from final source.
+Audio checks do not establish subjective preference. Full suite and installed
+app verification are being completed. No commit made.
+
+Completed: full 194-test suite passes and working diff whitespace checks pass.
+Built and installed; all 27 installed Python modules match source and all 11
+revised rendered scores reproduce exactly in the installed interpreter
+(`docs/audit/arch-roles-install.json`). Restart the open app for newly generated
+pieces; exact archived playback remains unchanged. No commit made.
+
+
+## 2026-09-10 — Compensate visual keyboard for output latency
+- Key events were emitted before rendering and animated immediately, ahead of buffered audio.
+- Emit after rendering/route selection; carry the opened stream's reported output latency to the native keyboard scheduler. Core Audio transport provides fallback minimums of 200 ms for Bluetooth/LE and 2 s for AirPlay; use the larger value, not their sum. Wired outputs use reported latency. MIDI-only retains zero device delay.
+- Recalculate on route open/resume/switch. Invalidate pending keyboard changes when delay changes; existing pause/stop/seek generation guards remain in place. This changes keyboard animation only, not audio or transport position.
+- Verified 31 desktop/playback tests, including latency propagation and wireless fallback behavior, plus Swift typecheck. Live Zen Zone Bluetooth route reported 0.938 s (used directly). Wireless estimates remain approximate and require listening on each target device for subjective alignment.
+- Built the installed macOS app successfully. Real Kontakt 8 / NOIRE Felt probe rendered 20 s of finite audio (peak 0.146, RMS 0.0175); plugin logged preset-slot warnings but rendering succeeded. Acoustic end-to-end wireless synchronization was not measured. Restart the running app to load the rebuild.

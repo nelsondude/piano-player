@@ -10,6 +10,7 @@ from unittest.mock import patch
 import numpy as np
 from piano_player.desktop import DesktopEngine, KEY_PREFIX, PREFIX
 from piano_player.history import PieceHistory
+from piano_player.meter import resolve_meter
 
 
 class BlockingInput:
@@ -69,6 +70,8 @@ class DesktopEngineTests(unittest.TestCase):
             self.compositions.append((seed, style, coherence, customization, meter, blueprint))
             return {'seed': seed, 'tonic': tonic or 0, 'character': style, 'duration': .25,
                     'blueprint': 'developmental_arch' if blueprint != 'auto' else ('ground' if seed % 2 else 'refrain'),
+                    'meter': {'numerator': int(meter.split('/')[0]),
+                              'denominator': int(meter.split('/')[1])},
                     'notes': [{'pitch': 60, 'velocity': 65, 'start': 0, 'duration': .2}],
                     'pedals': [{'time': 0, 'value': 127}, {'time': .2, 'value': 0}]}
         self.engine = DesktopEngine(stdin=self.input, stdout=self.output, renderer_factory=FakeRenderer,
@@ -206,6 +209,21 @@ class DesktopEngineTests(unittest.TestCase):
         self.assertEqual(self.compositions[0][4], '3/4')
         self.assertTrue(all(c[4] == '12/8' for c in self.compositions[1:]))
 
+    def test_auto_meter_resolves_per_piece_and_reports_what_was_heard(self):
+        self.input.send({'command': 'play', 'style': 'flowing', 'meter': 'auto'})
+        self.wait_for(lambda: len([e for e in self.events() if e['state'] == 'playing']) >= 2)
+        playing = [e for e in self.events() if e['state'] == 'playing'][:2]
+        self.assertTrue(all(c[4] in ('4/4', '3/4', '12/8') for c in self.compositions))
+        self.assertEqual([e['meter'] for e in playing],
+                         [resolve_meter('auto', e['seed']) for e in playing])
+
+    def test_auto_meter_is_seeded_and_allows_repeats_and_changes(self):
+        meters = [resolve_meter('auto', seed) for seed in range(200)]
+        self.assertEqual(meters, [resolve_meter('auto', seed) for seed in range(200)])
+        self.assertEqual(set(meters), {'4/4', '3/4', '12/8'})
+        self.assertTrue(any(left == right for left, right in zip(meters, meters[1:])))
+        self.assertTrue(any(left != right for left, right in zip(meters, meters[1:])))
+
     def test_blueprint_change_invalidates_preparation_and_random_resolves_per_piece(self):
         self.input.send({'command': 'prepare', 'style': 'flowing', 'blueprint': 'ground'})
         self.ready()
@@ -268,6 +286,12 @@ class DesktopEngineTests(unittest.TestCase):
         self.assertEqual([(key['note'], key['pressed']) for key in keys[:2]],
                          [(60, True), (60, False)])
         self.assertTrue(all(0 <= key['offset'] < 2048 / 44100 for key in keys))
+
+    def test_keyboard_events_carry_output_latency(self):
+        with patch.object(Sink, 'latency', .35, create=True):
+            self.input.send({'command': 'play', 'style': 'flowing'})
+            self.wait_for(lambda: bool(self.key_events()))
+            self.assertAlmostEqual(self.key_events()[0]['visual_delay'], .35)
 
     def test_auto_changes_character_and_seed_at_piece_boundaries(self):
         self.input.send({'command': 'play'})

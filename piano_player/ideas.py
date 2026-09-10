@@ -15,17 +15,43 @@ from typing import Any
 _SOURCE_SPAN = 8.0
 _OPERATIONS = {
     "statement", "question", "answer", "sequence", "inversion", "fragment",
-    "augmentation", "diminution", "return",
+    "augmentation", "diminution", "return", "continuation",
 }
+
+
+def vary_opening(theme: dict[str, Any], seed: int) -> dict[str, Any]:
+    """Choose an echo, an answer, or a continuing line after the same head.
+
+    All constructions keep the source arrival and breathing room. This also
+    works with character-specific heads, whose articulation remains intact.
+    """
+    shape = random.Random(f"opening-construction:{seed}").randrange(3)
+    if shape == 0:
+        return theme
+    count = theme['hook_length']
+    head = theme['degrees'][:count]
+    neighbor = theme['degrees'][-2]
+    step = head[-1] + (1 if neighbor > head[-1] else -1 if neighbor < head[-1] else 0)
+    if shape == 1:
+        tail_degrees = [step, neighbor, 0]
+        tail_beats = [3.25, 5.5, 6.0]
+        tail_durations = [.7, .22, theme['durations'][-1]]
+    else:
+        tail_degrees = [step, neighbor, neighbor, 0]
+        tail_beats = [2.5, 3.75, 5.5, 6.0]
+        tail_durations = [.55, .8, .22, theme['durations'][-1]]
+    return dict(theme, degrees=head + tail_degrees,
+                beats=theme['beats'][:count] + tail_beats,
+                durations=theme['durations'][:count] + tail_durations)
 
 
 def create_theme(seed: int) -> dict[str, Any]:
     """Compose a rhythmic question/answer cell before its arrangement exists.
 
-    A three-note hook returns on the second bar's downbeat with the same
-    rhythm and contour. A short stepwise tail then settles on beat three,
-    leaving room to hear the arrival. The question variant keeps that ending
-    open; the answer supplies the tonic. All material is original and relative.
+    A three-note hook leads to an echo, an answer, or a continuing line.
+    The closing tail settles on beat three, leaving room to hear the arrival.
+    The question variant keeps that ending open; the answer supplies the tonic.
+    All material is original and relative.
     """
     if not isinstance(seed, int):
         raise TypeError("seed must be an integer")
@@ -45,12 +71,12 @@ def create_theme(seed: int) -> dict[str, Any]:
     articulation = round(rng.uniform(.60, .78), 3)
     head_lengths = [first * articulation, second * articulation, rng.choice((.3, .4, .5))]
     durations = head_lengths + head_lengths + ([.16] if ornament else []) + [.18, rng.choice((1.5, 1.65, 1.8))]
-    signature = str((degrees, beats, durations))
+    theme = vary_opening({"degrees": degrees, "beats": beats, "durations": durations,
+                         "span_beats": _SOURCE_SPAN, "hook_length": 3,
+                         "question_end_degree": 4 if neighbor == 1 else 2}, seed)
+    signature = str((theme['degrees'], theme['beats'], theme['durations']))
     digest = hashlib.blake2s(signature.encode(), digest_size=4).hexdigest()
-    return {"degrees": degrees, "beats": beats, "durations": durations,
-            "span_beats": _SOURCE_SPAN, "hook_length": 3,
-            "question_end_degree": 4 if neighbor == 1 else 2,
-            "id": f"theme-{seed}-{digest}"}
+    return dict(theme, id=f"theme-{seed}-{digest}")
 
 
 def _theme_fields(theme: dict[str, Any]) -> tuple[list[int], list[float], list[float], float]:
@@ -80,19 +106,90 @@ def _head_length(degrees: list[int]) -> int:
     return 2
 
 
-def realize_phrase(theme: dict[str, Any], operation: str, span_beats: float = 8,
+def _theme_head_length(theme, degrees):
+    declared = theme.get('hook_length')
+    if isinstance(declared, int) and not isinstance(declared, bool) and 2 <= declared <= len(degrees):
+        return declared
+    return _head_length(degrees)
+
+
+def _render_source(source: list[tuple[float, int, float]], span_beats: float,
+                   source_span: float, operation: str, cadence: str) -> list[dict[str, float | int]]:
+    """Map relative source events into bounded phrase events."""
+    scale = float(span_beats) / source_span
+    result: list[dict[str, float | int]] = []
+    for index, (beat, degree, duration) in enumerate(source):
+        onset = round(max(0.0, beat * scale), 6)
+        next_onset = (source[index + 1][0] * scale if index + 1 < len(source)
+                      else float(span_beats))
+        available = max(0.03125, next_onset - onset - 0.015625)
+        length_multiplier = 1.45 if operation == "augmentation" else 1.0
+        length = round(max(0.03125, min(duration * scale * length_multiplier, available)), 6)
+        accent = 4 if index == 0 else (2 if index < 3 else (-2 if index == len(source) - 1 else 0))
+        result.append({"beat": onset, "degree": int(degree), "duration": length,
+                       "accent": max(-8, min(8, accent))})
+    if cadence in {"answer", "closed", "resolve", "resolved"} and result:
+        result[-1]["degree"] = 0
+        result[-1]["accent"] = min(8, int(result[-1]["accent"]) + 2)
+    return result
+
+
+def phrase_variant(theme: dict[str, Any], variant: int, span_beats: float = 8,
                    cadence: str = "open") -> list[dict[str, float | int]]:
+    """Return a related continuation with a literal opening head.
+
+    The four variants preserve the whole phrase and alter at most one tail
+    event: its pitch, onset, or articulation. Variant zero is the familiar
+    question. The scheduler decides when the other layer leaves room to vary.
+    """
+    if isinstance(variant, bool) or not isinstance(variant, int):
+        raise TypeError("variant must be an integer")
+    if span_beats <= 0:
+        raise ValueError("span_beats must be positive")
+    degrees, beats, durations, source_span = _theme_fields(theme)
+    # Retain the complete idea. Each member changes just one tail event,
+    # rather than replacing the whole continuation with a different rhythm.
+    degrees[-1] = int(theme.get('question_end_degree', degrees[-1]))
+    tail = max(_theme_head_length(theme, degrees), len(degrees) - 2)
+    tail = min(tail, len(degrees) - 1)
+    choice = variant % 4
+    if choice == 1:
+        target = degrees[-1]
+        degrees[tail] += 1 if target >= degrees[tail] else -1
+    elif choice == 2:
+        beats[tail] = max(beats[tail - 1] + .125, beats[tail] - .5)
+    elif choice == 3:
+        durations[tail] *= .55
+    source = list(zip(beats, degrees, durations))
+    return _render_source(source, span_beats, source_span, 'continuation', cadence)
+
+
+def episode_continuation(theme: dict[str, Any], operation: str, variant: int,
+                         span_beats: float = 8) -> list[dict[str, float | int]]:
+    """Develop the episode's own transformed idea, preserving its identity."""
+    source = realize_phrase(theme, operation)
+    related = dict(theme, degrees=[event['degree'] for event in source],
+                   beats=[event['beat'] for event in source],
+                   durations=[event['duration'] for event in source],
+                   question_end_degree=source[-1]['degree'])
+    return phrase_variant(related, variant, span_beats=span_beats)
+
+
+def realize_phrase(theme: dict[str, Any], operation: str, span_beats: float = 8,
+                   cadence: str = "open", variant: int = 0) -> list[dict[str, float | int]]:
     """Develop a relative theme into bounded, JSON-friendly phrase events."""
     if operation not in _OPERATIONS:
         raise ValueError(f"unsupported operation: {operation}")
     if span_beats <= 0:
         raise ValueError("span_beats must be positive")
+    if operation == "continuation":
+        return phrase_variant(theme, variant, span_beats=span_beats, cadence=cadence)
     degrees, beats, durations, source_span = _theme_fields(theme)
     indices = list(range(len(degrees)))
     if operation == "fragment":
         # A fragment is the actual head, never a head plus the answer's first
         # note.  That makes its identity clear when it reappears in a dense bar.
-        indices = list(range(_head_length(degrees)))
+        indices = list(range(_theme_head_length(theme, degrees)))
     elif operation == "augmentation":
         indices = list(range(0, len(degrees), 2))
 
@@ -116,29 +213,13 @@ def realize_phrase(theme: dict[str, Any], operation: str, span_beats: float = 8,
             degree += 2
         elif operation == "inversion":
             degree = pivot - (degree - pivot)
-        elif operation == "return" and source_index >= _head_length(degrees):
+        elif operation == "return" and source_index >= _theme_head_length(theme, degrees):
             # Recall the actual opening gesture, then let the answering tail
             # settle differently. Mere wholesale transposition loses the return.
             degree -= 1
         transformed.append((beat, degree, duration))
 
-    # Relative source time maps safely into any requested phrase span.
-    scale = float(span_beats) / source_span
-    result: list[dict[str, float | int]] = []
-    for index, (beat, degree, duration) in enumerate(transformed):
-        onset = round(max(0.0, beat * scale), 6)
-        next_onset = (transformed[index + 1][0] * scale if index + 1 < len(transformed)
-                      else float(span_beats))
-        available = max(0.03125, next_onset - onset - 0.015625)
-        length_multiplier = 1.45 if operation == "augmentation" else 1.0
-        length = round(max(0.03125, min(duration * scale * length_multiplier, available)), 6)
-        accent = 4 if index == 0 else (2 if index < 3 else (-2 if index == len(transformed) - 1 else 0))
-        result.append({"beat": onset, "degree": int(degree), "duration": length,
-                       "accent": max(-8, min(8, accent))})
-    if cadence in {"answer", "closed", "resolve", "resolved"} and result:
-        result[-1]["degree"] = 0
-        result[-1]["accent"] = min(8, int(result[-1]["accent"]) + 2)
-    return result
+    return _render_source(transformed, span_beats, source_span, operation, cadence)
 
 
 def accompaniment_pattern(name: str, beats: float = 4) -> list[dict[str, float | int]]:

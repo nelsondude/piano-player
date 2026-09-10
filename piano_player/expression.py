@@ -149,13 +149,13 @@ def apply_expression(piece):
     for bar in range(len(piece['bars'])):
         leads = [n for n in piece['notes'] if n['bar'] == bar and n['role'] == 'motif']
         support = [n for n in piece['notes'] if n['bar'] == bar and
-                   (n['role'] == 'bass' or n['role'].startswith(('accompaniment', 'flowing-pulse')))]
+                   (n['role'] in ('bass', 'tonal-support') or n['role'].startswith(('accompaniment', 'flowing-pulse')))]
         if leads and support:
-            reduction = math.ceil(np.mean([n['velocity'] for n in support]) -
-                                  np.mean([n['velocity'] for n in leads]) + 2)
-            if reduction > 0:
-                for note in support:
-                    note['velocity'] = max(26, note['velocity'] - reduction)
+            # Bound each support note, so removing a quiet optional voice in
+            # the later voicing pass cannot expose a bass louder than the lead.
+            ceiling = max(26, math.floor(np.mean([n['velocity'] for n in leads])) - 2)
+            for note in support:
+                note['velocity'] = min(note['velocity'], ceiling)
     # Retain fixed-millisecond pedal clearing around harmonic boundaries.
     for pedal in piece['pedals']:
         boundary = min(range(len(piece['bars']) + 1), key=lambda i: abs(old_clock[i*width] - pedal['time']))

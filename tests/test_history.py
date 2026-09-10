@@ -18,6 +18,10 @@ class PieceHistoryTests(unittest.TestCase):
             piece, restored = history.load(item["id"])
             self.assertEqual(piece, self.piece(42))
             self.assertEqual(restored, settings)
+            inspected = history.inspect(f"PP-{item['id'].upper()}")
+            self.assertEqual(inspected["reference"], f"PP-{item['id']}")
+            self.assertEqual(inspected["piece"]["seed"], 42)
+            self.assertEqual(inspected["settings"], list(settings))
             with self.assertRaisesRegex(ValueError, "Invalid piece id"):
                 history.load("../index.json")
 

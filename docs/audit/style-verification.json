@@ -1,10 +1,10 @@
 [
   {
-    "style": "spacious",
+    "style": "reverie",
     "seed": 310,
-    "path": "renders/styles/spacious/piece-310.wav",
-    "seconds": 214.58866213151927,
-    "peak": 0.23107700049877167,
+    "path": "renders/styles/reverie/piece-310.wav",
+    "seconds": 137.25775510204082,
+    "peak": 0.329022616147995,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -18,13 +18,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "2de425d1fcc6d66af5d1a6294eb918b60592414c00226e1c4409362d69ff9964",
-    "score_sha256": "805358d25294c1f9133a1f3761dd29abd59a519c1a9aac5daa99abdaffc7f951",
-    "notes_per_second": 0.7793263293130147,
-    "tempo_min": 47.2849,
-    "tempo_max": 58.98,
+    "audio_sha256": "64902b99622503fb2541663704524c6c4822d5f54acfa5ded77bf8770968a318",
+    "score_sha256": "fe254b5ee8cfe83715a040bf3900824c5c37f1ab93d75ff06605ce021eb03057",
+    "notes_per_second": 2.6613489819415634,
+    "tempo_min": 66.86344001936583,
+    "tempo_max": 103.77687299100766,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -33,18 +40,521 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.411157042020932
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.329022616147995,
+      "render_seconds": 1.7515473749954253
+    }
+  },
+  {
+    "style": "reverie",
+    "seed": 311,
+    "path": "renders/styles/reverie/piece-311.wav",
+    "seconds": 146.8243990929705,
+    "peak": 0.24944892525672913,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio_sha256": "6c94a1ca94b5c8d3d1622e061ea330947ec2c6127b02e54161984d8499d06e4f",
+    "score_sha256": "21b007bd3b85a3d05c67694117a97395f739cb9080d253f5c2876c8069e2c94d",
+    "notes_per_second": 2.456340528033977,
+    "tempo_min": 63.06543897370443,
+    "tempo_max": 97.64347164332682,
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.24944892525672913,
+      "render_seconds": 1.6201565830269828
+    }
+  },
+  {
+    "style": "reverie",
+    "seed": 312,
+    "path": "renders/styles/reverie/piece-312.wav",
+    "seconds": 132.16598639455782,
+    "peak": 0.25511860847473145,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio_sha256": "2d827d9e76ffa1add9c4bf4b79740d169a563a35510878113201b0a8f37ec8c9",
+    "score_sha256": "6e8a153168a6ffa0d601f9932cb1a48dfba20d53590b4f81f7e17ea2af5cd435",
+    "notes_per_second": 2.826860997494386,
+    "tempo_min": 69.3235615018917,
+    "tempo_max": 108.25632937026148,
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.25511860847473145,
+      "render_seconds": 1.4799825829686597
+    }
+  },
+  {
+    "style": "reverie",
+    "seed": 313,
+    "path": "renders/styles/reverie/piece-313.wav",
+    "seconds": 130.9610657596372,
+    "peak": 0.2567070424556732,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio_sha256": "3ea7d83038822babf3d2c2d8a34adabceb7747a441adfa041047a7553780bf7c",
+    "score_sha256": "01dc30942bf088913a0f95524ccd2552420da4880bfb94959ab2a9763e9e5802",
+    "notes_per_second": 3.009082370246701,
+    "tempo_min": 72.3519635551424,
+    "tempo_max": 108.36380834204871,
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.2567070424556732,
+      "render_seconds": 1.3964282079832628
+    }
+  },
+  {
+    "style": "reverie",
+    "seed": 314,
+    "path": "renders/styles/reverie/piece-314.wav",
+    "seconds": 145.30185941043084,
+    "peak": 0.275269478559494,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio_sha256": "2f6b28d0fd5f7623db3eb4299ab6b5f3e7a5da488809182647b9a6f0ec0c18b1",
+    "score_sha256": "fbce4e1debc3b50d300590a1d7b8d9b8fca3000645bb79a60708b6025fd748a7",
+    "notes_per_second": 2.323347732869635,
+    "tempo_min": 62.018414193948374,
+    "tempo_max": 98.25892224963984,
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.275269478559494,
+      "render_seconds": 1.461570749990642
+    }
+  },
+  {
+    "style": "reverie",
+    "seed": 315,
+    "path": "renders/styles/reverie/piece-315.wav",
+    "seconds": 131.63301587301586,
+    "peak": 0.26270267367362976,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio_sha256": "513bfb56975818584317f285e4a9602c90e7bc50afe48afc015928b51caa6e95",
+    "score_sha256": "ba514dd652fe51e9adf28c9611a3980865dc0865112e6174aa7455265f8442d1",
+    "notes_per_second": 2.628747201284071,
+    "tempo_min": 69.70761932517777,
+    "tempo_max": 108.55649754310612,
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.26270267367362976,
+      "render_seconds": 1.3734798330115154
+    }
+  },
+  {
+    "style": "reverie",
+    "seed": 316,
+    "path": "renders/styles/reverie/piece-316.wav",
+    "seconds": 135.50639455782314,
+    "peak": 0.3264137804508209,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio_sha256": "9fc2ed7192d7c311846209c4da0484a2790aff8297d7aef60be495c17f888da3",
+    "score_sha256": "78cb50a60b53e98436fceae0dbc17aaf2d37620161ebbebfb47e34fd13fd8220",
+    "notes_per_second": 2.5410488003245892,
+    "tempo_min": 68.42648171323225,
+    "tempo_max": 104.67464,
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.3264137804508209,
+      "render_seconds": 1.3816007919376716
+    }
+  },
+  {
+    "style": "reverie",
+    "seed": 317,
+    "path": "renders/styles/reverie/piece-317.wav",
+    "seconds": 132.2322448979592,
+    "peak": 0.27247557044029236,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio_sha256": "b3d1940fbd10ff9c3630f25f37fce9d4309d4aa634ca5d86d89b05d74bed01ae",
+    "score_sha256": "6664d7df1e42fb0a0af2a665876f73bcb657bb9e336f90574e82a73bfec1697a",
+    "notes_per_second": 2.9541440217172568,
+    "tempo_min": 69.92721303962188,
+    "tempo_max": 107.57571275851481,
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.27247557044029236,
+      "render_seconds": 1.4322508339537308
+    }
+  },
+  {
+    "style": "reverie",
+    "seed": 318,
+    "path": "renders/styles/reverie/piece-318.wav",
+    "seconds": 132.3443537414966,
+    "peak": 0.30895015597343445,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio_sha256": "d9891d86fb001aa57149559664211c8da46c5877c79f8d3dd282ec6bf4462ccb",
+    "score_sha256": "3782eaa8f183e9b2132003ad17225adb39ec215411e45661ededb3b54a6aeb96",
+    "notes_per_second": 2.9434388074955233,
+    "tempo_min": 70.64327704581079,
+    "tempo_max": 106.90175999999998,
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.30895015597343445,
+      "render_seconds": 1.3885969589464366
+    }
+  },
+  {
+    "style": "reverie",
+    "seed": 319,
+    "path": "renders/styles/reverie/piece-319.wav",
+    "seconds": 131.7568253968254,
+    "peak": 0.29441186785697937,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio_sha256": "3a8b39fab4cc20efd96b2f138b412562386c1e06e5342cf7572b690cdf4a9c89",
+    "score_sha256": "42022c738ff5ce9b5cd4af868e62cd70ec3ba515998d27ac16e3b6b46f33a388",
+    "notes_per_second": 2.96549291837463,
+    "tempo_min": 70.05395633205907,
+    "tempo_max": 107.03764559063964,
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.29441186785697937,
+      "render_seconds": 1.397658500005491
+    }
+  },
+  {
+    "style": "spacious",
+    "seed": 310,
+    "path": "renders/styles/spacious/piece-310.wav",
+    "seconds": 231.62462585034012,
+    "peak": 0.22463051974773407,
+    "checks": {
+      "nontrivial_duration": true,
+      "non_silent": true,
+      "expected_duration": true,
+      "prompt_first_onset": true,
+      "note_region_coverage": true,
+      "no_clipping": true,
+      "velocity_variety": true,
+      "structure_drives_dynamics": true,
+      "bounded_microtiming": true,
+      "present_microtiming": true,
+      "pedal_changes": true,
+      "pitch_movement": true,
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
+    },
+    "audio_sha256": "85a72c21930ca9778df6145f3211e21393365add43a5f26e4c49184654282bda",
+    "score_sha256": "dfadccd19eb5d5b92f188c4e8ba50d503938e178a394d3e764b340f25cec3cfb",
+    "notes_per_second": 0.5097828149467409,
+    "tempo_min": 39.17299188798153,
+    "tempo_max": 59.75818469999999,
+    "render": {
+      "instrument_manifest": {
+        "instrument": "Kontakt 8 / NOIRE Felt",
+        "confirmed_by": "user loaded instrument and first audio render passed, 2026-09-07",
+        "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+        "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
+      },
+      "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
+      "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+      "sample_rate": 44100,
+      "gain": 4.0,
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.22463051974773407,
+      "render_seconds": 2.2210258750710636
     }
   },
   {
     "style": "spacious",
     "seed": 311,
     "path": "renders/styles/spacious/piece-311.wav",
-    "seconds": 211.0280725623583,
-    "peak": 0.3218713700771332,
+    "seconds": 226.69240362811792,
+    "peak": 0.30463430285453796,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -58,13 +568,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "4f9dc7212f069807ea30cedf55eac1eefcc389d28543c4d640edf6179b450bce",
-    "score_sha256": "9b2af48aabbfa47625ffdb46b2d769bb296e90b3f6d25414a74a3e850b2cfb5f",
-    "notes_per_second": 0.6353800724890841,
-    "tempo_min": 48.2849,
-    "tempo_max": 59.98,
+    "audio_sha256": "6f76fca7579bd93719c87bc88b44006e0380e15c40c8f4f630ea5dc959a17cc8",
+    "score_sha256": "e00b94e94974d4d5fc3c9b41be28ef9a0ea2ca4229dbfc09b6778659b229e826",
+    "notes_per_second": 0.5807243017550471,
+    "tempo_min": 40.25758835976761,
+    "tempo_max": 60.864817749999986,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -73,18 +590,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.0060345000820234
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.30463430285453796,
+      "render_seconds": 2.2928449580213055
     }
   },
   {
     "style": "spacious",
     "seed": 312,
     "path": "renders/styles/spacious/piece-312.wav",
-    "seconds": 230.6755328798186,
-    "peak": 0.20435179769992828,
+    "seconds": 248.6440589569161,
+    "peak": 0.20193573832511902,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -98,13 +618,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "9421f5da7af6c310b8589c8b3ee10119a93adbf9435982fc4620701a5c3ea28b",
-    "score_sha256": "84433656ae1d3d9a98bc99e1d8dfb892f838a93b584e054e0c88f637e4835a1f",
-    "notes_per_second": 0.5433914973754034,
-    "tempo_min": 43.2849,
-    "tempo_max": 54.98,
+    "audio_sha256": "df471ff83ac149dfdf011925b66585389fd8ba6bb3c3b94b67e2706d6f50bd4c",
+    "score_sha256": "d302c64b8071ff74401537ab243a2948d190fed6e19baa58f6dd6804686b90de",
+    "notes_per_second": 0.5319059017901908,
+    "tempo_min": 36.038916980660986,
+    "tempo_max": 55.33165249999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -113,18 +640,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.3168799160048366
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.20193573832511902,
+      "render_seconds": 2.517092916998081
     }
   },
   {
     "style": "spacious",
     "seed": 313,
     "path": "renders/styles/spacious/piece-313.wav",
-    "seconds": 230.5753514739229,
-    "peak": 0.20817914605140686,
+    "seconds": 250.35746031746032,
+    "peak": 0.20183762907981873,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -138,13 +668,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "e70398d97bc71bc4a2488594bc360cdd40949867ec862d0766e6aa7ef9d58f82",
-    "score_sha256": "133611ae61d86bda2cfe899d44e453458acaff8b78042e1f6017540aed594951",
-    "notes_per_second": 0.7233505352380617,
-    "tempo_min": 43.2849,
-    "tempo_max": 54.98,
+    "audio_sha256": "8d3ddf930e2a26ebbcb843234564d0223809ed385c979fd1a6437865fa203022",
+    "score_sha256": "f927880804347c9960a8f935848215b2b3a6c69104e730a27e267d4f1a65ac34",
+    "notes_per_second": 0.5322716156802861,
+    "tempo_min": 36.83511294607637,
+    "tempo_max": 55.33165249999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -153,18 +690,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.232525499886833
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.20183762907981873,
+      "render_seconds": 2.4699522079899907
     }
   },
   {
     "style": "spacious",
     "seed": 314,
     "path": "renders/styles/spacious/piece-314.wav",
-    "seconds": 254.54090702947846,
-    "peak": 0.31872567534446716,
+    "seconds": 276.3418140589569,
+    "peak": 0.29465553164482117,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -178,13 +718,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "6268fd6700c64d610d7de2198770ebc82dce46b58dc8efa67668107a8711f4b5",
-    "score_sha256": "65c76f84833db583bfc1716562bb193aa4e41c4746f39830b819affa3c354519",
-    "notes_per_second": 0.4867346099779143,
-    "tempo_min": 38.2849,
-    "tempo_max": 49.98,
+    "audio_sha256": "bab5481c9dec55711d52a80f83532a46c095070fca9fb0ff298577c61fac429c",
+    "score_sha256": "575dd8f7b3d18850d82b2de748b71a13271c2c49f7344096fef04fc9a4c613c7",
+    "notes_per_second": 0.4546439788091783,
+    "tempo_min": 32.018870810508545,
+    "tempo_max": 49.79848725,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -193,18 +740,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.237957707955502
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.29465553164482117,
+      "render_seconds": 2.8136187499621883
     }
   },
   {
     "style": "spacious",
     "seed": 315,
     "path": "renders/styles/spacious/piece-315.wav",
-    "seconds": 230.6755328798186,
-    "peak": 0.3130977749824524,
+    "seconds": 250.28172335600908,
+    "peak": 0.2986435890197754,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -218,13 +768,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "c5b00b2efad71c427a04f9b9a97cac178f31c1420c872a2b1ded964418ca5295",
-    "score_sha256": "04176a0855137fc3ef21e13d4583b889003f968ce1bdd185cfbac77fa145ec8c",
-    "notes_per_second": 0.6287174349798056,
-    "tempo_min": 43.2849,
-    "tempo_max": 54.98,
+    "audio_sha256": "5f64ad5605db679ab7347a7bb4739f0c146978a984decc17978fae5ba2a74083",
+    "score_sha256": "12b51a247bfcde6cdfa951392ad641b1b5d81c0ac042d2c64247c08edc051ef4",
+    "notes_per_second": 0.49529114532234725,
+    "tempo_min": 35.86498177202996,
+    "tempo_max": 55.33165249999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -233,18 +790,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.2930305000627413
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.2986435890197754,
+      "render_seconds": 2.473991958075203
     }
   },
   {
     "style": "spacious",
     "seed": 316,
     "path": "renders/styles/spacious/piece-316.wav",
-    "seconds": 207.50791383219953,
-    "peak": 0.31633660197257996,
+    "seconds": 223.4755328798186,
+    "peak": 0.24448661506175995,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -258,13 +818,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "a55ee058f630ff6719340f78a6d8265ec2b3f4b39a9d0282aad3d4e1e754122d",
-    "score_sha256": "cfed4be5c392ae0fe36611479e01ee3223e4a82a9deda02bb3ba0eebf6d47b6d",
-    "notes_per_second": 0.5413318767094998,
-    "tempo_min": 49.2849,
-    "tempo_max": 60.98,
+    "audio_sha256": "2be8fbebb003dce8f30f83e739c0f3401db65aa31b002ddd29e4866685e9730f",
+    "score_sha256": "7ae6516b7abc3157ed25224978a30c92a23c76be088a082a6ed3113a97ae6a70",
+    "notes_per_second": 0.5476259498496685,
+    "tempo_min": 40.68894949243918,
+    "tempo_max": 61.971450799999985,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -273,18 +840,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.0188769169617444
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.24448661506175995,
+      "render_seconds": 2.203432042035274
     }
   },
   {
     "style": "spacious",
     "seed": 317,
     "path": "renders/styles/spacious/piece-317.wav",
-    "seconds": 210.96668934240364,
-    "peak": 0.3179987668991089,
+    "seconds": 227.5638095238095,
+    "peak": 0.27042660117149353,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -298,13 +868,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "617f072f8633fec750b9e70e619f56b4a8018a1653ed19b9ad3dce77f143bba2",
-    "score_sha256": "b6ed220c816065003dbbf212009e693c718f3def31d2b8a29d2b2e54def2eb09",
-    "notes_per_second": 0.7439643893512702,
-    "tempo_min": 48.2849,
-    "tempo_max": 59.98,
+    "audio_sha256": "dd990002706d9a22df076d8c1d6a4d9e1cb29887b921cfb21e85e422269c9728",
+    "score_sha256": "a58db8add973f53c5527f6bc8a24327bc2acaa2d5ecdaf98149fa2282fe2d615",
+    "notes_per_second": 0.5784195044113528,
+    "tempo_min": 39.98800794287919,
+    "tempo_max": 60.864817749999986,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -313,18 +890,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.092647958896123
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.27042660117149353,
+      "render_seconds": 2.174363625003025
     }
   },
   {
     "style": "spacious",
     "seed": 318,
     "path": "renders/styles/spacious/piece-318.wav",
-    "seconds": 230.5753514739229,
-    "peak": 0.2969245910644531,
+    "seconds": 251.17292517006803,
+    "peak": 0.27023011445999146,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -338,13 +918,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "d14c51bbbafc0c34fd8efb25e6a90becb9a4db022c5f3c26cc7b5a426ae3d8c1",
-    "score_sha256": "e964ad494bc52f73d58154349e53ec07fa45ad84221e88c78c34c15941b5aaa9",
-    "notes_per_second": 0.525664674676107,
-    "tempo_min": 43.2849,
-    "tempo_max": 54.98,
+    "audio_sha256": "378fb9a966a1833df600bd4bd06e859ee4b8c307ee62a466798d4d0f9094787f",
+    "score_sha256": "b9b9dd80869014ef30801116982345958c1c98e4e5ba52c17d5eb68a47eed452",
+    "notes_per_second": 0.5140374878739585,
+    "tempo_min": 36.66645470974154,
+    "tempo_max": 55.33165249999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -353,18 +940,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 2.0204698749585077
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.27023011445999146,
+      "render_seconds": 2.251904249889776
     }
   },
   {
     "style": "spacious",
     "seed": 319,
     "path": "renders/styles/spacious/piece-319.wav",
-    "seconds": 207.42766439909298,
-    "peak": 0.2555903494358063,
+    "seconds": 223.80621315192744,
+    "peak": 0.21288320422172546,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -378,13 +968,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "9c57ab8a601939e0c920443ac53691165a322e8a654435f8fd378fe536baf902",
-    "score_sha256": "f030e36740786ffc908b56ee1239dfcd31406178234e94e815eeddc13ea1e6bd",
-    "notes_per_second": 0.6468510321478494,
-    "tempo_min": 49.2849,
-    "tempo_max": 60.98,
+    "audio_sha256": "dd656c23025477384644a3bb4a5bd89a61dd0e0c45db9f87e92e2a09fdc4ff1b",
+    "score_sha256": "bbc068e0bb9245f1214a14f1f317e019c96934c7ad18bea170a141d7ce54b4ee",
+    "notes_per_second": 0.5838570909865375,
+    "tempo_min": 40.788858811169376,
+    "tempo_max": 61.971450799999985,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -393,18 +990,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.957334249978885
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.21288320422172546,
+      "render_seconds": 2.098012415925041
     }
   },
   {
     "style": "lyrical",
     "seed": 310,
     "path": "renders/styles/lyrical/piece-310.wav",
-    "seconds": 162.26049886621314,
-    "peak": 0.28337952494621277,
+    "seconds": 172.62283446712019,
+    "peak": 0.24154414236545563,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -418,13 +1018,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "d044d7181264405ac24e0e32055ee428f21b6681d0400688ef828f030ec3250e",
-    "score_sha256": "c50e61ba26e6caa4c6369cb3f60d3aa0e8f1af51bd2d97aa65d3396ca0ff3b29",
-    "notes_per_second": 2.1392382463022717,
-    "tempo_min": 66.1879,
-    "tempo_max": 79.44,
+    "audio_sha256": "f9e16fb34ef36da4f0aa22b6eae36535c0db3bc2b1939b5355465993eabec10e",
+    "score_sha256": "7fa5428eb16028128100e0392108de3f39d76284f09002d93e56be11fcbfbe2f",
+    "notes_per_second": 1.4821757462798923,
+    "tempo_min": 52.32790958037325,
+    "tempo_max": 80.17631999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -433,18 +1040,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.9526004580548033
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.24154414236545563,
+      "render_seconds": 1.9194281250238419
     }
   },
   {
     "style": "lyrical",
     "seed": 311,
     "path": "renders/styles/lyrical/piece-311.wav",
-    "seconds": 175.78916099773244,
-    "peak": 0.3995603621006012,
+    "seconds": 187.85319727891155,
+    "peak": 0.3128772974014282,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -458,13 +1068,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "726280002d81bdaa6d2e0962bd3b428fc474452a5f4b192dfb339781f546f440",
-    "score_sha256": "be0e932f18a3a6b999bbb079d09d76586dbe025eecff9de16b15a01c543070dc",
-    "notes_per_second": 1.5853227718653482,
-    "tempo_min": 60.1879,
-    "tempo_max": 73.44,
+    "audio_sha256": "4df9d6dc0792b63a8d4a2bd154c1411ac504d50486b193ee8a4b2ccbc207476c",
+    "score_sha256": "fafcd07f9cb664d803c8000a2b1692b65197bdb89fbf46b424497e695a4667da",
+    "notes_per_second": 1.4178229091258527,
+    "tempo_min": 48.39905781702898,
+    "tempo_max": 73.49495999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -473,18 +1090,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8319928749697283
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.3128772974014282,
+      "render_seconds": 1.9555853339843452
     }
   },
   {
     "style": "lyrical",
     "seed": 312,
     "path": "renders/styles/lyrical/piece-312.wav",
-    "seconds": 154.4424716553288,
-    "peak": 0.2818005681037903,
+    "seconds": 164.25020408163266,
+    "peak": 0.2502081096172333,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -498,13 +1118,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "996e67b373c6ce7c321ecb75fce69168c4b526e46cc32bb3cc047de3c09521f1",
-    "score_sha256": "4ef7bbdd80f87b1ba38939ac94fd34b25e9f66ed4add58658bea7b38e65cc019",
-    "notes_per_second": 1.7071548834637007,
-    "tempo_min": 70.1879,
-    "tempo_max": 83.44,
+    "audio_sha256": "df81879b7eccc9ea93c36f18f0b52d1a96f9e38d37477e306b6334b72cfcf023",
+    "score_sha256": "00462f2282e4114e2a61f7db2c396ca3ff21d8a59186ef9d70f420ae675f3b24",
+    "notes_per_second": 1.7343975912686254,
+    "tempo_min": 54.881152855664276,
+    "tempo_max": 84.63055999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -513,18 +1140,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.6790404580533504
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.2502081096172333,
+      "render_seconds": 1.8578339159721509
     }
   },
   {
     "style": "lyrical",
     "seed": 313,
     "path": "renders/styles/lyrical/piece-313.wav",
-    "seconds": 152.57356009070295,
-    "peak": 0.2658727765083313,
+    "seconds": 162.432947845805,
+    "peak": 0.2505311369895935,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -538,13 +1168,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "d1b8a736b88db097ab7883d225f50a1aa996bbd94060843b4057f7917af8b469",
-    "score_sha256": "afdd64aa70f6a773bed79570afcb8fd05c950ede70857918955cf5164e222cbe",
-    "notes_per_second": 2.282574980305528,
-    "tempo_min": 71.1879,
-    "tempo_max": 84.44,
+    "audio_sha256": "cf9a12745e0684e59ba3a5c811c7ebd49be1a87acdfbbe4c82c20afbe07d9118",
+    "score_sha256": "b793005a3f634fd6275d93d9c72ce97f374b7f864080267dcc937b25c2cff65f",
+    "notes_per_second": 1.800133892404845,
+    "tempo_min": 57.43403292521614,
+    "tempo_max": 85.74412,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -553,18 +1190,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.6721717499895021
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.2505311369895935,
+      "render_seconds": 1.732830208959058
     }
   },
   {
     "style": "lyrical",
     "seed": 314,
     "path": "renders/styles/lyrical/piece-314.wav",
-    "seconds": 173.37820861678006,
-    "peak": 0.37471842765808105,
+    "seconds": 185.6544217687075,
+    "peak": 0.30647340416908264,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -578,13 +1218,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "63fe88a06450bba1740ef58ff2c30be947298143e11bcf8bb2730cc5be16d7b1",
-    "score_sha256": "1b2f6ccd9cf4cbf8effafe7939280d1454b9a3e8fa361e07e3254aa32806de3c",
-    "notes_per_second": 1.5116863543960846,
-    "tempo_min": 61.1879,
-    "tempo_max": 74.44,
+    "audio_sha256": "6c20384d53528d7d078824e2e8f46f27d9ba0014034777fca8c80f9df589a48d",
+    "score_sha256": "f9cd806f0ad1b074d60b515317ea7ea6b9274a7e64695df4c81c4b2fe9f59b6b",
+    "notes_per_second": 1.3453083412944817,
+    "tempo_min": 47.76130748269586,
+    "tempo_max": 74.60852,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -593,18 +1240,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.6637730830116197
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.30647340416908264,
+      "render_seconds": 1.9316401249961928
     }
   },
   {
     "style": "lyrical",
     "seed": 315,
     "path": "renders/styles/lyrical/piece-315.wav",
-    "seconds": 152.60299319727892,
-    "peak": 0.4263724088668823,
+    "seconds": 162.72850340136054,
+    "peak": 0.3398761749267578,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -618,13 +1268,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "a76f7fcf6c5476ea084fe7b79fb0311db0f845aeb6a104656eda8c0c685d2c5d",
-    "score_sha256": "455cd60972803f7186d9fc3ed3a10ad74b4f2f146a625cfad45970b8eaf9522e",
-    "notes_per_second": 1.9709133574870035,
-    "tempo_min": 71.1879,
-    "tempo_max": 84.44,
+    "audio_sha256": "4ec21b13962bd44555a6fbe6975dca690e2b61cd39be5ef7d89cd369ba2f629e",
+    "score_sha256": "b9e4821340eae57fc3cf90161ef010932ef5767416e40bea9fac784b671e6b56",
+    "notes_per_second": 1.5575668030061116,
+    "tempo_min": 55.33491430967721,
+    "tempo_max": 85.74412,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -633,18 +1290,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.6932444169651717
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.3398761749267578,
+      "render_seconds": 1.808425166993402
     }
   },
   {
     "style": "lyrical",
     "seed": 316,
     "path": "renders/styles/lyrical/piece-316.wav",
-    "seconds": 158.26560090702947,
-    "peak": 0.33880725502967834,
+    "seconds": 168.98827664399093,
+    "peak": 0.2639390230178833,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -658,13 +1318,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "a923a1f066a1080d17cabe3d17931ce45e9b621737cc47f6184a76ca2a37e629",
-    "score_sha256": "71e180c9e373fef1172ea71f812de40adb742940f6fbfbfb3d3c57b416c6d8dc",
-    "notes_per_second": 1.5239681762170392,
-    "tempo_min": 68.1879,
-    "tempo_max": 81.44,
+    "audio_sha256": "806e0d080ce2c1ddebf6ccbc717a7f2b21e0f27ad1a6b62015b9593c39c4db6e",
+    "score_sha256": "332ee1632f7cfd218b3bf396a6bee23c5448e60b1a0cb82518482a44442cf790",
+    "notes_per_second": 1.4783684231636056,
+    "tempo_min": 53.86765581679986,
+    "tempo_max": 82.40344,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -673,18 +1340,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.6683767080539837
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.2639390230178833,
+      "render_seconds": 1.8657017500372604
     }
   },
   {
     "style": "lyrical",
     "seed": 317,
     "path": "renders/styles/lyrical/piece-317.wav",
-    "seconds": 154.29244897959182,
-    "peak": 0.36422601342201233,
+    "seconds": 164.38877551020408,
+    "peak": 0.26642438769340515,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -698,13 +1368,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "70379ef888f86eefe4ad1ebbd979cb22178d5c3b1d09ce3002c7cfadfe8a763a",
-    "score_sha256": "f619673c386415050253c3e2c8730e24b882586d6c0f4702e1c6b5f36483d029",
-    "notes_per_second": 2.0301798886347218,
-    "tempo_min": 70.1879,
-    "tempo_max": 83.44,
+    "audio_sha256": "b4fe1215404fb69e953aa765625078fcf5407c3e134a8cfde04578c84b4575d6",
+    "score_sha256": "1398c6226bc244f2d0f43e9de4999be538a74fcfebb1e4fe7b0ba4cd8bd015ca",
+    "notes_per_second": 1.7712266293040582,
+    "tempo_min": 55.35904365636733,
+    "tempo_max": 84.63055999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -713,18 +1390,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.727038708049804
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.26642438769340515,
+      "render_seconds": 2.0307980000507087
     }
   },
   {
     "style": "lyrical",
     "seed": 318,
     "path": "renders/styles/lyrical/piece-318.wav",
-    "seconds": 154.41231292517006,
-    "peak": 0.3088323473930359,
+    "seconds": 164.6377097505669,
+    "peak": 0.2752942740917206,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -738,13 +1418,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "104193fbb563d7c94cd628587293a50a784ec57abb72ecd6be154e0a7eceee44",
-    "score_sha256": "417500f8ab59bc3be11e8ac56e235efc9337fef8322251baedaeb6856e41b925",
-    "notes_per_second": 1.7211666928427434,
-    "tempo_min": 70.1879,
-    "tempo_max": 83.44,
+    "audio_sha256": "51f45c3412272da8f5c6b5fe5acf991665298587b2bb71135ab1fee330a85d42",
+    "score_sha256": "90a2ef5b7da080a7b6cbf476f73397bc03e2ccfebc1df206e11e8366057bb1d7",
+    "notes_per_second": 1.749259351460691,
+    "tempo_min": 55.92592766126688,
+    "tempo_max": 84.63055999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -753,18 +1440,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.5460495420265943
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.2752942740917206,
+      "render_seconds": 1.7829132080078125
     }
   },
   {
     "style": "lyrical",
     "seed": 319,
     "path": "renders/styles/lyrical/piece-319.wav",
-    "seconds": 154.41231292517006,
-    "peak": 0.284141480922699,
+    "seconds": 163.7452380952381,
+    "peak": 0.2468358874320984,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -778,13 +1468,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "14081876601ae70d6befffab49a1ecbec61b647ab4d3b26538b641862e14e891",
-    "score_sha256": "9422c1ada05b726611d10137249dee42ac8b23a152cf32d815d2fab12b5d3ce3",
-    "notes_per_second": 1.8645972505796387,
-    "tempo_min": 70.1879,
-    "tempo_max": 83.44,
+    "audio_sha256": "5add371d77a713c285110fcb580c735386b3348cf155da79981af62958a80bf6",
+    "score_sha256": "58564ee21ba8a59a886e2599813b3f78db4561cdd0afcd9a08ef94dd1390dbc3",
+    "notes_per_second": 1.7657038959640075,
+    "tempo_min": 55.459382096213446,
+    "tempo_max": 84.63055999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -793,18 +1490,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.6319551250198856
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.2468358874320984,
+      "render_seconds": 1.8162438749568537
     }
   },
   {
     "style": "flowing",
     "seed": 310,
     "path": "renders/styles/flowing/piece-310.wav",
-    "seconds": 118.09773242630385,
-    "peak": 0.35534340143203735,
+    "seconds": 125.36061224489796,
+    "peak": 0.30417054891586304,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -818,13 +1518,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "4646680bef2da5ac91f894030a158db5bd1a9cddb29dc4f7e7b5d6e12d81b6be",
-    "score_sha256": "43794b0fa01b9810c5aed895e67beb31b216ac33b93edcb2e70630a013b14b85",
-    "notes_per_second": 3.4423954450950096,
-    "tempo_min": 96.0915,
-    "tempo_max": 109.87,
+    "audio_sha256": "542d49de763a31841ce7f66302c7dbdbae2a3b53419b43991b02672a983fe36a",
+    "score_sha256": "292649ae03eaa10b09125cb3468cdc7aeb2aa852269dcd268c21f9741a6a807b",
+    "notes_per_second": 2.496578622194325,
+    "tempo_min": 73.40442871691248,
+    "tempo_max": 112.46955999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -833,18 +1540,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.3531466670101508
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.30417054891586304,
+      "render_seconds": 1.4927342500304803
     }
   },
   {
     "style": "flowing",
     "seed": 311,
     "path": "renders/styles/flowing/piece-311.wav",
-    "seconds": 142.71492063492065,
-    "peak": 0.40739065408706665,
+    "seconds": 152.3831746031746,
+    "peak": 0.38315391540527344,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -858,13 +1568,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "02c0ad773610cdca0e121dd080f8c3da527a79ac844a448c5f22b58f9b53d34f",
-    "score_sha256": "76e9ad7e82d86f89d16e0adc942a5c6447c789fcf957b37f0a2d7715a2989fa9",
-    "notes_per_second": 2.405078403217674,
-    "tempo_min": 77.0915,
-    "tempo_max": 90.87,
+    "audio_sha256": "2ac9d10a0dc2a5c08ea26948c544d49b913fb5e02038af2517b8a5c3904ed6c4",
+    "score_sha256": "16e79907f20b1c95592db5de46958749b9b1b48ed5c5c5dc87402fc9d13b456b",
+    "notes_per_second": 1.987765986031352,
+    "tempo_min": 60.132162742369346,
+    "tempo_max": 91.31191999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -873,18 +1590,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.4261357500217855
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.38315391540527344,
+      "render_seconds": 1.7057145000435412
     }
   },
   {
     "style": "flowing",
     "seed": 312,
     "path": "renders/styles/flowing/piece-312.wav",
-    "seconds": 128.60419501133788,
-    "peak": 0.3549116551876068,
+    "seconds": 136.83836734693878,
+    "peak": 0.2654450833797455,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -898,13 +1618,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "99c475dfea02cb62499053033eb83083cdc460cbdc965126e8c8f1af77afd066",
-    "score_sha256": "8db8bf52ddc9b37fdfd353622b07a5e2af7f41d9db82c0c775fea75e64fa8d01",
-    "notes_per_second": 2.545516319263665,
-    "tempo_min": 87.0915,
-    "tempo_max": 100.87,
+    "audio_sha256": "6523255d82ee6bda3749e89d9681e78bf7ab738379bab3a9df57dc062a011f2a",
+    "score_sha256": "dcf8736e402cd8f92a92c2defe32d5ced54838371adb5d32a482c8b385fdbda7",
+    "notes_per_second": 2.359545401600332,
+    "tempo_min": 66.43507977264623,
+    "tempo_max": 102.44752,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -913,18 +1640,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.4551784580107778
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.2654450833797455,
+      "render_seconds": 1.6728582920040935
     }
   },
   {
     "style": "flowing",
     "seed": 313,
     "path": "renders/styles/flowing/piece-313.wav",
-    "seconds": 127.21646258503401,
-    "peak": 0.32166576385498047,
+    "seconds": 135.5070068027211,
+    "peak": 0.3106944262981415,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -938,13 +1668,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "b411172129e7f9e67fb7188d5934347da35474036efaec83190cb22acb22236d",
-    "score_sha256": "693a96596348368dc7c35320935d9c49ee3b550820f63d786d34e6da20ac09c1",
-    "notes_per_second": 3.179091022719202,
-    "tempo_min": 88.0915,
-    "tempo_max": 101.87,
+    "audio_sha256": "21f721f76e8a9c1caa3d72e400ef05659d65668cad69a7ee570d1fd8ceb97a4c",
+    "score_sha256": "3a3a190a8b4e894c2c1d38f236ebb97d1d8e359a235da8def84ef957198f5bc7",
+    "notes_per_second": 2.564564519533778,
+    "tempo_min": 69.36837742915716,
+    "tempo_max": 103.56107999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -953,18 +1690,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.4549688340630382
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.3106944262981415,
+      "render_seconds": 1.5774967080214992
     }
   },
   {
     "style": "flowing",
     "seed": 314,
     "path": "renders/styles/flowing/piece-314.wav",
-    "seconds": 141.15691609977324,
-    "peak": 0.4058866500854492,
+    "seconds": 150.94408163265305,
+    "peak": 0.33826321363449097,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -978,13 +1718,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "5cda1c6ba68be0be6570159ca34e450901d10b32fb7dbc02fed37947718e8b25",
-    "score_sha256": "9d44017de54ac294b7c4ea281acf2aadcfc3f871d498a0de2f850afe7c6dcd85",
-    "notes_per_second": 2.3055505084610024,
-    "tempo_min": 78.0915,
-    "tempo_max": 91.87,
+    "audio_sha256": "2839b509f1f92f6ae00a862c1103508c01b4257fc8c75f9e3dc17134d35f5817",
+    "score_sha256": "890d0b65d2b0d8870b7fd7bdb17fb4ca76a03a7ed7ef6087d7cd5417d959df48",
+    "notes_per_second": 1.909837562089134,
+    "tempo_min": 59.16699285169786,
+    "tempo_max": 92.42548,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -993,18 +1740,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.398643041960895
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.33826321363449097,
+      "render_seconds": 1.8575767499860376
     }
   },
   {
     "style": "flowing",
     "seed": 315,
     "path": "renders/styles/flowing/piece-315.wav",
-    "seconds": 127.35410430839002,
-    "peak": 0.5001211762428284,
+    "seconds": 136.00578231292516,
+    "peak": 0.3339889347553253,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1018,13 +1768,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "d4ecd3dd89f6aa774a47a677841abe979b71d515dfe59744f0a91002fc6e657e",
-    "score_sha256": "9dd20bca54c1da4e13bf9f630f6bf6000a0247552f8b40c388681681696a5de1",
-    "notes_per_second": 2.8821796382973477,
-    "tempo_min": 88.0915,
-    "tempo_max": 101.87,
+    "audio_sha256": "4aa436f047015a172de173964dd2840d4cf82e6800589b4c9c76796ce581a052",
+    "score_sha256": "e84b8b32785df7afc137c58cd8c10f71a413151ef58d9713130174829a130790",
+    "notes_per_second": 2.1327160945677877,
+    "tempo_min": 66.83307832207767,
+    "tempo_max": 103.56107999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1033,18 +1790,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.4859505000058562
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.3339889347553253,
+      "render_seconds": 1.8353613750077784
     }
   },
   {
     "style": "flowing",
     "seed": 316,
     "path": "renders/styles/flowing/piece-316.wav",
-    "seconds": 131.184693877551,
-    "peak": 0.4385668635368347,
+    "seconds": 140.0666439909297,
+    "peak": 0.32828933000564575,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1058,13 +1818,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "dc8f164feebf24f03a57a2b4034b95fddd80e971e7abf96a6c3daa423be4667f",
-    "score_sha256": "4b2d182c5809da84b9dda3c27ea7e5efb14006a8f86cc671dde9fa65fff92d12",
-    "notes_per_second": 2.305481156433894,
-    "tempo_min": 85.0915,
-    "tempo_max": 98.87,
+    "audio_sha256": "a1480b282fbaa105355c86977c0a563b49c3ad8d3241a3bd4ace55ac2a1c06c8",
+    "score_sha256": "3e6761b2582512121af7c7775312f9c5fed3b680ec809e4af7359929cf780ebd",
+    "notes_per_second": 2.0595659641913713,
+    "tempo_min": 65.51471653394577,
+    "tempo_max": 100.22039999999998,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1073,18 +1840,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.448082417016849
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.32828933000564575,
+      "render_seconds": 1.6648801249684766
     }
   },
   {
     "style": "flowing",
     "seed": 317,
     "path": "renders/styles/flowing/piece-317.wav",
-    "seconds": 117.05863945578231,
-    "peak": 0.47389835119247437,
+    "seconds": 123.93578231292517,
+    "peak": 0.33344945311546326,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1098,13 +1868,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "00f6c50ff1c46354023f0d14af0e5b5942ed2c207182876c22b6fc2bfd4a8aad",
-    "score_sha256": "43ebfb59b1ab489fc07968206b9a331ad31d547dd1862f035283e77df5102259",
-    "notes_per_second": 3.2734678717014054,
-    "tempo_min": 97.0915,
-    "tempo_max": 110.87,
+    "audio_sha256": "452005735f891261e67fdaeadb12837066cbc83d4703e63581d981f84c4a4237",
+    "score_sha256": "d6a3251be935fb0c5aa710269853f07fd7d4808081aef98e7a8918f449eccad7",
+    "notes_per_second": 2.7083956019933653,
+    "tempo_min": 74.29766385459824,
+    "tempo_max": 113.58312,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1113,18 +1890,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.397198999999091
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.33344945311546326,
+      "render_seconds": 1.632741624955088
     }
   },
   {
     "style": "flowing",
     "seed": 318,
     "path": "renders/styles/flowing/piece-318.wav",
-    "seconds": 128.46367346938774,
-    "peak": 0.3971887528896332,
+    "seconds": 137.07818594104307,
+    "peak": 0.3019584119319916,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1138,13 +1918,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "ab73311b3ab1d13976f1e0e9ad542ae03a82e3e3f14ded3d2c8bfb3c8713e578",
-    "score_sha256": "325e274f04bc1bfe0c05f16887b3d5c1bfd38f73f184edd9ae64134696557ad2",
-    "notes_per_second": 2.4986785642948264,
-    "tempo_min": 87.0915,
-    "tempo_max": 100.87,
+    "audio_sha256": "bfcaac8e342432a6d5eb7423c4f9f1da74d9762a765063056c79464db8211d97",
+    "score_sha256": "204a4309e58eb44742adba2baeb639e49b88f4186df15bc109611546e4116e87",
+    "notes_per_second": 2.502359248315763,
+    "tempo_min": 67.69980716890201,
+    "tempo_max": 102.44752,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1153,18 +1940,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.331767167081125
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.3019584119319916,
+      "render_seconds": 1.6070875000441447
     }
   },
   {
     "style": "flowing",
     "seed": 319,
     "path": "renders/styles/flowing/piece-319.wav",
-    "seconds": 117.05510204081632,
-    "peak": 0.32526662945747375,
+    "seconds": 123.64242630385488,
+    "peak": 0.29657745361328125,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1178,13 +1968,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "fac505ee5b563d74802e9d8b9916ae53f64ea8beb4b0db30111581f71612ef9c",
-    "score_sha256": "7ad01211ab5a9d2a8ae81366ce58e32b46f152a219b9d9302bb6db2567e1f738",
-    "notes_per_second": 2.952635761091934,
-    "tempo_min": 97.0915,
-    "tempo_max": 110.87,
+    "audio_sha256": "66e12058146ae0091fb4d4489bb658ae01337eb2f142e13bb257ce1a31a25308",
+    "score_sha256": "0e363aa9115e27859a09456e833150d7e833b3a25847f87bc0085f583de51a96",
+    "notes_per_second": 2.801739714333581,
+    "tempo_min": 74.43232860281277,
+    "tempo_max": 113.58312,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1193,18 +1990,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.3288835000712425
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.29657745361328125,
+      "render_seconds": 1.4968133750371635
     }
   },
   {
     "style": "driving",
     "seed": 310,
     "path": "renders/styles/driving/piece-310.wav",
-    "seconds": 95.75083900226757,
-    "peak": 0.42652687430381775,
+    "seconds": 97.95204081632653,
+    "peak": 0.31020721793174744,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1218,13 +2018,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "d33c87b1e94892e8400f9adb79cdd8a204d31aa0f762d9936a98627e87a35a08",
-    "score_sha256": "cbd71a3306f211324430c4a453bab4dbe26aa91453586e52f321f43b50ef0529",
-    "notes_per_second": 4.980008797407761,
-    "tempo_min": 124.3945,
-    "tempo_max": 134.57,
+    "audio_sha256": "298af00353809f4602fae6b65ffe61534afbb5ea7f78bd179ecf5d10d22a8f66",
+    "score_sha256": "cc36ed21388f0026a9574ffa2218f617048e6a4ac401fe2ee560233d13e0418b",
+    "notes_per_second": 3.590802028311773,
+    "tempo_min": 93.75417133150206,
+    "tempo_max": 143.64924,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1233,18 +2040,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.2066286670742556
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.31020721793174744,
+      "render_seconds": 1.244028624962084
     }
   },
   {
     "style": "driving",
     "seed": 311,
     "path": "renders/styles/driving/piece-311.wav",
-    "seconds": 94.49736961451246,
-    "peak": 0.45260247588157654,
+    "seconds": 96.47131519274376,
+    "peak": 0.3885675072669983,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1258,13 +2068,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "84bb6b2ef799c066921b9d08d38542cd56b085a105033e724e53e0d38430c935",
-    "score_sha256": "4756757716599f4d2f24d5bb20a12b062ac527e88ca79d8f6b4c150710d21454",
-    "notes_per_second": 4.1735365274506675,
-    "tempo_min": 126.3945,
-    "tempo_max": 136.57,
+    "audio_sha256": "cdc407359055e722bd2a7cd19233f526ffdc9ac8c711d3eeaae6ca4c9c23f869",
+    "score_sha256": "c516444656ae848485cc247c2e2bb829111a8af6c9b412a6473161e48f492e3c",
+    "notes_per_second": 3.4926572420004893,
+    "tempo_min": 96.0647965762242,
+    "tempo_max": 145.87635999999998,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1273,18 +2090,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.1085203340044245
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.3885675072669983,
+      "render_seconds": 1.139859874965623
     }
   },
   {
     "style": "driving",
     "seed": 312,
     "path": "renders/styles/driving/piece-312.wav",
-    "seconds": 102.2857596371882,
-    "peak": 0.4008515775203705,
+    "seconds": 104.49079365079365,
+    "peak": 0.4249577522277832,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1298,13 +2118,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "bfb2295dfdd44877d2acbd8fcafaa9ffce44894df2195a8824ce87705429bf40",
-    "score_sha256": "be32bdcafc53bb66e3f7e318c6ccaf6fba1484437b469c93b3a1e0442ecec521",
-    "notes_per_second": 3.669695112608837,
-    "tempo_min": 115.3945,
-    "tempo_max": 125.57,
+    "audio_sha256": "9a1ae3e1bd8b578181169a46a34af266cee1bd1d14c3afec106fedb0d0ed9fce",
+    "score_sha256": "84111a1b449e6a0a1c1604629498d408c2c443b5360d72b496e098c3a3dcdf88",
+    "notes_per_second": 3.3992875963747258,
+    "tempo_min": 86.65445187736462,
+    "tempo_max": 133.6272,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1313,18 +2140,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.327554624993354
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.4249577522277832,
+      "render_seconds": 1.3857932910323143
     }
   },
   {
     "style": "driving",
     "seed": 313,
     "path": "renders/styles/driving/piece-313.wav",
-    "seconds": 101.44603174603175,
-    "peak": 0.3272314667701721,
+    "seconds": 103.89131519274376,
+    "peak": 0.37655919790267944,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1338,13 +2168,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "a560f57e766e62ba050100ca493da327729b082a3e3f67ac822b3a26e83de0b0",
-    "score_sha256": "4024ecd90d8868714d17b6d28d49691b7eca701ad4d7fe00ed977e293a742bc7",
-    "notes_per_second": 4.676495754694276,
-    "tempo_min": 116.3945,
-    "tempo_max": 126.57,
+    "audio_sha256": "40eeaa308ecd72f787f980ea11d1210d98d544255039c97c10a0fb4f39f96dda",
+    "score_sha256": "c651c8b4696eee76d69c5d1e2a5ba2e68813461452c5b91327ebe250cc678256",
+    "notes_per_second": 3.7229645121704182,
+    "tempo_min": 90.25348031105393,
+    "tempo_max": 134.74076,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1353,18 +2190,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.32686479203403
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.37655919790267944,
+      "render_seconds": 1.287047249963507
     }
   },
   {
     "style": "driving",
     "seed": 314,
     "path": "renders/styles/driving/piece-314.wav",
-    "seconds": 109.78444444444445,
-    "peak": 0.518633246421814,
+    "seconds": 112.51922902494331,
+    "peak": 0.42347559332847595,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1378,13 +2218,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "b0597284d6e2dee5d14938cdc67772a890db71bd656d57e0054aa4911a40406a",
-    "score_sha256": "5ad482fd9a44d1b1dd662700e94016f35870dabd216eb40fadf4a073950991c3",
-    "notes_per_second": 3.389515652360821,
-    "tempo_min": 106.3945,
-    "tempo_max": 116.57,
+    "audio_sha256": "5501c96a15ecbb137df0503b67d867292076084ccf818b21766f9666925338d1",
+    "score_sha256": "40c00ce546ae4c58ec421808e56580175fad6d6fee76d5f207a96162fbb5789c",
+    "notes_per_second": 2.8224468798514692,
+    "tempo_min": 79.12694224745137,
+    "tempo_max": 123.60516,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1393,18 +2240,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.210178209003061
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.42347559332847595,
+      "render_seconds": 1.2924887910485268
     }
   },
   {
     "style": "driving",
     "seed": 315,
     "path": "renders/styles/driving/piece-315.wav",
-    "seconds": 101.52022675736961,
-    "peak": 0.5208304524421692,
+    "seconds": 104.13011337868481,
+    "peak": 0.357020765542984,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1418,13 +2268,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "3c4d411dd8f667ec54dc6a99ef93d85d761e5a129cf7f15c6fc4d50416d0553e",
-    "score_sha256": "e2c3ef3ac13c87b9bca7842d30a3134d7b5535e100eaccfac8dd6f68f145ea06",
-    "notes_per_second": 4.052598970748929,
-    "tempo_min": 116.3945,
-    "tempo_max": 126.57,
+    "audio_sha256": "7c28d66932e3a7e4badc04470885980817d1cf98c435590ba0379ec65a4fb3e5",
+    "score_sha256": "538b786be1ed2a637aaeb5c9df1cc68a0d57f154729fdc10878f26f147844b40",
+    "notes_per_second": 3.089562002157263,
+    "tempo_min": 86.95486534377847,
+    "tempo_max": 134.74076,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1433,18 +2290,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.3462944580242038
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.357020765542984,
+      "render_seconds": 1.3154128750320524
     }
   },
   {
     "style": "driving",
     "seed": 316,
     "path": "renders/styles/driving/piece-316.wav",
-    "seconds": 103.85503401360545,
-    "peak": 0.4147980809211731,
+    "seconds": 106.4815873015873,
+    "peak": 0.3481060564517975,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1458,13 +2318,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "c1b545a72eaa29b04e1b10d796f4fb27d7c78f89e239207cfc3267a0f3089e11",
-    "score_sha256": "99341aeddbd2278abfb525361a96d8f60ec7e753c50129158e1aa2b87e832c44",
-    "notes_per_second": 3.3801036396110966,
-    "tempo_min": 113.3945,
-    "tempo_max": 123.57,
+    "audio_sha256": "fb892a9b41a67f0880a99c2ff44405acf10d71fdb5c0ec42dd2d41d502728d1c",
+    "score_sha256": "63ee30ec5879397e4d25ae2829c8db31d6749393de38fbddddd6406b0877bc94",
+    "notes_per_second": 3.015792027407518,
+    "tempo_min": 85.89707278895114,
+    "tempo_max": 131.40007999999997,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1473,18 +2340,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.2933967499993742
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.3481060564517975,
+      "render_seconds": 1.364465165999718
     }
   },
   {
     "style": "driving",
     "seed": 317,
     "path": "renders/styles/driving/piece-317.wav",
-    "seconds": 95.09360544217687,
-    "peak": 0.5529149770736694,
+    "seconds": 96.94757369614513,
+    "peak": 0.36567679047584534,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1498,13 +2368,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "8780163a0e6beee33764227eeb9b0840ac6df2d26d535d8d4f01b1408b22e0f3",
-    "score_sha256": "c4dc9933d7182132e33a45f38ab5d57f9552ed6013250b338c7a1015568c40d4",
-    "notes_per_second": 4.59275907670708,
-    "tempo_min": 125.3945,
-    "tempo_max": 135.57,
+    "audio_sha256": "cca486d575ce3534bdf40833b565fb3493983fe114f23bc86ad86ce552123752",
+    "score_sha256": "8a2ac364c291742bbfa73ba9fa40a28e4f5e564ebd131c06ebe6bef80e6acd26",
+    "notes_per_second": 3.777506062166462,
+    "tempo_min": 94.69310099115462,
+    "tempo_max": 144.7628,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1513,18 +2390,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.265934000024572
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.36567679047584534,
+      "render_seconds": 1.3473645410267636
     }
   },
   {
     "style": "driving",
     "seed": 318,
     "path": "renders/styles/driving/piece-318.wav",
-    "seconds": 102.21034013605443,
-    "peak": 0.4042353928089142,
+    "seconds": 104.80902494331066,
+    "peak": 0.31361833214759827,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1538,13 +2418,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "1a53bdefba2397b488033cb710e71205148cf53fd59297ba898119722004b44f",
-    "score_sha256": "ca8ff4591332950be323f1e580fc670626cabe33bb855bc889fea1547f8d2cfd",
-    "notes_per_second": 3.8106216971980436,
-    "tempo_min": 115.3945,
-    "tempo_max": 125.57,
+    "audio_sha256": "b535fca9a0bdbd770a701825dd08e383e8454f8ffef275e302992101bc83b9c8",
+    "score_sha256": "499fbbec2252eb4de10d2ab37f1fe7202e21e0410d79bba7e8ebc8689f3856ad",
+    "notes_per_second": 3.6463537252962506,
+    "tempo_min": 88.30409630726349,
+    "tempo_max": 133.6272,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1553,18 +2440,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.158399583073333
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.31361833214759827,
+      "render_seconds": 1.2774596670642495
     }
   },
   {
     "style": "driving",
     "seed": 319,
     "path": "renders/styles/driving/piece-319.wav",
-    "seconds": 95.08739229024944,
-    "peak": 0.4219253957271576,
+    "seconds": 96.91931972789115,
+    "peak": 0.294501930475235,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1578,13 +2468,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "3df12b269d514146728e2b3cf03469a88aebdc4c300cc03032d12bd588823c0a",
-    "score_sha256": "fc62917be97a8fe5ad3f02efb0805f93cbc780689084345fa5e59308ec64ac94",
-    "notes_per_second": 4.36343264770142,
-    "tempo_min": 125.3945,
-    "tempo_max": 135.57,
+    "audio_sha256": "6b82eb79662933606d1303ac930ca9ad65df2ea2f040c9fb73e999b3e4d99959",
+    "score_sha256": "a10411424a9caf6ed47573d9c9f0a16b039b54185c21d84f4f718688fe1f238b",
+    "notes_per_second": 3.9811367443210632,
+    "tempo_min": 94.86473253299667,
+    "tempo_max": 144.7628,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1593,18 +2490,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.2118716669501737
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.294501930475235,
+      "render_seconds": 1.269035916076973
     }
   },
   {
     "style": "unfolding",
     "seed": 310,
     "path": "renders/styles/unfolding/piece-310.wav",
-    "seconds": 162.87213151927438,
-    "peak": 0.3594328463077545,
+    "seconds": 180.3507029478458,
+    "peak": 0.3161086142063141,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1618,13 +2518,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "6b1b4001358eb9e3bf429a2d01018526c95558cd8b17574c222b12491a16e278",
-    "score_sha256": "b0255b3b3941d3100cf72cca1f072809c8150bc9148f5da855da2b400c38e4a2",
-    "notes_per_second": 1.8725123350781534,
-    "tempo_min": 51.9849,
-    "tempo_max": 118.1,
+    "audio_sha256": "89499a9cb9bcc4d4dc7c2f5f54c6cadec16b141dcc2242560f6c7e4c74ce0cea",
+    "score_sha256": "c28f522def3c7530ed491b809a65448496f2949c3453d0ef315d68cb61406cbd",
+    "notes_per_second": 1.241654342183598,
+    "tempo_min": 44.17067586320298,
+    "tempo_max": 116.87049999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1633,18 +2540,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8130192920798436
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.3161086142063141,
+      "render_seconds": 1.9122814169386402
     }
   },
   {
     "style": "unfolding",
     "seed": 311,
     "path": "renders/styles/unfolding/piece-311.wav",
-    "seconds": 184.17816326530613,
-    "peak": 0.39523908495903015,
+    "seconds": 202.4078231292517,
+    "peak": 0.30902498960494995,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1658,13 +2568,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "c54018e2b85af7551aecbae7c67a4a3345df6cff7d506ce93eb27917d4b3d203",
-    "score_sha256": "6c96598719b7e92086a8622d9a089c020af6b565f082a2e7bd7d99758a56942b",
-    "notes_per_second": 1.487130846444908,
-    "tempo_min": 42.9849,
-    "tempo_max": 109.1,
+    "audio_sha256": "e6e5a686d23254f61315a6812bc8e35f5f0368cd764acd61984f6c7866f8ce2f",
+    "score_sha256": "2d0b23ea960f820593b18723780ffe3d8d2a086e61b301f4796be53aa9c8b1b6",
+    "notes_per_second": 1.1316416511450011,
+    "tempo_min": 38.77563011608571,
+    "tempo_max": 107.64549999999998,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1673,18 +2590,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8485354169970378
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.30902498960494995,
+      "render_seconds": 2.0563947919290513
     }
   },
   {
     "style": "unfolding",
     "seed": 312,
     "path": "renders/styles/unfolding/piece-312.wav",
-    "seconds": 171.11074829931974,
-    "peak": 0.3196783661842346,
+    "seconds": 187.6204081632653,
+    "peak": 0.27616918087005615,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1698,13 +2618,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "4b4fc5600a08ece52aebfd030153316697b2d824ad1aa24c037f4fd5fd6e16d3",
-    "score_sha256": "5eac2eb24bb6e2422bd5b466c78debec103913b4508990f66b063eb2f5fe33df",
-    "notes_per_second": 1.5449625579243709,
-    "tempo_min": 47.9849,
-    "tempo_max": 114.1,
+    "audio_sha256": "0ea725d7c2be1d52b60f07a1926ec818ef8597f932d528234f67590e7855d720",
+    "score_sha256": "43f5520e5177d145ed26ee248e56a03242783297309104b64ac11f0b3db4475e",
+    "notes_per_second": 1.252641612386922,
+    "tempo_min": 42.81936665825471,
+    "tempo_max": 112.77049999999998,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1713,18 +2640,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8220716670621186
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.27616918087005615,
+      "render_seconds": 2.1226180830271915
     }
   },
   {
     "style": "unfolding",
     "seed": 313,
     "path": "renders/styles/unfolding/piece-313.wav",
-    "seconds": 172.07650793650794,
-    "peak": 0.32918107509613037,
+    "seconds": 191.88832199546485,
+    "peak": 0.2731950879096985,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1738,13 +2668,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "462504d03f0204c693f0768db0f5f2ce91bfcfa286477dc647253c5413b0c64f",
-    "score_sha256": "38820cc38ef7835991e3b0f8ad582543c9c8bd57d20d1a5faa6acc63f9b1e6b1",
-    "notes_per_second": 1.7674680189917975,
-    "tempo_min": 47.9849,
-    "tempo_max": 114.1,
+    "audio_sha256": "5cd988806c739670a9fa86671b542ef1f4dd84116e3d6ef909ccc51f49767132",
+    "score_sha256": "cc33058146df756a56783049b04a11b3b0ec7d8846e67efed0174fcbf112b188",
+    "notes_per_second": 1.2561971099211462,
+    "tempo_min": 41.46557908074142,
+    "tempo_max": 112.77049999999998,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1753,18 +2690,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8522057089721784
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.2731950879096985,
+      "render_seconds": 2.031778624979779
     }
   },
   {
     "style": "unfolding",
     "seed": 314,
     "path": "renders/styles/unfolding/piece-314.wav",
-    "seconds": 184.17816326530613,
-    "peak": 0.44644758105278015,
+    "seconds": 203.66832199546485,
+    "peak": 0.30235859751701355,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1778,13 +2718,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "1dcc4811c16b815bc6d293937d63f800f8db3acc7a49f13421f072de52f1ea47",
-    "score_sha256": "6fcf3b32718c6f45a137b7dea29d03793d7b1af259a3b8e5e4679b61df3056f4",
-    "notes_per_second": 1.424694055181954,
-    "tempo_min": 42.9849,
-    "tempo_max": 109.1,
+    "audio_sha256": "4c7019974f446b0de888b0e10fbc73d24bcbafa691f9541fb6981d8160802f66",
+    "score_sha256": "7aacb5d9db7d4892f42d65696f0b812eab7d6d205be52d21844e7bd13db0203d",
+    "notes_per_second": 1.0783553931371757,
+    "tempo_min": 38.192742380076155,
+    "tempo_max": 107.64549999999998,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1793,18 +2740,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8127298330655321
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.30235859751701355,
+      "render_seconds": 2.142099375021644
     }
   },
   {
     "style": "unfolding",
     "seed": 315,
     "path": "renders/styles/unfolding/piece-315.wav",
-    "seconds": 171.11074829931974,
-    "peak": 0.5062978863716125,
+    "seconds": 188.59362811791382,
+    "peak": 0.3519955277442932,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1818,13 +2768,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "16b91ec6ee441ca3a54914ba3276423e9e987075b8a0e651653d6824e4bf56e7",
-    "score_sha256": "27bcba1294ef7150b919751100ef4610fdc16a198764a065608578d2b5c53e2d",
-    "notes_per_second": 1.685971045353976,
-    "tempo_min": 47.9849,
-    "tempo_max": 114.1,
+    "audio_sha256": "582b07ce42c24b3a9a10ae610f9cb6d442ea06dc815c606551f6d7005fe3eec2",
+    "score_sha256": "7770c66742aa556e253c08b68c9b4574aaf67d376ac9a9da38f3e6c177e4331c",
+    "notes_per_second": 1.179443495921465,
+    "tempo_min": 40.86343959347735,
+    "tempo_max": 112.77049999999998,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1833,18 +2790,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8528553339419886
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.3519955277442932,
+      "render_seconds": 2.0881032090401277
     }
   },
   {
     "style": "unfolding",
     "seed": 316,
     "path": "renders/styles/unfolding/piece-316.wav",
-    "seconds": 173.56083900226758,
-    "peak": 0.3120817244052887,
+    "seconds": 191.1642403628118,
+    "peak": 0.2789754867553711,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1858,13 +2818,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "a6d25534514fdb2cc6702477d20fe40d5579c497e1d610952ad2bcab694b1f1c",
-    "score_sha256": "52867175bae122f616a2bea470438f523a0f8ae98d5af2f300f0038d8f57edd8",
-    "notes_per_second": 1.4314978364057815,
-    "tempo_min": 46.9849,
-    "tempo_max": 113.1,
+    "audio_sha256": "88f49854914e3f7e66ace42854279cfbccb35482d51d3910741b7e038c3500b5",
+    "score_sha256": "d7f745b9cfa2a248a2e2ac30db4bed93d48adf7e1e4d8e6ad0f9d7ee47bfda68",
+    "notes_per_second": 1.1574310971850068,
+    "tempo_min": 41.441632249739975,
+    "tempo_max": 111.74549999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1873,18 +2840,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8403309169225395
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.2789754867553711,
+      "render_seconds": 2.072528791963123
     }
   },
   {
     "style": "unfolding",
     "seed": 317,
     "path": "renders/styles/unfolding/piece-317.wav",
-    "seconds": 170.686462585034,
-    "peak": 0.4613644778728485,
+    "seconds": 186.86256235827665,
+    "peak": 0.30742383003234863,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1898,13 +2868,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "704e9b837b9eb1641719afef32f58e59fdacd5347eb5949c596d26fdfb3739ba",
-    "score_sha256": "daff0b22f122a7b8cbdd202317f2b75b7bf94575ff500e9da5d002ff82a7f16a",
-    "notes_per_second": 1.6596340391383997,
-    "tempo_min": 47.9849,
-    "tempo_max": 114.1,
+    "audio_sha256": "74bf9d409bb04ff27060416e99df2c69161124614feb432c461d35efcd2db53a",
+    "score_sha256": "79524107e1a2f8ea081be6fefe4475952ba7bf2d48f97618d86c8ce682a9ea86",
+    "notes_per_second": 1.2579490710317267,
+    "tempo_min": 43.02156226307841,
+    "tempo_max": 112.77049999999998,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1913,18 +2890,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.8412844579434022
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.30742383003234863,
+      "render_seconds": 2.018108249991201
     }
   },
   {
     "style": "unfolding",
     "seed": 318,
     "path": "renders/styles/unfolding/piece-318.wav",
-    "seconds": 172.07650793650794,
-    "peak": 0.35626229643821716,
+    "seconds": 191.29442176870748,
+    "peak": 0.3048945665359497,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1938,13 +2918,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "c9e2ff4de939533e137985e0e5b5fb6e0af0904015e4ce6a3eab16790e64f47a",
-    "score_sha256": "6355ed2140b64d696da814e98ebcadd0a0e5a49c96c0ae2b4afca98dd762aeef",
-    "notes_per_second": 1.4749215882621207,
-    "tempo_min": 47.9849,
-    "tempo_max": 114.1,
+    "audio_sha256": "6b672c25dbcffa20f8949ee6d60e226c05e1bffe2b40920669fdeb20ca48eef0",
+    "score_sha256": "37b66b9d8c53ed517bd55fbd0f4853cf34591f6e3529cd021a6746dbe35e5d3d",
+    "notes_per_second": 1.2384445350503317,
+    "tempo_min": 41.27571916510608,
+    "tempo_max": 112.77049999999998,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1953,18 +2940,21 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.7299675000831485
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.3048945665359497,
+      "render_seconds": 1.9287720419233665
     }
   },
   {
     "style": "unfolding",
     "seed": 319,
     "path": "renders/styles/unfolding/piece-319.wav",
-    "seconds": 167.3367573696145,
-    "peak": 0.32389092445373535,
+    "seconds": 185.07548752834467,
+    "peak": 0.28500646352767944,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1978,13 +2968,20 @@
       "present_microtiming": true,
       "pedal_changes": true,
       "pitch_movement": true,
-      "harmonic_movement": true
+      "harmonic_movement": true,
+      "declared_meter_matches_score": true,
+      "four_beats_per_bar": true,
+      "notes_in_assigned_bars": true,
+      "regular_melody_subdivisions": true,
+      "intentional_subdivisions": true,
+      "performance_follows_score_clock": true,
+      "bass_marks_downbeats": true
     },
-    "audio_sha256": "8c0b35c5ac9f82d040be968c35006a63ac228989f9177163e42d88226dfcb6e5",
-    "score_sha256": "56a61234add1813573c8876d703efe464e3d85c68773312754cea45ee7547d11",
-    "notes_per_second": 1.6003839716536978,
-    "tempo_min": 49.9849,
-    "tempo_max": 116.1,
+    "audio_sha256": "3bb41dea96cf1db32485ec9644cbd24e0a1693b41f41cc51d7398793a6c8aa2a",
+    "score_sha256": "aaf925d26785cbe38b454c4518f6f6001d0c06de7317364a878c3503d170f081",
+    "notes_per_second": 1.2875862958124473,
+    "tempo_min": 42.60599813576207,
+    "tempo_max": 114.82049999999998,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1993,10 +2990,13 @@
         "library": "/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki"
       },
       "plugin": "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3",
+      "plugin_name": "Kontakt 8",
       "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
       "sample_rate": 44100,
       "gain": 4.0,
-      "render_seconds": 1.7364611671073362
+      "effective_gain": 4.0,
+      "pre_headroom_peak": 0.28500646352767944,
+      "render_seconds": 1.9934867080301046
     }
   }
 ]

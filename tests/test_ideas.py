@@ -2,7 +2,7 @@
 
 import unittest
 
-from piano_player.ideas import accompaniment_pattern, create_theme, realize_phrase
+from piano_player.ideas import accompaniment_pattern, create_theme, phrase_variant, realize_phrase
 
 
 class IdeaBankTests(unittest.TestCase):
@@ -14,7 +14,8 @@ class IdeaBankTests(unittest.TestCase):
         }
         self.assertEqual(len(signatures), 100)
 
-    def test_theme_grammar_keeps_a_compact_repeated_head_and_breaths(self):
+    def test_theme_grammar_keeps_a_compact_head_varied_continuations_and_breaths(self):
+        continuation_lengths = set()
         for seed in range(100):
             theme = create_theme(seed)
             degrees, beats, durations = theme["degrees"], theme["beats"], theme["durations"]
@@ -28,15 +29,12 @@ class IdeaBankTests(unittest.TestCase):
             self.assertTrue(all(b < 8 for b in beats))
             self.assertTrue(all(d > 0 for d in durations))
             self.assertTrue(any(durations[i] < beats[i + 1] - beats[i] for i in range(len(beats) - 1)))
-            # The answer repeats the head's contour even when transposed.
-            # The answer is either a two-note reiteration or a three-note
-            # reiteration of the opening contour.
-            two_note_answer = degrees[1] - degrees[0] == degrees[3] - degrees[2]
-            three_note_answer = (
-                [degrees[1] - degrees[0], degrees[2] - degrees[1]]
-                == [degrees[4] - degrees[3], degrees[5] - degrees[4]]
-            )
-            self.assertTrue(two_note_answer or three_note_answer)
+            self.assertEqual(theme['hook_length'], 3)
+            self.assertTrue(all(a < b for a, b in zip(beats, beats[1:])))
+            self.assertEqual(degrees[-1], 0)
+            self.assertEqual(beats[-1], 6)
+            continuation_lengths.add(len(degrees) - theme['hook_length'])
+        self.assertGreaterEqual(len(continuation_lengths), 3)
 
     def test_phrase_operations_are_safe_and_answer_can_resolve(self):
         theme = create_theme(83)
@@ -63,10 +61,7 @@ class IdeaBankTests(unittest.TestCase):
         for seed in range(100):
             theme = create_theme(seed)
             degrees = theme["degrees"]
-            head_length = 3 if (
-                [degrees[1] - degrees[0], degrees[2] - degrees[1]]
-                == [degrees[4] - degrees[3], degrees[5] - degrees[4]]
-            ) else 2
+            head_length = theme['hook_length']
             fragment = realize_phrase(theme, "fragment")
             self.assertEqual([event["degree"] for event in fragment], degrees[:head_length])
             diminution = realize_phrase(theme, "diminution")
@@ -85,6 +80,35 @@ class IdeaBankTests(unittest.TestCase):
             self.assertEqual([n["degree"] for n in head],
                              [n["degree"] for n in returning[:len(head)]])
             self.assertNotEqual([n["degree"] for n in returning], theme["degrees"])
+
+    def test_continuation_family_keeps_head_and_changes_tail_shape(self):
+        for seed in range(50):
+            theme = create_theme(seed)
+            head = tuple(theme["degrees"][:theme["hook_length"]])
+            variants = [phrase_variant(theme, variant) for variant in range(4)]
+            self.assertTrue(all(tuple(event["degree"] for event in events[:3]) == head
+                                for events in variants))
+            tails = {(tuple(event["beat"] for event in events[3:]),
+                      tuple(event["degree"] for event in events[3:]),
+                      tuple(event["duration"] for event in events[3:]))
+                     for events in variants}
+            self.assertEqual(len(tails), 4)
+            # Preserve a complete recognizable phrase. A variant edits only
+            # one pitch/onset/articulation; moving an onset may also shorten
+            # the preceding note to prevent an overlap.
+            base = variants[0]
+            self.assertEqual(base, realize_phrase(theme, 'question'))
+            for events in variants[1:]:
+                self.assertEqual(len(events), len(base))
+                self.assertEqual(events[:theme['hook_length']], base[:theme['hook_length']])
+                self.assertLessEqual(sum(a['degree'] != b['degree'] for a, b in zip(base, events)), 1)
+                self.assertLessEqual(sum(a['beat'] != b['beat'] for a, b in zip(base, events)), 1)
+                self.assertLessEqual(sum(a != b for a, b in zip(base, events)), 2)
+            for events in variants:
+                self.assertEqual(len({event["beat"] for event in events}), len(events))
+                self.assertTrue(all(0 <= event["beat"] + event["duration"] <= 8
+                                    for event in events))
+            self.assertEqual(phrase_variant(theme, 2), phrase_variant(theme, 6))
 
     def test_accompaniment_patterns_have_distinct_useful_densities(self):
         names = ("tolling", "broken", "pendulum", "eighths", "triplets", "driving")

@@ -1,8 +1,14 @@
-"""Black-box audit of theme identity and one-axis development.
+"""Black-box audit of theme identity and audible development.
 
 This intentionally ignores theme-operation, recall, and development-change
 metadata.  It inspects the notes the composer emits and uses bar section and
 phrase boundaries only to locate comparable musical spans.
+
+The contracts are deliberately modest: a score must expose a recognizable
+opening head, leave its question open and its answer settled, preserve an
+essential literal return, and give at least one complete development window a
+different sounding melodic rhythm or contour.  Repeated statements remain
+allowed; an all-copy development loop does not pass.
 """
 
 from __future__ import annotations
@@ -90,21 +96,24 @@ def _objective_1_and_2(piece):
     answer_groups = _phrase_bar_groups(piece, "partial_answer")
     if not question_groups or not answer_groups:
         return ["missing question phrase"], ["missing partial-answer phrase"]
-    # The source phrase is scaled to the style's phrase length, so recover the
-    # two hooks from their sounding order rather than assuming beat four.
-    question_bars = _section_bars(piece, "question")
-    question = _motif(piece, question_bars)
+    # The source phrase is scaled to the style's phrase length.  Inspect only
+    # its first phrase: later question material may intentionally repeat or
+    # answer the head in a style-specific way.
+    question = _motif(piece, question_groups[0])
     answer = _motif(piece, answer_groups[0])
-    a_origin = answer_groups[0][0] * 4.0
     first = question[:3]
-    repeated = question[3:6]
     answering = answer[:3]
-    if len(first) != 3 or len(repeated) != 3:
-        hook_problems.append("question does not sound two complete three-note hooks")
-    elif _iois(first) == (1.0, 1.0):
-        hook_problems.append("opening hook has equal IOIs and lacks the required rhythmic profile")
-    elif _iois(first) != _iois(repeated) or _intervals(first) != _intervals(repeated):
-        hook_problems.append("second question hook does not repeat the opening rhythm and contour")
+    if len(first) != 3:
+        hook_problems.append("opening question does not sound a complete three-note head")
+    else:
+        if any(b["beat"] <= a["beat"] for a, b in zip(first, first[1:])):
+            hook_problems.append("opening head has non-increasing sounding onsets")
+        if len(set(n["pitch"] for n in first)) < 2:
+            hook_problems.append("opening head has no audible contour")
+        if max(n["pitch"] for n in first) - min(n["pitch"] for n in first) > 12:
+            hook_problems.append("opening head spans more than an octave")
+    if len(question) <= len(first):
+        hook_problems.append("question has no sounding continuation after its head")
     if len(first) == 3 and len(answering) == 3:
         if (_iois(first), tuple(n["pitch"] for n in first)) != (
                 _iois(answering), tuple(n["pitch"] for n in answering)):
@@ -160,10 +169,9 @@ def _objective_4(piece):
     else:
         if median(n["velocity"] for n in return_notes) >= median(n["velocity"] for n in apex_motif):
             problems.append("changed return does not release below apex motif velocity")
-        if median(n["pitch"] for n in return_notes) >= median(n["pitch"] for n in apex_motif):
-            problems.append("changed return does not release below apex motif register")
-        if max(n["pitch"] for n in return_notes) >= max(n["pitch"] for n in apex_motif):
-            problems.append("changed return retains or exceeds the apex's melodic ceiling")
+        # An arrival can culminate through harmonic resolution and duration.
+        # Requiring every returning pitch to be below it forced octave jumps
+        # at the crest. A quieter literal return is the release contract.
     return problems
 
 
@@ -195,30 +203,20 @@ def _objective_3(piece, require_change=True):
                  for index in range(full)]
     problems = []
     masked = 0
-    seen_axes = Counter()
+    melodic_changes = []
     for index, (before, after) in enumerate(zip(sentences, sentences[1:]), 1):
-        if before["rhythm"] != after["rhythm"] or before["intervals"] != after["intervals"]:
-            problems.append(f"development sentences {index-1}->{index} alter melody rhythm/intervals")
-            continue
-        shifts = {b - a for a, b in zip(before["pitches"], after["pitches"])}
-        register_changed = len(shifts) == 1 and next(iter(shifts), 0) != 0
-        if register_changed and abs(next(iter(shifts))) % 12:
-            problems.append(f"development sentences {index-1}->{index} use a non-octave register shift")
-        elif len(shifts) > 1:
-            problems.append(f"development sentences {index-1}->{index} do not preserve one uniform register")
-        changes = {
-            "register": register_changed,
-            "accompaniment": before["accompaniment"] != after["accompaniment"],
-            "harmony": before["harmony"] != after["harmony"],
-            "pacing": abs(after["bpm"] / before["bpm"] - 1.0) >= 0.04,
-        }
-        active = [name for name, changed in changes.items() if changed]
-        if len(active) > 1 or (require_change and len(active) != 1):
-            problems.append(f"development sentences {index-1}->{index} change {active or 'no axis'}")
-        elif not active:
-            masked += 1
+        # A register-only octave lift is expressive, but it is not melodic
+        # development for this contract.  Compare intervals and relative
+        # onsets so the test observes what a listener hears in the line.
+        melody_changed = (before["rhythm"] != after["rhythm"] or
+                          before["intervals"] != after["intervals"] or
+                          len(before["pitches"]) != len(after["pitches"]))
+        if melody_changed:
+            melodic_changes.append(index - 1)
         else:
-            seen_axes[active[0]] += 1
+            masked += 1
+    if require_change and not melodic_changes:
+        problems.append("complete development windows repeat the same melodic rhythm and contour")
     return problems, len(sentences) - 1, masked
 
 

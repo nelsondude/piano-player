@@ -12,7 +12,7 @@ CLI comparison, holding the original theme and character constant:
 
 The default is 0.7. The slider selects discrete musical decisions, so neighboring values may produce the same score for a particular seed. The opening hook and its first post-climax homecoming are structural anchors at every setting. Coherence controls additional callbacks, particularly whether the release recalls the complete question or transforms it. Zero means more exploration between those anchors, not the absence of a recognizable tune.
 
-Complete development sentences preserve the hook while changing one supporting dimension at a time. This structural identity is independent of Coherence. Even the minimum form now reserves room for a full homecoming. See THEME_IDENTITY.md for the current theme grammar and independent audit.
+Development preserves the complete phrase while permitting small melodic and rhythmic edits at every Coherence setting. When harmony changes, the current variant stays familiar; when the foundation stays stable, a tail edit can supply movement. High Coherence permits repeated melodies in a developing context. Even the minimum form reserves room for a full homecoming. See THEME_IDENTITY.md for the current theme grammar and independent audit.
 
 All settings retain a fixed minor tonal center within a piece, intermediate arrivals and the final tonic coda. Related-key transitions happen between pieces. Coherence does not introduce modulation or remove the existing emotional arc.
 

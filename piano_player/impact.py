@@ -49,6 +49,9 @@ def support_event(
     a modest rebound in release rather than sustaining a peak texture.
     """
     name = _style_name(style)
+    if section == "apex":
+        # A few harmonic anchors leave the sustained arrival audible.
+        return event_index % 4 == 0
     if name == "reverie":
         if section in ("retreat", "coda"):
             return False
@@ -71,10 +74,6 @@ def support_event(
         elif name == "driving" and progress >= 0.34:
             stride = max(1, stride - 1)
         return event_index % stride == 0
-    if section == "apex":
-        # Register and touch carry the climax.  Limit support to a few harmonic
-        # anchors so it cannot compete with the melodic crest as a second solo.
-        return event_index % 4 == 0
     if section == "release":
         # Re-enter after the apex, but leave alternate events as harmonic air.
         return event_index % (2 if name in ("spacious", "unfolding") else 3) == 0

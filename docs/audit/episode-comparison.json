@@ -1,0 +1,20 @@
+{
+  "reported": {
+    "bars": 72,
+    "seconds": 105.502552,
+    "episode_phrases": 14,
+    "distinct_episode_rhythms": 1,
+    "longest_episode_rhythm_run": 14,
+    "longest_identical_melody_run": 5,
+    "score_sha256": "ff7729a08c218909baf394ba831d3f5e12afbc06da68e53f3b596b75edd9c4aa"
+  },
+  "corrected": {
+    "bars": 72,
+    "seconds": 105.502552,
+    "episode_phrases": 14,
+    "distinct_episode_rhythms": 5,
+    "longest_episode_rhythm_run": 2,
+    "longest_identical_melody_run": 2,
+    "score_sha256": "4bcbdcf7b31dabd0001c6f0d20845648611b0ecafefc87b4605c97e50c89a2c6"
+  }
+}

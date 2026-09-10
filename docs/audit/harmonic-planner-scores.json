@@ -1,0 +1,3489 @@
+{
+  "sources": {
+    "piano_player/playback.py": "6070dc057758f2ad1da82e58b486cfcced2a839fdfdc4855c7c082b002f2f20e",
+    "piano_player/midi_output.py": "18a0d4892b637ddaf90fde6a9f3677d36dbcfb90a7214f9acd157b25eabcbc83",
+    "piano_player/meter.py": "3262d6de62fb61b7372c33f62512ae9dfe8cbfa154e45963a2c1cd1dc749fc71",
+    "piano_player/render.py": "1210712d8b034576257813e2cf8426c803a1f125aab32d367fd1296ada245369",
+    "piano_player/session.py": "afeefcd4d150d5e634eff275a348613f62df10ab501476c965b10140a6bf93e7",
+    "piano_player/__init__.py": "50a4d8a10485e2a4c17cf622edd952d5e979410361911631427c2869be7e95ea",
+    "piano_player/blueprints.py": "324076977674b266ecb7a522e9421e894432178cc9866a90677c7ac60f83ea9a",
+    "piano_player/harmony.py": "1febd802b6fed74ea70b690680e320a710341f719e6bc1f729fdbc7e28b62bf0",
+    "piano_player/validate.py": "e858f79ecf806293d8117033a6b070658995e4735e9e01b7da14ea4c989c4b91",
+    "piano_player/cli.py": "b4462083e1874e7c7c0dbbc89f619b095f2a60766bbe80a68f8a951aa459484f",
+    "piano_player/tonality.py": "f3b19346734e4ec690e7f7a4569b1d914b54067188fbabe8153dfaffe880d73d",
+    "piano_player/ideas.py": "0be07188b11235795aeb0a345721a7ba4c183335305180abedbc4df76631c4fd",
+    "piano_player/journey.py": "65580c501e5859c98f53e64119a983d108158c034aa39d6591d13a377b8f6977",
+    "piano_player/styles.py": "0be434d1cf9c0c3717cbc7242b844ae7f7715fc5443cdb1b332c0dd03875225e",
+    "piano_player/live.py": "356717a6d99931367802c7a78cf6db96121fdb0db9855ba0aac8c7ff8d32b839",
+    "piano_player/reverie.py": "593dbee3ed6bf76fb4d8f51863a0ac44fd3a0db60e669b60b0c5d290876b7d71",
+    "piano_player/composition.py": "d1fdc065ecfeb30aaf658d3febaf926405d9208622e45ebbf6ce2dcfe9ff274a",
+    "piano_player/system_audio.py": "bfe00104937ff1975d242f74e1a7854286104eeb08345600708bb0fcabab3513",
+    "piano_player/expression.py": "0ba7cb2d9305f971e334640cfe639843cabaef67ebdde2a02376b21bf5c91a6e",
+    "piano_player/customization.py": "95a7e14e9fa84fffcc50d114c37c6284081c318d7daba420374d605cb57ff81c",
+    "piano_player/__main__.py": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+    "piano_player/voicing.py": "f23584f3badf3fba512538e4773168ea72dcc92fa6d2310e267af9f197ba66c7",
+    "piano_player/impact.py": "758e26f51bfb715a7784694b7a29552a59c1df1d5762e3760a57af06f556ef86",
+    "piano_player/desktop.py": "06e13f1c2185c5c4ab3a5364936f10de84cc2c48bdc7ac2ae8d4cb66e88af2c7",
+    "piano_player/history.py": "aa58e9deccb6d6387ca02c58e8aa9e0f146eeaafcf1939391e32859c3f65e395"
+  },
+  "cases": 216,
+  "failures": [],
+  "rows": [
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "reverie",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "spacious",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "lyrical",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "flowing",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "driving",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 1
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "developmental_arch",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "opening_out",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "development",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "refrain",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": [
+        {
+          "section": "episode-b",
+          "longest_chord_run": 2
+        },
+        {
+          "section": "episode-c",
+          "longest_chord_run": 2
+        }
+      ]
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "minor",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "major",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "major",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "major",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "dorian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 310,
+      "bars": 48,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 2401,
+      "bars": 96,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    },
+    {
+      "style": "unfolding",
+      "form": "ground",
+      "mode": "mixolydian",
+      "seed": 1585678374,
+      "bars": 88,
+      "clashes": 0,
+      "familiarity_failures": [],
+      "runs": []
+    }
+  ]
+}

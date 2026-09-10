@@ -24,6 +24,8 @@ struct PieceRecord: Codable, Identifiable, Hashable {
 
     var isGood: Bool { rating == "good" }
     var isBad: Bool { rating == "bad" }
+    var reference: String { "PP-\(id)" }
+    var shortReference: String { "PP-\(id.prefix(8))…" }
 
     private enum CodingKeys: String, CodingKey {
         case id, heardAt, style, blueprint, expression, meter, seed, duration, rating, notes, resonated
@@ -88,8 +90,48 @@ struct FeedbackNoteTarget: Identifiable {
     let seconds: Double
 }
 
+struct PieceSection: Identifiable {
+    let key: String
+    let role: String
+    let details: [String]
+    let start: Double
+    let end: Double
+    let firstBar: Int
+    let lastBar: Int
+    var id: Int { firstBar }
+    var barLabel: String { firstBar == lastBar ? "Bar \(firstBar)" : "Bars \(firstBar)–\(lastBar)" }
+
+    init?(_ value: [String: Any]) {
+        guard let key = value["key"] as? String,
+              let start = value["start"] as? Double,
+              let end = value["end"] as? Double,
+              let first = value["first_bar"] as? Int,
+              let last = value["last_bar"] as? Int else { return nil }
+        self.key = key; self.start = start; self.end = end
+        role = value["role"] as? String ?? key
+        details = value["details"] as? [String] ?? []
+        firstBar = first; lastBar = last
+    }
+
+    var title: String {
+        if key.hasPrefix("ground-") {
+            return "\(role == "question" ? "Ground statement" : "Ground variation") · \(key.dropFirst(7))"
+        }
+        if key.hasPrefix("refrain-a") { return "Theme A · \(key.dropFirst(9))" }
+        if key.hasPrefix("episode-") { return "Episode \(key.dropFirst(8).uppercased())" }
+        let names = ["question": "Opening idea", "partial_answer": "Answer",
+                     "opening_out": "Opening out", "retreat": "Retreat",
+                     "development": "Development", "apex": "Climax",
+                     "release": "Release", "changed_return": "Return",
+                     "coda": "Ending", "subtractive-coda": "Ending",
+                     "episode-b": "Episode B", "episode-c": "Episode C"]
+        return names[key] ?? key.replacingOccurrences(of: "_", with: " ").capitalized
+    }
+}
+
 @MainActor
 final class Player: ObservableObject {
+    @Published var sections: [PieceSection] = []
     @Published var state = "idle"
     @Published var detail = "A new piece, every time."
     @Published var character = UserDefaults.standard.string(forKey: "character") ?? "auto"
@@ -373,7 +415,7 @@ final class Player: ObservableObject {
                let json = line.dropFirst(12).data(using: .utf8),
                let event = try? JSONSerialization.jsonObject(with: json) as? [String: Any],
                let changes = event["keys"] as? [[String: Any]] {
-                scheduleKeyChanges(changes)
+                scheduleKeyChanges(changes, outputDelay: event["visual_delay"] as? Double ?? 0)
                 continue
             }
             guard line.hasPrefix("PLAYER_EVENT "),
@@ -432,6 +474,11 @@ final class Player: ObservableObject {
         guard let id = event["piece_id"] as? String,
               let seed = event["seed"] as? Int else { return }
         let previous = history.first { $0.id == id }
+        if let spans = event["sections"] as? [[String: Any]] {
+            sections = spans.compactMap(PieceSection.init)
+        } else if id != currentPieceID {
+            sections = []
+        }
         let record = PieceRecord(
             id: id,
             heardAt: Date(timeIntervalSince1970: event["heard_at"] as? Double ?? Date().timeIntervalSince1970),
@@ -462,6 +509,12 @@ final class Player: ObservableObject {
         if let data = try? JSONEncoder().encode(history) {
             UserDefaults.standard.set(data, forKey: "pieceHistory")
         }
+    }
+
+    func copyReference(_ piece: PieceRecord) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(piece.reference, forType: .string)
+        detail = "Copied song reference \(piece.reference)."
     }
 
     func setRating(_ id: String, _ rating: String) {
@@ -525,13 +578,19 @@ final class Player: ObservableObject {
         }
     }
 
-    private func scheduleKeyChanges(_ changes: [[String: Any]]) {
+    private var keyboardOutputDelay = 0.0
+
+    private func scheduleKeyChanges(_ changes: [[String: Any]], outputDelay: Double) {
         guard showKeyboard else { return }
+        if abs(keyboardOutputDelay - outputDelay) > 0.001 {
+            clearKeyboard()
+            keyboardOutputDelay = outputDelay
+        }
         let generation = keyboardGeneration
         for change in changes {
             guard let note = change["note"] as? Int,
                   let pressed = change["pressed"] as? Bool else { continue }
-            let delay = max(0, change["offset"] as? Double ?? 0)
+            let delay = max(0, change["offset"] as? Double ?? 0) + max(0, min(10, outputDelay))
             if delay == 0 {
                 setKey(note, pressed: pressed, generation: generation)
             } else {
@@ -935,6 +994,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 struct PlayerView: View {
     @ObservedObject var player: Player
+    @AppStorage("showStructure") private var showStructure = true
     @State private var personalizationExpanded = false
     @State private var showingHistory = false
     @State private var feedbackTarget: FeedbackNoteTarget?
@@ -960,14 +1020,23 @@ struct PlayerView: View {
         "developmental_arch": "Builds toward one apex, then returns home changed.",
         "ground": "Reworks a repeating harmonic ground, then strips it back.",
         "refrain": "Alternates contrasting episodes with a familiar returning theme.",
-        "auto": "Chooses a reproducible blueprint from each song’s seed."
+        "auto": "Chooses a Developmental Arch or Refrain & Episodes each song."
     ]
     var body: some View {
         GeometryReader { proxy in
             if proxy.size.width >= 860 {
                 HStack(spacing: 0) {
+                    if showStructure && proxy.size.width >= 1120 {
+                        ScrollView(.vertical) {
+                            structurePanel(sidebar: true)
+                                .padding(16)
+                        }
+                        .frame(width: 280)
+                        .background(Color(nsColor: .controlBackgroundColor))
+                        Divider()
+                    }
                     ScrollView(.vertical) {
-                        listeningArea
+                        listeningArea(showInlineStructure: proxy.size.width < 1120)
                             .frame(minHeight: proxy.size.height)
                     }
                     .frame(maxWidth: .infinity)
@@ -981,6 +1050,7 @@ struct PlayerView: View {
                     Divider()
                     ScrollView(.vertical) {
                         VStack(spacing: 0) {
+                            if showStructure { structurePanel().padding(.horizontal, 20) }
                             if player.showKeyboard { keyboardPanel }
                             settings
                         }
@@ -994,6 +1064,13 @@ struct PlayerView: View {
         .animation(.easeInOut(duration: 0.18), value: player.showKeyboard)
         .background(Color(nsColor: .windowBackgroundColor))
         .toolbar {
+            ToolbarItem {
+                Button { showStructure.toggle() } label: {
+                    Label(showStructure ? "Hide structure" : "Show structure", systemImage: "sidebar.left")
+                }
+                .help(showStructure ? "Hide piece structure" : "Show piece structure")
+                .accessibilityLabel(showStructure ? "Hide piece structure" : "Show piece structure")
+            }
             ToolbarItem {
                 Button(action: player.toggleKeyboard) {
                     Label(player.showKeyboard ? "Hide keyboard" : "Show keyboard", systemImage: "pianokeys")
@@ -1015,16 +1092,83 @@ struct PlayerView: View {
         }
     }
 
-    private var listeningArea: some View {
+    private func listeningArea(showInlineStructure: Bool) -> some View {
         VStack(spacing: 24) {
             Spacer(minLength: 20)
             controls.frame(maxWidth: 480)
+            if showStructure && showInlineStructure { structurePanel().frame(maxWidth: 720) }
             if player.showKeyboard { keyboardPanel }
             Spacer(minLength: 20)
         }
         .padding(28)
         .frame(maxWidth: .infinity)
         .background(.regularMaterial)
+    }
+
+    private func structurePanel(sidebar: Bool = false) -> some View {
+        Group {
+            if !player.sections.isEmpty {
+                TimelineView(.periodic(from: .now, by: 0.25)) { _ in
+                    let live = player.state == "playing" || player.state == "paused"
+                    let position = player.currentPieceID.map { player.currentPosition(for: $0) } ?? 0
+                    let active = live ? player.sections.last(where: { position >= $0.start })?.id : nil
+                    VStack(alignment: .leading, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("PIECE STRUCTURE")
+                                .font(.caption2.weight(.semibold)).tracking(1.4)
+                            if let section = player.sections.first(where: { $0.id == active }) {
+                                Text("\(player.state == "paused" ? "Paused" : "Now") · \(section.title)")
+                                    .font(.caption.weight(.medium))
+                            }
+                        }
+                        .foregroundStyle(.secondary)
+                        LazyVGrid(columns: sidebar ? [GridItem(.flexible(), alignment: .leading)] : [GridItem(.adaptive(minimum: 180), alignment: .leading)], spacing: 8) {
+                            ForEach(player.sections) { section in
+                                let selected = section.id == active
+                                Button { player.seek(to: section.start) } label: {
+                                    HStack(spacing: 8) {
+                                        Image(systemName: selected ? (player.state == "paused" ? "pause.circle.fill" : "play.circle.fill") : "circle")
+                                            .foregroundStyle(selected ? Color.accentColor : Color.secondary)
+                                        VStack(alignment: .leading, spacing: 3) {
+                                            Text(section.title).font(.callout.weight(selected ? .semibold : .regular))
+                                            Text("\(section.barLabel) · \(Int(section.start) / 60):\(String(format: "%02d", Int(section.start) % 60))")
+                                                .font(.caption2).foregroundStyle(.secondary)
+                                            Text(section.role == section.key ? section.role : "\(section.role) · \(section.key)")
+                                                .font(.caption2.monospaced()).foregroundStyle(.secondary)
+                                                .fixedSize(horizontal: false, vertical: true)
+                                            ForEach(Array(section.details.enumerated()), id: \.offset) { _, detail in
+                                                Text(detail)
+                                                    .font(.caption2).foregroundStyle(.secondary)
+                                                    .fixedSize(horizontal: false, vertical: true)
+                                            }
+                                        }
+                                        Spacer(minLength: 0)
+                                    }
+                                    .padding(10)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .background(selected ? Color.accentColor.opacity(0.12) : Color.primary.opacity(0.035))
+                                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(!live)
+                                .help("Jump to \(section.title)")
+                                .accessibilityLabel("\(section.title), \(section.role), bars \(section.firstBar) to \(section.lastBar)\(selected ? ", current section" : ""). \(section.details.joined(separator: ". "))")
+                            }
+                        }
+                    }
+                    .padding(.vertical, 12)
+                }
+            } else if sidebar {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("PIECE STRUCTURE").font(.caption2.weight(.semibold)).tracking(1.4)
+                    Text("Play a piece to see its sections here.").font(.callout)
+                }
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, 12)
+            }
+        }
     }
 
     private var keyboardPanel: some View {
@@ -1144,6 +1288,17 @@ struct PlayerView: View {
                 }
             }
             .font(.caption)
+            if let id = player.currentPieceID,
+               let piece = player.history.first(where: { $0.id == id }) {
+                Button {
+                    player.copyReference(piece)
+                } label: {
+                    Label("Song \(piece.shortReference)", systemImage: "doc.on.doc")
+                        .monospaced()
+                }
+                .font(.caption2)
+                .help("Copy \(piece.reference) to reference this exact performance in ChatGPT.")
+            }
             VStack(spacing: 10) {
                 HStack(spacing: 7) {
                     if player.state == "loading" || player.state == "preparing" || player.state == "stopping" {
@@ -1258,17 +1413,19 @@ struct PlayerView: View {
                     UserDefaults.standard.set($0, forKey: "meter")
                     player.prepare()
                 })) {
+                    Text("Auto · Varied").tag("auto")
                     Text("4/4 · Steady").tag("4/4")
                     Text("3/4 · Waltz").tag("3/4")
                     Text("12/8 · Rolling").tag("12/8")
                 }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
             }
-            Text(player.meter == "3/4" ? "Three beats per bar, with a gentle sway." :
+            Text(player.meter == "auto" ? "Chooses for each piece, sometimes keeping the previous meter." :
+                 player.meter == "3/4" ? "Three beats per bar, with a gentle sway." :
                  player.meter == "12/8" ? "Four rolling pulses, each divided into three." :
                  "Four beats per bar, with natural breathing.")
                 .font(.caption).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .help("Meter shapes every piece. Pause to edit it; changes apply to the next piece.")
+                .help("Meter shapes every piece. Auto makes a seeded choice at each song boundary and may repeat.")
             VStack(alignment: .leading, spacing: 5) {
                 HStack {
                     Text("Expression").foregroundStyle(.secondary)
@@ -1442,6 +1599,13 @@ struct PieceHistoryView: View {
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                             Spacer()
+                            Button {
+                                player.copyReference(piece)
+                            } label: {
+                                Label(piece.shortReference, systemImage: "doc.on.doc")
+                                    .monospaced()
+                            }
+                            .help("Copy \(piece.reference) for ChatGPT")
                             Button("Add note") {
                                 feedbackTarget = FeedbackNoteTarget(piece: piece, seconds: 0)
                             }

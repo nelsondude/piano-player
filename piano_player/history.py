@@ -41,8 +41,7 @@ class PieceHistory:
         return item
 
     def load(self, piece_id):
-        if not isinstance(piece_id, str) or len(piece_id) != 24 or any(c not in "0123456789abcdef" for c in piece_id):
-            raise ValueError("Invalid piece id")
+        piece_id = self.normalize_id(piece_id)
         path = self.root / f"{piece_id}.json"
         try:
             payload = json.loads(path.read_text())
@@ -53,8 +52,27 @@ class PieceHistory:
             raise ValueError("That piece could not be replayed")
         return piece, settings
 
+    @staticmethod
+    def normalize_id(piece_id):
+        if isinstance(piece_id, str):
+            piece_id = piece_id.strip().lower()
+            if piece_id.startswith("pp-"):
+                piece_id = piece_id[3:]
+        if not isinstance(piece_id, str) or len(piece_id) != 24 or any(c not in "0123456789abcdef" for c in piece_id):
+            raise ValueError("Invalid piece id")
+        return piece_id
+
+    def inspect(self, piece_id):
+        """Resolve a pasted PP reference to its exact score, settings and feedback."""
+        piece_id = self.normalize_id(piece_id)
+        piece, settings = self.load(piece_id)
+        feedback = next((item for item in self._read_index() if item.get("id") == piece_id), {})
+        return {"reference": f"PP-{piece_id}", "piece": piece, "settings": list(settings),
+                "feedback": feedback, "score_path": str(self.root / f"{piece_id}.json")}
+
     def set_feedback(self, piece_id, rating, notes=None):
         # Validate the score exists before retaining a stale or fabricated id.
+        piece_id = self.normalize_id(piece_id)
         self.load(piece_id)
         if rating not in ("unmarked", "good", "bad"):
             raise ValueError("Feedback rating must be unmarked, good, or bad")

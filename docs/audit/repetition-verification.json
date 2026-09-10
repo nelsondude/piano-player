@@ -1,0 +1,62 @@
+{
+  "style-verification": {
+    "renders": 60,
+    "all_checks_passed": true
+  },
+  "coherence-verification": {
+    "renders": 204,
+    "all_checks_passed": true
+  },
+  "matched_comparisons": {
+    "pairs": 6,
+    "full_renders": 12,
+    "excerpts": 12,
+    "all_revised_render_checks_passed": true
+  },
+  "style_excerpts": 18,
+  "instrument_state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7",
+  "unit_tests": {
+    "passed": 150
+  },
+  "score_matrix": {
+    "cases": 864,
+    "strict_passed": 861,
+    "new_regression_cases": 0,
+    "known_existing_failed_cases": 3
+  },
+  "identity_audit": {
+    "pieces": 324,
+    "development_transitions": 441,
+    "passed": true,
+    "expanded_sweep_caveat": "See repetition-return-baseline.json for reproduced original-engine Reverie return-register failures."
+  },
+  "installation": {
+    "path": "/Applications/Piano Player.app/Contents/Resources/engine/piano_player",
+    "all_python_modules_match": true,
+    "sha256": {
+      "playback.py": "6070dc057758f2ad1da82e58b486cfcced2a839fdfdc4855c7c082b002f2f20e",
+      "midi_output.py": "18a0d4892b637ddaf90fde6a9f3677d36dbcfb90a7214f9acd157b25eabcbc83",
+      "meter.py": "3262d6de62fb61b7372c33f62512ae9dfe8cbfa154e45963a2c1cd1dc749fc71",
+      "render.py": "1210712d8b034576257813e2cf8426c803a1f125aab32d367fd1296ada245369",
+      "session.py": "afeefcd4d150d5e634eff275a348613f62df10ab501476c965b10140a6bf93e7",
+      "__init__.py": "50a4d8a10485e2a4c17cf622edd952d5e979410361911631427c2869be7e95ea",
+      "blueprints.py": "9356a4d27e4dc5d033fe2979d42f70659a9929d9870accdffc99692f7af4a51b",
+      "validate.py": "e858f79ecf806293d8117033a6b070658995e4735e9e01b7da14ea4c989c4b91",
+      "cli.py": "b4462083e1874e7c7c0dbbc89f619b095f2a60766bbe80a68f8a951aa459484f",
+      "tonality.py": "f3b19346734e4ec690e7f7a4569b1d914b54067188fbabe8153dfaffe880d73d",
+      "ideas.py": "215c569eb02a8152bccadae26bd7dcd208162adc0850d1acfa1ca19271f21b8a",
+      "journey.py": "65580c501e5859c98f53e64119a983d108158c034aa39d6591d13a377b8f6977",
+      "styles.py": "0be434d1cf9c0c3717cbc7242b844ae7f7715fc5443cdb1b332c0dd03875225e",
+      "live.py": "356717a6d99931367802c7a78cf6db96121fdb0db9855ba0aac8c7ff8d32b839",
+      "reverie.py": "593dbee3ed6bf76fb4d8f51863a0ac44fd3a0db60e669b60b0c5d290876b7d71",
+      "composition.py": "60eb6744953c2fbd7d0e3fbc3fb832c52b8cba42734b4a0e79dbc40b48f59e51",
+      "system_audio.py": "bfe00104937ff1975d242f74e1a7854286104eeb08345600708bb0fcabab3513",
+      "expression.py": "ac9933823ec7ae744ca348ae7e654f17d5162f88c34b0f994b1ae87ccef50f4e",
+      "customization.py": "95a7e14e9fa84fffcc50d114c37c6284081c318d7daba420374d605cb57ff81c",
+      "__main__.py": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+      "impact.py": "758e26f51bfb715a7784694b7a29552a59c1df1d5762e3760a57af06f556ef86",
+      "desktop.py": "49c7f4ad85eb68a0a89aec7badb84ae6acabfabeca7f5e7a473f7f6551f85df6",
+      "history.py": "aa58e9deccb6d6387ca02c58e8aa9e0f146eeaafcf1939391e32859c3f65e395"
+    }
+  }
+}
