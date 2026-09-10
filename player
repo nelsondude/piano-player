@@ -9,7 +9,7 @@ PIANO_ICON="$PIANO_APP/Contents/Resources/PianoPlayer.icns"
 PIANO_ENGINE="$PIANO_APP/Contents/Resources/engine"
 mkdir -p "$PIANO_APP/Contents/MacOS" "$PIANO_ENGINE"
 uv run python - "$PIANO_ROOT" "$PIANO_ENGINE" "$PIANO_APP" <<'PY'
-import plistlib,shutil,sys
+import plistlib,shutil,sys,tomllib
 from pathlib import Path
 root,engine,app=map(Path,sys.argv[1:])
 existing=app/'Contents/Info.plist'
@@ -19,9 +19,10 @@ for name in ('pyproject.toml','uv.lock'):
     shutil.copy2(root/name,engine/name)
 (engine/'.python-version').write_text(f'{sys.version_info.major}.{sys.version_info.minor}\n')
 shutil.copytree(root/'piano_player',engine/'piano_player',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
+version=tomllib.loads((root/'pyproject.toml').read_text())['project']['version']
 plist={'CFBundleExecutable':'PianoPlayer','CFBundleIdentifier':'local.alex.piano-player',
        'CFBundleName':'Piano Player','CFBundleDisplayName':'Piano Player','CFBundlePackageType':'APPL',
-       'CFBundleShortVersionString':'0.1','CFBundleVersion':'1','LSMinimumSystemVersion':'13.0',
+       'CFBundleShortVersionString':version,'CFBundleVersion':version,'LSMinimumSystemVersion':'13.0',
        'NSHighResolutionCapable':True,'CFBundleIconFile':'PianoPlayer.icns','PianoEngineRoot':'@bundle'}
 existing.write_bytes(plistlib.dumps(plist))
 PY
@@ -68,8 +69,8 @@ config.write_text('\n'.join(
     for line in lines
 ) + '\n')
 PY
-if [[ ! -f "$PIANO_BINARY" || macos/PianoPlayer.swift -nt "$PIANO_BINARY" ]]; then
-  swiftc -O -swift-version 5 -parse-as-library macos/PianoPlayer.swift -o "$PIANO_BINARY" -framework SwiftUI -framework AppKit
+if [[ ! -f "$PIANO_BINARY" || "$PIANO_ROOT/player" -nt "$PIANO_BINARY" || macos/PianoPlayer.swift -nt "$PIANO_BINARY" || macos/AuroraRenderer.swift -nt "$PIANO_BINARY" ]]; then
+  swiftc -O -target "$(uname -m)-apple-macosx13.0" -swift-version 5 -parse-as-library macos/PianoPlayer.swift macos/AuroraRenderer.swift -o "$PIANO_BINARY" -framework SwiftUI -framework AppKit
 fi
 codesign --force --sign - "$PIANO_APP" >/dev/null 2>&1
 if [[ "${1:-}" != "--build-only" ]]; then

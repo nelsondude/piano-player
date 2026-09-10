@@ -148,7 +148,7 @@ final class Player: ObservableObject {
     @Published var touch = UserDefaults.standard.object(forKey: "touch") as? Double ?? 0.5
     @Published var outputMode = UserDefaults.standard.string(forKey: "outputMode") ?? "instrument"
     @Published var showKeyboard = UserDefaults.standard.object(forKey: "showKeyboard") as? Bool ?? true
-    @Published var activeNotes: Set<Int> = []
+    let visualState = PerformanceVisualState()
     @Published var history = PieceRecord.load()
     @Published var currentPieceID: String?
     @Published var editorVisible = false
@@ -545,12 +545,12 @@ final class Player: ObservableObject {
         syncFeedback(history[index])
     }
 
-    func currentPosition(for id: String) -> Double {
+    func currentPosition(for id: String, at date: Date = Date()) -> Double {
         guard id == currentPieceID,
               let piece = history.first(where: { $0.id == id }) else { return 0 }
         if state == "paused" { return min(piece.duration, max(0, playbackOffset)) }
         guard state == "playing", let started = currentPieceStartedAt else { return 0 }
-        return min(piece.duration, max(0, playbackOffset + Date().timeIntervalSince(started)))
+        return min(piece.duration, max(0, playbackOffset + date.timeIntervalSince(started)))
     }
 
     private func syncFeedback(_ piece: PieceRecord) {
@@ -608,12 +608,12 @@ final class Player: ObservableObject {
 
     private func setKey(_ note: Int, pressed: Bool, generation: Int) {
         guard generation == keyboardGeneration, showKeyboard else { return }
-        if pressed { activeNotes.insert(note) } else { activeNotes.remove(note) }
+        visualState.setKey(note, pressed: pressed)
     }
 
     private func clearKeyboard() {
         keyboardGeneration += 1
-        activeNotes.removeAll()
+        visualState.clear()
     }
 
     func toggleKeyboard() {
@@ -903,6 +903,234 @@ final class Player: ObservableObject {
 
 }
 
+// Note-rate updates must never invalidate transport, settings, or the structure sidebar.
+@MainActor
+final class PerformanceVisualState: ObservableObject {
+    private(set) var activeNotes: Set<Int> = []
+    private(set) var attacks: [VisualAttack] = []
+
+    func setKey(_ note: Int, pressed: Bool) {
+        guard pressed || activeNotes.contains(note) else { return }
+        objectWillChange.send()
+        if pressed {
+            activeNotes.insert(note)
+            let now = ProcessInfo.processInfo.systemUptime
+            attacks.removeAll { now - $0.time > 4 }
+            attacks.append(VisualAttack(note: note, time: now))
+            if attacks.count > 128 { attacks.removeFirst(attacks.count - 128) }
+        } else { activeNotes.remove(note) }
+    }
+
+    func clear() {
+        guard !activeNotes.isEmpty || !attacks.isEmpty else { return }
+        objectWillChange.send()
+        activeNotes.removeAll()
+        attacks.removeAll()
+    }
+}
+
+struct ImmersiveAuroraView: View {
+    @ObservedObject var player: Player
+    let exit: () -> Void
+    private var busy: Bool { player.state == "loading" || player.state == "stopping" }
+    private var canSeek: Bool { player.state == "playing" || player.state == "paused" }
+
+    var body: some View {
+        ImmersiveAuroraSurface(visualState: player.visualState, playing: player.state == "playing")
+            .ignoresSafeArea()
+            .overlay(alignment: .bottom) {
+                VStack(spacing: 10) {
+                    HStack(spacing: 16) {
+                        Button(action: exit) { Image(systemName: "arrow.down.right.and.arrow.up.left") }
+                            .keyboardShortcut(.escape, modifiers: [])
+                            .help("Back to player (Escape)")
+                            .accessibilityLabel("Back to player")
+                        Spacer(minLength: 0)
+                        Button(action: player.previous) { Image(systemName: "backward.end.fill") }
+                            .disabled(player.previousPieceID == nil || busy)
+                            .help("Previous piece").accessibilityLabel("Previous piece")
+                        Button { player.seek(by: -10) } label: { Image(systemName: "gobackward.10") }
+                            .disabled(!canSeek).help("Rewind 10 seconds").accessibilityLabel("Rewind 10 seconds")
+                        Button(action: player.toggle) {
+                            Image(systemName: player.state == "playing" ? "pause.fill" : "play.fill")
+                                .font(.system(size: 18, weight: .semibold))
+                                .frame(width: 42, height: 36)
+                                .background(.white.opacity(0.13), in: RoundedRectangle(cornerRadius: 10))
+                        }
+                        .keyboardShortcut(.space, modifiers: [])
+                        .disabled(busy)
+                        .help(player.state == "playing" ? "Pause (Space)" : "Play (Space)")
+                        .accessibilityLabel(player.state == "playing" ? "Pause" : "Play")
+                        Button { player.seek(by: 10) } label: { Image(systemName: "goforward.10") }
+                            .disabled(!canSeek).help("Forward 10 seconds").accessibilityLabel("Forward 10 seconds")
+                        Button(action: player.next) { Image(systemName: "forward.end.fill") }
+                            .disabled(busy).help("Next piece").accessibilityLabel("Next piece")
+                        Spacer(minLength: 0)
+                    }
+                    .buttonStyle(.plain)
+                    .font(.system(size: 16, weight: .medium))
+                    if let id = player.currentPieceID, player.currentDuration > 0, canSeek {
+                        ImmersivePlaybackProgress(player: player, pieceID: id)
+                    } else {
+                        Text(player.detail).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 12)
+                .frame(maxWidth: 540)
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18))
+                .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(.white.opacity(0.1)))
+                .padding(20)
+            }
+            .preferredColorScheme(.dark)
+    }
+}
+
+struct ImmersivePlaybackProgress: View {
+    @ObservedObject var player: Player
+    let pieceID: String
+    @State private var scrubbing = false
+    @State private var scrubPosition = 0.0
+    private func time(_ seconds: Double) -> String {
+        let total = max(0, Int(seconds))
+        return String(format: "%d:%02d", total / 60, total % 60)
+    }
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.25)) { timeline in
+            let position = scrubbing ? scrubPosition : player.currentPosition(for: pieceID, at: timeline.date)
+            HStack(spacing: 10) {
+                Text(time(position)).frame(width: 36, alignment: .trailing)
+                Slider(value: Binding(get: { position }, set: { scrubPosition = $0 }),
+                       in: 0...max(1, player.currentDuration), onEditingChanged: { editing in
+                    if editing { scrubPosition = player.currentPosition(for: pieceID) }
+                    scrubbing = editing
+                    if !editing { player.seek(to: scrubPosition) }
+                })
+                .tint(.white.opacity(0.8))
+                .accessibilityLabel("Playback position")
+                Text(time(player.currentDuration)).frame(width: 36, alignment: .leading)
+            }
+            .font(.system(size: 11, design: .monospaced))
+            .foregroundStyle(.white.opacity(0.65))
+        }
+    }
+}
+
+struct ImmersiveAuroraSurface: View {
+    @ObservedObject var visualState: PerformanceVisualState
+    let playing: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var body: some View {
+        AuroraMetalView(activeNotes: visualState.activeNotes, attacks: visualState.attacks,
+                        playing: playing, reduceMotion: reduceMotion, edgeToEdge: true)
+            .accessibilityLabel("Full screen Aurora music visualizer. Press Escape to return to the player; Space to play or pause.")
+    }
+}
+
+struct PerformanceVisualizerPanel: View {
+    @ObservedObject var visualState: PerformanceVisualState
+    let playing: Bool
+    @Binding var visualizerMode: String
+    @Binding var immersiveVisualizer: Bool
+    var body: some View {
+        VStack(spacing: 16) {
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("LIVE PERFORMANCE")
+                        .font(.caption2.weight(.semibold))
+                        .tracking(1.4)
+                        .foregroundStyle(.secondary)
+                    Text(visualizerMode == "aurora" ? "Prismatic Aurora" : activeNoteSummary)
+                        .font(.title3.weight(.medium))
+                }
+                Spacer(minLength: 8)
+                Picker("Visualizer", selection: $visualizerMode) {
+                    Text("Keyboard").tag("keyboard")
+                    Text("Aurora").tag("aurora")
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .frame(maxWidth: 185)
+                if visualizerMode == "aurora" {
+                    Button { immersiveVisualizer = true } label: {
+                        Image(systemName: "arrow.up.left.and.arrow.down.right")
+                    }
+                    .buttonStyle(.plain)
+                    .help("Immerse in Aurora")
+                    .accessibilityLabel("Immerse in Aurora")
+                }
+            }
+            if visualizerMode == "aurora" {
+                AuroraVisualizer(activeNotes: visualState.activeNotes,
+                                 attacks: visualState.attacks, playing: playing)
+                    .frame(height: 440)
+            } else {
+                GeometryReader { geometry in
+                    PianoKeyboardView(activeNotes: visualState.activeNotes, height: geometry.size.height)
+                }
+                .aspectRatio(4.5, contentMode: .fit)
+            }
+        }
+        .padding(20)
+        .frame(maxWidth: 1200)
+        .transition(.opacity)
+    }
+
+    private var activeNoteSummary: String {
+        if !playing { return "Ready at the keys" }
+        if visualState.activeNotes.isEmpty { return "Listening for the next phrase" }
+        return visualState.activeNotes.count == 1 ? "1 key held" : "\(visualState.activeNotes.count) keys held"
+    }
+
+}
+
+// Kept on the same output-latency clock as the keys, including repeated attacks.
+struct VisualAttack {
+    let note: Int
+    let time: TimeInterval
+}
+
+struct AuroraVisualizer: View {
+    let activeNotes: Set<Int>
+    let attacks: [VisualAttack]
+    let playing: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        AuroraMetalView(activeNotes: activeNotes, attacks: attacks, playing: playing,
+                        reduceMotion: reduceMotion)
+        .background(Color(red: 0.012, green: 0.018, blue: 0.045))
+        .overlay(alignment: .topLeading) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text("A U R O R A").font(.system(size: 11, weight: .semibold, design: .monospaced))
+                Text(playing ? "A living sculpture of your performance" : "Light follows every note")
+                    .font(.system(size: 11)).foregroundStyle(.white.opacity(0.45))
+            }
+            .foregroundStyle(.white.opacity(0.85)).padding(22)
+            .allowsHitTesting(false)
+        }
+        .overlay(alignment: .bottom) {
+            HStack {
+                Text("BASS")
+                Rectangle().fill(LinearGradient(colors: [.cyan, .blue, .purple, .pink, .orange],
+                                               startPoint: .leading, endPoint: .trailing))
+                    .frame(height: 1).opacity(0.5)
+                Text("TREBLE")
+            }
+            .font(.system(size: 8, weight: .medium, design: .monospaced))
+            .tracking(2).foregroundStyle(.white.opacity(0.4)).padding(22)
+            .allowsHitTesting(false)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 22))
+        .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(.white.opacity(0.09)))
+        .shadow(color: .indigo.opacity(0.15), radius: 24, y: 12)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Prismatic Aurora music visualizer")
+        .accessibilityValue("\(activeNotes.count) keys held. Bass on the left, treble on the right.")
+    }
+
+}
+
 struct PianoKeyboardView: View {
     let activeNotes: Set<Int>
     var height: CGFloat = 72
@@ -999,6 +1227,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 struct PlayerView: View {
     @ObservedObject var player: Player
     @AppStorage("showStructure") private var showStructure = true
+    @AppStorage("visualizerMode") private var visualizerMode = "aurora"
+    @State private var immersiveVisualizer = false
+    @State private var enteredFullScreenForAurora = false
     @State private var personalizationExpanded = false
     @State private var showingHistory = false
     @State private var feedbackTarget: FeedbackNoteTarget?
@@ -1028,7 +1259,9 @@ struct PlayerView: View {
     ]
     var body: some View {
         GeometryReader { proxy in
-            if proxy.size.width >= 860 {
+            if immersiveVisualizer {
+                ImmersiveAuroraView(player: player) { immersiveVisualizer = false }
+            } else if proxy.size.width >= 860 {
                 HStack(spacing: 0) {
                     if showStructure && proxy.size.width >= 1120 {
                         ScrollView(.vertical) {
@@ -1064,7 +1297,22 @@ struct PlayerView: View {
                 }
             }
         }
+        .ignoresSafeArea(.container, edges: immersiveVisualizer ? .all : [])
         .frame(minWidth: 380, minHeight: 520)
+        .toolbar(immersiveVisualizer ? .hidden : .automatic, for: .windowToolbar)
+        .onChange(of: immersiveVisualizer) { enabled in
+            guard let window = NSApp.keyWindow ?? NSApp.windows.first(where: { $0.title == "Piano Player" }) else { return }
+            if enabled {
+                enteredFullScreenForAurora = !window.styleMask.contains(.fullScreen)
+                if enteredFullScreenForAurora { window.toggleFullScreen(nil) }
+            } else {
+                if enteredFullScreenForAurora && window.styleMask.contains(.fullScreen) { window.toggleFullScreen(nil) }
+                enteredFullScreenForAurora = false
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didExitFullScreenNotification)) { _ in
+            if immersiveVisualizer { immersiveVisualizer = false }
+        }
         .animation(.easeInOut(duration: 0.18), value: player.showKeyboard)
         .background(Color(nsColor: .windowBackgroundColor))
         .toolbar {
@@ -1077,9 +1325,9 @@ struct PlayerView: View {
             }
             ToolbarItem {
                 Button(action: player.toggleKeyboard) {
-                    Label(player.showKeyboard ? "Hide keyboard" : "Show keyboard", systemImage: "pianokeys")
+                    Label(player.showKeyboard ? "Hide visualizer" : "Show visualizer", systemImage: "pianokeys")
                 }
-                .help(player.showKeyboard ? "Hide keyboard" : "Show keyboard")
+                .help(player.showKeyboard ? "Hide visualizer" : "Show visualizer")
             }
             ToolbarItem(placement: .primaryAction) {
                 Button(action: toggleFullScreen) {
@@ -1176,37 +1424,12 @@ struct PlayerView: View {
     }
 
     private var keyboardPanel: some View {
-        VStack(spacing: 20) {
-            HStack {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("LIVE PERFORMANCE")
-                        .font(.caption2.weight(.semibold))
-                        .tracking(1.4)
-                        .foregroundStyle(.secondary)
-                    Text(activeNoteSummary)
-                        .font(.title3.weight(.medium))
-                }
-                Spacer()
-            }
-            GeometryReader { geometry in
-                PianoKeyboardView(activeNotes: player.activeNotes,
-                                  height: geometry.size.height)
-            }
-            .aspectRatio(4.5, contentMode: .fit)
-        }
-        .padding(20)
-        .frame(maxWidth: 1000)
-        .transition(.opacity.combined(with: .move(edge: .leading)))
+        PerformanceVisualizerPanel(visualState: player.visualState, playing: player.state == "playing",
+                                   visualizerMode: $visualizerMode, immersiveVisualizer: $immersiveVisualizer)
     }
 
     private func toggleFullScreen() {
         (NSApp.keyWindow ?? NSApp.windows.first(where: { $0.title == "Piano Player" }))?.toggleFullScreen(nil)
-    }
-
-    private var activeNoteSummary: String {
-        if player.state != "playing" { return "Ready at the keys" }
-        if player.activeNotes.isEmpty { return "Listening for the next phrase" }
-        return player.activeNotes.count == 1 ? "1 key held" : "\(player.activeNotes.count) keys held"
     }
 
     private var controls: some View {

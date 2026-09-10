@@ -1,0 +1,36 @@
+{
+  "original": {
+    "cpu_percent": 26.310246066265847,
+    "elapsed_seconds": 8.024349124985747,
+    "main_loop_max_ms": 55.372041650116444,
+    "main_loop_p95_ms": 23.14549998845905,
+    "note_batches": 40,
+    "root_invalidations_from_notes": 1464,
+    "stalls_over_100ms": 0
+  },
+  "fixed": {
+    "cpu_percent": 20.052985821146983,
+    "elapsed_seconds": 8.004782999982126,
+    "main_loop_max_ms": 91.57175000291318,
+    "main_loop_p95_ms": 13.05654167663306,
+    "note_batches": 40,
+    "root_invalidations_from_notes": 0,
+    "stalls_over_100ms": 0
+  },
+  "keyboard_control": {
+    "cpu_percent": 13.562793334431777,
+    "elapsed_seconds": 8.011129958322272,
+    "main_loop_max_ms": 83.43624998815358,
+    "main_loop_p95_ms": 13.769541634246707,
+    "note_batches": 40,
+    "root_invalidations_from_notes": 0,
+    "stalls_over_100ms": 0
+  },
+  "method": "Eight-second silent replay of 40 eight-note batches through PLAYER_KEYS into the real PlayerView in a separate 1400x900 native window. Main-loop timer target: 10 ms. Timing varies with system load; note-driven root invalidation count is the deterministic regression.",
+  "budgets": {
+    "main_loop_p95_ms": 20,
+    "main_loop_max_ms": 100,
+    "minimum_batches": 38,
+    "root_invalidations_from_notes": 0
+  }
+}

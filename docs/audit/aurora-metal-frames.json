@@ -1,0 +1,83 @@
+{
+  "canvas_redraw_callbacks": {
+    "cpu_percent": 19.82652534452351,
+    "elapsed_seconds": 8.007202333305031,
+    "frames": {
+      "fps": 10.302887454719592,
+      "frames": 82,
+      "gaps_over_25ms": 79,
+      "gpu_mean_ms": 0,
+      "p95_frame_gap_ms": 133.6742084240541
+    },
+    "main_loop_max_ms": 86.18179161567241,
+    "main_loop_p95_ms": 13.523458386771381,
+    "note_batches": 40,
+    "root_invalidations_from_notes": 0,
+    "stalls_over_100ms": 0
+  },
+  "metal_presented_playing": {
+    "cpu_percent": 15.42009633468259,
+    "elapsed_seconds": 8.013834499986842,
+    "frames": {
+      "fps": 59.125158282316896,
+      "frames": 474,
+      "gaps_over_25ms": 1,
+      "gpu_mean_ms": 0.6079060973431641,
+      "p95_frame_gap_ms": 16.66670828126371
+    },
+    "main_loop_max_ms": 81.13049995154142,
+    "main_loop_p95_ms": 11.09516667202115,
+    "note_batches": 40,
+    "root_invalidations_from_notes": 0,
+    "stalls_over_100ms": 0
+  },
+  "metal_presented_paused": {
+    "cpu_percent": 10.137889745221647,
+    "elapsed_seconds": 8.400781833333895,
+    "frames": {
+      "fps": 58.80731459784015,
+      "frames": 494,
+      "gaps_over_25ms": 6,
+      "gpu_mean_ms": 0.2875048608633444,
+      "p95_frame_gap_ms": 16.66670828126371
+    },
+    "main_loop_max_ms": 66.13662501331419,
+    "main_loop_p95_ms": 16.64912502747029,
+    "note_batches": 0,
+    "root_invalidations_from_notes": 0,
+    "stalls_over_100ms": 0
+  },
+  "metal_presented_immersive": {
+    "cpu_percent": 6.897491661329042,
+    "elapsed_seconds": 8.001879916642793,
+    "frames": {
+      "fps": 59.8748984138338,
+      "frames": 479,
+      "gaps_over_25ms": 1,
+      "gpu_mean_ms": 0.9333484350160385,
+      "p95_frame_gap_ms": 16.66670828126371
+    },
+    "main_loop_max_ms": 18.522833357565105,
+    "main_loop_p95_ms": 10.678458260372281,
+    "note_batches": 40,
+    "root_invalidations_from_notes": 0,
+    "stalls_over_100ms": 0
+  },
+  "method": "Eight-second native-window scenarios on the 60 Hz display. Canvas baseline counts actual renderer callbacks, not screen presentations. Metal measures drawable.presentedTime and GPU command-buffer timestamps. Playing replays 40 eight-note batches; paused sends no notes. Immersive uses the full-window visualizer. Benchmarks require at least 55 FPS and p95 presented interval <=25 ms, in addition to UI responsiveness and note-isolation checks. Timing is machine/load dependent.",
+  "release_edge_to_edge_with_dock": {
+    "cpu_percent": 10.585412846246362,
+    "elapsed_seconds": 8.004628750029951,
+    "frames": {
+      "fps": 60.000169102719106,
+      "frames": 480,
+      "gaps_over_25ms": 0,
+      "gpu_mean_ms": 1.257969532161951,
+      "p95_frame_gap_ms": 16.66670828126371
+    },
+    "main_loop_max_ms": 11.71458326280117,
+    "main_loop_p95_ms": 10.647416696883738,
+    "note_batches": 40,
+    "root_invalidations_from_notes": 0,
+    "stalls_over_100ms": 0
+  }
+}
