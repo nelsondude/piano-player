@@ -9,6 +9,7 @@ import math
 import numpy as np
 
 from .styles import STYLES, bar_tempo
+from .score_clock import ScoreClock
 
 
 def _smooth(x):
@@ -42,7 +43,7 @@ def apply_expression(piece):
     style, blueprint = piece['character'], piece['blueprint']
     width = piece['meter']['numerator'] * 4 // piece['meter']['denominator']
     count = len(piece['bars']) * width
-    old_clock = np.r_[0., np.cumsum([60 / t['bpm'] for t in piece['tempo_map']])]
+    old_clock = ScoreClock.from_tempo_map(piece['tempo_map'], end_beat=count)
     base = piece['bpm']
     plan = piece['story']['plan']
     groups = {}
@@ -59,12 +60,15 @@ def apply_expression(piece):
         first, last = ids[0], ids[-1]
         item = plan[last]
         section_end = last == len(plan) - 1 or plan[last + 1]['section'] != item['section']
-        important = item['section'] == 'coda' or (section_end and item['section'] != 'apex')
+        bridged = any(plan[i].get('crest_window') for i in ids)
+        important = item['section'] == 'coda' or (section_end and not bridged)
         # Stable phrase-specific variation does not consume the composer's RNG.
         rng = random.Random(f'expression-v1:{piece["seed"]}:{blueprint}:{name}')
         release = ordinary * rng.uniform(.85, 1.15)
         if important:
             release = rng.uniform(.16, .22) if style != 'driving' else rng.uniform(.10, .15)
+        if bridged:
+            release = min(release, .045)
         if item['section'] == 'coda':
             release = rng.uniform(.20, .25)
         # Ground maintains its pulse except at larger variation/coda boundaries.
@@ -124,14 +128,16 @@ def apply_expression(piece):
     for phrase in phrases:
         span = tempos[phrase['first_beat']:phrase['end_beat']]
         phrase['release_actual_percent'] = round(100 * (1 - span[-1] / max(span)), 4)
-    clock = np.r_[0., np.cumsum(60 / tempos)]
-    indices = np.arange(count + 1)
+    clock = ScoreClock.from_tempo_map(
+        ({'beat': index, 'bpm': bpm} for index, bpm in enumerate(tempos)),
+        end_beat=count,
+    )
 
     def time(beat):
-        return float(np.interp(beat, indices, clock))
+        return clock.seconds_at(beat).value
 
     def remap(seconds):
-        return time(float(np.interp(seconds, old_clock, indices)))
+        return time(old_clock.beat_at(seconds).value)
 
     for note in piece['notes']:
         micro = note['start'] - note['grid_time']
@@ -142,7 +148,7 @@ def apply_expression(piece):
         if note['role'] == 'bass' or note['role'].startswith(('accompaniment', 'flowing-pulse')):
             delta *= .55
         note.update(grid_time=round(grid, 6), start=round(start, 6),
-                    duration=round(max(.001, min(duration, clock[-1] - start)), 6),
+                    duration=round(max(.001, min(duration, clock.duration.value - start)), 6),
                     velocity=max(26, min(104, note['velocity'] + round(delta))))
     # Sparse melodies can answer a bass after the crest. Keep that earlier
     # support swell from overtaking the phrase's foreground voice.
@@ -158,10 +164,13 @@ def apply_expression(piece):
                 note['velocity'] = min(note['velocity'], ceiling)
     # Retain fixed-millisecond pedal clearing around harmonic boundaries.
     for pedal in piece['pedals']:
-        boundary = min(range(len(piece['bars']) + 1), key=lambda i: abs(old_clock[i*width] - pedal['time']))
-        offset = pedal['time'] - old_clock[boundary*width]
-        pedal['time'] = round(max(0., min(clock[-1],
-            clock[boundary*width] + offset if abs(offset) <= .2 else remap(pedal['time']))), 6)
+        boundary = min(range(len(piece['bars']) + 1),
+                       key=lambda i: abs(old_clock.seconds_at(i * width).value - pedal['time']))
+        boundary_time = old_clock.seconds_at(boundary * width).value
+        offset = pedal['time'] - boundary_time
+        pedal['time'] = round(max(0., min(clock.duration.value,
+            clock.seconds_at(boundary * width).value + offset
+            if abs(offset) <= .2 else remap(pedal['time']))), 6)
     piece['notes'].sort(key=lambda n: (n['start'], n['pitch'], n['role']))
     # Fixed millisecond microtiming can slightly shorten a previously safe gap.
     active = {}
@@ -173,7 +182,7 @@ def apply_expression(piece):
     for i, bar in enumerate(piece['bars']):
         bar.update(start=round(time(i*width), 6), end=round(time((i+1)*width), 6),
                    tempo_bpm=round(float(tempos[i*width]), 6))
-    piece['duration'] = round(float(clock[-1]), 6)
+    piece['duration'] = round(clock.duration.value, 6)
     piece['tempo_map'] = [{'beat': i, 'bpm': float(value)} for i, value in enumerate(tempos)]
     piece['performance'] = dict(version=1, expression=amount,
         label='Restrained' if amount == 0 else 'Natural' if amount == .5 else 'Expansive' if amount == 1 else 'Custom',

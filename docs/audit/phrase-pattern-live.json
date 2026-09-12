@@ -1,0 +1,125 @@
+{
+  "piece_id": "1576b24506abeca273c31899",
+  "seed": 74866289,
+  "palette": {
+    "home": "alberti",
+    "moving": "triad-arch",
+    "release": "rolled-chord",
+    "version": 1
+  },
+  "shape": "continuous-line",
+  "new_accompaniment_notes": 319,
+  "events": [
+    {
+      "event": "composition",
+      "time": 1789188630.2181919,
+      "seconds": 0.041641540941782296,
+      "seed": 74866289,
+      "style": "driving",
+      "coherence": 1.0,
+      "customization": {
+        "pace": 1.0,
+        "texture": 0.29654309640522875,
+        "touch": 0.9229738280747473,
+        "expression": 1.0
+      },
+      "meter": "4/4",
+      "meter_preference": "auto",
+      "bars": 88,
+      "tonic": 1,
+      "mode": "minor",
+      "journey": {
+        "policy": "smooth",
+        "version": 2,
+        "planner_seed": 74866289,
+        "index": 0,
+        "tonic": 1,
+        "mode": "minor",
+        "relation": "opening",
+        "shared_pitch_classes": 7,
+        "regions": [
+          4
+        ],
+        "recent": [
+          {
+            "tonic": 1,
+            "mode": "minor"
+          }
+        ],
+        "opening_tempo_ratio": 1.0,
+        "opening_velocity_shift": 0
+      },
+      "blueprint": "developmental_arch",
+      "expression": "Expansive"
+    },
+    {
+      "event": "composition",
+      "time": 1789188739.084856,
+      "seconds": 0.0674327090382576,
+      "seed": 74866290,
+      "style": "driving",
+      "coherence": 1.0,
+      "customization": {
+        "pace": 1.0,
+        "texture": 0.29654309640522875,
+        "touch": 0.9229738280747473,
+        "expression": 1.0
+      },
+      "meter": "12/8",
+      "meter_preference": "auto",
+      "bars": 64,
+      "tonic": 1,
+      "mode": "dorian",
+      "journey": {
+        "policy": "smooth",
+        "version": 2,
+        "planner_seed": 74866289,
+        "index": 1,
+        "tonic": 1,
+        "mode": "dorian",
+        "relation": "modal_neighbour",
+        "shared_pitch_classes": 6,
+        "regions": [
+          4,
+          11
+        ],
+        "recent": [
+          {
+            "tonic": 1,
+            "mode": "minor"
+          },
+          {
+            "tonic": 1,
+            "mode": "dorian"
+          }
+        ],
+        "gap_before_seconds": 0.55,
+        "opening_tempo_ratio": 0.8031417852594903,
+        "opening_velocity_shift": -8
+      },
+      "blueprint": "developmental_arch",
+      "expression": "Expansive"
+    },
+    {
+      "event": "first_audio",
+      "time": 1789188741.4400399,
+      "style": "driving",
+      "seed": 74866289,
+      "uptime_seconds": 147.96192729193717,
+      "live": true
+    },
+    {
+      "event": "live_health",
+      "time": 1789188747.293198,
+      "seed": 74866289,
+      "max_process_seconds": 0.014040665933862329,
+      "block_seconds": 0.046439909297052155,
+      "effective_gain": 4.0,
+      "editor_open": false
+    }
+  ],
+  "version": "0.1.5",
+  "final_state": "paused",
+  "final_position": 0,
+  "volume_restored": 1
+}

@@ -48,11 +48,21 @@ def synthesize(piece, missing_sections=()):
 
 
 class ValidationTests(unittest.TestCase):
-    def _validate(self, audio):
+    def _validate(self, audio, piece=None):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "fixture.wav"
             sf.write(path, audio, SR, subtype="FLOAT")
-            return validate(fixture_piece(), path)
+            return validate(fixture_piece() if piece is None else piece, path)
+
+    def test_small_harmonic_palette_moves_but_final_cadence_alone_is_insufficient(self):
+        piece = fixture_piece()
+        for i, bar in enumerate(piece['bars']):
+            bar['root'] = (0, 5)[i % 2]
+        audio = synthesize(piece)
+        self.assertTrue(self._validate(audio, piece)['checks']['harmonic_movement'])
+        for bar in piece['bars'][:-2]:
+            bar['root'] = 0
+        self.assertFalse(self._validate(audio, piece)['checks']['harmonic_movement'])
 
     def test_note_aligned_audio_passes_with_deliberate_breaths(self):
         report = self._validate(synthesize(fixture_piece()))

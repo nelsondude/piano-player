@@ -65,10 +65,104 @@ def choose(seed, index, previous=None, fixed_mode=None):
     return rng.choices(choices, weights=weights, k=1)[0]
 
 
+def _pitch_classes(value):
+    """Read pitch classes from optional saved bar support metadata."""
+    if isinstance(value, dict):
+        for key in ('harmonic_pitch_classes', 'pitch_classes', 'support_pitch_classes',
+                    'pitches', 'notes', 'support', 'pitch', 'pitch_class', 'pc'):
+            if key in value:
+                return _pitch_classes(value[key])
+        return set()
+    if not isinstance(value, (list, tuple, set)):
+        return set()
+    result = set()
+    for pitch in value:
+        if isinstance(pitch, (int, float)) and not isinstance(pitch, bool):
+            result.add(int(pitch) % 12)
+        elif isinstance(pitch, dict):
+            result.update(_pitch_classes(pitch))
+    return result
+
+
+def _bar_support(score, first):
+    """Find the realized harmonic support at a score boundary when saved."""
+    if not isinstance(score, dict):
+        return set()
+    bars = score.get('bars')
+    if not isinstance(bars, (list, tuple)) or not bars:
+        return set()
+    bar = bars[0] if first else bars[-1]
+    if not isinstance(bar, dict):
+        return set()
+
+    # Newer scores may save the actual members, which is more informative
+    # than reconstructing a tonic triad (especially for non-tonic openings).
+    for key in ('harmonic_pitch_classes', 'support_pitch_classes', 'harmonic_support',
+                'support_pitches', 'chord_pitches', 'support'):
+        support = _pitch_classes(bar.get(key))
+        if support:
+            return support
+
+    # Existing scores record the bar root and chord.  Reconstruct the actual
+    # mode-native chord quality from its scale degree; treating every saved
+    # root as a tonic major/minor triad would misread, for example, vi.
+    root = bar.get('root')
+    tonic, mode = score.get('tonic'), score.get('mode', 'minor')
+    if (isinstance(root, (int, float)) and not isinstance(root, bool)
+            and isinstance(tonic, (int, float)) and not isinstance(tonic, bool)
+            and mode in SCALES):
+        relative = (int(root) - int(tonic)) % 12
+        try:
+            degree = SCALES[mode].index(relative)
+        except ValueError:
+            degree = None
+        if degree is not None:
+            offsets = (0, 2, 4)
+            support = {(int(tonic) + SCALES[mode][(degree + offset) % 7]) % 12
+                       for offset in offsets}
+            if str(bar.get('chord', '')).endswith('7'):
+                support.add((int(tonic) + SCALES[mode][(degree + 6) % 7]) % 12)
+            return support
+
+    # A score produced by an intermediate engine may not have root metadata,
+    # but can still have tagged support notes.  Avoid melodic notes here: they
+    # are not reliable evidence of the chord used for a handover.
+    bar_index = 0 if first else len(bars) - 1
+    notes = score.get('notes')
+    support = set()
+    if isinstance(notes, (list, tuple)):
+        for note in notes:
+            if not isinstance(note, dict) or note.get('bar') != bar_index:
+                continue
+            role = note.get('role', '')
+            if role == 'bass' or role == 'tonal-support' or str(role).startswith('accompaniment'):
+                support.update(_pitch_classes([note.get('pitch')]))
+    return support
+
+
+def _boundary_support(score, first):
+    support = _bar_support(score, first)
+    if support:
+        return support
+    if not isinstance(score, dict):
+        return set()
+    tonic, mode = score.get('tonic'), score.get('mode', 'minor')
+    if isinstance(tonic, (int, float)) and not isinstance(tonic, bool) and mode in SCALES:
+        return triad(int(tonic), mode)
+    return set()
+
+
 def transition_gap(previous, following):
     """Complete key releases before a new opening; let compatible decay continue."""
-    old = triad(previous['tonic'],previous.get('mode','minor'))
-    new = triad(following['tonic'],following.get('mode','minor'))
+    # Prefer the saved boundary bars.  A harmonic behavior can intentionally
+    # open away from tonic, so comparing only score-level tonic triads can
+    # understate the rub at a handover.  Decision dictionaries and old scores
+    # without bars do not reveal the next opening; use the longer conservative
+    # gap until that score has been composed and its boundary is available.
+    if not isinstance(following, dict) or not following.get('bars'):
+        return 1.25
+    old = _boundary_support(previous, first=False)
+    new = _boundary_support(following, first=True)
     # A semitone between chord tones deserves more decay before the new attack.
     rub = any((a-b)%12 in (1,11) for a in old for b in new)
     return 1.25 if rub else .55

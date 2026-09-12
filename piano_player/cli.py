@@ -20,8 +20,8 @@ from .validate import validate
 from .playback import join_tail
 
 
-def generate(renderer, seed, bars, directory, tonic=None, style=None, coherence=.7, customization=None, meter="4/4", blueprint=None, mode=None, journey_context=None):
-    piece = compose(seed, bars, tonic, style=style, coherence=coherence, customization=customization, meter=meter, blueprint=blueprint, mode=mode)
+def generate(renderer, seed, bars, directory, tonic=None, style=None, coherence=.7, customization=None, meter="4/4", blueprint=None, mode=None, journey_context=None, recent_behaviors=()):
+    piece = compose(seed, bars, tonic, style=style, coherence=coherence, customization=customization, meter=meter, blueprint=blueprint, mode=mode, recent_behaviors=recent_behaviors)
     if journey_context is not None:
         from .journey import prepare
         piece = prepare(piece, **journey_context)
@@ -88,7 +88,8 @@ def _play(renderer, args):
     count = 0
     piece, path = generate(renderer, seed, decision["bars"], args.output, decision["tonic"],
                            decision["style"], coherence=coherence, customization=customization, meter=getattr(args, 'meter', '4/4'), blueprint=getattr(args, 'blueprint', None), mode=decision['mode'] if journey=='smooth' else getattr(args, 'mode', 'auto'),
-                           journey_context=dict(previous=previous,decision=decision['journey'],planner_seed=planner.seed,index=count) if journey=='smooth' else None)
+                           journey_context=dict(previous=previous,decision=decision['journey'],planner_seed=planner.seed,index=count) if journey=='smooth' else None,
+                           recent_behaviors=decision['recent_behaviors'])
     current, sr = sf.read(path,dtype='float32',always_2d=True)
     buffers = queue.Queue(maxsize=2)
     stop_requested = threading.Event()
@@ -146,7 +147,8 @@ def _play(renderer, args):
             try:
                 piece,path=generate(renderer,seed,decision['bars'],args.output,decision['tonic'],
                                     decision['style'],coherence=coherence, customization=customization, meter=getattr(args, 'meter', '4/4'), blueprint=getattr(args, 'blueprint', None), mode=decision['mode'] if journey=='smooth' else getattr(args, 'mode', 'auto'),
-                           journey_context=dict(previous=previous,decision=decision['journey'],planner_seed=planner.seed,index=count) if journey=='smooth' else None)
+                           journey_context=dict(previous=previous,decision=decision['journey'],planner_seed=planner.seed,index=count) if journey=='smooth' else None,
+                           recent_behaviors=decision['recent_behaviors'])
                 following,_=sf.read(path,dtype='float32',always_2d=True)
                 current=join_tail(tail,following)
             except Exception:

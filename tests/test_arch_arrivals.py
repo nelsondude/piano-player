@@ -18,15 +18,10 @@ class ArchArrivalTests(unittest.TestCase):
             self.assertLessEqual(len(lead),2*len(bars))
             self.assertLess(max(n['velocity'] for n in lead),80)
 
-    def test_crest_arrives_without_texture_refilling_or_added_dissonance(self):
+    def test_crest_keeps_motion_without_an_added_ornament(self):
         for p in self.pieces():
-            i=next(i for i,b in enumerate(p['bars']) if b['section']=='apex')
-            self.assertEqual(p['bars'][i]['root'],p['tonic'])
-            ns=[n for n in p['notes'] if n['bar']==i]
-            lead=[n for n in ns if n['role']=='motif']
-            self.assertEqual(len(lead),1)
-            self.assertEqual(lead[0]['pitch']%12,p['tonic'])
+            window=p['story']['intensity']
+            ns=[n for n in p['notes'] if window['first_bar']<=n['bar']<=window['last_bar']]
+            self.assertGreater(len([n for n in ns if n['role']=='motif']),2)
             self.assertFalse(any(n['role']=='appoggiatura' for n in ns))
-            self.assertLessEqual(sum(n['role'].startswith('accompaniment') or n['role']=='flowing-pulse' for n in ns),3)
-            previous=[n for n in p['notes'] if n['bar']==i-1 and n['role']=='motif']
-            self.assertLessEqual(abs(lead[0]['pitch']-previous[-1]['pitch']),7)
+            self.assertNotIn('apex',{b['section'] for b in p['bars']})

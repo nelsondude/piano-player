@@ -28,7 +28,7 @@ On first setup, load `/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki` an
 
 Explicit render/verify outputs stay under `renders/` (ignored by Git). Playback uses temporary current/next files and cleans them up; use `--keep` to retain a session. JSON records the original score/performance and the report records audio measurements plus plugin/state provenance. MIDI contains the performed timing in seconds, including rubato and sustain. `Ctrl-C` stops playback. `--gain 4` requests a +12 dB boost; offline renders reduce the whole file uniformly if needed for headroom, preserving relative dynamics.
 
-Composition plans the whole piece before realizing notes: question, partial answer, rising tension, retreat, a single apex, changed return and release. Seeded motifs, transformed phrases, contrasting textures, harmonic pacing, shared tempo movement, hand offsets and repedaling follow that plan. The default 48-bar form varies in pace between pieces. CLI continuous playback renders the next piece while a background audio writer plays the current one and mixes its opening under the previous piece's release tail. A slow render is reported rather than concealed.
+Composition plans the whole piece before realizing notes: question, partial answer, rising tension, retreat, a continuous expressive crest, release and changed return. A mode-native harmonic behavior connects the opening and later phrases through related chords, harmonic rhythm and bass movement. Seeded motifs, transformed phrases, contrasting textures, shared tempo movement, hand offsets and repedaling follow that plan. The default 48-bar form varies in pace between pieces. CLI continuous playback renders the next piece while a background audio writer plays the current one and mixes its opening under the previous piece's release tail. A slow render is reported rather than concealed.
 
 Verification checks real audio duration, activity, peak, velocity spread and structural correlation, bounded timing, sustain events, pitch/harmonic movement and distinct renders across seeds. These checks catch defects; they do not prove artistic quality or that a listener will mistake it for a pianist. See `docs/DECISIONS.md` for checkpoint evidence and current limitations.
 
@@ -112,3 +112,12 @@ See [docs/JOURNEY.md](docs/JOURNEY.md) for behavior, evidence and limits.
 Choose a fixed Mood in the native app when you want every new piece to stay
 Minor, Major, Dorian, or Mixolydian. Auto retains tonal variety. Smooth Journey
 can still move through compatible home keys when a mood is fixed.
+
+
+New pieces choose from 20 additional arpeggio, broken-chord, alternating-chord,
+held/pulsed-chord and combined accompaniment patterns. Each piece establishes a
+small palette suited to its character and meter, with contrasting episodes and
+familiar returns. Five additional melodic phrase shapes provide connected lines,
+earlier answers and sustained gestures alongside the existing call/response.
+This applies automatically to new generations; archived pieces retain their
+original performance. See [phrase variety and research](docs/PHRASE_VARIETY.md).

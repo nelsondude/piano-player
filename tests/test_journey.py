@@ -37,7 +37,8 @@ class JourneyTests(unittest.TestCase):
                 duplicate=engine._piece(settings,100+index,planner,index,previous)[0]
                 self.assertEqual(piece,duplicate)
                 base=compose(piece['seed'],len(piece['bars']),piece['tonic'],style=piece['character'],
-                             mode=piece['mode'],customization=settings[2],meter=meter,blueprint='auto')
+                             mode=piece['mode'],customization=settings[2],meter=meter,blueprint='auto',
+                             harmonic_behavior=piece['harmonic_identity']['behavior'])
                 self.assertEqual([(n['pitch'],n['beat'],n['role']) for n in piece['notes']],
                                  [(n['pitch'],n['beat'],n['role']) for n in base['notes']])
                 self.assertTrue(all(meter_checks(piece).values()))

@@ -157,7 +157,8 @@ def _objective_4(piece):
     problems = []
     if _relative_signature(opening_notes, opening_origin) != _relative_signature(return_notes, return_origin):
         problems.append("first changed-return phrase is not a literal sounding recall over its available span")
-    apex = _notes(piece, _section_bars(piece, "apex"))
+    crest_bars = _section_bars(piece, "development")[-4:] if piece.get('story',{}).get('intensity') else _section_bars(piece, "apex")
+    apex = _notes(piece, crest_bars)
     if return_origin <= min((n["beat"] for n in apex), default=-1):
         problems.append("changed return does not occur after the apex")
     final_resolutions = [n for n in piece["notes"] if n["role"] == "resolution"]
@@ -167,7 +168,8 @@ def _objective_4(piece):
     if not apex_motif or not return_notes:
         problems.append("apex or changed return has no motif notes for release comparison")
     else:
-        if median(n["velocity"] for n in return_notes) >= median(n["velocity"] for n in apex_motif):
+        gentle = (piece.get("story", {}).get("intensity") or {}).get("kind") == "gentle-wave"
+        if not gentle and median(n["velocity"] for n in return_notes) >= median(n["velocity"] for n in apex_motif):
             problems.append("changed return does not release below apex motif velocity")
         # An arrival can culminate through harmonic resolution and duration.
         # Requiring every returning pitch to be below it forced octave jumps

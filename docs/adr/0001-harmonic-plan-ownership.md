@@ -145,3 +145,45 @@ owns this chord change; realization supplies a sustained tonic foreground with
 bounded support. Retreat retains its existing moving harmonic plan while adding
 a quiet melodic echo. Neither change alters role capacity or theme recall
 ownership. See docs/ARCH_RETREAT_AND_CLIMAX.md for archived evidence and gates.
+
+## Amendment: continuous development, planner version 4
+
+The September 12 listening report supersedes the supported one-bar tonic apex.
+New arches omit that role. The allocator assigns its bar to development (now up
+to36 bars), maintaining full four-bar sentences in regular forms and exact total
+length. The last harmonic phrase remains moving/open into release. A separate
+phrase intensity annotation cannot rewrite chords or insert a closing cadence.
+Its melodic/performance bridge retains motion and leaves finality to the ending.
+See docs/PHRASE_CREST.md for the implementation and listening gates.
+
+## Amendment: connected harmonic behaviors, planner version 5
+
+Listening across recent scores exposed a fixed opening and repeated stable-role
+material despite different melodies and keys. The user requires variety across
+whole pieces, continuity with the opening, and mode-native harmonic language.
+
+The harmonic planner now selects one behavior per score from a bounded vocabulary
+in `harmonic_behavior.py`. Question, rocking, descending and hovering have
+separately authored material for minor, major, Dorian and Mixolydian. Stable and
+mobile roles draw from that same family. Ground remains an explicit invariant.
+
+The interface receives the actual shaped theme, an optional requested behavior,
+and bounded recent behavior IDs. Only the source head is currently an explicit
+theme-support requirement; later realization still handles other theme tones.
+The result adds a stable behavior ID, chord-member bass degrees, and phrase
+relations. Composition derives inversions from this result rather than selecting
+them in form allocation, and coordinates variation over resolved harmonic spans.
+Realization chooses nearby bass octaves without changing harmonic intent.
+
+Refrain A recovers the full opening chord span and the sounded source theme.
+Unlike the arch's changed return, a refrain A need not end on tonic: its identity
+may include a non-tonic ending, and the coda still provides final resolution.
+The final cadence policies remain explicit per mode. Sustained and rocking
+mobile phrases have bounded behavior-specific movement checks; the generic
+three-chords-per-unit and four-roots-per-piece rules are not universal contracts.
+Structural validation and independent emitted-score checks remain required.
+
+Sessions carry recent behavior IDs across changes of key and desktop Next.
+Selection prefers unseen or least-recent behavior; prefetch does not count as
+heard. Existing archives with no metadata remain replayable. Arrangement retains
+its ownership under ADR 0002; no additional chord-selection owner is introduced.

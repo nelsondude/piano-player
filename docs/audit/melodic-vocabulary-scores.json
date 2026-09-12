@@ -1,0 +1,1973 @@
+{
+  "cases": 144,
+  "passed": true,
+  "emitted": {
+    "falling-arpeggio": 764,
+    "upper-rock": 577,
+    "paired-voices": 481,
+    "chord-unfolding": 1397,
+    "arpeggio-to-chord": 737,
+    "rising-arpeggio": 742,
+    "turning-arpeggio": 871,
+    "chord-melody": 141,
+    "chromatic-approach": 26
+  },
+  "failures": [],
+  "records": [
+    {
+      "seed": 0,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "emitted": {
+        "falling-arpeggio": 15,
+        "upper-rock": 32
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 0,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "emitted": {
+        "paired-voices": 14,
+        "chord-unfolding": 44
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 0,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "emitted": {
+        "arpeggio-to-chord": 15
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 0,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "emitted": {
+        "arpeggio-to-chord": 57
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 0,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "emitted": {},
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 0,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "emitted": {},
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 1,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "emitted": {
+        "rising-arpeggio": 8,
+        "chord-unfolding": 14
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 1,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "emitted": {
+        "upper-rock": 11
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 1,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "emitted": {
+        "arpeggio-to-chord": 14,
+        "rising-arpeggio": 6
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 1,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "emitted": {
+        "paired-voices": 18,
+        "arpeggio-to-chord": 37
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 1,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "emitted": {
+        "chord-unfolding": 13
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 1,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "emitted": {
+        "paired-voices": 7,
+        "turning-arpeggio": 7
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 2,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "rising-arpeggio": 70,
+        "upper-rock": 106
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 2,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "paired-voices": 11,
+        "chord-unfolding": 87
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 2,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "arpeggio-to-chord": 10,
+        "turning-arpeggio": 18
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 2,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "paired-voices": 7,
+        "turning-arpeggio": 77
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 2,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "chord-unfolding": 23,
+        "turning-arpeggio": 7
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 2,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "chord-unfolding": 23
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 3,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "emitted": {
+        "falling-arpeggio": 18,
+        "paired-voices": 18
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 3,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "emitted": {
+        "paired-voices": 12,
+        "chord-unfolding": 50
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 3,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "emitted": {
+        "chord-melody": 23
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 3,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "emitted": {
+        "chromatic-approach": 6,
+        "arpeggio-to-chord": 70
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 3,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "emitted": {
+        "paired-voices": 3,
+        "chord-unfolding": 50
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 3,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "emitted": {
+        "chord-unfolding": 3,
+        "falling-arpeggio": 6
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 4,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "emitted": {
+        "rising-arpeggio": 6,
+        "paired-voices": 10
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 4,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "emitted": {
+        "arpeggio-to-chord": 24,
+        "falling-arpeggio": 14
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 4,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "emitted": {
+        "paired-voices": 4
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 4,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "emitted": {
+        "turning-arpeggio": 6,
+        "chromatic-approach": 2
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 4,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "emitted": {
+        "rising-arpeggio": 16
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 4,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "emitted": {},
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 5,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "falling-arpeggio": 84,
+        "chord-unfolding": 114
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 5,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "rising-arpeggio": 79
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 5,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "upper-rock": 24,
+        "chord-melody": 20
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 5,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "paired-voices": 4,
+        "arpeggio-to-chord": 94
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 5,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "paired-voices": 3,
+        "upper-rock": 72
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 5,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "chord-unfolding": 33,
+        "paired-voices": 5
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 6,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "emitted": {
+        "upper-rock": 8,
+        "turning-arpeggio": 23
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 6,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "emitted": {
+        "paired-voices": 6,
+        "arpeggio-to-chord": 36
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 6,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "emitted": {
+        "arpeggio-to-chord": 6,
+        "paired-voices": 17
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 6,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "emitted": {
+        "chord-unfolding": 57
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 6,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "emitted": {
+        "chord-melody": 4
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 6,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "emitted": {
+        "chord-unfolding": 14
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 7,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "emitted": {
+        "rising-arpeggio": 2,
+        "arpeggio-to-chord": 12
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 7,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "emitted": {
+        "arpeggio-to-chord": 8,
+        "turning-arpeggio": 12
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 7,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "emitted": {
+        "arpeggio-to-chord": 2,
+        "paired-voices": 6
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 7,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "emitted": {
+        "chromatic-approach": 1,
+        "paired-voices": 1
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 7,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "emitted": {
+        "chord-melody": 2
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 7,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "emitted": {
+        "chord-unfolding": 5
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 8,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "emitted": {
+        "falling-arpeggio": 15
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 8,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "emitted": {
+        "arpeggio-to-chord": 36,
+        "rising-arpeggio": 72
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 8,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "emitted": {},
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 8,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "emitted": {
+        "falling-arpeggio": 68
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 8,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "emitted": {
+        "chord-unfolding": 1
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 8,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "emitted": {
+        "chord-unfolding": 1
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 9,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "emitted": {
+        "turning-arpeggio": 14,
+        "chord-unfolding": 28
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 9,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "emitted": {
+        "paired-voices": 6,
+        "chord-unfolding": 21
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 9,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "emitted": {
+        "upper-rock": 7,
+        "paired-voices": 8
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 9,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "emitted": {
+        "turning-arpeggio": 42,
+        "paired-voices": 9
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 9,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "emitted": {
+        "rising-arpeggio": 7
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 9,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "major",
+      "emitted": {
+        "chord-unfolding": 2
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 10,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "rising-arpeggio": 6,
+        "paired-voices": 17
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 10,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "arpeggio-to-chord": 30,
+        "chord-melody": 15
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 10,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "upper-rock": 3,
+        "chord-melody": 14
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 10,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "paired-voices": 5,
+        "chord-unfolding": 20
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 10,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "paired-voices": 6,
+        "upper-rock": 5
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 10,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "chord-unfolding": 8,
+        "paired-voices": 5
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 11,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "emitted": {
+        "falling-arpeggio": 72,
+        "paired-voices": 11
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 11,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "emitted": {
+        "chromatic-approach": 6,
+        "turning-arpeggio": 84
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 11,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "emitted": {
+        "rising-arpeggio": 30
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 11,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "emitted": {
+        "turning-arpeggio": 64,
+        "paired-voices": 9
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 11,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "emitted": {
+        "turning-arpeggio": 29
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 11,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "emitted": {
+        "paired-voices": 3,
+        "turning-arpeggio": 24
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 12,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "emitted": {
+        "falling-arpeggio": 24
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 12,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "emitted": {
+        "arpeggio-to-chord": 30,
+        "turning-arpeggio": 36
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 12,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "emitted": {
+        "chord-melody": 9
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 12,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "emitted": {
+        "paired-voices": 18,
+        "turning-arpeggio": 47
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 12,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "emitted": {
+        "chord-unfolding": 21,
+        "turning-arpeggio": 40
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 12,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "minor",
+      "emitted": {
+        "rising-arpeggio": 18,
+        "paired-voices": 3
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 13,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "rising-arpeggio": 12,
+        "arpeggio-to-chord": 28
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 13,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "arpeggio-to-chord": 28
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 13,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "upper-rock": 8
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 13,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "chromatic-approach": 6,
+        "chord-unfolding": 31
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 13,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "paired-voices": 6,
+        "upper-rock": 19
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 13,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "chord-unfolding": 11
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 14,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "emitted": {
+        "rising-arpeggio": 48
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 14,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "emitted": {
+        "chord-unfolding": 105
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 14,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "emitted": {
+        "chord-unfolding": 60,
+        "falling-arpeggio": 82
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 14,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "emitted": {
+        "rising-arpeggio": 96
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 14,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "emitted": {
+        "paired-voices": 6,
+        "rising-arpeggio": 58
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 14,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "emitted": {
+        "rising-arpeggio": 42,
+        "paired-voices": 13
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 15,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "emitted": {
+        "falling-arpeggio": 2,
+        "upper-rock": 16
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 15,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "emitted": {
+        "chord-melody": 21
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 15,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "emitted": {
+        "chord-unfolding": 16
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 15,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "emitted": {
+        "paired-voices": 4,
+        "arpeggio-to-chord": 60
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 15,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "emitted": {
+        "chord-unfolding": 7
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 15,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "mixolydian",
+      "emitted": {},
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 16,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "emitted": {
+        "upper-rock": 4,
+        "paired-voices": 11
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 16,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "emitted": {
+        "paired-voices": 5,
+        "falling-arpeggio": 12
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 16,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "emitted": {
+        "rising-arpeggio": 10
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 16,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "emitted": {
+        "chord-unfolding": 48
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 16,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "emitted": {
+        "paired-voices": 1
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 16,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "emitted": {
+        "chord-unfolding": 5
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 17,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "major",
+      "emitted": {
+        "turning-arpeggio": 21,
+        "upper-rock": 66
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 17,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "major",
+      "emitted": {
+        "paired-voices": 4,
+        "falling-arpeggio": 72
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 17,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "major",
+      "emitted": {
+        "chord-unfolding": 4,
+        "turning-arpeggio": 66
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 17,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "major",
+      "emitted": {
+        "paired-voices": 4,
+        "rising-arpeggio": 66
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 17,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "major",
+      "emitted": {
+        "chord-melody": 2
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 17,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "major",
+      "emitted": {
+        "rising-arpeggio": 10
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 18,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "turning-arpeggio": 10,
+        "paired-voices": 17
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 18,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "paired-voices": 7,
+        "turning-arpeggio": 24
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 18,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "falling-arpeggio": 18,
+        "upper-rock": 3
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 18,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "upper-rock": 33
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 18,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "chord-unfolding": 15,
+        "chord-melody": 16
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 18,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "dorian",
+      "emitted": {
+        "rising-arpeggio": 6,
+        "upper-rock": 10
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 19,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "emitted": {
+        "turning-arpeggio": 12,
+        "paired-voices": 23
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 19,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "emitted": {
+        "paired-voices": 18,
+        "falling-arpeggio": 4
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 19,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "emitted": {
+        "turning-arpeggio": 6
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 19,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "emitted": {
+        "paired-voices": 15,
+        "upper-rock": 26
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 19,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "emitted": {
+        "paired-voices": 7,
+        "turning-arpeggio": 1
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 19,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "emitted": {
+        "chord-unfolding": 8
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 20,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "emitted": {
+        "rising-arpeggio": 62,
+        "chord-unfolding": 63
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 20,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "emitted": {
+        "paired-voices": 16,
+        "chord-unfolding": 74
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 20,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "emitted": {
+        "upper-rock": 6,
+        "falling-arpeggio": 26
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 20,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "emitted": {
+        "turning-arpeggio": 80,
+        "chord-unfolding": 68
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 20,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "emitted": {
+        "paired-voices": 5,
+        "upper-rock": 9
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 20,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "emitted": {
+        "chord-unfolding": 10,
+        "falling-arpeggio": 12
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 21,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "turning-arpeggio": 17,
+        "chord-unfolding": 37
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 21,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "upper-rock": 49
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 21,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "upper-rock": 36,
+        "falling-arpeggio": 42
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 21,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "paired-voices": 30,
+        "chord-unfolding": 65
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 21,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "chord-unfolding": 60,
+        "paired-voices": 9
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 21,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "emitted": {
+        "chord-unfolding": 63,
+        "falling-arpeggio": 49
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 22,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "emitted": {
+        "falling-arpeggio": 6,
+        "arpeggio-to-chord": 10
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 22,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "emitted": {
+        "paired-voices": 12,
+        "arpeggio-to-chord": 10
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 22,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "emitted": {
+        "chord-unfolding": 12,
+        "falling-arpeggio": 12
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 22,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "emitted": {
+        "turning-arpeggio": 18,
+        "paired-voices": 11
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 22,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "emitted": {
+        "chord-melody": 15,
+        "upper-rock": 24
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 22,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "dorian",
+      "emitted": {
+        "rising-arpeggio": 12,
+        "paired-voices": 8
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 23,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "emitted": {
+        "falling-arpeggio": 48,
+        "chromatic-approach": 3
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 23,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "emitted": {
+        "arpeggio-to-chord": 120
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 23,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "emitted": {
+        "falling-arpeggio": 53
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 23,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "emitted": {
+        "turning-arpeggio": 86
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 23,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "emitted": {
+        "paired-voices": 3,
+        "chromatic-approach": 2
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    },
+    {
+      "seed": 23,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "mixolydian",
+      "emitted": {
+        "chord-unfolding": 3,
+        "falling-arpeggio": 10
+      },
+      "safety_failures": [],
+      "support_clashes": 0,
+      "foreground_clashes": 0
+    }
+  ]
+}

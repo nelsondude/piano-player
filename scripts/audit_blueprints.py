@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 from piano_player.validate import meter_checks
 
-LEAD = {'motif', 'appoggiatura', 'resolution'}
+LEAD = {'motif', 'appoggiatura', 'resolution', 'melodic-figure'}
 SECONDARY = {'melody-harmony', 'inner-answer', 'suspension-preparation',
              'suspension', 'suspension-resolution', 'final-neighbor'}
 
@@ -80,6 +80,22 @@ def blueprint_checks(piece):
                 for n in sorted(notes, key=lambda n: n['beat'])
                 if start <= n['bar'] < start + length and n['role'] == 'motif']
     if name == 'developmental_arch':
+        if piece.get('story',{}).get('intensity'):
+            # Derive the moving seam from emitted sections, not a label that
+            # could be attached to an otherwise unchanged one-note ending.
+            development = [i for i,b in enumerate(bars) if b['section']=='development']
+            release = [i for i,b in enumerate(bars) if b['section']=='release']
+            crest = [n['velocity'] for n in notes if n['bar'] in development[-4:] and n['role']=='motif']
+            returning = [n['velocity'] for n in notes if bars[n['bar']]['section']=='changed_return' and n['role']=='motif']
+            motion = all(len([n for n in notes if n['bar'] in span and n['role']=='motif'])>1
+                         for span in (development[-2:],release[:2]))
+            gentle = piece['story']['intensity']['kind']=='gentle-wave'
+            levels = [n['velocity'] for n in notes if n['role']=='motif']
+            audible_shape = np.ptp(levels)>=15 if gentle and levels else bool(crest and returning) and bool(np.mean(crest)>np.mean(returning))
+            return {'arch_sounded_crest_then_return': bool(audible_shape),
+                    'arch_continuous_development': not any(b['section']=='apex' for b in bars) and motion,
+                    'arch_open_handoff': bool(development) and bars[development[-1]]['root']!=piece['tonic'],
+                    'arch_return_after_crest': bool(development) and any(b['section']=='changed_return' for b in bars[development[-1]+1:])}
         apex = [i for i,b in enumerate(bars) if b['section'] == 'apex']
         apex_lead = [n['velocity'] for n in notes if n['bar'] in apex and n['role'] in LEAD]
         returning = [n['velocity'] for n in notes if bars[n['bar']]['section'] == 'changed_return' and n['role'] in LEAD]
@@ -103,8 +119,27 @@ def blueprint_checks(piece):
             ns = [n for n in notes if start <= n['bar'] < start + 2 and n['role'] not in LEAD | SECONDARY]
             return ({round(n['beat'] - start * width, 4) for n in ns},
                     {n['pitch'] % 12 for n in ns}, {n['role'] for n in ns})
-        checks['refrain_support_reset'] = len(starts) >= 3 and bool(support(starts[1])) and all(support(starts[1]) == support(i) for i in starts[2:])
-        checks['refrain_local_tonic_arrivals'] = len(starts) >= 3 and all(bars[i]['root'] == piece['tonic'] and bars[i]['chord'] in ('i', 'I') and any(n['bar'] == i and n['role'] == 'bass' and n['pitch'] % 12 == piece['tonic'] for n in notes) for i in starts[1:])
+        def same_support(left, right):
+            onsets_a, palette_a, roles_a = left
+            onsets_b, palette_b, roles_b = right
+            difference = onsets_a ^ onsets_b
+            # The next episode can suppress one weak accompaniment attack
+            # near the end of A to avoid a held-note clash. Its first bar,
+            # bass downbeats, palette and gesture family must still recur.
+            bounded_exit = (len(difference) <= 1 and all(
+                width < beat < 2 * width and abs(beat % width) > .001
+                for beat in difference))
+            return bool(onsets_a and onsets_b) and palette_a == palette_b and roles_a == roles_b and bounded_exit
+        checks['refrain_support_reset'] = len(starts) >= 3 and all(
+            same_support(support(starts[1]), support(i)) for i in starts[2:])
+        # A return must recover the actual opening support. A mode-native
+        # opening can establish its theme over VI or IV before finding tonic.
+        # Compare emitted bass too, so changing a label cannot pass this gate.
+        opening_bass = {n['pitch'] % 12 for n in notes if n['bar'] == 0 and n['role'] == 'bass'}
+        checks['refrain_source_arrivals'] = len(starts) >= 3 and bool(opening_bass) and all(
+            (bars[i]['root'], bars[i]['chord']) == (bars[0]['root'], bars[0]['chord'])
+            and {n['pitch'] % 12 for n in notes if n['bar'] == i and n['role'] == 'bass'} == opening_bass
+            for i in starts[1:])
         checks['refrain_harmonic_reset'] = len(starts) >= 3 and all(
             [(b['root'], b['chord']) for b in bars[i:i+2]] == [(b['root'],b['chord']) for b in bars[:2]] for i in starts)
     elif name == 'ground':

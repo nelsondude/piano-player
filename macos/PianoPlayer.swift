@@ -1252,7 +1252,7 @@ struct PlayerView: View {
         ("auto", "Random each song")
     ]
     private let blueprintDescriptions = [
-        "developmental_arch": "Builds toward one apex, then returns home changed.",
+        "developmental_arch": "Develops through expressive phrases, then returns home changed.",
         "ground": "Reworks a repeating harmonic ground, then strips it back.",
         "refrain": "Alternates contrasting episodes with a familiar returning theme.",
         "auto": "Chooses a Developmental Arch or Refrain & Episodes each song."

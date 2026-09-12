@@ -35,6 +35,61 @@ _KEY_MOVES = (
     (7, "dominant"),
 )
 
+# Behavior history is deliberately short.  It is context for the next
+# composition choice, rather than a second session state machine.  Keeping
+# repeated entries matters: a selector can use them as a stronger signal than
+# a single occurrence, while the tuple remains small enough to persist in a
+# score and pass through old callers unchanged.
+MAX_RECENT_BEHAVIORS = 4
+
+
+def _behavior_name(value: Any) -> str | None:
+    """Return a stable behavior key from current and archived metadata."""
+    if isinstance(value, str) and value:
+        return value
+    if isinstance(value, dict):
+        for key in ("behavior", "id", "name", "key"):
+            candidate = value.get(key)
+            if isinstance(candidate, str) and candidate:
+                return candidate
+    return None
+
+
+def recent_harmonic_behaviors(previous: dict | None, limit: int = MAX_RECENT_BEHAVIORS) -> tuple[str, ...]:
+    """Extract bounded, transposition-independent behavior history.
+
+    New scores may keep the history alongside ``harmonic_identity`` or at the
+    score root.  Archived scores can contain neither field, and malformed
+    entries should not prevent a session from continuing, so extraction is
+    intentionally conservative.  The current identity is added when the
+    stored history omitted it; this also makes hand-authored/older metadata
+    useful without changing any tonal planning decisions.
+    """
+    if limit <= 0 or not isinstance(previous, dict):
+        return ()
+
+    identity = previous.get("harmonic_identity")
+    identity = identity if isinstance(identity, dict) else {}
+    candidates = identity.get("recent_behaviors")
+    if candidates is None:
+        candidates = previous.get("recent_behaviors")
+
+    history: list[str] = []
+    if isinstance(candidates, (list, tuple)):
+        for value in candidates:
+            name = _behavior_name(value)
+            if name is not None:
+                history.append(name)
+
+    current = _behavior_name(identity.get("behavior"))
+    if current is None:
+        current = _behavior_name(previous.get("harmonic_behavior"))
+    if current is None:
+        current = _behavior_name(previous.get("behavior"))
+    if current is not None and (not history or history[-1] != current):
+        history.append(current)
+    return tuple(history[-limit:])
+
 
 class SessionPlanner:
     """Plan a session without relying on the simple seed/style/key cycles.
@@ -84,6 +139,7 @@ class SessionPlanner:
         use the full previous score, including mode and recent journey context.
         """
         rng = self._rng(index)
+        recent_behaviors = recent_harmonic_behaviors(previous)
         explicit_style = self.style not in (None, "auto")
         if explicit_style:
             style = self.style
@@ -125,6 +181,10 @@ class SessionPlanner:
             "style": style,
             "bars": bars,
             "tonic": tonic,
+            # Composition owns behavior selection.  The planner only carries
+            # bounded prior identities so shuffle and smooth journeys receive
+            # the same cross-piece variety context.
+            "recent_behaviors": recent_behaviors,
             "metadata": {
                 "session_index": index,
                 "planner_seed": self.seed,

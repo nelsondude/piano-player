@@ -28,7 +28,9 @@ def meter_checks(piece):
                    'accompaniment-ripple', 'accompaniment-rocking', 'accompaniment-tolling', 'accompaniment-broken',
                    'accompaniment-pendulum', 'accompaniment-eighths',
                    'accompaniment-driving', 'accompaniment-waltz', 'accompaniment-compound', 'inner-answer', 'suspension-preparation',
-                   'suspension', 'suspension-resolution', 'appoggiatura', 'final-neighbor'}
+                   'suspension', 'suspension-resolution', 'appoggiatura', 'final-neighbor', 'melodic-figure'}
+    from .patterns import PATTERNS
+    duple_roles.update('accompaniment-' + name for name in PATTERNS)
     def notated(note):
         division = (2 if signature.get('denominator') == 8 else
                     3 if note['role'] == 'accompaniment-triplets' else 8)
@@ -132,7 +134,10 @@ def validate(piece, audio_path):
         'present_microtiming': float(np.std(micro))>0.003,
         'pedal_changes': len(piece['pedals'])>=10 and {p['value'] for p in piece['pedals']} >= {0,127},
         'pitch_movement': len({n['pitch'] for n in notes})>=12,
-        'harmonic_movement': len({b['root'] for b in piece['bars']})>=4,
+        # A restrained modal/rocking score can use fewer than four roots.
+        # Require actual movement before the final cadence; a tonic plateau
+        # with only a closing dominant is not a developed harmonic plan.
+        'harmonic_movement': len({b['root'] for b in piece['bars'][:-2]}) >= 2,
     }
     if 'meter' in piece:
         checks.update(meter_checks(piece))

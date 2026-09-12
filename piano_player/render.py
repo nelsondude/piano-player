@@ -11,6 +11,7 @@ import mido
 import numpy as np
 import pedalboard
 import soundfile as sf
+from .score_clock import ScoreClock
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PLUGIN = '/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3'
@@ -63,12 +64,11 @@ def export_midi(piece, path):
     track.append(mido.MetaMessage('time_signature', **piece.get('meter', {'numerator': 4, 'denominator': 4}), clocks_per_click=36 if piece.get('meter', {}).get('denominator') == 8 else 24, time=0))
     # Preserve musical bar positions in DAWs, while retaining performed timing.
     tempos = piece['tempo_map']
-    clock = np.concatenate(([0.0], np.cumsum([60 / t['bpm'] for t in tempos])))
+    clock = ScoreClock.from_piece(piece)
     events = [(t['beat'] * 960, mido.MetaMessage('set_tempo',
                tempo=round(60_000_000 / t['bpm']))) for t in tempos]
     for msg in messages(piece):
-        index = min(len(tempos) - 1, max(0, int(np.searchsorted(clock, msg.time, side='right')) - 1))
-        beat = index + (msg.time - clock[index]) * tempos[index]['bpm'] / 60
+        beat = clock.beat_at(msg.time).value
         events.append((max(0, round(beat * 960)), msg))
     previous = 0
     for tick, msg in sorted(events, key=lambda item: item[0]):

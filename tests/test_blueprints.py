@@ -78,7 +78,7 @@ class BlueprintTests(unittest.TestCase):
         self.assertFalse(blueprint_checks(ground)['ground_harmonic_cycle'])
         legacy = compose(310, 48)
         for note in legacy['notes']:
-            if legacy['bars'][note['bar']]['section'] == 'apex':
+            if legacy['bars'][note['bar']]['section'] == 'development':
                 note['velocity'] = 26
         self.assertFalse(blueprint_checks(legacy)['arch_sounded_crest_then_return'])
         legacy['blueprint'] = 'refrain'
@@ -127,6 +127,27 @@ class BlueprintTests(unittest.TestCase):
 
 
 class AutoFormFeedbackTests(unittest.TestCase):
+    def test_short_ground_ending_follows_its_lowered_foreground(self):
+        piece = compose(10007, 16, style='spacious', mode='dorian', meter='3/4',
+                        blueprint='ground', tonic=5, coherence=.8,
+                        customization={k:.8 for k in ('pace','texture','touch','expression')})
+        self.assertTrue(blueprint_checks(piece)['ground_emitted_register_trajectory'])
+        lead = [n for n in piece['notes'] if n['role'] == 'motif']
+        ending = next(n for n in piece['notes'] if n['role'] == 'resolution')
+        self.assertLessEqual(abs(ending['pitch'] - lead[-1]['pitch']), 7)
+
+    def test_refrain_support_allows_safe_exit_but_rejects_changed_opening_rhythm(self):
+        piece = compose(7021, 16, style='flowing', mode='mixolydian',
+                        blueprint='refrain', tonic=7, coherence=.3,
+                        customization={k:.3 for k in ('pace','texture','touch','expression')},
+                        harmonic_behavior='question')
+        self.assertTrue(blueprint_checks(piece)['refrain_support_reset'])
+        note = next(n for n in piece['notes'] if n['bar'] == 12
+                    and n['role'].startswith('accompaniment') and n['beat'] % 4 > 0)
+        note['beat'] += .25
+        note['start'] += .1
+        self.assertFalse(blueprint_checks(piece)['refrain_support_reset'])
+
     def test_0102_auto_does_not_choose_invariant_harmony(self):
         from piano_player.blueprints import resolve_blueprint
         for seed in range(1000):

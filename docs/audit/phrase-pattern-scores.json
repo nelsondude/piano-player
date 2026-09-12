@@ -1,0 +1,779 @@
+{
+  "cases": 360,
+  "catalogue_entries": 20,
+  "families": 6,
+  "emitted_template_piece_counts": {
+    "alberti": 119,
+    "bass-dyad": 131,
+    "chord-to-flow": 109,
+    "dyad-rock": 88,
+    "flow-to-chord": 137,
+    "held-chord": 49,
+    "inverted-rock": 108,
+    "offbeat-chord": 95,
+    "open-rise": 89,
+    "open-rock": 46,
+    "open-tenth": 38,
+    "open-wave": 95,
+    "pulsed-chord": 83,
+    "rolled-chord": 40,
+    "split-chord": 85,
+    "triad-arch": 115,
+    "triad-fall": 94,
+    "triad-rise": 95,
+    "upper-rock": 80,
+    "waltz-chord": 34
+  },
+  "by_style": {
+    "reverie": {
+      "pieces": 60,
+      "home_patterns": 7,
+      "phrase_shapes": 1,
+      "emitted_opening_topologies": 41
+    },
+    "spacious": {
+      "pieces": 60,
+      "home_patterns": 7,
+      "phrase_shapes": 6,
+      "emitted_opening_topologies": 54
+    },
+    "lyrical": {
+      "pieces": 60,
+      "home_patterns": 8,
+      "phrase_shapes": 6,
+      "emitted_opening_topologies": 48
+    },
+    "flowing": {
+      "pieces": 60,
+      "home_patterns": 8,
+      "phrase_shapes": 6,
+      "emitted_opening_topologies": 45
+    },
+    "driving": {
+      "pieces": 60,
+      "home_patterns": 7,
+      "phrase_shapes": 6,
+      "emitted_opening_topologies": 56
+    },
+    "unfolding": {
+      "pieces": 60,
+      "home_patterns": 6,
+      "phrase_shapes": 6,
+      "emitted_opening_topologies": 58
+    }
+  },
+  "failures": [],
+  "baseline_pairs": [
+    {
+      "name": "driving-12-8",
+      "before": {
+        "support_attacks": 6,
+        "support_notes": 6,
+        "support_attacks_per_bar": 3.0,
+        "max_attack_gap_beats": 2.5,
+        "long_attack_gaps": 0,
+        "chord_attacks": 0,
+        "topology_sha256": "8de2622463cb67e47aff98fcd8964f4a0bf22239d1b834e17f9d5bb2d94452bf",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.1667,
+          0.8333,
+          1.4167,
+          1.5
+        ]
+      },
+      "after": {
+        "support_attacks": 6,
+        "support_notes": 13,
+        "support_attacks_per_bar": 3.0,
+        "max_attack_gap_beats": 3.0,
+        "long_attack_gaps": 1,
+        "chord_attacks": 6,
+        "topology_sha256": "7578eb1718b7d38bbd6ac9e6a9ee47ea1703d1c7c7e90adcc70421112c37d2cb",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.1667,
+          0.6667,
+          0.9167,
+          1.0,
+          1.25,
+          1.4167,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "driving-3-4",
+      "before": {
+        "support_attacks": 6,
+        "support_notes": 6,
+        "support_attacks_per_bar": 3.0,
+        "max_attack_gap_beats": 1.0,
+        "long_attack_gaps": 0,
+        "chord_attacks": 0,
+        "topology_sha256": "d7903aa220d4e4ccaad634316570a92fbaff7e6777af51c3b711bb672e2bc6b1",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.1667,
+          0.8333,
+          1.3333,
+          1.5
+        ]
+      },
+      "after": {
+        "support_attacks": 5,
+        "support_notes": 7,
+        "support_attacks_per_bar": 2.5,
+        "max_attack_gap_beats": 1.0,
+        "long_attack_gaps": 0,
+        "chord_attacks": 2,
+        "topology_sha256": "b1cc303252b3f75d76f5fa52ecc20793a6abd68940c465244c255f2ad8e40765",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.1667,
+          0.6667,
+          0.8333,
+          1.0,
+          1.25,
+          1.3333,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "driving-4-4",
+      "before": {
+        "support_attacks": 6,
+        "support_notes": 6,
+        "support_attacks_per_bar": 3.0,
+        "max_attack_gap_beats": 1.5,
+        "long_attack_gaps": 0,
+        "chord_attacks": 0,
+        "topology_sha256": "675d4a3c92f34fe1e519aa5839dc98b65ae6b2a5af7c261e3e4230c8c7bca45c",
+        "lead_rhythm": [
+          0.0,
+          0.125,
+          0.1875,
+          0.8125,
+          1.375,
+          1.5
+        ]
+      },
+      "after": {
+        "support_attacks": 8,
+        "support_notes": 24,
+        "support_attacks_per_bar": 4.0,
+        "max_attack_gap_beats": 1.0,
+        "long_attack_gaps": 0,
+        "chord_attacks": 8,
+        "topology_sha256": "cdfac7b8c0c17f011f018b581fae8de17901852004c116a8cae7bec9feb821c5",
+        "lead_rhythm": [
+          0.0,
+          0.125,
+          0.1875,
+          0.625,
+          0.875,
+          1.0,
+          1.25,
+          1.375,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "flowing-12-8",
+      "before": {
+        "support_attacks": 4,
+        "support_notes": 4,
+        "support_attacks_per_bar": 2.0,
+        "max_attack_gap_beats": 3.0,
+        "long_attack_gaps": 1,
+        "chord_attacks": 0,
+        "topology_sha256": "81db9d172a2d62653d797cc526c8d6ec2eec0993585751c61bb1323fbeb88a19",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.1667,
+          0.8333,
+          1.4167,
+          1.5
+        ]
+      },
+      "after": {
+        "support_attacks": 22,
+        "support_notes": 22,
+        "support_attacks_per_bar": 11.0,
+        "max_attack_gap_beats": 1.0,
+        "long_attack_gaps": 0,
+        "chord_attacks": 0,
+        "topology_sha256": "fcf5da42baef498067dd8e028d7a71de662163fce1c6607800ab53acd8315b86",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.1667,
+          0.6667,
+          0.9167,
+          1.0,
+          1.25,
+          1.4167,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "flowing-3-4",
+      "before": {
+        "support_attacks": 4,
+        "support_notes": 4,
+        "support_attacks_per_bar": 2.0,
+        "max_attack_gap_beats": 1.5,
+        "long_attack_gaps": 1,
+        "chord_attacks": 0,
+        "topology_sha256": "34eae75a6225459793f8a758deb24c94c6afe0563bbf65b5066918864e0f2170",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.1667,
+          0.8333,
+          1.3333,
+          1.5
+        ]
+      },
+      "after": {
+        "support_attacks": 8,
+        "support_notes": 8,
+        "support_attacks_per_bar": 4.0,
+        "max_attack_gap_beats": 1.0,
+        "long_attack_gaps": 0,
+        "chord_attacks": 0,
+        "topology_sha256": "715ddd274b6a27b9ab560a7ad3337272ff5e73e8a6383e0974a336b0b8e100ef",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.1667,
+          0.6667,
+          0.8333,
+          1.0,
+          1.25,
+          1.3333,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "flowing-4-4",
+      "before": {
+        "support_attacks": 4,
+        "support_notes": 4,
+        "support_attacks_per_bar": 2.0,
+        "max_attack_gap_beats": 1.75,
+        "long_attack_gaps": 0,
+        "chord_attacks": 0,
+        "topology_sha256": "90099a89133000b7fbd764ec6e0f7cea18afa88b921a1ff78d6bdbdbf58f5aa9",
+        "lead_rhythm": [
+          0.0,
+          0.125,
+          0.1875,
+          0.8125,
+          1.375,
+          1.5
+        ]
+      },
+      "after": {
+        "support_attacks": 16,
+        "support_notes": 16,
+        "support_attacks_per_bar": 8.0,
+        "max_attack_gap_beats": 0.5,
+        "long_attack_gaps": 0,
+        "chord_attacks": 0,
+        "topology_sha256": "3f095a5689941ef5b812eec793e6c9ff7c496dfa5fc0f50b5965e5e6d7e4fb0a",
+        "lead_rhythm": [
+          0.0,
+          0.125,
+          0.1875,
+          0.625,
+          0.875,
+          1.0,
+          1.25,
+          1.375,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "lyrical-12-8",
+      "before": {
+        "support_attacks": 2,
+        "support_notes": 2,
+        "support_attacks_per_bar": 1.0,
+        "max_attack_gap_beats": 3.0,
+        "long_attack_gaps": 1,
+        "chord_attacks": 0,
+        "topology_sha256": "6e3df90dcba64cba29545d18f68f712fe63ac9262b3e5ac1bc97eff8c1273aed",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.1667,
+          0.6667,
+          0.9167,
+          1.4167,
+          1.5
+        ]
+      },
+      "after": {
+        "support_attacks": 3,
+        "support_notes": 5,
+        "support_attacks_per_bar": 1.5,
+        "max_attack_gap_beats": 2.5,
+        "long_attack_gaps": 0,
+        "chord_attacks": 2,
+        "topology_sha256": "affbf99ca6f05e8821793565e491867bb0ee44b59b126c6a592743f3c8c7186e",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.1667,
+          0.5833,
+          0.75,
+          1.1667,
+          1.4167,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "lyrical-3-4",
+      "before": {
+        "support_attacks": 2,
+        "support_notes": 2,
+        "support_attacks_per_bar": 1.0,
+        "max_attack_gap_beats": 1.5,
+        "long_attack_gaps": 1,
+        "chord_attacks": 0,
+        "topology_sha256": "617a5c2d92a335cac7b640c375e58fc23b960eaaa79f3049ae7d208a31b2b340",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.1667,
+          0.6667,
+          0.9167,
+          1.3333,
+          1.5
+        ]
+      },
+      "after": {
+        "support_attacks": 3,
+        "support_notes": 6,
+        "support_attacks_per_bar": 1.5,
+        "max_attack_gap_beats": 1.25,
+        "long_attack_gaps": 0,
+        "chord_attacks": 3,
+        "topology_sha256": "cd2a4d784bf89de4ec288a01ff513a82fba3f4264a7578f72d3cc0ef9806888c",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.1667,
+          0.5833,
+          0.75,
+          1.1667,
+          1.3333,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "lyrical-4-4",
+      "before": {
+        "support_attacks": 2,
+        "support_notes": 2,
+        "support_attacks_per_bar": 1.0,
+        "max_attack_gap_beats": 1.75,
+        "long_attack_gaps": 0,
+        "chord_attacks": 0,
+        "topology_sha256": "984795ccd350ee9228f38090106a5a773d46430adbc9e8dbe5691f6dba399f90",
+        "lead_rhythm": [
+          0.0,
+          0.125,
+          0.1875,
+          0.625,
+          0.9375,
+          1.375,
+          1.5
+        ]
+      },
+      "after": {
+        "support_attacks": 6,
+        "support_notes": 8,
+        "support_attacks_per_bar": 3.0,
+        "max_attack_gap_beats": 1.0,
+        "long_attack_gaps": 0,
+        "chord_attacks": 2,
+        "topology_sha256": "e68de0975a8a5570a94ad8e27ce2332789459ad1569707a58f274cd58182d936",
+        "lead_rhythm": [
+          0.0,
+          0.125,
+          0.1875,
+          0.5625,
+          0.75,
+          1.125,
+          1.375,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "reverie-12-8",
+      "before": {
+        "support_attacks": 8,
+        "support_notes": 8,
+        "support_attacks_per_bar": 4.0,
+        "max_attack_gap_beats": 1.5,
+        "long_attack_gaps": 0,
+        "chord_attacks": 0,
+        "topology_sha256": "c30388054026e8e94882fceda4dbc54f0000f6e491562fb2bb71aa4a66bfc52d",
+        "lead_rhythm": [
+          0.0,
+          0.3333,
+          0.4167,
+          0.8333,
+          1.4167,
+          1.5
+        ]
+      },
+      "after": {
+        "support_attacks": 3,
+        "support_notes": 6,
+        "support_attacks_per_bar": 1.5,
+        "max_attack_gap_beats": 2.0,
+        "long_attack_gaps": 0,
+        "chord_attacks": 3,
+        "topology_sha256": "8bc3c6c21d3049836f0aa78b18243dba872ae32ca8a6e8eee81c46a08fd031f5",
+        "lead_rhythm": [
+          0.0,
+          0.3333,
+          0.4167,
+          0.8333,
+          1.4167,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "reverie-3-4",
+      "before": {
+        "support_attacks": 4,
+        "support_notes": 7,
+        "support_attacks_per_bar": 2.0,
+        "max_attack_gap_beats": 1.0,
+        "long_attack_gaps": 0,
+        "chord_attacks": 3,
+        "topology_sha256": "9420d69d081b79bb365a23cfaf4c39faf8a9f0e6a8a4d58de2517d4145456e68",
+        "lead_rhythm": [
+          0.0,
+          0.3333,
+          0.375,
+          0.8333,
+          1.3333,
+          1.5
+        ]
+      },
+      "after": {
+        "support_attacks": 3,
+        "support_notes": 6,
+        "support_attacks_per_bar": 1.5,
+        "max_attack_gap_beats": 1.0,
+        "long_attack_gaps": 0,
+        "chord_attacks": 3,
+        "topology_sha256": "cd2a4d784bf89de4ec288a01ff513a82fba3f4264a7578f72d3cc0ef9806888c",
+        "lead_rhythm": [
+          0.0,
+          0.3333,
+          0.375,
+          0.8333,
+          1.3333,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "reverie-4-4",
+      "before": {
+        "support_attacks": 8,
+        "support_notes": 8,
+        "support_attacks_per_bar": 4.0,
+        "max_attack_gap_beats": 1.0,
+        "long_attack_gaps": 0,
+        "chord_attacks": 0,
+        "topology_sha256": "88611c0a858c6aededbe480b85927cd42da64b9dee8405e4cb7789d60a8f73ec",
+        "lead_rhythm": [
+          0.0,
+          0.3125,
+          0.375,
+          0.8125,
+          1.375,
+          1.5
+        ]
+      },
+      "after": {
+        "support_attacks": 3,
+        "support_notes": 6,
+        "support_attacks_per_bar": 1.5,
+        "max_attack_gap_beats": 1.5,
+        "long_attack_gaps": 0,
+        "chord_attacks": 3,
+        "topology_sha256": "734595c39cec665c3777e35dfb31712a2c798287543a6b5e9b0bed4006e1989e",
+        "lead_rhythm": [
+          0.0,
+          0.3125,
+          0.375,
+          0.8125,
+          1.375,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "spacious-12-8",
+      "before": {
+        "support_attacks": 1,
+        "support_notes": 1,
+        "support_attacks_per_bar": 0.25,
+        "max_attack_gap_beats": 6.5,
+        "long_attack_gaps": 2,
+        "chord_attacks": 0,
+        "topology_sha256": "a2611956e129134e92a76b1861dda17ae98dd0e05149c05f0c3356d3ab523e15",
+        "lead_rhythm": [
+          0.0,
+          0.4167,
+          0.6667,
+          1.6667,
+          2.75,
+          3.0
+        ]
+      },
+      "after": {
+        "support_attacks": 14,
+        "support_notes": 21,
+        "support_attacks_per_bar": 3.5,
+        "max_attack_gap_beats": 3.0,
+        "long_attack_gaps": 1,
+        "chord_attacks": 7,
+        "topology_sha256": "3f4e809d8bf0bdfe5ec024e6dd1c526a15fc0aae16fb3e7ff565e3db5f92f2be",
+        "lead_rhythm": [
+          0.0,
+          0.4167,
+          0.6667,
+          1.1667,
+          1.5,
+          2.25,
+          2.75,
+          3.0
+        ]
+      }
+    },
+    {
+      "name": "spacious-3-4",
+      "before": {
+        "support_attacks": 1,
+        "support_notes": 1,
+        "support_attacks_per_bar": 0.25,
+        "max_attack_gap_beats": 3.25,
+        "long_attack_gaps": 2,
+        "chord_attacks": 0,
+        "topology_sha256": "a2611956e129134e92a76b1861dda17ae98dd0e05149c05f0c3356d3ab523e15",
+        "lead_rhythm": [
+          0.0,
+          0.3333,
+          0.6667,
+          1.6667,
+          2.75,
+          3.0
+        ]
+      },
+      "after": {
+        "support_attacks": 8,
+        "support_notes": 15,
+        "support_attacks_per_bar": 2.0,
+        "max_attack_gap_beats": 1.75,
+        "long_attack_gaps": 2,
+        "chord_attacks": 7,
+        "topology_sha256": "51244f3bb566b4dc06f3cec3effee024657145f5a6938f14fe5255f429431022",
+        "lead_rhythm": [
+          0.0,
+          0.3333,
+          0.6667,
+          1.1667,
+          1.5,
+          2.25,
+          2.75,
+          3.0
+        ]
+      }
+    },
+    {
+      "name": "spacious-4-4",
+      "before": {
+        "support_attacks": 1,
+        "support_notes": 1,
+        "support_attacks_per_bar": 0.25,
+        "max_attack_gap_beats": 4.5,
+        "long_attack_gaps": 2,
+        "chord_attacks": 0,
+        "topology_sha256": "a2611956e129134e92a76b1861dda17ae98dd0e05149c05f0c3356d3ab523e15",
+        "lead_rhythm": [
+          0.0,
+          0.375,
+          0.625,
+          1.625,
+          2.75,
+          3.0
+        ]
+      },
+      "after": {
+        "support_attacks": 14,
+        "support_notes": 14,
+        "support_attacks_per_bar": 3.5,
+        "max_attack_gap_beats": 1.0,
+        "long_attack_gaps": 0,
+        "chord_attacks": 0,
+        "topology_sha256": "69721399fc51f8b5f9a9fa376f52bc811654d63890f650d26b16b80f9275a33b",
+        "lead_rhythm": [
+          0.0,
+          0.375,
+          0.625,
+          1.125,
+          1.5,
+          2.25,
+          2.75,
+          3.0
+        ]
+      }
+    },
+    {
+      "name": "unfolding-12-8",
+      "before": {
+        "support_attacks": 4,
+        "support_notes": 4,
+        "support_attacks_per_bar": 1.0,
+        "max_attack_gap_beats": 4.5,
+        "long_attack_gaps": 3,
+        "chord_attacks": 0,
+        "topology_sha256": "7716cb922717dfae0227cb65a3751225f94eba6cdc4ff6dd590888e4194dbc8f",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.4167,
+          1.25,
+          1.9167,
+          2.75,
+          3.0
+        ]
+      },
+      "after": {
+        "support_attacks": 15,
+        "support_notes": 15,
+        "support_attacks_per_bar": 3.75,
+        "max_attack_gap_beats": 1.5,
+        "long_attack_gaps": 0,
+        "chord_attacks": 0,
+        "topology_sha256": "8e5aa218972a0631da03cd70bfb9ea998799f3107f514b870b6007ac01dca24b",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.4167,
+          1.1667,
+          1.5,
+          2.25,
+          2.75,
+          3.0
+        ]
+      }
+    },
+    {
+      "name": "unfolding-3-4",
+      "before": {
+        "support_attacks": 4,
+        "support_notes": 4,
+        "support_attacks_per_bar": 1.0,
+        "max_attack_gap_beats": 2.25,
+        "long_attack_gaps": 3,
+        "chord_attacks": 0,
+        "topology_sha256": "6cbb934e279f96b1f0ba568a57b1845c71cd39e30abddb19fa4368fd0416f8b1",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.3333,
+          1.25,
+          1.8333,
+          2.75,
+          3.0
+        ]
+      },
+      "after": {
+        "support_attacks": 4,
+        "support_notes": 7,
+        "support_attacks_per_bar": 1.0,
+        "max_attack_gap_beats": 2.0,
+        "long_attack_gaps": 3,
+        "chord_attacks": 3,
+        "topology_sha256": "4f8c8b1d6c14d6028ae3062d52a9e12a432f6e5934c29a9affe3803ee6a13de1",
+        "lead_rhythm": [
+          0.0,
+          0.1667,
+          0.3333,
+          1.1667,
+          1.5,
+          2.25,
+          2.75,
+          3.0
+        ]
+      }
+    },
+    {
+      "name": "unfolding-4-4",
+      "before": {
+        "support_attacks": 4,
+        "support_notes": 4,
+        "support_attacks_per_bar": 1.0,
+        "max_attack_gap_beats": 3.0,
+        "long_attack_gaps": 3,
+        "chord_attacks": 0,
+        "topology_sha256": "82fc50cc3e24f8c6d4bf6cb68571207eed608ade8a414136898d4977ac5eec29",
+        "lead_rhythm": [
+          0.0,
+          0.125,
+          0.375,
+          1.25,
+          1.875,
+          2.75,
+          3.0
+        ]
+      },
+      "after": {
+        "support_attacks": 15,
+        "support_notes": 15,
+        "support_attacks_per_bar": 3.75,
+        "max_attack_gap_beats": 1.0,
+        "long_attack_gaps": 0,
+        "chord_attacks": 0,
+        "topology_sha256": "a131241d5af4f2c60ee55df41b441cd014de75fdf27166dd3d51736a60ef27d4",
+        "lead_rhythm": [
+          0.0,
+          0.125,
+          0.375,
+          1.125,
+          1.5,
+          2.25,
+          2.75,
+          3.0
+        ]
+      }
+    }
+  ],
+  "median_baseline_attack_gap": 2.0,
+  "median_revised_attack_gap": 1.125,
+  "interpretation": "Emitted MIDI attack/voicing variety, not acoustic silence or listener preference. Baseline pair comparisons use fixed seeds/settings; 360 new cases test broader safety."
+}

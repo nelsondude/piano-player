@@ -15,7 +15,9 @@ class HarmonicContextTests(unittest.TestCase):
 
     def test_held_dominant_phrase_ending_is_supported(self):
         p=self.piece
-        notes=[n for n in p['notes'] if n['role']=='motif' and n['bar']==33]
+        bar=next(i for i,b in enumerate(p['bars']) if b['section']=='release')-1
+        self.assertEqual(p['bars'][bar]['chord'],'V7')
+        notes=[n for n in p['notes'] if n['role']=='motif' and n['bar']==bar]
         self.assertIn((notes[-1]['pitch']-p['tonic'])%12,(7,11,2,5))
 
     def test_preceding_natural_seventh_releases_before_dominant_pedal_clear(self):
@@ -26,12 +28,11 @@ class HarmonicContextTests(unittest.TestCase):
             if n['bar']==32 and n['role']=='motif' and (n['pitch']-p['tonic'])%12==10:
                 self.assertLessEqual(n['start']+n['duration'],clear+.002)
 
-    def test_crest_arrival_clears_preparation_without_an_added_neighbor(self):
+    def test_crest_preserves_harmonic_motion_until_the_real_ending(self):
         p=self.piece
-        i=next(i for i,b in enumerate(p['bars']) if b['section']=='apex')
-        self.assertFalse(any(n['role']=='appoggiatura' and n['bar']==i for n in p['notes']))
-        self.assertEqual(p['bars'][i]['chord'],'i')
-        arrival=next(n for n in p['notes'] if n['role']=='motif' and n['bar']==i)
-        self.assertEqual(arrival['pitch']%12,p['tonic'])
-        self.assertTrue(any(e['value']==0 and 0 < p['bars'][i]['start']-e['time'] < .12
-                            for e in p['pedals']))
+        i=next(i for i,b in enumerate(p['bars']) if b['section']=='release')
+        self.assertEqual(p['bars'][i-1]['chord'],'V7')
+        self.assertNotIn('apex',{b['section'] for b in p['bars']})
+        lead=[n for n in p['notes'] if n['role']=='motif' and i-2<=n['bar']<i+2]
+        self.assertGreater(len(lead),4)
+        self.assertEqual(p['bars'][-1]['chord'],'i')

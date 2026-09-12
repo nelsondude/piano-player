@@ -307,7 +307,8 @@ class DesktopEngine:
         started = time.monotonic()
         piece = self.compose(seed, plan['bars'], plan['tonic'], style=plan['style'],
                              coherence=coherence, customization=customization, meter=resolved_meter,
-                             blueprint=blueprint, mode=plan['mode'])
+                             blueprint=blueprint, mode=plan['mode'],
+                             recent_behaviors=plan['recent_behaviors'])
         if journey == 'smooth':
             from .journey import prepare
             piece = prepare(piece, previous, plan['journey'], planner.seed, index)
@@ -325,6 +326,7 @@ class DesktopEngine:
         rate = renderer.sample_rate if renderer is not None else 44100
         context = stream = output_device = output_name = None
         current = prepared = sequence = None
+        last_played = None
         announced = False
         headroom = Headroom(self.gain)
         max_process = blocks = 0
@@ -488,7 +490,7 @@ class DesktopEngine:
                             close_output()
                         if name == 'prepare':
                             self.emit('loading', preparing=True)
-                            prepared = self._piece(settings)
+                            prepared = self._piece(settings, previous=last_played)
                             self.emit('idle', ready=True)
                             continue
                         self.emit('loading')
@@ -500,7 +502,7 @@ class DesktopEngine:
                                 mode=settings[6] if len(settings)>6 else piece.get('mode', 'auto')),
                                 context.get('index', 0), settings)
                         else:
-                            current = prepared if prepared is not None and prepared[3] == settings else self._piece(settings)
+                            current = prepared if prepared is not None and prepared[3] == settings else self._piece(settings, previous=last_played)
                         prepared = None
                         sequence = MidiSequence(current[0], rate)
                         next_piece = anticipate(current)
@@ -541,6 +543,10 @@ class DesktopEngine:
                     else:
                         self.quit_requested.wait(2048 / rate)
                     if not announced:
+                        # Next is a fresh play command and closes the current
+                        # stream. Keep musical context across that reset, but
+                        # never count speculative prefetched scores as heard.
+                        last_played = current[0]
                         history = self.history.remember(current[0], current[3])
                         score_meter = current[0].get('meter', {})
                         resolved_meter = (f"{score_meter.get('numerator')}/{score_meter.get('denominator')}"

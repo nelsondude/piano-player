@@ -24,8 +24,8 @@ class ReverieTests(unittest.TestCase):
             self.assertGreater(first[-1]['bpm'], first[0]['bpm'] * .65)
             lead = [n for n in p['notes'] if n['role'] == 'motif']
             mean = lambda section: sum(n['velocity'] for n in lead if p['bars'][n['bar']]['section'] == section) / sum(p['bars'][n['bar']]['section'] == section for n in lead)
-            self.assertGreater(mean('apex') - mean('question'), 18)
-            self.assertGreater(mean('apex') - mean('changed_return'), 15)
+            self.assertGreater(mean('development') - mean('question'), 8)
+            self.assertGreater(mean('development') - mean('changed_return'), 5)
             self.assertTrue(opening)
 
     def test_true_waltz_chords_and_playable_voicings(self):
@@ -69,23 +69,15 @@ class ReverieTests(unittest.TestCase):
                     limit = {'3/4': 6, '4/4': 8, '12/8': 12}[meter]
                     self.assertLessEqual(len(support), limit, (meter,seed,i,len(support)))
 
-    def test_climax_is_a_sustained_tonic_arrival_after_a_leading_tone(self):
+    def test_gentle_wave_keeps_melody_moving_through_the_handoff(self):
         for meter in ('4/4','3/4','12/8'):
             for seed in range(2100,2110):
                 p=compose(seed,48,style='reverie',meter=meter)
-                apex=next(i for i,b in enumerate(p['bars']) if b['section']=='apex')
-                lead=[n for n in p['notes'] if n['role']=='motif' and n['bar']==apex]
-                self.assertEqual(p['bars'][apex-1]['chord'],'V7')
-                self.assertEqual(p['bars'][apex]['chord'],'I')
-                bass = {n['bar']: n['pitch'] % 12 for n in p['notes'] if n['role'] == 'bass'}
-                self.assertEqual(bass[apex-1],(p['tonic']+7)%12)
-                self.assertEqual(bass[apex],p['tonic'])
-                self.assertEqual(len(lead),1)
-                self.assertEqual(lead[0]['pitch']%12,p['tonic'])
-                self.assertGreater(lead[0]['duration'], (p['bars'][apex]['end']-p['bars'][apex]['start'])*.75)
-                previous=[n for n in p['notes'] if n['role']=='motif' and n['bar']==apex-1][-1]
-                self.assertEqual(lead[0]['pitch']-previous['pitch'],1)
-                self.assertFalse(any(n['role']=='appoggiatura' and n['bar']==apex for n in p['notes']))
+                self.assertEqual(p['story']['intensity']['kind'],'gentle-wave')
+                i=next(i for i,b in enumerate(p['bars']) if b['section']=='release')
+                for ids in (range(i-2,i),range(i,i+2)):
+                    self.assertGreater(len([n for n in p['notes'] if n['bar'] in ids and n['role']=='motif']),1)
+                self.assertEqual(p['bars'][-1]['chord'],'I')
 
     def test_meter_conversion_does_not_turn_a_melodic_line_into_note_clusters(self):
         for meter in ('3/4','12/8'):

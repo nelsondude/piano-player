@@ -56,7 +56,7 @@ class CoherenceTests(unittest.TestCase):
                     piece = compose(seed, bars, style=style)
                     realized = phrases(piece)
                     opening = realized[0][1]
-                    self.assertTrue(any(notes == opening and bar['section'] in ('development', 'release')
+                    self.assertTrue(any(notes == opening and bar['section'] in (('development', 'release', 'changed_return') if bars < 32 else ('development', 'release'))
                                         for bar, notes in realized), (style, bars, seed))
                     if bars >= 48:
                         self.assertTrue(any(notes == opening and bar['section'] == 'development'

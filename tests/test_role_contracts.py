@@ -19,7 +19,7 @@ class RoleContractTests(unittest.TestCase):
 
     def test_form_does_not_dump_freed_time_into_one_unbounded_role(self):
         limits={'question':8,'partial_answer':8,'retreat':4,'opening_out':16,
-                'development':35,'apex':1,'release':12,'changed_return':8,'coda':7}
+                'development':36,'release':12,'changed_return':8,'coda':7}
         from piano_player.styles import STYLES
         for style in STYLES.values():
             for bars in (16,24,32,48,49,72,88,96,99):

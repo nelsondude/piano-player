@@ -50,6 +50,7 @@ class DesktopEngineTests(unittest.TestCase):
         self.input, self.output = BlockingInput(), io.StringIO()
         self.renderer_instances, self.editor_threads, self.audio_threads = [], [], []
         self.compositions, self.midi = [], []
+        self.behavior_contexts = {}
         self.history_folder = tempfile.TemporaryDirectory()
         class FakeRenderer:
             sample_rate = 44100
@@ -65,10 +66,12 @@ class DesktopEngineTests(unittest.TestCase):
                 inner.state_hash = 'saved'
                 return True
         def fake_compose(seed, bars, tonic=None, style=None, coherence=.7, customization=None,
-                         meter="4/4", blueprint=None, mode=None):
+                         meter="4/4", blueprint=None, mode=None, recent_behaviors=()):
             self.assertEqual(mode, 'auto')
             self.compositions.append((seed, style, coherence, customization, meter, blueprint))
+            self.behavior_contexts[seed] = tuple(recent_behaviors)
             return {'seed': seed, 'tonic': tonic or 0, 'character': style, 'duration': .25,
+                    'harmonic_identity': {'behavior': 'question', 'recent_behaviors': ['question']},
                     'blueprint': 'developmental_arch' if blueprint != 'auto' else ('ground' if seed % 2 else 'refrain'),
                     'meter': {'numerator': int(meter.split('/')[0]),
                               'denominator': int(meter.split('/')[1])},
@@ -138,6 +141,18 @@ class DesktopEngineTests(unittest.TestCase):
         self.wait_for(lambda: len(Sink.writes) > count + 2)
         self.assertEqual(len(self.renderer_instances), 1)
         self.assertTrue(self.events()[-1]['editor_open'])
+
+    def test_next_play_keeps_heard_harmonic_context_after_stream_reset(self):
+        self.input.send({'command': 'play', 'style': 'flowing'})
+        self.wait_state('playing')
+        first = next(e['seed'] for e in self.events() if e['state'] == 'playing')
+        self.assertEqual(self.behavior_contexts[first], ())
+        self.input.send({'command': 'play', 'style': 'flowing'})
+        self.wait_for(lambda: any(e['state'] == 'playing' and e.get('seed') != first
+                                 for e in self.events()))
+        following = next(e['seed'] for e in self.events()
+                         if e['state'] == 'playing' and e.get('seed') != first)
+        self.assertEqual(self.behavior_contexts[following], ('question',))
 
     def test_pause_preserves_piece_and_resume_continues_without_recomposing(self):
         self.input.send({'command': 'play', 'style': 'lyrical'})

@@ -1213,3 +1213,218 @@ pieces; exact archived playback remains unchanged. No commit made.
 - Following the user's updated preference, keep a lightweight playback dock always visible over the art. It provides previous/next, ±10 seconds, Play/Pause, elapsed/total time and a scrubber. Scrubbing seeks once on release rather than repeatedly restarting audio during a drag. Space remains available.
 - Release v0.1.4 includes the alternate keyboard/Aurora view, Metal rendering and note-isolation improvements, frame-delivery probe and audit results, and immersive playback. Bundle metadata reads the version from pyproject.toml. Native builds explicitly target macOS 13, include the Metal renderer, and rebuild when the build recipe changes. The GitHub release workflow uses checked-in release notes when present.
 - Full Python suite: 196 passing tests. Native release-candidate build succeeds with bundle version 0.1.4 and Mach-O minimum OS 13.0. Final edge-to-edge/dock replay passes at 60.00 presented FPS, 16.67 ms p95 intervals, zero >25 ms gaps, and 1.26 ms mean GPU time. Verified native automatic full-screen entry, persistent dock and timeline visibility, live Kontakt Play/Pause, exact +10-second seek while paused, and Escape restoring the normal window/toolbar. Release is ready for tagging.
+
+## 2026-09-12 — Coordinated melodic vocabulary (in progress)
+
+User clarified that perceptible right-hand vocabulary is the priority, then
+requested both-hand expansion and explicit harmonic-planner-like architecture.
+Added an immutable phrase arrangement plan, shared gesture catalogue and
+deterministic foreground realization. Hand coordination now acts on complete
+accompaniment attack groups before emission. Harmony and thematic anchors keep
+their ownership. Research and extension rules: MELODIC_VOCABULARY.md and ADR 0002.
+Implementation is frozen and verified: eight new tests pass; a 144-piece mixed
+style/meter/mode/form/Texture audit exercises all nine recipes with zero safety,
+support-clash or foreground-sustain failures. Eight full matched Noire recordings
+pass audio gates. Each pair preserves exact structural melody and harmony.
+Final review added shared effective-recall ownership and full-LH fallback when
+right-hand figuration cannot emit. A release margin prevents foreground notes
+from catching a semitone on repedal across bar boundaries. The concurrent climax
+integration exposed two short-refrain failures: planned repedals were not yet
+available to foreground feasibility. Resolve them centrally before either hand;
+both exact cases and the full blueprint matrix now pass without weakening the
+recall audit. Eight vocabulary tests and the 144-piece matrix pass again.
+The concurrent climax
+task's crest_window changes are preserved and it owns the final combined test,
+build and install. No commit, instrument-state change or concurrent install here.
+
+## 2026-09-11 — Research-led phrase and accompaniment variety (in progress)
+
+User requests substantially more distinct phrase-level arp/chord patterns rather
+than recurrent melody/wait/melody, using proven musical vocabulary. Researched
+Pianote, teoria, Hal Leonard/Wiley, Creative Piano Teacher, Open Music Theory;
+visually studied pages 1 and 3 of Tony Anderson's official Butterflies score
+already stored privately. Detailed source-to-decision map: docs/PHRASE_VARIETY.md.
+
+Implemented 20 additional accompaniment templates in six families, a seeded
+piece palette with context/recall/variation scheduling, ordered voicings, native
+meter realization after the legacy remapper, and six source melodic shapes.
+The default composer uses the expansion automatically. Protected arch arrivals
+and the immutable harmonic plan retain ownership. Reverie's dedicated melodic
+source remains; accompaniment broadens. No reference tune is imported.
+
+Initial six complete before/after Noire renders pass audio checks. Regression
+checks found and corrected refrain voicing reset and ineffective upper Texture;
+new melodic long notes also needed contraction before the deliberately longer
+Answer arrival. Final full suite, emitted-diversity audit, broader plugin renders,
+and installed-app verification remain. Baselines and checkpoint audio are under
+renders/phrase-variety. No commit or instrument-state change made.
+
+Completed phrase variety: 203 tests pass. The 864-case matrix has zero new
+regressions; the same three pre-existing sparse Reverie/major/Ground colour
+failures remain. A separate 360-piece emitted-note audit passes safety,
+blueprint, familiarity and independent sustain-clash checks; every new template
+is used. Each character exercised 6–8 home templates across its sampled meters;
+the five general characters exercised all six phrase shapes. Median largest
+opening attack gap in 18 matched pairs changed from 2 to 1.125 quarter-note
+beats (mixed meters); some intentionally held/chordal examples have longer
+attack gaps. These are attack measurements, not acoustic silence or preference.
+
+Final 103 complete owned-Noire renders pass (60 mixed cases, 18 before/after
+pairs, plus archived current-listening comparison and five fresh seeds at the
+user's actual controls). All have zero independent support clashes and zero
+familiarity failures. Every new template appears in the final rendered material.
+Saved repository instrument-state hash is unchanged. Interim audio is retained
+only as a checkpoint; final evidence is phrase-pattern-{audio,current-audio}.json.
+
+Built and installed /Applications/Piano Player.app version 0.1.5. All 28 bundled
+engine modules match source, and all 84 final revised rendered scores reproduce
+exactly in the installed interpreter. Real native playback generated PP1576b245
+with a continuous-line theme, Alberti home figure, triad-arch moving figure and
+rolled-chord release; 319 emitted new accompaniment notes. Current and next
+composition took 42/67 ms. Live instrument processing peaked at 14 ms per 46 ms
+block in the recorded probe. Paused the app at the new piece's beginning and
+restored the original volume. Settings and archived performances are preserved.
+No commit or release upload made. Subjective preference remains for listening.
+
+### 2026-09-12 — climax research: intensity versus closure
+
+User reports revised climax sounds like the song ends, then restarts. Research
+only this turn; no generator changes or installation. The prior tonic/held-note
+revision combined closure cues too strongly. Current code still fixes apex to
+one bar, replaces its foreground with one sustained tonic, then enters release.
+
+Recommended next design: remove mandatory standalone apex behavior, retaining
+an optional phrase-spanning intensity crest. Continue thematic motion through
+it; plan approach, peak and continuation together. Distinguish peak intensity
+from cadential finality. Dynamics, voicing and contextual rubato can emphasize
+existing musical direction; timing alone cannot reliably repair an ending-like
+phrase. Allow restrained pieces to use modest local waves without a dramatic
+summit. Do not simply lengthen the held tonic or restore dense/dissonant peaks.
+An initial 4–8-bar phrase-spanning comparison with a brief high point is a proposed
+app experiment, not a universal theory rule. Compare full approach/continuation
+and endings, with false-ending listening feedback as the key acceptance signal.
+
+Sources consulted: Alan Belkin, Practical Guide to Musical Composition (French
+edition), pp.29–32 and 41–45:
+https://alanbelkinmusic.com/wp-content/uploads/2024/09/PDF-Forme.pdf
+Cadential conclusiveness:
+https://musictheory.pugetsound.edu/mt21c/PeriodForm.html
+Farbood & Upham (2013), empirical tension/performance study; local rubato's
+independent contribution remains uncertain:
+https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2013.00998/full
+
+### 2026-09-12 — implement continuous phrase crest
+
+Removed the separate apex role, retained exact requested duration, and moved its
+bar into complete development phrases (capacity36). Harmonic planner v4 keeps
+mode-native motion through the final development phrase without an interior
+forced tonic stop. New crest.py spans final4 development + first4 release bars
+(or shorter compact spans), retaining melodic register and related continuation.
+Spacious/Reverie/compact pieces use gentle waves. Pattern and gesture selection
+carry across the seam; expression omits the old section-ending slowdown there.
+The true final cadence remains explicit. See docs/PHRASE_CREST.md.
+
+New failing-before/passing-after continuity tests cover the full form length
+range and 72 character/meter/mode combinations. A 216-case emitted-score matrix
+passes safety, form, familiarity and support-clash gates. Final combined suite:
+214 tests passed. Completed 18 owned-Noire recordings (nine before/after pairs),
+plus the concurrent vocabulary task’s eight recordings. All audio gates passed;
+render source hashes match the settled engine. Archived scores and instrument
+state are preserved. Built and installed /Applications/Piano Player.app. All 31
+engine modules match source; all 13 revised rendered scores reproduce exactly
+in the installed interpreter. See docs/audit/phrase-crest-install.json. Restart
+the app to load the combined changes. No commit or release upload made. Listener
+preference remains to be assessed with the saved full-context comparisons.
+
+### 2026-09-12 — research recent harmonic similarity
+
+Analyzed latest 25 usable saved scores: 21 use 1–1–4–5/7 openings,
+three use 1–1–4–4; 21 repeat the first four bars verbatim in bars 5–8.
+All opening basses follow roots. Question harmony is fixed independently of
+seed; whole-score uniqueness hides the opening bottleneck. Recommend authored
+opening behaviors with varied bass trajectories, harmonic durations and arrival
+timing, plus cross-piece opening memory; retain within-piece repetition.
+Research and evidence: docs/HARMONIC_VARIETY_RESEARCH.md and
+ docs/audit/recent-harmony-history.json. Analysis only; no engine changes,
+installation or new audio. Composer interviews support repetition and timbre as
+expressive resources, not a universal progression recipe. Future changes need
+owned-Noire sequential-opening and whole-piece listening comparisons.
+
+### 2026-09-12 — architecture review for connected whole-piece variety
+
+User emphasizes variety throughout each score and a meaningful relationship
+between opening and later passages. Review recommends deepening harmonic
+planning with explicit actual-theme support, planned bass behavior and related
+phrase transformations. Preserve ADR 0001 sole harmonic ownership and ADR 0002
+arrangement ownership. Existing canonical-pitch recall is valuable; independent
+opening recipe expansion would fight implicit tonic-theme assumptions.
+Later-section audit of 24 recent arch scores finds identical eight-bar answers
+in all six major examples, identical retreats in all nine Mixolydian examples,
+and 20 distinct mode/sequence development passages. These are score observations,
+not subjective listening results. Session currently remembers key/mode rather
+than harmonic behavior. First implementation should carry a contrasting behavior
+through opening, answer, development, return and ending, then expand vocabulary
+and session memory. No engine edits in this review; exact interfaces undecided.
+
+User refinement: whole-piece harmonic behavior must express the resolved mode.
+Keep mode-native vocabulary and characteristic melodic tones/cadences, rather
+than mechanically mapping one degree recipe across every scale. Dorian natural
+6 and major IV, and Mixolydian flat 7 with major tonic, are useful colors, not
+mandatory loops. Preserve a perceptible tonal center through development and
+return; minor must distinguish natural-minor color from raised-leading-tone
+cadential behavior. Existing per-mode tables are a starting point. Evaluate
+variety within each mode as well as across modes. Reference: Open Music Theory,
+https://viva.pressbooks.pub/openmusictheory/chapter/modal-schemas/ and
+https://viva.pressbooks.pub/openmusictheory/chapter/diatonic-modes/ .
+
+### 2026-09-12 — implement connected mode-native harmonic behaviors
+
+Planned in docs/HARMONIC_BEHAVIOR_PLAN.md and implemented with three Luna
+subagents plus parent integration/review. Planner version 5 chooses question,
+rocking, descending or hovering once per score, with explicit per-mode material
+and related stable/mobile roles. Actual theme-head support and chord-member
+bass intent are resolved in harmony; form no longer selects inversions.
+Refrain A restores its complete source harmony and sounded melody; arch return
+still settles to tonic. Ground remains invariant with a register-consistent
+final foreground. Arrangement and performance retain their existing ownership.
+
+Session history now tracks behavior across keys, modes and desktop Next stream
+resets. Only actually played scores count; old archives remain replayable.
+Handover harmony uses actual boundary chord members. A tempo-dependent
+accompaniment occupancy filter exposed by the new bass vocabulary was repaired.
+Specific old root-count/tonic-start assertions were replaced by behavior-aware
+movement and source-return requirements; corrupted returns still fail.
+
+Final verification: 235 tests pass; 172 emitted-score cases pass with zero
+support-clash/familiarity failures. Fixed settings show four distinct openings
+per mode and four answer/retreat/development/release/return fingerprints;
+Dorian opening-out has three. Completed 32 full owned-Noire recordings (eight
+before/after pairs plus sixteen forced behavior-by-mode scores), all audio gates
+pass. Source provenance and instrument-state hash verified. Sixteen eight-bar
+opening excerpts and full comparisons are in renders/harmonic-variety/listening.html.
+
+Built/installed /Applications/Piano Player.app 0.1.6. All 32 engine modules match
+source and all 24 revised full rendered scores reproduce exactly in the bundled
+interpreter. Restart the app to load the revision. Evidence:
+docs/audit/harmonic-variety{,-audio,-install,-verification}.json.
+No commit or release upload. No user archive/audio or instrument-state changes.
+Perceptual preference remains for listening; automated checks do not prove it.
+
+### 2026-09-12 — deepen the score-generation pipeline
+
+Implemented the architecture review with Luna subagents in dependency order.
+The public `compose` interface is now a small facade over private planning,
+phrase-intent and concrete-realization modules. Frozen composition and phrase
+plans prevent later phases from rewriting form, harmony or arrangement intent;
+the legacy JSON score remains the external format. A shared role-policy module
+owns stable section semantics and the finite phrase-role graph without moving
+chord ownership out of harmony or hand coordination out of arrangement.
+
+One score-clock module now supplies beat/second conversion to realization,
+meter, expression, patterns, melodic vocabulary and MIDI export. Typed score
+values provide validated migration seams for notes, pedals, units and tempo.
+Private finalization owns same-key, optional-support and physical-span policies;
+compatibility aliases remain for existing callers and characterization tests.
+No graph database, dependency-injection framework or class-per-helper design was
+introduced. Four representative complete-score JSON hashes remained unchanged
+through every extraction. ADR 0003 records the ownership and extension rules.

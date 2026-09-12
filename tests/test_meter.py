@@ -21,7 +21,7 @@ class MeterTests(unittest.TestCase):
                 for section, length in arc.items():
                     if section not in ('development', 'apex'):
                         self.assertEqual(length % 2, 0, (style, section, length))
-                self.assertEqual((arc['development'] + arc['apex']) % 4, 0)
+                self.assertEqual(arc['development'] % 4, 0)
                 self.assertEqual(piece['bars'][-2]['chord'], 'V7')
                 self.assertEqual(piece['bars'][-1]['chord'], 'I' if piece.get('mode') == 'major' else 'i')
                 final = next(n for n in piece['notes'] if n['role'] == 'resolution')

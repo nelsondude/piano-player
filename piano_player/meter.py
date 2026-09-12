@@ -1,6 +1,7 @@
 """Rhythmic settings for a shared phrase plan. Score units remain quarter notes."""
 import math
-import numpy as np
+
+from .score_clock import ScoreClock
 
 METERS = {'4/4': (4, 4), '3/4': (3, 4), '12/8': (12, 8)}
 METER_PREFERENCES = ('auto', *METERS)
@@ -49,8 +50,7 @@ def realize_meter(piece, meter):
     numerator, denominator = METERS[meter]
     width = numerator * 4 // denominator
     old_tempos = piece['tempo_map']
-    old_clock = np.concatenate(([0.0], np.cumsum([60 / t['bpm'] for t in old_tempos])))
-    old_beats = np.arange(len(old_clock))
+    old_clock = ScoreClock.from_piece(piece)
     count = len(piece['bars'])
 
     def position(beat, support=False):
@@ -70,12 +70,15 @@ def realize_meter(piece, meter):
     multiplier = 1.5 if meter == '12/8' else 1.0
     tempos = [old_tempos[min(count * 4 - 1, int(q / width * 4))]['bpm'] * multiplier
               for q in range(count * width)]
-    clock = np.concatenate(([0.0], np.cumsum([60 / bpm for bpm in tempos])))
+    clock = ScoreClock.from_tempo_map(
+        ({'beat': index, 'bpm': bpm} for index, bpm in enumerate(tempos)),
+        end_beat=len(tempos),
+    )
     def time_at(beat):
-        return float(np.interp(beat, np.arange(len(clock)), clock))
+        return clock.seconds_at(beat).value
     def remap_time(seconds):
         # Pedal releases and resonance durations retain their relative bar position.
-        beat = float(np.interp(seconds, old_clock, old_beats))
+        beat = old_clock.beat_at(seconds).value
         return time_at(beat * width / 4)
 
     melodic_positions = {}
@@ -114,7 +117,7 @@ def realize_meter(piece, meter):
         start = max(0.0, grid + micro)
         end = start + max(.045, remap_time(old_end) - remap_time(note['start']))
         note.update(beat=round(beat, 4), grid_time=round(grid, 6), start=round(start, 6),
-                    duration=round(min(end, clock[-1]) - start, 6))
+                    duration=round(min(end, clock.duration.value) - start, 6))
         if support:
             note['role'] = 'accompaniment-waltz' if meter == '3/4' else 'accompaniment-compound'
             pulse = 1 if meter == '3/4' else 1.5
@@ -162,10 +165,10 @@ def realize_meter(piece, meter):
     for pedal in piece['pedals']:
         pedal['time'] = round(remap_time(pedal['time']), 6)
     for i, bar in enumerate(piece['bars']):
-        bar.update(start=round(float(clock[i * width]), 6), end=round(float(clock[(i+1)*width]), 6),
+        bar.update(start=round(time_at(i * width), 6), end=round(time_at((i+1) * width), 6),
                    tempo_bpm=tempos[i * width], phrase_span_beats=bar['phrase_span_beats'] * width / 4)
     piece.update(meter={'numerator': numerator, 'denominator': denominator},
                  tempo_map=[{'beat': i, 'bpm': bpm} for i, bpm in enumerate(tempos)],
-                 bpm=piece['bpm'] * multiplier, duration=round(float(clock[-1]), 6))
+                 bpm=piece['bpm'] * multiplier, duration=round(clock.duration.value, 6))
     piece['story']['rhythmic_setting'] = meter
     return piece

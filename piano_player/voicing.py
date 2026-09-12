@@ -1,7 +1,7 @@
 """Conservative separation of the foreground from optional supporting voices."""
 from bisect import bisect_left, bisect_right
 
-LEAD_ROLES = frozenset(('motif', 'resolution', 'appoggiatura'))
+LEAD_ROLES = frozenset(('motif', 'resolution', 'appoggiatura', 'melodic-figure'))
 OPTIONAL_ROLES = frozenset(('melody-harmony', 'inner-answer', 'tonal-support'))
 
 

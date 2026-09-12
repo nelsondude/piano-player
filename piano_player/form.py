@@ -18,9 +18,8 @@ ARCH_ROLES = MappingProxyType({
     'partial_answer': RolePolicy(8, 4, 'answer with supported melodic arrivals'),
     'opening_out': RolePolicy(16, 4, 'finite departure and preparation'),
     'retreat': RolePolicy(4, 4, 'brief quiet breath'),
-    'development': RolePolicy(35, 4, 'finite climb with optional contrasting extension'),
-    'apex': RolePolicy(1, 1, 'one summit'),
-    'release': RolePolicy(12, 6, 'relax after the summit'),
+    'development': RolePolicy(36, 4, 'finite climb with optional contrasting extension'),
+    'release': RolePolicy(12, 6, 'ease away while continuing the phrase'),
     'changed_return': RolePolicy(8, 6, 'recognize the theme in its return'),
     'coda': RolePolicy(7, 6, 'close with at most a three-bar tail'),
 })
@@ -29,9 +28,9 @@ ARCH_ROLES = MappingProxyType({
 def development_arc(bars):
     """A finite climb: establish, continue, optionally extend, arrive, prepare.
 
-    Full harmonic units remain four bars, while the short final approach pairs
-    with the apex. An extension uses related alternate harmonic material rather
-    than returning to the opening departure.
+    Full harmonic units remain four bars, including the moving final phrase.
+    An extension uses related alternate harmonic material rather than returning
+    to the opening departure.
     """
     if not 1 <= bars <= ARCH_ROLES['development'].max_bars:
         raise ValueError('development exceeds its supported arc')
@@ -44,19 +43,22 @@ def development_arc(bars):
         6: ('departure','departure','continuation','continuation','arrival','arrival'),
         7: ('departure','departure','continuation','continuation','extension','arrival','arrival'),
         8: ('departure','departure','continuation','continuation','extension','extension','arrival','arrival'),
+        9: ('departure','departure','continuation','continuation','extension','extension','arrival','arrival','prepare'),
     }[full]
+    if not tail and roles:
+        roles = roles[:-1] + ('prepare',)
     return roles + (('prepare',) if tail else ())
 
 _CANONICAL_SECTIONS = ("question", "partial_answer", "opening_out", "retreat",
-                       "development", "apex", "release", "changed_return", "coda")
-# These forms only vary the pre-development route.  Every route still earns a
-# single apex, then resolves through release, changed return, and coda.
+                       "development", "release", "changed_return", "coda")
+# These forms vary the pre-development route, then carry development into
+# easing-away, changed return, and coda.
 _ARRANGEMENTS = {
     "arch": _CANONICAL_SECTIONS,
     "echo": ("question", "partial_answer", "retreat", "opening_out",
-             "development", "apex", "release", "changed_return", "coda"),
+             "development", "release", "changed_return", "coda"),
     "surge": ("question", "opening_out", "partial_answer", "retreat",
-              "development", "apex", "release", "changed_return", "coda"),
+              "development", "release", "changed_return", "coda"),
 }
 _FORM_WEIGHT_BIAS = {
     "arch": {},
@@ -69,7 +71,7 @@ def allocate_arch(bars: int, variant: int, style=None, arrangement: str = "arch"
     """Allocate the narrative before selecting a single note or chord.
 
     The minimum form is deliberately complete at 16 bars.  Extra bars expand
-    the rising-stakes development before the lone apex, rather than merely
+    the continuous development, rather than merely
     repeating an accompaniment pattern.
     """
     if not isinstance(bars, int) or isinstance(bars, bool) or not 16 <= bars <= 99:
@@ -77,16 +79,16 @@ def allocate_arch(bars: int, variant: int, style=None, arrangement: str = "arch"
     if arrangement not in _ARRANGEMENTS:
         raise ValueError(f"unknown arrangement {arrangement!r}")
     names = _ARRANGEMENTS[arrangement]
-    minimum_by_section = dict(zip(_CANONICAL_SECTIONS, (2, 2, 2, 1, 2, 1, 2, 2, 2)))
+    minimum_by_section = dict(zip(_CANONICAL_SECTIONS, (2, 2, 2, 1, 3, 2, 2, 2)))
     minimum = [minimum_by_section[name] for name in names]
-    # The apex is structurally one bar in every length.  Its surrounding
-    # development, not a prolonged loud plateau, earns the moment.
+    # Style weights retain their historical nine-slot schema; the unused
+    # apex slot is ignored. Its time now belongs to the moving phrase.
     weights = ((3, 2, 3, 2, 10, 0, 3, 3, 2),
                (2, 3, 3, 2, 11, 0, 3, 2, 2),
                (3, 2, 2, 2, 9, 0, 3, 3, 2))[variant]
     if style is not None:
         weights = style.weights
-    weights_by_section = dict(zip(_CANONICAL_SECTIONS, weights))
+    weights_by_section = dict(zip(_CANONICAL_SECTIONS, weights[:5] + weights[6:]))
     weights = [max(0, weights_by_section[name] + _FORM_WEIGHT_BIAS[arrangement].get(name, 0))
                for name in names]
     remaining = bars - sum(minimum)
@@ -106,13 +108,11 @@ def allocate_arch(bars: int, variant: int, style=None, arrangement: str = "arch"
         # bars instead of creating an accidental one-bar phrase elsewhere.
         targets = allocation[:]
         development = names.index("development")
-        apex = names.index("apex")
         coda = names.index("coda")
         regular = [i for i, name in enumerate(names)
-                   if name not in ("development", "apex", "coda")]
+                   if name not in ("development", "coda")]
         allocation = [2] * len(names)
-        allocation[development] = 11       # 4k + 3 approach
-        allocation[apex] = 1               # one explicit summit bar
+        allocation[development] = 12       # complete four-bar phrases
         allocation[coda] = 4
         remaining = bars - sum(allocation)
 
@@ -134,21 +134,19 @@ def allocate_arch(bars: int, variant: int, style=None, arrangement: str = "arch"
         # extension, so all regular body spans retain their sentence shape.
         allocation[coda] += remaining
     elif bars >= 18 and bars % 2 == 0:
-        # Allocate complete two-bar units, with the one-bar apex completing
-        # the development's final four-bar sentence (3 + 1).
+        # Allocate complete two-bar units, keeping development in fours.
         targets = allocation[:]
-        allocation = [3 if name == "development" else 1 if name == "apex" else 2
+        allocation = [4 if name == "development" else 2
                       for name in names]
         while sum(allocation) < bars:
-            candidates = [i for i, name in enumerate(names) if name != "apex"
-                          and allocation[i] + 2 <= ARCH_ROLES[name].max_bars]
+            candidates = [i for i, name in enumerate(names) if allocation[i] + 2 <= ARCH_ROLES[name].max_bars]
             index = max(candidates, key=lambda i: targets[i] - allocation[i])
             allocation[index] += 2
         development = names.index("development")
-        if allocation[development] % 4 != 3:
+        if allocation[development] % 4 != 0:
             allocation[development] -= 2
             candidates = [i for i, name in enumerate(names)
-                          if name not in ("development", "apex")]
+                          if name not in ("development",)]
             index = max(candidates, key=lambda i: targets[i] - allocation[i])
             allocation[index] += 2
     result = list(zip(names, allocation))

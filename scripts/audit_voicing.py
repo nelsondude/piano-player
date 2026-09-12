@@ -9,7 +9,7 @@ def support_clashes(piece):
     for time,kind,value in sorted(events):
         if time-previous>1e-8:
             for i,a in sounding.items():
-                if a['role'] not in ('motif','resolution','appoggiatura'):continue
+                if a['role'] not in ('motif','resolution','appoggiatura','melodic-figure'):continue
                 for j,b in sounding.items():
                     optional=(b['role'].startswith(('accompaniment','flowing-pulse')) or
                               b['role'] in ('melody-harmony','inner-answer','tonal-support'))

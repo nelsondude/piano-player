@@ -45,5 +45,5 @@ class CustomizationTests(unittest.TestCase):
             self.assertTrue(all(a['velocity'] < b['velocity'] for a, b in zip(gentle['notes'], emphatic['notes'])))
             for piece in (gentle, emphatic):
                 average = lambda section: sum(n['velocity'] for n in piece['notes'] if piece['bars'][n['bar']]['section'] == section and n['role'] == 'motif') / sum(piece['bars'][n['bar']]['section'] == section and n['role'] == 'motif' for n in piece['notes'])
-                self.assertGreater(average('apex'), average('question') + 15)
-                self.assertLess(average('coda'), average('apex') - 15)
+                self.assertGreater(average('development'), average('question') + 8)
+                self.assertLess(average('coda'), average('development') - 8)

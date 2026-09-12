@@ -16,12 +16,12 @@ from typing import Any
 
 BLUEPRINTS = {
     "developmental_arch": {
-        "form": "question-development-apex-return-coda",
+        "form": "question-development-return-coda",
         "recurrence": "transformed return after a single developmental climb",
         "harmonic_pacing": "expanding phrases and dominant preparation",
-        "accompaniment_policy": "accumulate activity toward one apex",
+        "accompaniment_policy": "shape activity across connected phrases",
         "register_density_trajectory": "restrained-rise-crest-release",
-        "payoff_strategy": "single earned apex followed by changed return",
+        "payoff_strategy": "phrase-spanning intensity followed by changed return",
     },
     "refrain": {
         "form": "refrains alternate with bounded episodes, then coda",

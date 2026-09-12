@@ -1,0 +1,128 @@
+[
+  {
+    "name": "driving-after",
+    "release_bar": 36,
+    "preceding_chord": "V7",
+    "melodic_gap_seconds": 0.065982,
+    "melodic_step": 4,
+    "intensity": {
+      "kind": "phrase-crest",
+      "first_bar": 32,
+      "peak_bar": 34,
+      "last_bar": 39,
+      "version": 1
+    }
+  },
+  {
+    "name": "flowing-after",
+    "release_bar": 36,
+    "preceding_chord": "V7",
+    "melodic_gap_seconds": 0.12811,
+    "melodic_step": 7,
+    "intensity": {
+      "kind": "phrase-crest",
+      "first_bar": 32,
+      "peak_bar": 34,
+      "last_bar": 39,
+      "version": 1
+    }
+  },
+  {
+    "name": "lyrical-after",
+    "release_bar": 36,
+    "preceding_chord": "IV",
+    "melodic_gap_seconds": 0.161493,
+    "melodic_step": 3,
+    "intensity": {
+      "kind": "phrase-crest",
+      "first_bar": 32,
+      "peak_bar": 34,
+      "last_bar": 39,
+      "version": 1
+    }
+  },
+  {
+    "name": "reverie-after",
+    "release_bar": 36,
+    "preceding_chord": "V7",
+    "melodic_gap_seconds": 0.096676,
+    "melodic_step": 1,
+    "intensity": {
+      "kind": "gentle-wave",
+      "first_bar": 32,
+      "peak_bar": 34,
+      "last_bar": 39,
+      "version": 1
+    }
+  },
+  {
+    "name": "spacious-after",
+    "release_bar": 36,
+    "preceding_chord": "V7",
+    "melodic_gap_seconds": 0.303343,
+    "melodic_step": 5,
+    "intensity": {
+      "kind": "gentle-wave",
+      "first_bar": 32,
+      "peak_bar": 34,
+      "last_bar": 39,
+      "version": 1
+    }
+  },
+  {
+    "name": "unfolding-after",
+    "release_bar": 36,
+    "preceding_chord": "IV",
+    "melodic_gap_seconds": 0.368913,
+    "melodic_step": 5,
+    "intensity": {
+      "kind": "phrase-crest",
+      "first_bar": 32,
+      "peak_bar": 34,
+      "last_bar": 39,
+      "version": 1
+    }
+  },
+  {
+    "name": "566845b22e04ff7e0ae6f38e-after",
+    "release_bar": 64,
+    "preceding_chord": "V7",
+    "melodic_gap_seconds": 0.036177,
+    "melodic_step": 4,
+    "intensity": {
+      "kind": "phrase-crest",
+      "first_bar": 60,
+      "peak_bar": 62,
+      "last_bar": 67,
+      "version": 1
+    }
+  },
+  {
+    "name": "7fb54adb59de4718431b7c8c-after",
+    "release_bar": 60,
+    "preceding_chord": "IV",
+    "melodic_gap_seconds": 0.046598,
+    "melodic_step": 7,
+    "intensity": {
+      "kind": "phrase-crest",
+      "first_bar": 56,
+      "peak_bar": 58,
+      "last_bar": 63,
+      "version": 1
+    }
+  },
+  {
+    "name": "ed8195c0e06058e2b529353d-after",
+    "release_bar": 44,
+    "preceding_chord": "IV",
+    "melodic_gap_seconds": 0.064998,
+    "melodic_step": 3,
+    "intensity": {
+      "kind": "phrase-crest",
+      "first_bar": 40,
+      "peak_bar": 42,
+      "last_bar": 47,
+      "version": 1
+    }
+  }
+]

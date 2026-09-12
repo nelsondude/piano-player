@@ -19,6 +19,13 @@ _OPERATIONS = {
 }
 
 
+def effective_recall(item, planned):
+    """One shared eligibility rule for thematic and arrangement recall."""
+    continuing = item['section'] == 'opening_out' and 'episode_variant' in item
+    return (planned and (item['section'] != 'development' or item.get('melody_literal', False))
+            and not continuing)
+
+
 def vary_opening(theme: dict[str, Any], seed: int) -> dict[str, Any]:
     """Choose an echo, an answer, or a continuing line after the same head.
 
@@ -77,6 +84,55 @@ def create_theme(seed: int) -> dict[str, Any]:
     signature = str((theme['degrees'], theme['beats'], theme['durations']))
     digest = hashlib.blake2s(signature.encode(), digest_size=4).hexdigest()
     return dict(theme, id=f"theme-{seed}-{digest}")
+
+
+PHRASE_SHAPES = ('call-response', 'continuous-line', 'early-answer',
+                 'sustained-song', 'insistent-cell', 'gathering-line')
+
+
+def shape_theme(theme, seed, style):
+    """Give the same compact head several ways to continue across a phrase.
+
+    The head and beat-six arrival remain available to the harmonic planner.
+    Only the original theme is shaped: recalls and variants all develop that
+    shared source, never a newly randomized line on each repetition.
+    """
+    shape = random.Random(f'phrase-shape-v1:{seed}:{style}').choice(PHRASE_SHAPES)
+    if shape == 'call-response' or style == 'reverie':
+        return dict(theme, phrase_shape='call-response')
+    head = theme['degrees'][:3]
+    neighbor = theme['degrees'][-2]
+    schedules = {
+        'continuous-line': (2., 2.75, 3.5, 4.25, 5., 5.5, 6.),
+        'early-answer': (2.25, 3., 4.5, 5.5, 6.),
+        'sustained-song': (3., 5.5, 6.),
+        'insistent-cell': (2.5, 3.5, 4., 5., 5.5, 6.),
+        'gathering-line': (3., 4., 4.75, 5.25, 5.5, 6.),
+    }
+    tail_beats = list(schedules[shape])
+    current = head[-1]
+    tail = []
+    # Travel to a nearby turning tone before approaching the cadence. Walking
+    # only toward the final neighbour made many longer tails a repeated note.
+    turning = current + (2 if current <= 0 else -2)
+    for i in range(len(tail_beats)-2):
+        target = (turning if i < max(1,(len(tail_beats)-2)//2) else neighbor)
+        if shape == 'insistent-cell':
+            target = head[i % 3]
+        elif target == current and i < len(tail_beats)-3:
+            target += 1 if current <= 0 else -1
+        current += (1 if target > current else -1 if target < current else 0)
+        tail.append(current)
+    tail += [neighbor, 0]
+    beats = list(theme['beats'][:3]) + tail_beats
+    degrees = head + tail
+    articulation = .92 if shape in ('continuous-line','sustained-song') else .72
+    durations = list(theme['durations'][:2]) + [
+        (beats[i+1]-beats[i])*articulation for i in range(2,len(beats)-1)] + [1.8]
+    signature = str((degrees,beats,durations))
+    digest = hashlib.blake2s(signature.encode(),digest_size=4).hexdigest()
+    return dict(theme, degrees=degrees, beats=beats, durations=durations,
+                phrase_shape=shape, id=f'theme-{seed}-{digest}')
 
 
 def _theme_fields(theme: dict[str, Any]) -> tuple[list[int], list[float], list[float], float]:

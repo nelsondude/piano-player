@@ -7,17 +7,17 @@ from scripts.audit_blueprints import blueprint_checks
 
 
 class RegularGroupingTests(unittest.TestCase):
-    def test_long_arches_keep_an_explicit_four_bar_approach_to_apex(self):
+    def test_long_arches_keep_complete_development_phrases(self):
         for bars in (32, 48, 49, 64, 72, 96):
             for variant in range(3):
                 with self.subTest(bars=bars, variant=variant):
                     allocation = _allocate_story(bars, variant)
                     self.assertEqual(sum(length for _, length in allocation), bars)
                     lengths = dict(allocation)
-                    self.assertEqual(lengths["apex"], 1)
-                    self.assertEqual((lengths["development"] + lengths["apex"]) % 4, 0)
-                    self.assertEqual(lengths["development"] % 4, 3)
-                    self.assertGreaterEqual(lengths["development"], 11)
+                    self.assertNotIn("apex", lengths)
+                    self.assertEqual(lengths["development"] % 4, 0)
+                    self.assertEqual(lengths["development"] % 4, 0)
+                    self.assertGreaterEqual(lengths["development"], 12)
                     self.assertGreaterEqual(lengths["coda"], 4)
                     if bars >= 48:
                         for section, length in allocation:
