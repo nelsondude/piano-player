@@ -31,6 +31,7 @@ LEFT_HAND_EXEMPT_ROLES = frozenset(
         "appoggiatura",
         "resolution",
         "inner-answer",
+        "counter-melody",
         "suspension-preparation",
         "suspension",
         "suspension-resolution",
@@ -42,6 +43,7 @@ LEFT_HAND_EXEMPT_ROLES = frozenset(
 _OVERLAP_MELODIC_ROLES = frozenset(
     {
         "inner-answer",
+        "counter-melody",
         "suspension-preparation",
         "suspension",
         "suspension-resolution",

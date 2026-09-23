@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--mode', choices=['aurora', 'keyboard'], default='aurora')
+parser.add_argument('--mode', choices=['aurora', 'orbit', 'prism', 'keyboard'], default='aurora')
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--source', type=Path)
 parser.add_argument('--paused', action='store_true')
@@ -160,5 +160,5 @@ with tempfile.TemporaryDirectory(prefix='piano-visual-perf-') as directory:
     if data['main_loop_p95_ms'] > args.max_p95_ms or data['main_loop_max_ms'] > args.max_gap_ms or (not args.paused and data['note_batches'] < 38) or data['root_invalidations_from_notes'] != 0:
         raise SystemExit('FAIL: main-loop responsiveness budget exceeded')
 
-    if args.mode == 'aurora' and (data['frames']['fps'] < args.min_fps or data['frames']['p95_frame_gap_ms'] > 25):
+    if args.mode in ('aurora', 'orbit', 'prism') and (data['frames']['fps'] < args.min_fps or data['frames']['p95_frame_gap_ms'] > 25):
         raise SystemExit('FAIL: animation frame-delivery budget exceeded')

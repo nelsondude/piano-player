@@ -85,18 +85,27 @@ def plan_phrase_realization(
             operation = "question" if first.get("melody_literal") else "continuation"
         development_variant = int(first.get("melody_variant", 0))
         span = total_source_beats
-        events = realize_phrase(
-            theme,
-            operation,
-            span_beats=span,
-            cadence="resolve" if not recalled and last["cadence"] in ("authentic", "plagal") else "open",
-            variant=development_variant,
-        )
-        if continuing_episode:
-            events = episode_continuation(theme, operation, first["episode_variant"], span_beats=span)
-            operation = "episode-continuation"
+        if theme.get('foreground_idea', {}).get('family', 'melody') != 'melody':
+            from .foreground import phrase_events as foreground_events
+            if continuing_episode:
+                operation = 'episode-continuation'
+            events = foreground_events(theme, len(group)*4, operation,
+                                       first.get('episode_variant', development_variant))
+        else:
+            events = realize_phrase(
+                theme,
+                operation,
+                span_beats=span,
+                cadence="resolve" if not recalled and last["cadence"] in ("authentic", "plagal") else "open",
+                variant=development_variant,
+            )
+            if continuing_episode:
+                events = episode_continuation(theme, operation, first["episode_variant"], span_beats=span)
+                operation = "episode-continuation"
         if first["section"] == "coda":
             events = events[:2] if first["local"] == 0 else []
+            events = [{key:value for key,value in event.items()
+                       if not key.startswith(('foreground_', 'native_'))} for event in events]
         if first["section"] == "retreat":
             operation = "quiet-echo"
             events = [{"beat": 0.0, "degree": theme["degrees"][0], "duration": 2.4, "accent": -3}]
@@ -109,8 +118,58 @@ def plan_phrase_realization(
             if theme.get("phrase_shape") not in ("call-response", None):
                 events = [dict(event, duration=min(float(event["duration"]), 1.1)) for event in events]
             events.append({"beat": float(arrival), "degree": 0, "duration": 1.65, "accent": 2})
-        for event in events:
-            event["duration"] = min(float(event["duration"]), len(group) * 4 - float(event["beat"]))
+        width = {'4/4':4., '3/4':3., '6/8':3., '12/8':6.}[
+            theme.get('foreground_idea', {}).get('meter', '4/4')]
+        pedal_resolutions = []
+        previous_pedal_pc = None
+        for index, event in enumerate(events):
+            end = (float(events[index+1]['beat']) if 'foreground_family' in event and not event.get('foreground_held') and index+1 < len(events)
+                   else len(group)*4)
+            event["duration"] = min(float(event["duration"]), end-float(event["beat"]))
+            if 'native_duration' in event:
+                meter = theme['foreground_idea']['meter']
+                width = {'4/4':4., '3/4':3., '6/8':3., '12/8':6.}[meter]
+                event['native_duration'] = min(event['native_duration'],event['duration']*width/4)
+            if event.get('foreground_family') == 'pedal':
+                start_bar = first['bar'] + int(event['beat']//4)
+                end_bar = min(bars, start_bar + 2, first['bar']+len(group))
+                chords = [set(_chord_pcs(harmonies[b],tonic_pc,scale)[:3])
+                          for b in range(start_bar,end_bar)]
+                preferred = (tonic_pc + scale[event['degree']%7])%12
+                # Prepare the held key in the first harmony. Common tones
+                # carry across both bars; a controlled suspension may resolve
+                # down by step after the second harmony arrives.
+                candidates = set(chords[0]) if chords else {preferred}
+                prepared = sorted(candidates, key=lambda pc: (
+                    -sum(pc in chord for chord in chords),
+                    pc == previous_pedal_pc,
+                    min((pc-preferred)%12,(preferred-pc)%12), pc))
+                pc = prepared[0]
+                if (len(chords) > 1 and first['section'] in ('opening_out',
+                        'development', 'changed_return')):
+                    suspensions = [(tone, resolution) for tone in candidates
+                                   for resolution in chords[1]
+                                   if tone not in chords[1]
+                                   and (tone-resolution)%12 in (1,2)]
+                    if suspensions:
+                        pc, resolution = min(suspensions, key=lambda pair: (
+                            pair[0] == previous_pedal_pc,
+                            (pair[0]-pair[1])%12,
+                            min((pair[0]-preferred)%12,(preferred-pair[0])%12)))
+                        release = float(event['beat']) + 5.92
+                        if release < len(group)*4:
+                            event['duration'] = min(float(event['duration']),
+                                                    release-float(event['beat']))
+                            event['native_duration'] = event['duration']*width/4
+                            pedal_resolutions.append(dict(beat=float(event['beat'])+6.,
+                                degree=event['degree'],duration=.72,accent=-2,
+                                foreground_family='pedal',foreground_pc=resolution,
+                                foreground_resolution_from=pc,
+                                native_local=width*.5,native_duration=.72*width/4))
+                event['foreground_pc'] = pc
+                previous_pedal_pc = pc
+        events.extend(pedal_resolutions)
+        events.sort(key=lambda event: float(event['beat']))
         for item in group:
             item["recall"] = recalled
             item["theme_id"] = theme["id"]
@@ -132,9 +191,10 @@ def plan_phrase_realization(
                 }
             )
 
+    patterned = theme.get('foreground_idea', {}).get('family', 'melody') != 'melody'
     answer_candidates: list[int] = []
     for bar, item in enumerate(plan):
-        if "melody_unit" in item or item["section"] not in ("development", "release", "changed_return"):
+        if patterned or "melody_unit" in item or item["section"] not in ("development", "release", "changed_return"):
             continue
         events = sorted(phrase_events.get(bar, []), key=lambda event: float(event["absolute_beat"]))
         if not events or item["recall"]:
@@ -162,7 +222,7 @@ def plan_phrase_realization(
              or (item["section"] == "release" and item["local"] == 0))
         and harmonies[bar - 1].degree == 4 and harmonies[bar].degree == 0
     ]
-    if suspension_candidates:
+    if suspension_candidates and not patterned:
         suspension_bar = suspension_candidates[random.Random(f"suspension:{seed}").randrange(
             len(suspension_candidates)
         )]

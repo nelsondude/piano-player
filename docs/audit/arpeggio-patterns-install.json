@@ -1,0 +1,38 @@
+{
+  "scores": [
+    {
+      "name": "expanding",
+      "matches": true
+    },
+    {
+      "name": "rolling-up",
+      "matches": true
+    },
+    {
+      "name": "held-top",
+      "matches": true
+    },
+    {
+      "name": "rolling-down",
+      "matches": true
+    },
+    {
+      "name": "rising",
+      "matches": true
+    },
+    {
+      "name": "pinky",
+      "matches": true
+    },
+    {
+      "name": "irregular",
+      "matches": true
+    },
+    {
+      "name": "falling",
+      "matches": true
+    }
+  ],
+  "modules_match": true,
+  "module_count": 44
+}

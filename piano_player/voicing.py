@@ -2,7 +2,7 @@
 from bisect import bisect_left, bisect_right
 
 LEAD_ROLES = frozenset(('motif', 'resolution', 'appoggiatura', 'melodic-figure'))
-OPTIONAL_ROLES = frozenset(('melody-harmony', 'inner-answer', 'tonal-support'))
+OPTIONAL_ROLES = frozenset(('melody-harmony', 'inner-answer', 'counter-melody', 'tonal-support'))
 
 
 def _optional(note):

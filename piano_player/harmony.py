@@ -5,29 +5,49 @@ All degree choices are native to the resolved mode. The public result is frozen;
 recall constraints are resolved here, not patched into the progression later.
 """
 from dataclasses import dataclass
-from itertools import groupby
+from itertools import groupby, product
 from types import MappingProxyType
 import random
 
 from .tonality import SCALES, LABELS
 from .episodes import episode_arc
 from .form import ARCH_ROLES, development_arc
-from .harmonic_behavior import BEHAVIORS, choose_behavior, recipe
+from .harmonic_behavior import BEHAVIORS, choose_behavior, recipe, presentation
 from .role_policy import PHRASE_ROLE_GRAPH, relation_for
 
-VERSION = 5
+VERSION = 7
 
 @dataclass(frozen=True)
 class Harmony:
     degree: int
     seventh: bool = False
+    borrowed_root: int | None = None
+    borrowed_intervals: tuple[int, ...] = ()
+    borrowed_label: str = ''
 
     def root(self, tonic, scale=SCALES['minor']):
-        return (tonic + scale[self.degree]) % 12
+        offset = (self.borrowed_root if self.borrowed_root is not None
+                  else scale[self.degree])
+        return (tonic + offset) % 12
 
     def label(self, scale=SCALES['minor']):
+        if self.borrowed_root is not None:
+            return self.borrowed_label
         mode = next(name for name, intervals in SCALES.items() if intervals == scale)
         return LABELS[mode][self.degree] + ('7' if self.seventh else '')
+
+    def pitch_classes(self, tonic, scale=SCALES['minor']):
+        if self.borrowed_root is not None:
+            return tuple((tonic + self.borrowed_root + interval) % 12
+                         for interval in self.borrowed_intervals)
+        third = (self.degree + 2) % 7
+        fifth = (self.degree + 4) % 7
+        tones = [scale[self.degree], scale[third], scale[fifth]]
+        if self.degree == 4 and scale == SCALES['minor']:
+            tones[1] = 11
+        if self.seventh:
+            tones.append((tones[0] + 10) % 12)
+        return tuple((tonic + tone) % 12 for tone in tones)
 
 @dataclass(frozen=True)
 class HarmonicPhrase:
@@ -61,12 +81,102 @@ ROLE_GRAPH = PHRASE_ROLE_GRAPH
 SUPPORT = MappingProxyType({mode: MappingProxyType(material) for mode, material in {
     'minor': dict(answer=(5,3,0,0), release=(0,5,3,0), returning=(0,0,3,0), ground=(0,5,3,4), breath=5),
     'major': dict(answer=(5,3,0,0), release=(0,5,3,0), returning=(0,0,3,0), ground=(0,5,3,4), breath=5),
+    'lydian': dict(answer=(5,1,0,0), release=(0,5,1,0), returning=(0,0,1,0), ground=(0,1,5,0), breath=5),
     'dorian': dict(answer=(2,3,0,0), release=(0,1,6,0), returning=(0,0,6,0), ground=(0,1,6,3), breath=1),
     'mixolydian': dict(answer=(5,3,0,0), release=(0,5,3,0), returning=(0,0,3,0), ground=(0,5,3,6), breath=5),
 }.items()})
 
 def _chord(degree, mode):
     return Harmony(degree, degree == 4 and mode in ('minor','major'))
+
+
+# A small, restrained palette of real parallel-mode borrowing. The root is a
+# semitone offset from tonic and intervals spell the sounded chord above it.
+# Minor borrows only the dark Phrygian Neapolitan; its bright parallel-major
+# options are deliberately excluded after the tonal-balance listening review.
+_BORROWED = MappingProxyType({
+    'minor': (Harmony(1, False, 1, (0, 4, 7), 'bII'),),
+    'major': (Harmony(3, False, 5, (0, 3, 7), 'iv'),),
+    'dorian': (Harmony(3, False, 5, (0, 3, 7), 'iv'),),
+    'mixolydian': (Harmony(3, False, 5, (0, 3, 7), 'iv'),),
+    'lydian': (Harmony(6, False, 10, (0, 4, 7), 'bVII'),),
+})
+
+
+def _pc_distance(left, right):
+    distance = abs(left - right) % 12
+    return min(distance, 12 - distance)
+
+
+def _voice_leading_cost(chord, before, after, tonic, mode):
+    scale = SCALES[mode]
+    tones = chord.pitch_classes(tonic, scale)
+    neighbors = (before.pitch_classes(tonic, scale), after.pitch_classes(tonic, scale))
+    return sum(min(_pc_distance(tone, other) for other in side)
+               for tone in tones for side in neighbors)
+
+
+def _modal_interchange(chords, spans, plan, *, mode, blueprint, seed, tonic,
+                       recalls):
+    """Add at most one well-led borrowed chord in a contrasting mobile section."""
+    if blueprint == 'ground' or not _BORROWED.get(mode):
+        return
+    # A deliberate chance of no borrowing keeps modal color exceptional.
+    if random.Random(f'modal-interchange-v1:{seed}:{mode}').random() >= .42:
+        return
+    recalled_phrases = set(recalls)
+    candidates = []
+    for start, length, _section_id, role, _pattern in spans:
+        # A color chord can deepen an interior continuation or prepare a
+        # nearby dominant/home arrival. This is especially useful at the end
+        # of an arch's development, where a brief borrowed chord can earn the
+        # release without replacing the global cadence.
+        allowed_roles = ('continuation', 'extension', 'arrival', 'prepare')
+        if length != 4 or role not in allowed_roles:
+            continue
+        for offset in (1, 2):
+            index = start + offset
+            if index + 1 >= len(chords):
+                continue
+            item = plan[index]
+            if item['section'] not in ('opening_out', 'development'):
+                continue
+            if float(item.get('tension', 0.0)) < .42:
+                continue
+            # Keep the foreground head, local phrase starts, recalls, and
+            # phrase endpoints on the authored diatonic plan.
+            if item.get('local', 0) % 2 == 0 or item['phrase'] in recalled_phrases:
+                continue
+            before, after = chords[index - 1], chords[index + 1]
+            original = chords[index]
+            for borrowed in _BORROWED[mode]:
+                # Borrowed predominant colors should lead into a real dominant
+                # or tonic arrival. Lydian bVII instead resolves to its home.
+                if mode == 'minor' and (after.degree != 4 or not after.seventh):
+                    continue
+                if mode in ('major', 'dorian', 'mixolydian') and after.degree not in (0, 4):
+                    continue
+                if mode == 'lydian' and after.degree not in (0, 1):
+                    continue
+                base_cost = _voice_leading_cost(original, before, after, tonic, mode)
+                borrowed_cost = _voice_leading_cost(borrowed, before, after, tonic, mode)
+                if borrowed_cost > base_cost + 2:
+                    continue
+                # Use the seed only to break equally good placements; the
+                # lowest-travel voicing wins, with a slight preference for
+                # resolving the borrowed chord's altered tone by semitone.
+                altered_tones = tuple(
+                    tone for tone in borrowed.pitch_classes(tonic, SCALES[mode])
+                    if (tone - tonic) % 12 not in SCALES[mode])
+                following_tones = after.pitch_classes(tonic, SCALES[mode])
+                resolution = sum(min(_pc_distance(tone, other)
+                                     for other in following_tones)
+                                 for tone in altered_tones)
+                tie = random.Random(f'modal-interchange-place:{seed}:{index}').random()
+                candidates.append((borrowed_cost + resolution * .25, tie, index, borrowed))
+    if candidates:
+        _, _, index, chord = min(candidates)
+        chords[index] = chord
 
 
 def _chord_supports(chord, degree):
@@ -111,7 +221,7 @@ def _role_recipe(mode, behavior, role, length):
 
 
 def _bass_for(chord, behavior, offset, *, role=None, ground=False, final=False):
-    if ground or final:
+    if ground or final or chord.borrowed_root is not None:
         return chord.degree
     members = (chord.degree, (chord.degree + 2) % 7,
                (chord.degree + 4) % 7)
@@ -150,7 +260,7 @@ def _cadence(chords, mode):
     if len(chords) < 2:
         return 'continue'
     before, last = chords[-2].degree, chords[-1].degree
-    approach = {'minor':4,'major':4,'dorian':3,'mixolydian':6}[mode]
+    approach = {'minor':4,'major':4,'dorian':3,'mixolydian':6,'lydian':1}[mode]
     if last == 0 and (before == approach or mode in ('minor','major') and before != 0):
         return 'local-tonic' if mode in ('minor','major') else 'modal-arrival'
     if last == approach and before != last:
@@ -176,7 +286,7 @@ def plan_harmony(plan, *, mode, blueprint, seed, coherence, character,
     release = next((g for g in groups.values() if g[0]['section']=='release'), opening)
     home = next((g for g in groups.values() if g[0]['section']=='changed_return'), opening)
     source_bars = min(len(opening),len(release),len(home))
-    approach = {'minor':4,'major':4,'dorian':3,'mixolydian':6}[mode]
+    approach = {'minor':4,'major':4,'dorian':3,'mixolydian':6,'lydian':1}[mode]
     support = SUPPORT[mode]
     selected_behavior = ('ground' if blueprint == 'ground' else
                          choose_behavior(seed, mode, recent=recent_behaviors,
@@ -221,7 +331,7 @@ def plan_harmony(plan, *, mode, blueprint, seed, coherence, character,
                     if arc is not None and intent == 'departure':
                         # Two-bar harmonic spans establish the idea; the later
                         # continuation uses one-bar spans and audibly accelerates.
-                        degrees = (degrees[0], degrees[0], degrees[1], degrees[1])
+                        degrees = presentation(mode, selected_behavior)
             elif section == 'question':
                 degrees = _role_recipe(mode, selected_behavior, 'question', length)
             elif section == 'partial_answer':
@@ -256,6 +366,34 @@ def plan_harmony(plan, *, mode, blueprint, seed, coherence, character,
             if passage:
                 chords[passage[0]['bar']] = Harmony(0)
                 chords[passage[-1]['bar']] = Harmony(0)
+    if mode == 'lydian' and blueprint != 'ground':
+        # Resolve head support and motion together. II does not contain tonic;
+        # blindly replacing it can erase an entire phrase's harmonic movement.
+        head = int(theme.get('head_degree', theme.get('degrees', (0,))[0])) % 7 if theme else 0
+        heads = {group[0]['bar'] for group in groups.values()
+                 if group[0]['section'] == 'development'}
+        for start, length, section, role, _pattern in spans:
+            original = tuple(chords[start:start+length])
+            positions = [i for i in range(length) if start+i in heads
+                         and not _chord_supports(original[i], head)]
+            if not positions:
+                continue
+            supports = tuple(Harmony(d) for d in (0,5,2,1,6,4,3)
+                             if _chord_supports(Harmony(d), head))
+            for replacements in product(supports, repeat=len(positions)):
+                candidate = list(original)
+                for position, chord in zip(positions, replacements):
+                    candidate[position] = chord
+                ends_development = (blueprint == 'developmental_arch'
+                    and plan[start]['section'] == 'development'
+                    and (start+length == len(plan) or plan[start+length]['section'] != 'development'))
+                if ends_development and candidate[-1].degree == 0:
+                    continue
+                if length < 4 or _has_motion(candidate, selected_behavior, blueprint, role):
+                    chords[start:start+length] = candidate
+                    break
+            else:
+                raise ValueError('Lydian phrase cannot support its head and harmonic motion')
     recalls = set()
     development_recalled = False
     for phrase,group in groups.items():
@@ -301,6 +439,8 @@ def plan_harmony(plan, *, mode, blueprint, seed, coherence, character,
         if (blueprint == 'developmental_arch' and item['section'] == 'changed_return'
                 and item['local'] == item['length'] - 1):
             chords[item['bar']] = Harmony(0)
+    _modal_interchange(chords, spans, plan, mode=mode, blueprint=blueprint,
+                       seed=seed, tonic=0, recalls=recalls)
     # The final cadence is an explicit form requirement, including odd tails.
     chords[-2:] = [_chord(approach,mode),Harmony(0)]
     # The closing cadence remains root-position in the plan.  Elsewhere the
@@ -325,6 +465,16 @@ def plan_harmony(plan, *, mode, blueprint, seed, coherence, character,
     return result
 
 
+def _has_motion(chords, behavior, blueprint, role):
+    """Shared motion contract for support resolution and final validation."""
+    unique = len(set(chords))
+    if blueprint == 'refrain' and role == 'departure' or behavior == 'rocking':
+        return unique >= 2
+    if behavior == 'hovering':
+        return unique >= 2 and max(len(tuple(run)) for _,run in groupby(chords)) <= 3
+    return unique >= 3
+
+
 def validate_plan(result, *, mode, blueprint):
     """Enforce structural contracts at the same seam used by the composer."""
     if result.behavior not in (BEHAVIORS if blueprint != 'ground' else ('ground',)):
@@ -340,21 +490,7 @@ def validate_plan(result, *, mode, blueprint):
         if phrase.cadence != _cadence(result.chords[max(0,cursor+phrase.length-2):cursor+phrase.length], mode):
             raise ValueError('cadence disagrees with realized harmonic phrase')
         if phrase.role in ROLE_GRAPH and phrase.length == 4:
-            unique = len(set(phrase.chords))
-            behavior = result.behavior
-            if blueprint == 'refrain' and phrase.role == 'departure':
-                # Refrain presentation deliberately holds each chord for two
-                # bars before continuing; this is a bounded rhythm contract.
-                valid_motion = unique >= 2
-            elif behavior == 'rocking':
-                valid_motion = unique >= 2
-            elif behavior == 'hovering':
-                # Two held pairs are intentional motion for this family.
-                valid_motion = unique >= 2 and max(len(tuple(run)) for _, run in groupby(phrase.chords)) <= 3
-            elif behavior == 'descending':
-                valid_motion = unique >= 3
-            else:
-                valid_motion = unique >= (2 if blueprint == 'refrain' and phrase.role == 'departure' else 3)
+            valid_motion = _has_motion(phrase.chords, result.behavior, blueprint, phrase.role)
             if not valid_motion:
                 raise ValueError('mobile phrase lost its harmonic motion')
         if phrase.role in ROLE_GRAPH and previous is not None and previous.section == phrase.section:
@@ -374,7 +510,20 @@ def validate_plan(result, *, mode, blueprint):
         raise ValueError('harmonic plan leaves uncovered bars')
     if any(not 0<=c.degree<7 or (c.seventh and c.degree!=4) for c in result.chords):
         raise ValueError('invalid chord in harmonic plan')
-    approach = {'minor':4,'major':4,'dorian':3,'mixolydian':6}[mode]
+    borrowed = [chord for chord in result.chords if chord.borrowed_root is not None]
+    if len(borrowed) > 1:
+        raise ValueError('modal interchange exceeds its one-chord piece limit')
+    if borrowed and (blueprint == 'ground' or borrowed[0] not in _BORROWED.get(mode, ())
+                     or borrowed[0].seventh
+                     or borrowed[0].borrowed_intervals not in ((0, 3, 7), (0, 4, 7))
+                     or not borrowed[0].borrowed_label):
+        raise ValueError('invalid borrowed chord in harmonic plan')
+    if any(chord.borrowed_root is None
+           and (chord.borrowed_intervals or chord.borrowed_label) for chord in result.chords):
+        raise ValueError('borrowed chord metadata is incomplete')
+    if borrowed and result.chords[-2] in borrowed:
+        raise ValueError('borrowed chord cannot replace the final dominant')
+    approach = {'minor':4,'major':4,'dorian':3,'mixolydian':6,'lydian':1}[mode]
     if result.chords[-2:] != (_chord(approach,mode),Harmony(0)):
         raise ValueError('harmonic plan does not resolve its ending')
     if blueprint == 'developmental_arch':

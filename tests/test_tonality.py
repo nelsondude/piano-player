@@ -24,7 +24,7 @@ class TonalityTests(unittest.TestCase):
 
     def test_modes_change_emitted_notes_without_destroying_theme(self):
         pieces=[compose(2401,48,tonic=0,style='flowing',mode=m) for m in SCALES]
-        self.assertEqual(len({tuple(n['pitch'] for n in p['notes']) for p in pieces}),4)
+        self.assertEqual(len({tuple(n['pitch'] for n in p['notes']) for p in pieces}),len(SCALES))
         self.assertTrue(all(p['theme']==pieces[0]['theme'] for p in pieces))
         for p in pieces:
             self.assertTrue(inspect(p)['passed'],inspect(p))
@@ -61,7 +61,7 @@ class TonalityTests(unittest.TestCase):
         settings=('auto', .7, {'expression':'auto'}, '12/8', 'auto')
         previous=planner=None
         modes=set()
-        for index in range(24):
+        for index in range(60):
             piece,planner,actual_index,actual_settings=engine._piece(
                 settings,seed=100+index,planner=planner,index=index,previous=previous)
             self.assertEqual(piece['tonality']['policy'],'auto')

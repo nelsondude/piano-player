@@ -49,6 +49,7 @@ class PhraseArrangement:
     moving_hand: str
     reason: str
     left_activity: str
+    countermelody: bool = False
 
 
 @dataclass(frozen=True)
@@ -60,18 +61,20 @@ class ArrangementPlan:
     moving: str
     accompaniment_palette: tuple[tuple[str, str | int], ...]
     version: int = 1
+    foreground_family: str = 'melody'
 
     def for_bar(self, bar):
         return self.phrases[self.bar_phrases[bar]]
 
     def metadata(self):
         return dict(version=self.version, home=self.home, moving=self.moving,
+                    foreground_family=self.foreground_family,
                     accompaniment_palette=[list(pair) for pair in self.accompaniment_palette],
                     phrases=[asdict(phrase) for phrase in self.phrases],
                     bar_phrases=list(self.bar_phrases), accompaniment=list(self.accompaniment))
 
 
-def plan_arrangement(form, harmonic_plan, *, seed, style, meter):
+def plan_arrangement(form, harmonic_plan, *, seed, style, meter, right_hand='melody'):
     """Resolve exact phrase coverage and complementary hand roles once.
 
     A returns recover home; mobile episodes contrast it. If any bar of a
@@ -100,14 +103,24 @@ def plan_arrangement(form, harmonic_plan, *, seed, style, meter):
             gesture = home
         if first['section'] == 'release' and first.get('crest_window') and phrases:
             gesture = phrases[-1].gesture
-        hand = 'right' if gesture and GESTURES[gesture].contour else 'left'
+        counter = (not protected and len(entries) >= 2 and start > 1
+                   and first['section'] in ('opening_out', 'development')
+                   and first.get('variation_axis') not in ('harmony', 'register')
+                   and random.Random(f'counter-entry-v1:{seed}:{start}').random() < .55)
+        if right_hand != 'melody':
+            gesture = None
+            counter = False
+        if counter:
+            gesture = None
+        hand = 'right' if right_hand == 'arpeggios' or counter or (gesture and GESTURES[gesture].contour) else 'left'
         phrases.append(PhraseArrangement(start, len(entries), first['phrase'], gesture, hand,
-            'protected-arrival' if protected else 'episode-contrast' if gesture == moving else 'theme-identity',
-            'half-density' if hand == 'right' and first.get('recurrence_class') != 'A' else 'retain'))
+            'foreground-'+right_hand if right_hand != 'melody' else
+            'delayed-countermelody' if counter else 'protected-arrival' if protected else 'episode-contrast' if gesture == moving else 'theme-identity',
+            'half-density' if (hand == 'right' or counter) and first.get('recurrence_class') != 'A' else 'retain', counter))
         mapping.extend([len(phrases)-1]*len(entries))
     result = ArrangementPlan(tuple(phrases), tuple(mapping),
         tuple(item.get('accompaniment_pattern') for item in form), home, moving,
-        tuple(accompaniment_palette.items()))
+        tuple(accompaniment_palette.items()), foreground_family=right_hand)
     if len(mapping) != len(form) or any(p.start+p.length > len(form) for p in phrases):
         raise ValueError('Arrangement must cover every bar exactly once')
     return result
@@ -124,5 +137,7 @@ def realize_arrangement(piece, harmonies, plan):
     from .patterns import realize_patterns, refresh_pattern_pedals
     refresh_pattern_pedals(piece)
     piece = realize_vocabulary(piece, harmonies, plan)
-    active = {n['bar'] for n in piece['notes'] if n.get('voice') == 'figuration'}
+    from .countermelody import realize_countermelody
+    piece = realize_countermelody(piece, harmonies, plan)
+    active = {n['bar'] for n in piece['notes'] if n.get('voice') in ('figuration', 'countermelody')}
     return realize_patterns(piece, harmonies, plan, active_right_bars=active)

@@ -10,19 +10,19 @@ Commands: play/prepare with style, coherence and customization; pause/resume; se
 
 For the fast debug loop: `uv run python -m unittest discover -s tests -q`, `uv run python -m scripts.desktop_probe` (brief low-volume playback/latency), and `uv run python -m scripts.verify_live` (ten full captured real audio renders with native editor open). CLI `./play render/verify` remains the independent offline audio gate. Logs under ~/Library/Logs/Piano Player include composition settings, first audio, six-second live health and end-of-piece process maxima.
 
-Aurora rendering lives in `AuroraRenderer.swift`. An `NSViewRepresentable` embeds
+Aurora, Orbit, and Kaleidoscope rendering live in `AuroraRenderer.swift`. An `NSViewRepresentable` embeds
 an `MTKView`; its display-paced loop is independent of transport and SwiftUI
-body updates. Metal generates ribbon, plume, ring, and spark geometry from
+body updates. Metal generates ribbons, orbital paths, a depth-tested, lit kaleidoscope tunnel from
 small parameter arrays in a single render pass. Pipelines are cached, and GPU
 work is bounded to three frames in flight without blocking the UI. Visible
 idle/paused views keep flowing; Reduce Motion and window occlusion stop the
 continuous loop. `PerformanceVisualState` keeps note events out of root UI
-observation. Keyboard/Aurora selection remains in `PianoPlayer.swift`.
+observation. Visualizer selection remains in `PianoPlayer.swift`.
 
 `uv run python scripts/visualizer_perf.py --output .local/aurora-frames.json`
 runs a silent native replay through the actual key scheduler and UI. Add
 `--paused` or `--immersive` to exercise those modes. Unlike the initial timer-only
 probe, it measures Metal drawable presentation timestamps and GPU duration.
-Frame telemetry is compiled only into the probe (`VISUALIZER_PERF`). The normal
+Run with `--mode orbit` or `--mode prism` to measure those scenes. Frame telemetry is compiled only into the probe (`VISUALIZER_PERF`). The normal
 installed app does not collect these samples. The test needs a visible desktop
 and a 60 Hz or faster display for its default 55 FPS budget.

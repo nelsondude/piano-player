@@ -3,20 +3,20 @@ import math
 
 from .score_clock import ScoreClock
 
-METERS = {'4/4': (4, 4), '3/4': (3, 4), '12/8': (12, 8)}
+METERS = {'4/4': (4, 4), '3/4': (3, 4), '12/8': (12, 8), '6/8': (6, 8)}
 METER_PREFERENCES = ('auto', *METERS)
 
 
 def normalize_meter(value):
     if not isinstance(value, str) or value not in METERS:
-        raise ValueError('Meter must be 4/4, 3/4 or 12/8')
+        raise ValueError('Meter must be 4/4, 3/4, 6/8 or 12/8')
     return value
 
 
 def normalize_meter_preference(value):
     """Validate the desktop preference without passing ``auto`` to composition."""
     if not isinstance(value, str) or value not in METER_PREFERENCES:
-        raise ValueError('Meter must be auto, 4/4, 3/4 or 12/8')
+        raise ValueError('Meter must be auto, 4/4, 3/4, 6/8 or 12/8')
     return value
 
 
@@ -24,8 +24,8 @@ def resolve_meter(value, seed):
     """Resolve Auto reproducibly for one piece, favoring familiar 4/4.
 
     The integer mixer avoids a forced rotation: neighboring piece seeds can
-    retain a meter or change it. Half the buckets are 4/4 and a quarter each
-    are 3/4 and 12/8.
+    retain a meter or change it. Half the buckets are 4/4, a quarter 3/4, and the remainder
+    split between compound duple and quadruple.
     """
     value = normalize_meter_preference(value)
     if value != 'auto':
@@ -34,7 +34,7 @@ def resolve_meter(value, seed):
     mixed = ((mixed ^ (mixed >> 16)) * 0x45D9F3B) & 0xffffffff
     mixed = ((mixed ^ (mixed >> 16)) * 0x45D9F3B) & 0xffffffff
     bucket = (mixed ^ (mixed >> 16)) % 8
-    return ('4/4', '4/4', '4/4', '4/4', '3/4', '3/4', '12/8', '12/8')[bucket]
+    return ('4/4', '4/4', '4/4', '4/4', '3/4', '3/4', '12/8', '6/8')[bucket]
 
 
 def realize_meter(piece, meter):
@@ -60,6 +60,8 @@ def realize_meter(piece, meter):
             division = 2 if support else 4
             local = round(within * .75 * division) / division
             return bar * width + min(width - 1 / division, local)
+        if meter == '6/8':
+            return bar * width + min(2.5, round(within * .75 * 2) / 2)
         whole = math.floor(within)
         fraction = within - whole
         # Long-short eighths become quarter-eighth within a dotted pulse.
@@ -67,7 +69,7 @@ def realize_meter(piece, meter):
         return bar * width + min(5.5, round(local * 2) / 2)
 
     # 3/4 keeps quarter-note pace; 12/8 keeps the original dotted-quarter pace.
-    multiplier = 1.5 if meter == '12/8' else 1.0
+    multiplier = 1.5 if meter in ('6/8', '12/8') else 1.0
     tempos = [old_tempos[min(count * 4 - 1, int(q / width * 4))]['bpm'] * multiplier
               for q in range(count * width)]
     clock = ScoreClock.from_tempo_map(
@@ -82,12 +84,19 @@ def realize_meter(piece, meter):
         return time_at(beat * width / 4)
 
     melodic_positions = {}
-    if piece.get('character') == 'reverie':
+    if piece.get('character') == 'reverie' or meter == '6/8':
         # Quantization must not collapse a single melodic line into a chord.
         division = 8 if meter == '3/4' else 2
         for bar in range(count):
-            lead = sorted((n for n in piece['notes'] if n['bar'] == bar and n['role'] == 'motif'),
+            lead = sorted((n for n in piece['notes'] if n['bar'] == bar and n['role'] == 'motif'
+                           and 'native_local' not in n),
                           key=lambda n: n['beat'])
+            if meter == '6/8' and len(lead) > 6:
+                # Retain the head and arrival; omit interior weak subdivisions.
+                keep = {round(i * (len(lead)-1) / 5) for i in range(6)}
+                removed = {id(n) for i,n in enumerate(lead) if i not in keep}
+                piece['notes'] = [n for n in piece['notes'] if id(n) not in removed]
+                lead = [n for i,n in enumerate(lead) if i in keep]
             previous = -1
             for i, note in enumerate(lead):
                 desired = round((position(note['beat']) - bar * width) * division)
@@ -111,11 +120,15 @@ def realize_meter(piece, meter):
                 beat = note['bar'] * 3 + 1.75
         if id(note) in melodic_positions:
             beat = melodic_positions[id(note)]
+        if 'native_local' in note:
+            beat = note['bar'] * width + note['native_local']
         micro = note['start'] - note['grid_time']
         old_end = note['start'] + note['duration']
         grid = time_at(beat)
         start = max(0.0, grid + micro)
         end = start + max(.045, remap_time(old_end) - remap_time(note['start']))
+        if 'native_duration' in note:
+            end = start + time_at(min(count*width,beat+note['native_duration'])) - grid
         note.update(beat=round(beat, 4), grid_time=round(grid, 6), start=round(start, 6),
                     duration=round(min(end, clock.duration.value) - start, 6))
         if support:

@@ -1,0 +1,1730 @@
+[
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "lyrical",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "lyrical",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "lyrical",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "lyrical",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "lyrical",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "lyrical",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "lyrical",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "lyrical",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "lyrical",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "lyrical",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "lyrical",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "lyrical",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "flowing",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "flowing",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "flowing",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "flowing",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "flowing",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "flowing",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "flowing",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "flowing",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "flowing",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "flowing",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "flowing",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "flowing",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "driving",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "driving",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "driving",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "driving",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "driving",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "driving",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "driving",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "driving",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "driving",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "driving",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "driving",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "driving",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "spacious",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "spacious",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "spacious",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "spacious",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "spacious",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "spacious",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "spacious",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "spacious",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "spacious",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "spacious",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "spacious",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "spacious",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "unfolding",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "unfolding",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "unfolding",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "unfolding",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "unfolding",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "unfolding",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "unfolding",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "unfolding",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "unfolding",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "unfolding",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "unfolding",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "unfolding",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "reverie",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "reverie",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "reverie",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "reverie",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "reverie",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "reverie",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "reverie",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "reverie",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "reverie",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "reverie",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "reverie",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 41,
+    "bars": 16,
+    "style": "reverie",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "lyrical",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "lyrical",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "lyrical",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "lyrical",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "lyrical",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "lyrical",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "lyrical",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "lyrical",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "lyrical",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "lyrical",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "lyrical",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "lyrical",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "flowing",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "flowing",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "flowing",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "flowing",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "flowing",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "flowing",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "flowing",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "flowing",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "flowing",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "flowing",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "flowing",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "flowing",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "driving",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "driving",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "driving",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "driving",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "driving",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "driving",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "driving",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "driving",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "driving",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "driving",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "driving",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "driving",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "spacious",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "spacious",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "spacious",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "spacious",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "spacious",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "spacious",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "spacious",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "spacious",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "spacious",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "spacious",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "spacious",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "spacious",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "unfolding",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "unfolding",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "unfolding",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "unfolding",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "unfolding",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "unfolding",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "unfolding",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "unfolding",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "unfolding",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "unfolding",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "unfolding",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "unfolding",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "reverie",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "reverie",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "reverie",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "reverie",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "reverie",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "reverie",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "reverie",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "reverie",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "reverie",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "reverie",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "reverie",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 310,
+    "bars": 48,
+    "style": "reverie",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "lyrical",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "lyrical",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "lyrical",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "lyrical",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "lyrical",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "lyrical",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "lyrical",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "lyrical",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "lyrical",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "lyrical",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "lyrical",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "lyrical",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "flowing",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "flowing",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "flowing",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "flowing",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "flowing",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "flowing",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "flowing",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "flowing",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "flowing",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "flowing",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "flowing",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "flowing",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "driving",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "driving",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "driving",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "driving",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "driving",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "driving",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "driving",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "driving",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "driving",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "driving",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "driving",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "driving",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "spacious",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "spacious",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "spacious",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "spacious",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "spacious",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "spacious",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "spacious",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "spacious",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "spacious",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "spacious",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "spacious",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "spacious",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "unfolding",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "unfolding",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "unfolding",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "unfolding",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "unfolding",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "unfolding",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "unfolding",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "unfolding",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "unfolding",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "unfolding",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "unfolding",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "unfolding",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "reverie",
+    "blueprint": "developmental_arch",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "reverie",
+    "blueprint": "developmental_arch",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "reverie",
+    "blueprint": "developmental_arch",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "reverie",
+    "blueprint": "developmental_arch",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "reverie",
+    "blueprint": "refrain",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "reverie",
+    "blueprint": "refrain",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "reverie",
+    "blueprint": "refrain",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "reverie",
+    "blueprint": "refrain",
+    "meter": "12/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "reverie",
+    "blueprint": "ground",
+    "meter": "4/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "reverie",
+    "blueprint": "ground",
+    "meter": "3/4",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "reverie",
+    "blueprint": "ground",
+    "meter": "6/8",
+    "failures": []
+  },
+  {
+    "seed": 3,
+    "bars": 96,
+    "style": "reverie",
+    "blueprint": "ground",
+    "meter": "12/8",
+    "failures": []
+  }
+]

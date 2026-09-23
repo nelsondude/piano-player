@@ -14,6 +14,7 @@ This loads the saved local instrument, composes a new piece, renders and checks 
 ./play --style driving           # sustained forward motion
 ./play --style spacious          # slower, longer phrases
 ./play --style unfolding         # slow opening that gathers pace
+./play --style reverie --meter 3/4 --right-hand arpeggios
 ./play render --seed 41          # seeded score + Noire WAV + performed MIDI + report
 ./play verify --seed 100         # ten consecutive real audio renders and checks
 ./play verify --style lyrical    # ten seeds within one character
@@ -34,6 +35,41 @@ Verification checks real audio duration, activity, peak, velocity spread and str
 
 Musical profiles are `spacious`, `lyrical`, `flowing`, `driving`, and `unfolding`; `auto` varies them across consecutive pieces. Profiles change phrase length, accompaniment, texture, rubato and tempo trajectory. Themes are generated from a constrained idea grammar and developed through question/answer, sequence, fragmentation and return. Reference measurements and their limits are documented in `docs/audit/REFERENCE_AUDIT.md`. To exercise all five profiles through the actual plugin: `uv run python -m scripts.verify_styles --count 10`.
 
+## Right-hand ideas
+
+**Right-hand idea** chooses what carries the tune: **Auto**, **Melodic line**,
+**Arpeggios**, **Voiced chords**, or **Held top note**. Every character supports
+all four ideas. Auto chooses per piece; the other choices favor that source
+throughout its development and return. Arpeggios are actual right-hand melody
+notes, with an eighth-note grid that can include longer landings and breaths. Held top note sustains an upper voice while
+the harmony moves below it. Texture still controls accompaniment.
+
+CLI: `./play --right-hand arpeggios --meter 3/4`. The native app and CLI default
+to Auto. Direct Python callers can pass `customization={'right_hand':'auto'}`;
+omitting this new setting preserves their existing melodic-line behavior.
+
+**Arpeggio shape** offers Auto, Rising, Falling, Wave, Rolling, Anchored,
+Converging/diverging, and Fixed irregular. The shape is chosen once per piece;
+register travel, rhythm, and cycle timing develop it across phrases. Patterns
+can cross bar lines, and planned sevenths or selected diatonic ninth/sixth tones
+can supply color in moving sections.
+Anchored variants include a held upper note with movement below. Auto right-hand
+mode uses this preference whenever it chooses an arpeggio piece.
+
+CLI: `./play --right-hand arpeggios --arpeggio-shape rolling --meter 3/4`.
+Python: `customization={'right_hand':'arpeggios','arpeggio_shape':'rolling'}`.
+
+**Chord shape** offers Auto, Block chords, Spread chords, Thumb then upper pair,
+Upper pair then thumb, Roll upward, and Roll downward. Auto retains a main shape,
+uses a related contrast in moving sections, and occasionally rolls an entrance
+or return. Moving sections
+may add a compatible ninth or sixth; planned sevenths remain available. The
+right hand stays within a comfortable span. Held top note can prepare a tone
+over one harmony, sustain it across the next, then resolve down by step.
+
+CLI: `./play --right-hand chords --chord-shape thumb-dyad --meter 3/4`.
+Python: `customization={'right_hand':'chords','chord_shape':'thumb-dyad'}`.
+
 ## Native macOS player
 
 ```sh
@@ -42,7 +78,7 @@ Musical profiles are `spacious`, `lyrical`, `flowing`, `driving`, and `unfolding
 
 Builds and opens **Piano Player.app** in `/Applications`. After the first build, open it directly from Finder or Spotlight. Requires macOS 13 or later and Apple's Swift command-line tools to build; tested on this Mac's macOS 26.4. The app offers Previous/Next, Play/Pause (Space), ±10-second seek controls, a position scrubber, five characters or automatic variety, a remembered Coherence slider, and live volume. Pause retains the current piece and position; Next starts a newly generated piece, while Previous returns to the most recent different piece in History. It continuously composes new pieces until paused. Character changes apply when starting a new session.
 
-The window is native SwiftUI, with no browser runtime. Choose **Keyboard** for performed keys or **Aurora** for a colorful, music-reactive Metal visualizer. Aurora keeps flowing while paused. Its expand button opens edge-to-edge full screen with a compact, always-visible playback dock: previous/next, ±10-second seek, play/pause, and a timeline scrubber. Press **Space** to play/pause or **Escape** to return. The visualizer can also be shown or hidden. A persistent Python process keeps the selected instrument loaded between Stop and Play. Desktop playback processes short MIDI/audio blocks, so you can leave **Instrument…** open and hear edits while music plays. The next score is composed ahead of time. The app prepares a fresh score on launch and after musical setting changes. Plug-in startup time varies; Kontakt is comparatively slow on this machine. Closing the app shuts down its engine, with a bounded grace period for a stuck plugin.
+The window is native SwiftUI, with no browser runtime. Choose **Keyboard** for performed keys, **Aurora** for luminous ribbons, **Orbit** for a celestial map of moving pitches, or **Kaleidoscope** for a shaded 3D tunnel of mirrored facets. The Metal visualizers keep moving while paused. Their expand button opens edge-to-edge full screen with a compact, always-visible playback dock: previous/next, ±10-second seek, play/pause, and a timeline scrubber. Press **Space** to play/pause or **Escape** to return. The visualizer can also be shown or hidden. A persistent Python process keeps the selected instrument loaded between Stop and Play. Desktop playback processes short MIDI/audio blocks, so you can leave **Instrument…** open and hear edits while music plays. The next score is composed ahead of time. The app prepares a fresh score on launch and after musical setting changes. Plug-in startup time varies; Kontakt is comparatively slow on this machine. Closing the app shuts down its engine, with a bounded grace period for a stuck plugin.
 
 Choose **Output → MIDI** to expose a virtual macOS MIDI source named **Piano Player** without loading an instrument, or **Both** to send the performed MIDI while also playing the selected plug-in. Notes, velocities, releases, and sustain retain the composed performance timing. In Ableton Live, enable the Piano Player input, arm a MIDI track, and monitor that track through any instrument and effects you choose. **Panic · Release all notes** and Stop clear queued events and send sustain-off, all-notes-off, and all-sound-off on every MIDI channel.
 
@@ -54,7 +90,7 @@ The playback engine is bundled inside the app, while each Mac keeps its instrume
 
 Download **Piano-Player-macos.zip** from the repository's Releases page, unzip it, and drag **Piano Player.app** into `/Applications`. The first launch may require right-clicking the app and choosing **Open**, because release builds are ad-hoc signed rather than notarized. The other Mac must be running macOS 13+ and use the same processor architecture as the release build. It must also have a compatible VST3 instrument installed and licensed (or use **Output → MIDI**). The app will create its own local instrument settings; plugins, licenses, samples, and saved Kontakt patches are intentionally not distributed.
 
-Maintainers can create the release archive locally with `scripts/package_macos_app.sh`. The resulting zip is ignored by Git and is uploaded to GitHub Releases instead.
+Maintainers can create the release archive locally with `scripts/package_macos_app.sh`. The resulting zip is ignored by Git and is uploaded to GitHub Releases instead. See [the release process](docs/RELEASING.md) for versioning, verification, tagging, and publishing.
 
 If playback shows **Something needs attention**, use **Reveal Logs** in the app. Send both `~/Library/Logs/Piano Player/app.log` and `~/Library/Logs/Piano Player/engine.jsonl` with the app version and macOS version; the logs record the engine path, selected plug-in, native process exit status, and Python failure traceback without copying instrument state or license material. Release 0.1.2 and later include a self-contained Python standard library, so no Python or uv installation is needed on the receiving Mac.
 
@@ -121,3 +157,8 @@ familiar returns. Five additional melodic phrase shapes provide connected lines,
 earlier answers and sustained gestures alongside the existing call/response.
 This applies automatically to new generations; archived pieces retain their
 original performance. See [phrase variety and research](docs/PHRASE_VARIETY.md).
+
+Lydian and **6/8 · Lilting** are available in Mood and Meter, including Auto.
+New pieces can use two- or four-bar ostinati, sparse delayed counter-melodies,
+contextual varied repetition and asymmetric phrasing controlled by Expression.
+See [musical extensions and validation](docs/MUSICAL_EXTENSIONS.md).

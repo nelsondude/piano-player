@@ -84,6 +84,9 @@ def _play(renderer, args):
     decision = planner.next_piece(0, None, None)
     coherence = getattr(args, "coherence", .7)
     customization = {key: getattr(args, key, .5) for key in ("pace", "texture", "touch", "expression")}
+    customization['right_hand'] = getattr(args, 'right_hand', 'auto')
+    customization['arpeggio_shape'] = getattr(args, 'arpeggio_shape', 'auto')
+    customization['chord_shape'] = getattr(args, 'chord_shape', 'auto')
     previous = None
     count = 0
     piece, path = generate(renderer, seed, decision["bars"], args.output, decision["tonic"],
@@ -175,11 +178,16 @@ def main():
     parser.add_argument('--style',choices=['auto',*STYLES],default=None,help='Musical character; auto varies between pieces')
     parser.add_argument('--journey', choices=['smooth', 'shuffle'], default='smooth',
                         help='Continuous playback: related tonal journey or independent moods')
-    parser.add_argument('--mode', choices=['auto', 'minor', 'major', 'dorian', 'mixolydian'], default='auto',
+    parser.add_argument('--mode', choices=['auto', 'minor', 'major', 'dorian', 'mixolydian', 'lydian'], default='auto',
                         help='Tonal mood; auto selects a reproducible mood per piece')
     parser.add_argument('--blueprint', choices=['auto', *BLUEPRINTS], default=None,
                         help='Piece structure; omitted preserves the developmental arch; auto selects by seed')
-    parser.add_argument('--meter', choices=['4/4', '3/4', '12/8'], default='4/4')
+    parser.add_argument('--meter', choices=['4/4', '3/4', '6/8', '12/8'], default='4/4')
+    from .foreground import SHAPE_LABELS, CHORD_SHAPE_LABELS
+    parser.add_argument('--arpeggio-shape', choices=list(SHAPE_LABELS), default='auto')
+    parser.add_argument('--chord-shape', choices=list(CHORD_SHAPE_LABELS), default='auto')
+    parser.add_argument('--right-hand', choices=['auto', 'melody', 'arpeggios', 'chords', 'pedal'], default='auto',
+                        help='Main right-hand idea; auto chooses per piece, pedal holds a top note over moving harmony')
     for control in ('pace', 'texture', 'touch'):
         parser.add_argument('--' + control, type=float, default=.5, help=f'{control.capitalize()} from 0 to 1 (default: 0.5)')
     parser.add_argument('--expression', default=.5,
@@ -196,7 +204,7 @@ def main():
     args=parser.parse_args()
     if args.seed is None: args.seed=secrets.randbelow(2**31)
     if args.pieces<1: parser.error('--pieces must be positive')
-    customization = {key: getattr(args, key) for key in ("pace", "texture", "touch", "expression")}
+    customization = {key: getattr(args, key) for key in ("pace", "texture", "touch", "expression", "right_hand", "arpeggio_shape", "chord_shape")}
     try:
         if customization['expression'] != 'auto':
             customization['expression'] = float(customization['expression'])

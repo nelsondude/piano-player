@@ -1428,3 +1428,414 @@ compatibility aliases remain for existing callers and characterization tests.
 No graph database, dependency-injection framework or class-per-helper design was
 introduced. Four representative complete-score JSON hashes remained unchanged
 through every extraction. ADR 0003 records the ownership and extension rules.
+
+### 2026-09-22 — musical extensions as vertical slices
+
+Implemented the six-item Astra handoff, keeping musical ownership in focused
+modules. Lydian extends scale/labels, authored harmonic behaviors, journey,
+CLI, native Mood and tonal auditing. 6/8 extends remapping, native accompaniment,
+expression's dotted pulse, native Meter and MIDI checks. Expression now applies
+a bounded push/relax gesture in the final clock, preserving cadence depth.
+
+Two-/four-bar ostinati retain contour across melodic phrases and adapt through
+the existing chord voicer. Their phase restarts with a formal returning section;
+a global phase failed short refrain recurrence and was rejected. Sparse delayed
+counter-melody entry belongs to immutable arrangement planning; its realizer
+owns register, contour adaptation, rests and feasibility. It replaces another
+right-hand decoration and earns a thinner left hand only when it actually emits.
+
+`repetition.py` owns contextual choices, `ideas.py` owns relative transformation,
+and the pipeline coordinates familiar/changing layers. The previous fixed axis
+rotation is replaced by role-weighted choices. Exact, subtle, developed and
+transformed tails retain heads and arrivals; complete all-copy mobile passages
+spend their remaining familiarity budget on one eligible variation. Required
+returns and ground harmony retain their contracts. These are compositional
+choices, not claims of a universal sentence-form rule.
+
+App testing exposed a Lydian support/motion conflict. Harmony now resolves both
+constraints together before freezing the plan: it searches supported head chords
+while preserving the behavior's motion requirement. The shared motion predicate
+also validates the final plan. 1,536 Lydian plans across lengths, characters,
+forms and all four behaviors pass. A first-match chord replacement did not
+preserve motion and was removed. No renderer or melody-stage harmony patch was
+introduced.
+
+Research, module boundaries, user controls and listening caveats are documented
+in docs/MUSICAL_EXTENSIONS.md. Generated audio, plugin state and libraries stay
+local. Automated measures establish stability and audible changes, not listener
+preference or a guarantee of artistic improvement.
+
+Final verification: 270 regression tests pass; 216 emitted-score cases and
+1,536 Lydian harmonic plans pass. Fourteen feature recordings plus sixty style
+recordings pass the owned-Noire audio gates; five pre-change recordings provide
+matched comparisons. Recorded 6/8 figures accent both compound pulses, with the
+second weaker than the downbeat. The install's 41 engine modules match source;
+its bundled interpreter reproduces all 74 performances (14 complete score
+objects; 60 style cases' notes, pedals, clocks, bars and performance metadata).
+
+Native app test selected Lydian and 6/8, played PP-e51613d53b2a88f73e20014c through
+its arch and automatically continued into PP-ebacc709f6be3337cd1e501b (refrain).
+The engine recorded successful live audio and processing within its block
+budget. Paused, restored Dorian/Auto meter/original volume, and closed the test
+session before the final install. No ratings or listener preference were
+invented. Source, audio, comparison and installation evidence is under
+`docs/audit/musical-extensions-*.json`; listening page:
+`renders/astra/listening.html`. No commit or release upload was made.
+
+## 2026-09-22 — Whole-piece varied repetition
+
+User correction: variation must consider the combined left/right idea throughout
+all sections. The initial restriction to opening-out/development followed existing
+sentence machinery and was too narrow. Research in OMT's sentence chapter and
+Salley/Noble (linked in ADR 0004) supports retaining recognizable ideas while
+varying parameters in context; it does not require changing every occurrence.
+
+Implemented `repetition_texture.py`, one shared arrangement-realization stage
+across all forms/styles/meters/modes. Two-bar cells and short tails carry history
+across sections. Compare both hands independently; microtiming and velocity do
+not excuse an otherwise literal repeat. On a familiar texture, choose a bounded
+weak-attack breath/displacement, or voice-balance change for sparse/protected
+material. Keep melodic pitch/onset, bass, harmony and final resolution intact.
+Existing melodic-tail development remains in its original owner; no second chord
+planner or renderer-specific musical rules were added. Every decision is recorded.
+
+Validation exposed two contract issues: returns must permit bounded support
+variation, and similarity/palette checks must see support after its feasibility
+guard. The latter now runs before repetition; the final guard still runs after
+expression remaps timing. The return audit permits two independently varied weak
+attacks plus the pre-existing single safe-exit omission, while retaining pulse
+anchors, pitch-class palette and role family; corrupted rhythm tests still fail.
+
+720-case audit spans five modes, six styles, three forms, four meters and 17/48
+bars. No new failures; 20 baseline failures remain in seed-41 17-bar Unfolding
+arches (crest and continuation checks), reproduced with repetition disabled and
+explicitly recorded in the audit. All 720 cover every bar; changes occur in seven
+sections in this matrix. A synthetic repeated sparse coda also verifies variation
+there; naturally distinct codas are not forced to change.
+
+Twelve full Kontakt 8 / Noire recordings (six matched before/after cases) passed
+audio and emitted-score gates. Matching source/instrument-state hashes recorded;
+waveform RMS deltas are small (-0.001 to -0.037 dB), so the change is local musical
+activity rather than a global volume increase. These checks do not establish
+listener preference. New listening page has section timestamps and is linked from
+the existing Astra page. Installed app contains all 42 matching source modules;
+its embedded interpreter exactly reproduced all six final recorded scores.
+The native app was already playing when inspected; no playback/settings actions
+were taken. A relaunch is needed to ensure its running engine loads the update.
+
+Final regression: full suite 274 tests passed in 227.072 seconds; the focused
+repetition suite passed all five tests (including the subsequently added sparse
+coda case) in 7.470 seconds. `git diff --check` is clean. No commits, uploads,
+instrument-state edits or generated-audio commits were made.
+## 2026-09-22 — Celestial Orbit visualizer
+- Added Orbit beside Keyboard and Aurora. The same MetalKit surface and renderer produce concentric moving paths, one glowing body per pitch, and fading attack rings and sparks. Orbit consumes the existing latency-compensated note snapshots and retains Aurora's cached pipelines, one render pass, three-frame nonblocking in-flight bound, display pacing, occlusion pause, and Reduce Motion behavior. The selector preference and immersive playback dock work for both Metal scenes. No instrument or synthesis changes.
+- After visual differentiation (dark observatory background, amber center, sparse elliptical paths, orange-to-mint note bodies, and no Aurora star field), silent native replay of Orbit on the 60 Hz display: 58.75 presented FPS, 16.67 ms p95 presentation gap, 1.75 ms average GPU work, 10.96 ms main-loop p95, 75.82 ms maximum main-loop gap, zero root invalidations from notes. Swift typecheck and diff whitespace check pass. Probe data: `.local/orbit-perf.json`. Visual taste and audio synchronization still require direct listening/viewing judgment.
+
+## 2026-09-22 — Prism Space geometric visualizer
+- Added a third Metal scene: receding square frames define a perspective room, each pitch occupies a wireframe cube in 3D coordinates, held notes grow brighter and larger, and attacks expand into fading cubes. A slowly changing camera angle keeps the room moving when paused. It uses the same note clock, renderer lifecycle, cached pipelines, single render pass, nonblocking in-flight limit, occlusion pause, Reduce Motion behavior, and immersive controls as Aurora and Orbit. No audio or instrument changes.
+- Silent native Prism replay on the 60 Hz display: 59.50 presented FPS, 16.67 ms p95 presentation gap, 0.17 ms mean GPU work, 10.67 ms main-loop p95, 48.97 ms maximum main-loop gap, 0 root invalidations from notes. Probe data: `.local/prism-perf.json`.
+
+## 2026-09-22 — Replace Prism with a depth-tested Kaleidoscope
+- The wireframe room did not read as 3D. Reworked the same persisted `prism` mode into a mirrored tunnel made of opaque triangular surfaces. Metal now creates a depth32 texture, uses a depth-writing `.less` state for the tunnel, and lights faces with directional diffuse and specular highlights plus distance fog. Panels twist and narrow toward the vanishing point; note activity brightens matching mirrored sectors. The `prism` preference key remains for compatibility, while the UI says Kaleidoscope.
+- Native window capture exposed a wrong triangle index that made large jagged holes; corrected the quad triangulation and inspected the next captured frame. Source guidance: Apple MetalKit `depthStencilPixelFormat` and Metal depth-testing documentation. The normal silent performance probe passed after the depth pipeline change; the image capture run added enough overhead to exceed the 20 ms main-loop p95 by 0.06 ms, so capture timing is not treated as a performance measurement.
+- Final normal replay passed at 59.25 FPS, 16.67 ms p95 presentation gap, and 10.98 ms main-loop p95; an earlier run had one isolated 121.63 ms main-loop gap and failed the 100 ms maximum gate. Full-screen replay passed at 60.00 FPS with no >25 ms presentation gaps. Both delivered zero root invalidations from notes. Results: `.local/prism-perf.json` and `.local/prism-immersive-perf.json`.
+
+## 2026-09-22 — PP-87dfcd15cb55815491f8c4a4 repeated melodic endings
+
+User reports that opening phrase endings still sound identical after multiple
+repetition changes, and explicitly requires a general solution. Collected the
+exact archived score through the listening-feedback skill. Its current repetition
+metadata confirms the last policy was active. Reproduced the archived notes
+exactly from seed/settings: Reverie, C Mixolydian, 6/8, 56 bars, coherence 1.
+The first four phrases have the identical C–B-flat–D–D–D–E melody and rhythm.
+Ranked hypotheses: unchanged melodic generator, both-hand comparison masking a
+melodic repeat, repeated expressive closure. First two confirmed; timing changes
+are unnecessary to reproduce the defect. Earlier tests proved technical safety
+and accompaniment differences, not the requested perceptual symptom.
+
+Added independent melodic ending memory before optional voice realization.
+Preserve the recognizable head, vary a repeated approach, and allow interior open
+phrases another chord-supported destination. Cadential goals and literal recalls
+retain explicit contracts. This is shared policy across styles/forms/modes/meters,
+not a patch keyed to the reported seed. A final-score regression failed before
+implementation and passes with distinct opening tails and varying open landings.
+See ADR 0005 for musical research, architecture, feasibility rules and limitations.
+
+720 paired before/after score cases: changes in all six styles; 1,812 altered
+approaches and 1,587 open destinations; no new failures. Head and cadential-goal
+invariants pass. The same 20 baseline short-Unfolding form failures remain, tracked
+separately. Saved user history is unchanged; revised performances are separate.
+
+The crest regression found that an alternate open destination could introduce a
+tonic stop in a phrase meant to carry forward. Preserved `crest_window` goals
+and excluded newly introduced tonic targets there; the existing three-test crest
+suite then passed. Final paired matrix above includes that correction. All 14
+full Kontakt/Noire recordings passed audio and score gates. The reported opening
+changes from D–D–E four times to D–D–E / D–F–E / D–D–G / D–F–E. No claim that
+all four endings are unique: three distinct contours replace four exact copies.
+Quick 11-second A/B clips are available on the new listening page.
+
+Installed 43 matching engine modules; the embedded interpreter exactly reproduces
+all seven revised recorded scores. App playback/settings and saved history were
+not changed. Relaunch the app for new generation to load the installed engine.
+
+A broader regression found an independent Spacious example (seed 9, 32 bars,
+coherence 0) where changing an earlier ending accidentally duplicated the next
+planned variant, erasing development. Added one-phrase look-ahead to reject
+candidates that flatten an existing A -> B contrast into B -> B. This is a general
+candidate constraint, with its own final-score regression, not a seed exception.
+The reported Reverie example and this independent Spacious case both pass.
+
+Final verified result: all 277 regression tests passed in 227.039 seconds,
+including both new final-score regressions, the crest suite and all theme-identity
+objectives. Final paired matrix: 720 cases, no new failures, 1,812 varied approaches
+and 1,587 open destinations across all six styles. All 14 full Noire renders pass;
+all seven revised recorded scores reproduce exactly in the installed 43-module
+engine. `git diff --check` is clean. No archived scores, feedback ratings, instrument
+state, or app playback/settings were modified; generated audio remains local.
+
+## 2026-09-22 — Right-hand patterns as the main idea
+
+User clarified that an arpeggio, recurring chord voicing, or upper pedal tone
+can be the tune itself. The prior gesture layer only inserted notes around an
+already composed melody; some characters emitted zero notes when forced to an
+arpeggio gesture. The initial accompaniment-only patch has been removed.
+
+`foreground.py` now supplies first-class source themes and phrase events before
+concrete realization. A native-meter broken-chord contour becomes the actual
+motif; voiced chords have a moving top line and two lower right-hand voices;
+upper pedal tones use real finger holds across two bars of changing harmony.
+The immutable harmonic plan remains authoritative. Continuations alter the
+pattern's later turns, and form/return/cadence planning remains shared. Legacy
+melody, ornaments, hybrids and countermelody remain available as Melodic line.
+No per-character exclusion or meter-only arpeggio family was added. 3/4 and
+6/8 both have six eighths, with quarter versus dotted-quarter accents; 4/4 has
+eight and 12/8 twelve. See ADR 0006 for the changed thematic contract.
+
+Native Right-hand idea and CLI `--right-hand` offer Auto, Melodic line,
+Arpeggios, Voiced chords and Held top note. Fresh UI/CLI defaults use Auto;
+existing API callers without a new preference retain Melodic line. Auto makes
+a seeded piece-level choice, available in every character (weights 4:3:2:1).
+The native UI reports the selected family during Auto playback. The earlier
+experimental `patternFocus` preference migrates to the corrected right-hand
+choice without editing archived score files.
+
+Verification: the 432-case score matrix spans six characters, four meters,
+three new families, three forms/lengths, five tonal modes and control extremes,
+with no meter, collision, span, sustain, cadence or foreground-balance failures.
+Tests inspect actual six-note melodic streams at Texture zero, full voiced
+chord groups, and finger-held notes over harmonic changes. The full suite had
+281 passes and one error in the new pedal test (it counted only attack bars,
+missing harmony while the note stayed held); the corrected foreground suite
+passes. Swift typechecking passes with one existing onChange deprecation.
+Six complete saved-state Kontakt Noire renders pass the audio checks after the
+final native-meter accent changes; the examples cover all three arp contours.
+Final integration checks pass (63 tests plus 31 subtests); the added contour
+coverage and preference migration checks also pass. The app is built and
+installed: all 44 bundled modules match, and all six rendered scores reproduce
+exactly through the installed engine. The user's existing paused app session
+was left in place; reopening loads the new UI and engine. `git diff --check`
+passes. No instrument state, archived scores or feedback files were changed.
+Audio and MIDI stay in ignored renders/right-hand-ideas; reports are under
+docs/audit/foreground-ideas-*.json. Musical preference remains a listening
+judgment; the checks establish that these are actual foreground patterns.
+
+## 2026-09-22 — Broader right-hand arpeggio vocabulary
+
+Implemented the user's approved order/register/rhythm/cycle design in the
+foreground source. Arpeggios now choose a persistent piece signature from
+rising, falling, wave, rolling, anchored, converging/diverging and fixed irregular
+families. Independent bounded register excursions move whole cells; rhythm
+adds landings or breaths without deleting contour endpoints; cycles may cross
+bar lines. Phrase development preserves the chosen ordering. Anchored variants
+include finger-held upper notes over moving lower notes, and upper/inner
+positions can carry a slower accented strand. Every character/meter is eligible.
+
+The realized ladder includes planned seventh chord tones when the seeded color
+choice permits. Higher extensions are not fabricated: the harmonic plan remains
+authoritative. Individual notes no longer wrap into four pitches. Upper-anchor
+holds in arpeggio cells release by the next harmonic bar; the existing dedicated
+Held top note family still supplies cross-harmony holds.
+
+Native Arpeggio shape adds Auto and the seven families under Right-hand idea.
+It persists, resets to Auto, enters customization/cache identity, and also
+constrains arpeggio selections made by Auto right-hand mode. Playback describes
+the resolved contour, register motion and rhythm. CLI adds --arpeggio-shape.
+See ADR 0007 and README for the contract and controls.
+
+Verification: all 504 dedicated score cases pass, covering all seven families,
+six characters, four meters, three seeds, modes, forms, lengths and control
+levels. Targeted foreground/pattern tests pass, including actual direction,
+held-key overlap and sounded sevenths. Eight complete 32-bar saved-state Kontakt
+Noire renders pass audio validation. The installed app is rebuilt; all 44 Python
+modules match and all eight saved scores reproduce exactly through its embedded
+interpreter. Swift typechecking passes with the existing onChange deprecation.
+Audio stays in ignored renders/arpeggio-patterns; score/audio/install reports are
+in docs/audit/arpeggio-patterns-*.json. No plugin state or archived score was
+changed. The running app session was not restarted. Musical preference still
+requires listening; structural and audio checks establish implementation and
+signal integrity, not aesthetic quality.
+
+Final regression checkpoint: the full discovered suite passes all 291 tests.
+After the final bar-reset/register independence adjustment, the 504-score audit
+and all eight audio/install checks above were rerun successfully. The final
+focused pattern suite passes nine tests, including two additional assertions
+for independent register travel and accented strands. `git diff --check` passes.
+
+## 2026-09-22 — Minor tonal balance after PP-dbdd55a63b4ea6627c17a8e6
+
+Collected the exact archived score and note at 61.858 seconds (“song sounds way
+too major for some reason”). E-minor triads were spelled correctly. The archived
+v1 arpeggio recall sometimes removed defining tones, and major VI figures sat
+higher than tonic figures; those old realization behaviors were already changed
+by arpeggio v2. Added a regression that recalled iv actually sounds its triad.
+
+A remaining planning issue reproduced under v2: slow episode presentation took
+only the first two chords of a four-chord departure, turning i–VI–iv–i into
+repeated i–i–VI–VI and discarding the minor contrast. Dedicated minor presentation
+pairs now use i/iv (reversed for rocking/descending) across every character,
+meter and foreground idea. Later III/VI and V7 contrast remains. Other modes
+retain their established presentation palettes; a preliminary broader change
+caused two additional tonal diagnostics, so the final policy is scoped to the
+minor tonal-balance evidence. Harmonic plan version is 6.
+
+The source settings change 16 VI bars to iv, leaving 35 i, 31 iv, 10 VI, 4 III,
+and 16 V7. This is a musical balance decision, not a prohibition on major chords
+in minor keys or a proven objective measure of perceived minor character.
+See docs/audit/tonal-presentation-feedback.md for evidence and limits.
+
+Verification: the new regression failed before the fix, then passed. The full
+suite passes 295 tests; the final focused harmony/tonality/foreground suite
+passes 31 tests. A 480-case differential matrix covers all modes, behaviors,
+characters, meters and foreground families: new presentation contracts pass
+with no new diagnostic failures. Existing unrelated tonal diagnostics are
+retained alongside baseline results in the report. Exact archive, current
+pre-fix and fixed full 96-bar Noire renders all pass audio validation. The
+installed app is rebuilt; its modules match and the fixed score reproduces
+exactly in the embedded interpreter. No archived score, feedback or plugin
+state changed; excerpts are in ignored renders/tonal-presentation. Reopen the
+app for the new engine; historical playback retains the original performance.
+
+## 2026-09-22 — Contextual modal interchange in the harmonic planner
+
+The harmonic planner may now make one optional borrowed-chord gesture in a
+piece. It chooses only an interior bar of a moving, higher-tension phrase whose
+neighboring chords support the color with small voice movement. It preserves
+the opening head, phrase starts and ends, recalled material, ground, and the
+written final cadence. Seeded selection deliberately permits no borrowing.
+This is a restrained first vocabulary rather than a random chromatic insertion.
+
+Major, Dorian, and Mixolydian can borrow minor iv; Lydian can borrow bVII; minor
+uses a dark Phrygian bII only immediately before its existing V7. This minor
+choice respects the recent listening report that repeated major-color chords
+made a minor score sound too major. The planner carries the borrowed root,
+actual triad pitch classes and Roman label in its frozen Harmony value. Score
+realization, bass and Reverie support use those pitches; a sustained accented
+non-recalled melodic semitone clash can move to a borrowed chord tone while
+short passing notes and thematic hooks retain their identity. The score marks
+borrowed bars for inspection. The tonality audit accepts out-of-mode notes only
+where that bar's explicitly planned borrowed harmony supports them.
+
+In a 100-seed plan matrix at 48-bar arch / 88-bar refrain with flowing style,
+borrowed events appeared in minor 27/42, major 18/25, Dorian 9/9,
+Mixolydian 0/18, and Lydian 40/40; no planner failures occurred. Ground had
+none in any mode. Mixolydian arch currently has no phrase site meeting this
+vocabulary's cadence and voice-leading conditions; the planner leaves it
+diatonic. Two matched 48-bar major/minor pairs, with and without borrowing,
+rendered through the saved Kontakt Noire state and passed audio validation.
+The five-bar listening excerpts and full WAVs are under ignored
+`renders/modal-interchange/`. These checks establish correct realization and
+signal integrity, not a listener preference verdict.
+
+The borrowing palette and preference for smooth resolution follow Open Music
+Theory's modal-mixture chapter and the University of Puget Sound's
+borrowed-chord voice-leading principle; the exact phrase gates and frequencies
+are our compositional policy:
+https://viva.pressbooks.pub/openmusictheory/chapter/modal-mixture/
+https://musictheory.pugetsound.edu/mt21c/VoiceLeadingBorrowedChords.html
+
+Verification checkpoint: 18 focused harmony, tonality and Reverie tests pass;
+both borrowed scores pass the tonal audit. The full discovered suite ran 296
+tests with one unrelated desktop latency failure: its test expects a 0.35-second
+visual delay while the current AirPlay output route applies the existing
+2-second floor. The app bundle was rebuilt without restarting the running
+session. All 44 installed engine modules match source, and its embedded Python
+reproduces both saved borrowed scores exactly. Restart the app to load the new
+engine in the running playback process. Plugin state was unchanged.
+
+## 2026-09-22 — Replay history while paused
+
+The History sheet disabled every Replay action while a track was paused because
+`active` includes the paused state. `Player.replay` used the same broad guard,
+even though the desktop command loop accepts a replay while paused and closes
+the current output before loading the archived score. Use a replay-specific
+availability condition: disable during loading, playing, and stopping, while
+allowing replay from paused and idle states. The History button and method share
+the condition so UI availability matches execution behavior.
+
+## 2026-09-22 — Voiced-chord shapes, selective color, and upper-note resolution
+
+Voiced chords now establish one of six phrase-level shapes: block, spread,
+thumb then upper pair, upper pair then thumb, upward roll, or downward roll.
+The native app, CLI, and Python customization offer `chord_shape`; Auto chooses
+a stable home shape, uses a related contrast in development, and adds a small
+roll at selected moving-section entrances and the changed return. Split attacks
+are notated on an eighth-note subdivision;
+rolls use tens of milliseconds of finger stagger while retaining the written
+beat. The top voice remains the foreground motif. Lower right-hand voices are
+chosen as a reachable group from the planned chord quality, rather than
+repeating one compact inversion on every attack.
+
+On stable interior harmonies, arpeggios and voiced chords can use a diatonic
+ninth, or a sixth when the ninth would form a close semitone with a triad tone.
+Planned sevenths remain available. Borrowed chords and cadential arrivals do
+not receive derived extensions. These colors are realization choices over the
+harmonic planner's existing roots and qualities; the planner still owns chord
+selection. A held top note now begins as a chord tone, can sustain into the
+next harmony, and occasionally resolves down one or two semitones on a weak
+beat when that note forms a prepared suspension. Common-tone holds remain.
+
+Research basis: [Pianote's chord-pattern lesson](https://www.pianote.com/blog/beautiful-chord-patterns/)
+demonstrates separating a low note from an upper dyad and reversing that
+order. [Berklee's piano voicing guidance](https://online.berklee.edu/takenote/basic-piano-voicing-techniques/)
+emphasizes retaining chord quality and placing tensions clearly.
+[Open Music Theory on suspensions](https://openmusictheory.github.io/embellishingTones.html)
+describes preparation, a held dissonance over new harmony, and stepwise
+resolution. The section gates, hand span, and exact attacks here are local
+compositional decisions.
+
+Verification: 840 chord cases across six characters, four meters, seven shape
+preferences, all five tonal modes, three form choices, and varied texture pass score
+timing, reach, collision, dynamic, cadence, and foreground-clash checks.
+An additional 120-seed Auto sweep across modes, characters, meters and forms
+passes the same checks, including unusual extension/inversion combinations.
+Another 144 arpeggio/held-note cases pass the same checks, with 528 prepared
+upper-note resolutions and 1,320 color/dissonance events inspected across
+those scores. A further 120-piece held-note sweep checked 601 physical
+resolutions; all descend one or two semitones. Five full owned-Kontakt Noire renders under ignored
+`renders/chord-voicing-vocabulary/` pass audio validation, including the final
+Auto chord revision. The app and portable archive build successfully; all 44
+installed Python modules match source, and the installed interpreter exactly
+reproduces both the final 48-bar Auto chord score and the 32-bar held-note score.
+Restart the running app to load the new generator. The full discovered suite
+passed 300 tests after the fixed whole-chord register anchor; the final one-line
+pedal register correction passed 54 focused tests and the 601-resolution sweep.
+No plugin state or generated audio enters Git.
+
+## 2026-09-23 — v0.1.8 release preparation
+
+Package the work since v0.1.7 as v0.1.8. This includes musical extensions,
+whole-piece repetition and phrase-ending variation, first-class right-hand
+ideas and expanded arpeggio/chord shapes, tonal-balance and borrowed-harmony
+work, the History replay fix, and the Orbit/Kaleidoscope visualizers. Release
+notes are in `docs/releases/v0.1.8.md`; the maintainer flow is documented in
+`docs/RELEASING.md` and linked from README. The earlier complete Noire render
+and score audit reports remain under `docs/audit/`; generated WAVs and private
+instrument state remain ignored.
+
+The local portable archive build passed: source, installed app and archived
+bundle all report 0.1.8. The zip contains no plugin state, sample library or
+generated audio. The local native executable is arm64 and its ad-hoc signature
+verifies. The release workflow will build its own archive from the pushed tag.
+The full discovered Python suite passed all 300 tests in 220.178 seconds, and
+`git diff --check` passed.

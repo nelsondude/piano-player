@@ -10,7 +10,7 @@ def meter_checks(piece):
     """Verify score beats independently of expressive wall-clock timing."""
     bars, tempo = piece['bars'], piece['tempo_map']
     signature = piece.get('meter', {})
-    supported = signature in ({'numerator': 4, 'denominator': 4}, {'numerator': 3, 'denominator': 4}, {'numerator': 12, 'denominator': 8})
+    supported = signature in ({'numerator': 4, 'denominator': 4}, {'numerator': 3, 'denominator': 4}, {'numerator': 12, 'denominator': 8}, {'numerator': 6, 'denominator': 8})
     width = int(signature['numerator'] * 4 / signature['denominator']) if supported else 4
     clock = np.concatenate(([0.0], np.cumsum([60 / t['bpm'] for t in tempo])))
     complete = len(tempo) == len(bars) * width and all(t['beat'] == i for i, t in enumerate(tempo))
@@ -27,7 +27,7 @@ def meter_checks(piece):
     duple_roles = {'tonal-support', 'melody-harmony', 'motif', 'resolution', 'bass', 'flowing-pulse',
                    'accompaniment-ripple', 'accompaniment-rocking', 'accompaniment-tolling', 'accompaniment-broken',
                    'accompaniment-pendulum', 'accompaniment-eighths',
-                   'accompaniment-driving', 'accompaniment-waltz', 'accompaniment-compound', 'inner-answer', 'suspension-preparation',
+                   'accompaniment-driving', 'accompaniment-waltz', 'accompaniment-compound', 'inner-answer', 'counter-melody', 'suspension-preparation',
                    'suspension', 'suspension-resolution', 'appoggiatura', 'final-neighbor', 'melodic-figure'}
     from .patterns import PATTERNS
     duple_roles.update('accompaniment-' + name for name in PATTERNS)

@@ -12,7 +12,7 @@ import numpy as np
 from piano_player.validate import meter_checks
 
 LEAD = {'motif', 'appoggiatura', 'resolution', 'melodic-figure'}
-SECONDARY = {'melody-harmony', 'inner-answer', 'suspension-preparation',
+SECONDARY = {'melody-harmony', 'inner-answer', 'counter-melody', 'suspension-preparation',
              'suspension', 'suspension-resolution', 'final-neighbor'}
 
 
@@ -44,7 +44,7 @@ def safety_checks(piece):
     resolution = [n for n in notes if n['role'] == 'resolution']
     mode = piece.get('mode', 'minor')
     penultimate, home = {'minor': ('V7', 'i'), 'major': ('V7', 'I'),
-                         'dorian': ('IV', 'i'), 'mixolydian': ('VII', 'I')}[mode]
+                         'dorian': ('IV', 'i'), 'mixolydian': ('VII', 'I'), 'lydian': ('II', 'I')}[mode]
     checks['final_cadence'] = (bars[-2]['chord'] == penultimate and bars[-1]['chord'] == home
         and len(resolution) == 1 and resolution[0]['pitch'] % 12 == piece['tonic'])
     velocity = np.array([n['velocity'] for n in notes])
@@ -123,13 +123,17 @@ def blueprint_checks(piece):
             onsets_a, palette_a, roles_a = left
             onsets_b, palette_b, roles_b = right
             difference = onsets_a ^ onsets_b
-            # The next episode can suppress one weak accompaniment attack
-            # near the end of A to avoid a held-note clash. Its first bar,
-            # bass downbeats, palette and gesture family must still recur.
-            bounded_exit = (len(difference) <= 1 and all(
-                width < beat < 2 * width and abs(beat % width) > .001
-                for beat in difference))
-            return bool(onsets_a and onsets_b) and palette_a == palette_b and roles_a == roles_b and bounded_exit
+            # Varied returns retain the bass pulse, harmonic palette and
+            # gesture family. Each two-bar idea may omit one weak attack or
+            # displace it by an eighth; two returns can choose different ones,
+            # in addition to the existing one-attack safe exit suppression.
+            anchors_a = {beat for beat in onsets_a if abs(beat % width) < .001}
+            anchors_b = {beat for beat in onsets_b if abs(beat % width) < .001}
+            overlap = 2 * len(onsets_a & onsets_b) / max(1, len(onsets_a) + len(onsets_b))
+            bounded_variation = (len(difference) <= 5 and overlap >= .5
+                                 and anchors_a == anchors_b and bool(anchors_a)
+                                 and all(abs(beat * 2 - round(beat * 2)) < .001 for beat in difference))
+            return bool(onsets_a and onsets_b) and palette_a == palette_b and roles_a == roles_b and bounded_variation
         checks['refrain_support_reset'] = len(starts) >= 3 and all(
             same_support(support(starts[1]), support(i)) for i in starts[2:])
         # A return must recover the actual opening support. A mode-native
@@ -144,7 +148,7 @@ def blueprint_checks(piece):
             [(b['root'], b['chord']) for b in bars[i:i+2]] == [(b['root'],b['chord']) for b in bars[:2]] for i in starts)
     elif name == 'ground':
         cycle = {'major': ['I', 'vi', 'IV', 'V7'], 'minor': ['i', 'VI', 'iv', 'V7'],
-                 'dorian': ['i', 'ii', 'VII', 'IV'], 'mixolydian': ['I', 'vi', 'IV', 'VII']}[piece.get('mode', 'minor')]
+                 'dorian': ['i', 'ii', 'VII', 'IV'], 'mixolydian': ['I', 'vi', 'IV', 'VII'], 'lydian': ['I', 'II', 'vi', 'I']}[piece.get('mode', 'minor')]
         checks['ground_harmonic_cycle'] = all(b['chord'] == cycle[i % 4] for i,b in enumerate(bars[:-2]))
         last = sum(n['bar'] >= len(bars) - 4 for n in notes)
         middle = max(sum(i <= n['bar'] < i + 4 for n in notes) for i in range(4, len(bars)-4, 4))

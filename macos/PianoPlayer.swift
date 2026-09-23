@@ -143,6 +143,13 @@ final class Player: ObservableObject {
     @Published var coherence = UserDefaults.standard.object(forKey: "coherence") as? Double ?? 0.7
     @Published var pace = UserDefaults.standard.object(forKey: "pace") as? Double ?? 0.5
     @Published var texture = UserDefaults.standard.object(forKey: "texture") as? Double ?? 0.5
+    @Published var resolvedRightHandIdea = ""
+    @Published var arpeggioShape = UserDefaults.standard.string(forKey: "arpeggioShape") ?? "auto"
+    @Published var resolvedArpeggioShape = ""
+    @Published var chordShape = UserDefaults.standard.string(forKey: "chordShape") ?? "auto"
+    @Published var resolvedChordShape = ""
+    @Published var rightHandIdea = UserDefaults.standard.string(forKey: "rightHandIdea")
+        ?? UserDefaults.standard.string(forKey: "patternFocus") ?? "auto"
     @Published var resolvedExpression = ""
     @Published var expression = UserDefaults.standard.object(forKey: "expression") as? Double ?? 0.5
     @Published var touch = UserDefaults.standard.object(forKey: "touch") as? Double ?? 0.5
@@ -185,6 +192,7 @@ final class Player: ObservableObject {
         appendLog("app_launch plugin=\(pluginPath) bundle=\(Bundle.main.bundlePath)")
     }
     var active: Bool { ["loading", "playing", "paused", "stopping"].contains(state) }
+    var canReplayHistory: Bool { !["loading", "playing", "stopping"].contains(state) }
     var parametersLocked: Bool { ["loading", "playing", "preparing", "stopping"].contains(state) }
     var currentDuration: Double {
         guard let id = currentPieceID else { return 0 }
@@ -224,7 +232,9 @@ final class Player: ObservableObject {
         }
     }
     private var customization: [String: Any] {
-        var values: [String: Any] = ["pace": pace, "texture": texture, "touch": touch, "expression": expression]
+        var values: [String: Any] = ["pace": pace, "texture": texture, "touch": touch, "expression": expression,
+                                     "right_hand": rightHandIdea, "arpeggio_shape": arpeggioShape,
+                                     "chord_shape": chordShape]
         // -1 is only the native preference tag; the engine receives "auto".
         if expression == -1 { values["expression"] = "auto" }
         return values
@@ -450,6 +460,9 @@ final class Player: ObservableObject {
             case "loading": detail = "Preparing your piece…"
             case "playing":
                 resolvedExpression = event["expression"] as? String ?? ""
+                resolvedRightHandIdea = event["right_hand"] as? String ?? ""
+                resolvedArpeggioShape = event["arpeggio_shape"] as? String ?? ""
+                resolvedChordShape = event["chord_shape"] as? String ?? ""
                 let style = (event["style"] as? String ?? character).capitalized
                 let mode = (event["mode"] as? String ?? "").capitalized
                 let tonic = event["tonic"] as? Int
@@ -566,7 +579,7 @@ final class Player: ObservableObject {
     }
 
     func replay(_ id: String) {
-        guard !active else { return }
+        guard canReplayHistory else { return }
         do {
             customizationPreparation?.cancel()
             wantsPlayback = true
@@ -850,6 +863,27 @@ final class Player: ObservableObject {
         scheduleCustomizationPreparation()
     }
 
+    func changeArpeggioShape(_ value: String) {
+        arpeggioShape = value
+        resolvedArpeggioShape = ""
+        UserDefaults.standard.set(value, forKey: "arpeggioShape")
+        scheduleCustomizationPreparation()
+    }
+
+    func changeChordShape(_ value: String) {
+        chordShape = value
+        resolvedChordShape = ""
+        UserDefaults.standard.set(value, forKey: "chordShape")
+        scheduleCustomizationPreparation()
+    }
+
+    func changeRightHandIdea(_ value: String) {
+        rightHandIdea = value
+        resolvedRightHandIdea = ""
+        UserDefaults.standard.set(value, forKey: "rightHandIdea")
+        scheduleCustomizationPreparation()
+    }
+
     func changeTouch(_ value: Double) {
         touch = value
         UserDefaults.standard.set(value, forKey: "touch")
@@ -868,10 +902,18 @@ final class Player: ObservableObject {
         UserDefaults.standard.set(expression, forKey: "expression")
         pace = 0.5
         texture = 0.5
+        rightHandIdea = "auto"
+        arpeggioShape = "auto"
+        chordShape = "auto"
+        resolvedArpeggioShape = ""
+        resolvedChordShape = ""
+        UserDefaults.standard.set(arpeggioShape, forKey: "arpeggioShape")
+        UserDefaults.standard.set(chordShape, forKey: "chordShape")
         touch = 0.5
         coherence = 0.7
         UserDefaults.standard.set(pace, forKey: "pace")
         UserDefaults.standard.set(texture, forKey: "texture")
+        UserDefaults.standard.set(rightHandIdea, forKey: "rightHandIdea")
         UserDefaults.standard.set(touch, forKey: "touch")
         UserDefaults.standard.set(coherence, forKey: "coherence")
         scheduleCustomizationPreparation()
@@ -931,12 +973,13 @@ final class PerformanceVisualState: ObservableObject {
 
 struct ImmersiveAuroraView: View {
     @ObservedObject var player: Player
+    let mode: String
     let exit: () -> Void
     private var busy: Bool { player.state == "loading" || player.state == "stopping" }
     private var canSeek: Bool { player.state == "playing" || player.state == "paused" }
 
     var body: some View {
-        ImmersiveAuroraSurface(visualState: player.visualState, playing: player.state == "playing")
+        ImmersiveAuroraSurface(visualState: player.visualState, playing: player.state == "playing", mode: mode)
             .ignoresSafeArea()
             .overlay(alignment: .bottom) {
                 VStack(spacing: 10) {
@@ -1019,11 +1062,13 @@ struct ImmersivePlaybackProgress: View {
 struct ImmersiveAuroraSurface: View {
     @ObservedObject var visualState: PerformanceVisualState
     let playing: Bool
+    let mode: String
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var body: some View {
         AuroraMetalView(activeNotes: visualState.activeNotes, attacks: visualState.attacks,
-                        playing: playing, reduceMotion: reduceMotion, edgeToEdge: true)
-            .accessibilityLabel("Full screen Aurora music visualizer. Press Escape to return to the player; Space to play or pause.")
+                        playing: playing, reduceMotion: reduceMotion, edgeToEdge: true,
+                        orbit: mode == "orbit", prism: mode == "prism")
+            .accessibilityLabel("Full screen \(mode == "prism" ? "Kaleidoscope" : mode == "orbit" ? "Orbit" : "Aurora") music visualizer. Press Escape to return to the player; Space to play or pause.")
     }
 }
 
@@ -1040,29 +1085,31 @@ struct PerformanceVisualizerPanel: View {
                         .font(.caption2.weight(.semibold))
                         .tracking(1.4)
                         .foregroundStyle(.secondary)
-                    Text(visualizerMode == "aurora" ? "Prismatic Aurora" : activeNoteSummary)
+                    Text(visualizerMode == "aurora" ? "Prismatic Aurora" : visualizerMode == "orbit" ? "Celestial Orbit" : visualizerMode == "prism" ? "Kaleidoscope" : activeNoteSummary)
                         .font(.title3.weight(.medium))
                 }
                 Spacer(minLength: 8)
                 Picker("Visualizer", selection: $visualizerMode) {
                     Text("Keyboard").tag("keyboard")
                     Text("Aurora").tag("aurora")
+                    Text("Orbit").tag("orbit")
+                    Text("Kaleidoscope").tag("prism")
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
-                .frame(maxWidth: 185)
-                if visualizerMode == "aurora" {
+                .frame(maxWidth: 360)
+                if visualizerMode != "keyboard" {
                     Button { immersiveVisualizer = true } label: {
                         Image(systemName: "arrow.up.left.and.arrow.down.right")
                     }
                     .buttonStyle(.plain)
-                    .help("Immerse in Aurora")
-                    .accessibilityLabel("Immerse in Aurora")
+                    .help("Immerse in visualizer")
+                    .accessibilityLabel("Immerse in visualizer")
                 }
             }
-            if visualizerMode == "aurora" {
+            if visualizerMode != "keyboard" {
                 AuroraVisualizer(activeNotes: visualState.activeNotes,
-                                 attacks: visualState.attacks, playing: playing)
+                                 attacks: visualState.attacks, playing: playing, mode: visualizerMode)
                     .frame(height: 440)
             } else {
                 GeometryReader { geometry in
@@ -1094,16 +1141,17 @@ struct AuroraVisualizer: View {
     let activeNotes: Set<Int>
     let attacks: [VisualAttack]
     let playing: Bool
+    let mode: String
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         AuroraMetalView(activeNotes: activeNotes, attacks: attacks, playing: playing,
-                        reduceMotion: reduceMotion)
+                        reduceMotion: reduceMotion, orbit: mode == "orbit", prism: mode == "prism")
         .background(Color(red: 0.012, green: 0.018, blue: 0.045))
         .overlay(alignment: .topLeading) {
             VStack(alignment: .leading, spacing: 5) {
-                Text("A U R O R A").font(.system(size: 11, weight: .semibold, design: .monospaced))
-                Text(playing ? "A living sculpture of your performance" : "Light follows every note")
+                Text(mode == "prism" ? "K A L E I D O S C O P E" : mode == "orbit" ? "O R B I T" : "A U R O R A").font(.system(size: 11, weight: .semibold, design: .monospaced))
+                Text(mode == "prism" ? "A faceted tunnel shaped by the notes" : mode == "orbit" ? "Each pitch finds its own path" : playing ? "A living sculpture of your performance" : "Light follows every note")
                     .font(.system(size: 11)).foregroundStyle(.white.opacity(0.45))
             }
             .foregroundStyle(.white.opacity(0.85)).padding(22)
@@ -1111,11 +1159,11 @@ struct AuroraVisualizer: View {
         }
         .overlay(alignment: .bottom) {
             HStack {
-                Text("BASS")
-                Rectangle().fill(LinearGradient(colors: [.cyan, .blue, .purple, .pink, .orange],
+                Text(mode == "prism" ? "LOW SPACE" : mode == "orbit" ? "LOW ORBITS" : "BASS")
+                Rectangle().fill(LinearGradient(colors: mode == "prism" ? [.mint, .yellow] : mode == "orbit" ? [.orange, .mint] : [.cyan, .blue, .purple, .pink, .orange],
                                                startPoint: .leading, endPoint: .trailing))
                     .frame(height: 1).opacity(0.5)
-                Text("TREBLE")
+                Text(mode == "prism" ? "HIGH SPACE" : mode == "orbit" ? "HIGH ORBITS" : "TREBLE")
             }
             .font(.system(size: 8, weight: .medium, design: .monospaced))
             .tracking(2).foregroundStyle(.white.opacity(0.4)).padding(22)
@@ -1125,7 +1173,7 @@ struct AuroraVisualizer: View {
         .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(.white.opacity(0.09)))
         .shadow(color: .indigo.opacity(0.15), radius: 24, y: 12)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Prismatic Aurora music visualizer")
+        .accessibilityLabel(mode == "prism" ? "Kaleidoscope music visualizer" : mode == "orbit" ? "Celestial Orbit music visualizer" : "Prismatic Aurora music visualizer")
         .accessibilityValue("\(activeNotes.count) keys held. Bass on the left, treble on the right.")
     }
 
@@ -1260,7 +1308,7 @@ struct PlayerView: View {
     var body: some View {
         GeometryReader { proxy in
             if immersiveVisualizer {
-                ImmersiveAuroraView(player: player) { immersiveVisualizer = false }
+                ImmersiveAuroraView(player: player, mode: visualizerMode) { immersiveVisualizer = false }
             } else if proxy.size.width >= 860 {
                 HStack(spacing: 0) {
                     if showStructure && proxy.size.width >= 1120 {
@@ -1606,6 +1654,7 @@ struct PlayerView: View {
                     Text("Major").tag("major")
                     Text("Dorian").tag("dorian")
                     Text("Mixolydian").tag("mixolydian")
+                    Text("Lydian").tag("lydian")
                 }
                 .labelsHidden().frame(width: 195).disabled(player.parametersLocked)
             }
@@ -1624,6 +1673,70 @@ struct PlayerView: View {
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
+            HStack {
+                Text("Right-hand idea").foregroundStyle(.secondary)
+                Spacer()
+                Picker("Right-hand idea", selection: Binding(
+                    get: { player.rightHandIdea }, set: { player.changeRightHandIdea($0) }
+                )) {
+                    Text("Auto · each piece").tag("auto")
+                    Text("Melodic line").tag("melody")
+                    Text("Arpeggios").tag("arpeggios")
+                    Text("Voiced chords").tag("chords")
+                    Text("Held top note").tag("pedal")
+                }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
+            }
+            Text(player.rightHandIdea == "auto"
+                 ? (player.resolvedRightHandIdea.isEmpty ? "Chooses the main right-hand idea for each piece."
+                    : "This piece: \(player.resolvedRightHandIdea). Chooses again for the next piece.")
+                 : player.rightHandIdea == "arpeggios" ? "A repeating broken-chord shape carries the tune and follows the harmony."
+                 : player.rightHandIdea == "chords" ? "A moving top line shapes block, spread, split or rolled chords."
+                 : player.rightHandIdea == "pedal" ? "An upper note carries across changing harmony and can resolve gently."
+                 : "A melodic theme develops through the existing phrase and ornament vocabulary.")
+                .font(.caption).foregroundStyle(.secondary)
+            if player.rightHandIdea == "auto" || player.rightHandIdea == "arpeggios" {
+                HStack {
+                    Text("Arpeggio shape").foregroundStyle(.secondary)
+                    Spacer()
+                    Picker("Arpeggio shape", selection: Binding(
+                        get: { player.arpeggioShape }, set: { player.changeArpeggioShape($0) }
+                    )) {
+                        Text("Auto · each piece").tag("auto")
+                        Text("Rising").tag("rising")
+                        Text("Falling").tag("falling")
+                        Text("Wave").tag("wave")
+                        Text("Rolling").tag("rolling")
+                        Text("Anchored").tag("anchored")
+                        Text("Converging / diverging").tag("expanding")
+                        Text("Fixed irregular").tag("irregular")
+                    }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
+                }
+                Text(player.resolvedArpeggioShape.isEmpty
+                     ? "Shapes arpeggio pieces; register, rhythm and cycle develop automatically."
+                     : "This piece: \(player.resolvedArpeggioShape).")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            if player.rightHandIdea == "auto" || player.rightHandIdea == "chords" {
+                HStack {
+                    Text("Chord shape").foregroundStyle(.secondary)
+                    Spacer()
+                    Picker("Chord shape", selection: Binding(
+                        get: { player.chordShape }, set: { player.changeChordShape($0) }
+                    )) {
+                        Text("Auto · each piece").tag("auto")
+                        Text("Block chords").tag("block")
+                        Text("Spread chords").tag("spread")
+                        Text("Thumb then upper pair").tag("thumb-dyad")
+                        Text("Upper pair then thumb").tag("dyad-thumb")
+                        Text("Roll upward").tag("roll-up")
+                        Text("Roll downward").tag("roll-down")
+                    }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
+                }
+                Text(player.resolvedChordShape.isEmpty
+                     ? "Shapes voiced-chord pieces; Auto varies development and phrase entrances."
+                     : "This piece: \(player.resolvedChordShape).")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             HStack {
                 Text("Blueprint").foregroundStyle(.secondary)
                 Spacer()
@@ -1649,11 +1762,13 @@ struct PlayerView: View {
                     Text("Auto · Varied").tag("auto")
                     Text("4/4 · Steady").tag("4/4")
                     Text("3/4 · Waltz").tag("3/4")
+                    Text("6/8 · Lilting").tag("6/8")
                     Text("12/8 · Rolling").tag("12/8")
                 }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
             }
             Text(player.meter == "auto" ? "Chooses for each piece, sometimes keeping the previous meter." :
                  player.meter == "3/4" ? "Three beats per bar, with a gentle sway." :
+                 player.meter == "6/8" ? "Two lilting pulses, each divided into three." :
                  player.meter == "12/8" ? "Four rolling pulses, each divided into three." :
                  "Four beats per bar, with natural breathing.")
                 .font(.caption).foregroundStyle(.secondary)
@@ -1846,7 +1961,7 @@ struct PieceHistoryView: View {
                                 dismiss()
                                 player.replay(piece.id)
                             }
-                            .disabled(player.active)
+                            .disabled(!player.canReplayHistory)
                         }
                         ForEach(piece.notes) { note in
                             HStack(spacing: 8) {

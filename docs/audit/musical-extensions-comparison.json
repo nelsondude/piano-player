@@ -1,0 +1,97 @@
+[
+  {
+    "style": "lyrical",
+    "seed": 310,
+    "before": {
+      "seconds": 172.4867120181406,
+      "peak": 0.35476070642471313,
+      "rms_dbfs": -28.563961029052734,
+      "active_window_dynamic_range_db": 21.237770080566406,
+      "active_fraction": 0.9559164733178654
+    },
+    "after": {
+      "seconds": 172.48399092970521,
+      "peak": 0.36076676845550537,
+      "rms_dbfs": -28.787654876708984,
+      "active_window_dynamic_range_db": 21.467159271240234,
+      "active_fraction": 0.9559164733178654
+    },
+    "rms_change_db": -0.22369384765625
+  },
+  {
+    "style": "flowing",
+    "seed": 310,
+    "before": {
+      "seconds": 124.99229024943311,
+      "peak": 0.5190290212631226,
+      "rms_dbfs": -26.51177215576172,
+      "active_window_dynamic_range_db": 17.383586883544922,
+      "active_fraction": 0.9358974358974359
+    },
+    "after": {
+      "seconds": 124.8948299319728,
+      "peak": 0.532672107219696,
+      "rms_dbfs": -26.552188873291016,
+      "active_window_dynamic_range_db": 17.13513946533203,
+      "active_fraction": 0.9358974358974359
+    },
+    "rms_change_db": -0.040416717529296875
+  },
+  {
+    "style": "driving",
+    "seed": 310,
+    "before": {
+      "seconds": 98.14997732426303,
+      "peak": 0.32903966307640076,
+      "rms_dbfs": -26.30739974975586,
+      "active_window_dynamic_range_db": 13.485191345214844,
+      "active_fraction": 0.9224489795918367
+    },
+    "after": {
+      "seconds": 98.17097505668934,
+      "peak": 0.3358135223388672,
+      "rms_dbfs": -26.954158782958984,
+      "active_window_dynamic_range_db": 12.679115295410156,
+      "active_fraction": 0.9224489795918367
+    },
+    "rms_change_db": -0.646759033203125
+  },
+  {
+    "style": "spacious",
+    "seed": 310,
+    "before": {
+      "seconds": 230.05138321995466,
+      "peak": 0.27429282665252686,
+      "rms_dbfs": -32.88031005859375,
+      "active_window_dynamic_range_db": 23.104368209838867,
+      "active_fraction": 0.9565217391304348
+    },
+    "after": {
+      "seconds": 230.74104308390022,
+      "peak": 0.28148242831230164,
+      "rms_dbfs": -33.04803466796875,
+      "active_window_dynamic_range_db": 22.44318389892578,
+      "active_fraction": 0.9548611111111112
+    },
+    "rms_change_db": -0.167724609375
+  },
+  {
+    "style": "unfolding",
+    "seed": 310,
+    "before": {
+      "seconds": 187.3378231292517,
+      "peak": 0.29750674962997437,
+      "rms_dbfs": -29.170475006103516,
+      "active_window_dynamic_range_db": 19.45834732055664,
+      "active_fraction": 0.9572649572649573
+    },
+    "after": {
+      "seconds": 187.92095238095237,
+      "peak": 0.28169935941696167,
+      "rms_dbfs": -30.063072204589844,
+      "active_window_dynamic_range_db": 21.786535263061523,
+      "active_fraction": 0.9552238805970149
+    },
+    "rms_change_db": -0.8925971984863281
+  }
+]

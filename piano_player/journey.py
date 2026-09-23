@@ -19,7 +19,7 @@ def palette(tonic, mode):
 
 def region(tonic, mode):
     # Relative/modal tonics sharing one pitch collection occupy one region.
-    return (tonic + {'major': 0, 'minor': 3, 'dorian': 10, 'mixolydian': 5}[mode]) % 12
+    return (tonic + {'major': 0, 'minor': 3, 'dorian': 10, 'mixolydian': 5, 'lydian': 7}[mode]) % 12
 
 
 def triad(tonic, mode):

@@ -75,7 +75,7 @@ def realize_score(
         bar, within = divmod(beat, 4)
         item = plan[min(bar, bars - 1)]
         cadence_drag = -3.0 * profile.rubato if item["phrase_end"] and within >= 3 else 0.0
-        arrival = 1.4 * profile.rubato * math.sin(math.pi * within / 4.0)
+        arrival = 1.4 * profile.rubato * (0.35, 1.0, -0.25, -1.1)[within]
         planned = item.get("development_bpm")
         if planned is None:
             planned = bar_tempo(profile,bpm,item["section"],item["local"],item["length"],item["tension"])
@@ -91,7 +91,7 @@ def realize_score(
     notes: list[dict[str, Any]] = []
 
     def add(pitch: int, beat: float, length: float, velocity: int, role: str, bar: int,
-            micro: float = 0.0) -> None:
+            micro: float = 0.0, **attributes) -> None:
         pitch = max(29, min(96, int(pitch)))
         grid = score_time(beat)
         start = max(0.0, grid + micro)
@@ -111,7 +111,7 @@ def realize_score(
         notes.append({"pitch": pitch, "velocity": int(max(26, min(104, velocity))),
                       "start": round(start, 6), "duration": round(duration, 6),
                       "beat": round(beat, 4), "grid_time": round(grid, 6),
-                      "role": role, "bar": bar})
+                      "role": role, "bar": bar, **attributes})
 
     phrase_events = phrase_plan.phrase_events
     opening = phrase_plan.opening_phrase
@@ -142,6 +142,7 @@ def realize_score(
             devices.append("final-neighbor")
         metadata.append({"root": root_pc, "chord": harmony.label(scale), "section": item["section"],
                          "harmonic_pitch_classes": list(pcs),
+                         "harmonic_borrowed": harmony.borrowed_root is not None,
                          "blueprint_section": item["blueprint_section"],
                          "recurrence_class": item.get("recurrence_class"),
                          "energy": item["energy"], "start": round(score_time(start_beat), 6),
@@ -155,7 +156,7 @@ def realize_score(
                          "devices": devices,
                          **{key: value for key, value in item.items()
                             if key.startswith("accompaniment_") or key.startswith("harmonic_") or key.startswith("development_") or key.startswith("melody_") or key.startswith("episode_") or key.startswith("variation_")
-                            or key.startswith("blueprint_") or key.startswith("crest_")}})
+                            or key.startswith("repetition_") or key.startswith("blueprint_") or key.startswith("crest_")}})
 
         # Pedal changes with harmony, not a mechanical bar clock.  Pedal points
         # intentionally carry across repeated i bars; actual chord changes clear.
@@ -286,8 +287,54 @@ def realize_score(
                 pc = min(pcs, key=lambda candidate: abs(_nearest(candidate, desired, 48, 96) - desired))
             upper_melody = 96 if item["section"] == "apex" or blueprint_name == "ground" else 84
             pitch = _nearest(pc, desired, 48, upper_melody)
+            foreground = event.get('foreground_family')
+            chord_shape = None
+            chord_notes = None
+            chord_offsets = (0., 0., 0.)
+            if foreground in ('arpeggios', 'chords'):
+                from .foreground import (arpeggio_voicing, chord_attacks, chord_roll_micros,
+                                         chord_shape_for, color_tone, voiced_chord)
+                target = (tonic_anchor - 7
+                          + register_shift(profile,item['section'],item['local'],item['length'])
+                          + item.get('blueprint_register',0) + item.get('melody_register',0))
+                idea = theme['foreground_idea']
+                color_pc = (color_tone(harmony, tonic_pc, scale, item['section'])
+                            if idea.get('color', idea.get('chord_color', False)) else None)
+                if foreground == 'arpeggios' and idea.get('version',1) >= 2:
+                    voice = arpeggio_voicing(pcs,min(72,target),idea['inversion'],
+                                             idea['color'],color_pc=color_pc)
+                    rank = int(event['foreground_rank'])
+                    pitch = voice[rank]
+                elif foreground == 'chords' and idea.get('version',1) >= 2:
+                    chord_shape = chord_shape_for(idea, item['section'], item['local'],
+                                                  int(event['event_index']))
+                    chord_notes = voiced_chord(pcs, min(76,target), idea['inversion'],
+                                               int(event['foreground_rank']), chord_shape,
+                                               color_pc)
+                    native_width = {'4/4':4., '3/4':3., '6/8':3., '12/8':6.}[meter]
+                    chord_offsets = chord_attacks(chord_shape, .5*4/native_width)
+                    pitch = chord_notes[-1]
+                else:
+                    from .foreground import ordered_voicing
+                    voice = ordered_voicing(pcs, min(76,target), idea['inversion'])
+                    rank = int(event['foreground_rank'])
+                    pitch = voice[rank if foreground == 'arpeggios' else 1 + rank % 3]
+                pc = pitch % 12
+            elif foreground == 'pedal':
+                pedal_target = tonic_anchor+5
+                if 'foreground_resolution_from' in event:
+                    prepared = _nearest(event['foreground_resolution_from'],pedal_target,67,86)
+                    pedal_target = prepared - (event['foreground_resolution_from']-event['foreground_pc'])%12
+                pitch = _nearest(event['foreground_pc'], pedal_target,
+                                 65 if 'foreground_resolution_from' in event else 67, 86)
+                pc = pitch % 12
             if event["phrase"] == opening:
                 canonical_pitches.append(pitch)
+            elif foreground:
+                # Pattern identity is its contour and timing. Restoring one
+                # old chord top independently can put it below the newly
+                # voiced partners or reverse the moving upper line.
+                pass
             elif 'melody_unit' in item:
                 event_index = int(event['event_index'])
                 if blueprint_name == 'ground':
@@ -322,6 +369,18 @@ def realize_score(
                                 key=lambda candidate: abs(candidate - pitch))
             if event['operation'] == 'quiet-echo' and canonical_pitches:
                 pitch = _nearest(pc, canonical_pitches[0] - 3, 48, 84)
+            if (harmony.borrowed_root is not None and not event['recall']
+                    and foreground is None
+                    and int(event['event_index']) >= theme['hook_length']
+                    and float(event['duration']) >= 1.0
+                    and int(event['accent']) >= 0
+                    and pitch % 12 not in pcs
+                    and any((pitch - tone) % 12 in (1, 11) for tone in pcs)):
+                # Keep sustained, accented melody tones clear over a borrowed
+                # chord. Passing notes, foreground patterns, recalls, and the
+                # recognizable hook retain their authored pitches.
+                pitch = min((_nearest(tone, pitch, 48, upper_melody) for tone in pcs),
+                            key=lambda candidate: abs(candidate - pitch))
             phase = int(event["event_index"]) / max(1, int(event["event_count"]) - 1)
             phrase_shading = 4 * math.sin(math.pi * phase) - 3 * phase
             # Structural energy contributes to the foreground level; tension
@@ -330,8 +389,36 @@ def realize_score(
             dynamic_span = 46 if theme.get("phrase_shape") not in ("call-response", None) else 40
             velocity = int(46 + intensity * dynamic_span + int(event["accent"]) + profile.velocity_bias + phrase_shading)
             micro = -0.022 if int(event["event_index"]) == 0 else (int(event["event_index"]) % 3 - 1) * 0.006
-            add(pitch, float(event["absolute_beat"]), float(event["duration"]), velocity,
-                "motif", bar, micro)
+            lead_delay = chord_offsets[-1] if chord_notes else 0.
+            lead_micro = micro + (chord_roll_micros(chord_shape)[-1] if chord_shape else 0.)
+            foreground_attributes = ({key:value for key,value in event.items()
+                                      if key.startswith(('foreground_', 'native_'))} if foreground else {})
+            if chord_notes:
+                native_width = {'4/4':4., '3/4':3., '6/8':3., '12/8':6.}[meter]
+                foreground_attributes['native_local'] += lead_delay*native_width/4
+                foreground_attributes['native_duration'] = max(.08,
+                    foreground_attributes['native_duration']-lead_delay*native_width/4)
+            add(pitch, float(event["absolute_beat"])+lead_delay,
+                max(.08,float(event["duration"])-lead_delay), velocity,
+                "motif", bar, lead_micro,
+                **foreground_attributes,
+                **(dict(hand='right',voice='figuration' if foreground == 'arpeggios' else 'thematic',
+                        **(dict(foreground_shape=chord_shape) if chord_shape else {}))
+                   if foreground else {}))
+            if foreground == 'chords':
+                native_width = {'4/4':4., '3/4':3., '6/8':3., '12/8':6.}[meter]
+                if chord_notes is None:
+                    from .foreground import chord_partners
+                    chord_notes = (*chord_partners(pitch, pcs), pitch)
+                roll_micros = chord_roll_micros(chord_shape) if chord_shape else (0.,0.,0.)
+                for voice_index, (partner, delay) in enumerate(zip(chord_notes[:2],chord_offsets[:2])):
+                    add(partner, float(event['absolute_beat'])+delay,
+                        max(.08,float(event['duration'])-delay),
+                        velocity-9, 'melodic-figure', bar, micro+roll_micros[voice_index],
+                        hand='right', voice='chord-partner', foreground_family='chords',
+                        **(dict(foreground_shape=chord_shape) if chord_shape else {}),
+                        native_local=event['native_local']+delay*native_width/4,
+                        native_duration=max(.08,event['native_duration']-delay*native_width/4))
 
         if bar in inner_answer_bars:
             events = sorted(phrase_events[bar], key=lambda event: float(event["absolute_beat"]))
@@ -463,10 +550,16 @@ def realize_score(
         piece['tonality'] = {'policy': mode_policy, 'resolved': resolved_mode,
                              'version': 1, 'scale': list(scale),
                              'cadence': 'IV–i' if resolved_mode == 'dorian' else
-                             'VII–I' if resolved_mode == 'mixolydian' else 'V7–tonic'}
+                             'VII–I' if resolved_mode == 'mixolydian' else
+                             'II–I' if resolved_mode == 'lydian' else 'V7–tonic'}
     from .expression import apply_expression
     from .arrangement import realize_arrangement
+    from .repetition_texture import vary_repeated_texture
 
+    from .phrase_endings import vary_phrase_endings
+    piece = realize_meter(piece, meter)
+    if theme.get('foreground_idea', {}).get('family', 'melody') == 'melody':
+        piece = vary_phrase_endings(piece)
     chord_material = [_chord_pcs(h, tonic_pc, scale) for h in harmonies]
     if is_reverie:
         piece["mode"] = resolved_mode
@@ -476,7 +569,11 @@ def realize_score(
                                          'followed by a quieter return and closing cadence.')
         for item, harmony in zip(plan, harmonies):
             item["harmony_degree"] = harmony.degree
-        realized = realize_arrangement(reverie.voice(realize_meter(piece, meter)), chord_material, arrangement_plan)
-        return release_adapter(protect_optional_support(apply_expression(realized)))
-    realized = realize_arrangement(realize_meter(piece, meter), chord_material, arrangement_plan)
+        voiced = reverie.voice(piece) if theme.get('foreground_idea', {}).get('family', 'melody') == 'melody' else piece
+        realized = realize_arrangement(voiced, chord_material, arrangement_plan)
+    else:
+        realized = realize_arrangement(piece, chord_material, arrangement_plan)
+    # Repetition observes feasible support; expression can change overlap, so
+    # the final sustain guard still runs after the performance clock is applied.
+    realized = vary_repeated_texture(protect_optional_support(realized))
     return release_adapter(protect_optional_support(apply_expression(realized)))

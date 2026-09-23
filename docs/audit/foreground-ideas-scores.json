@@ -1,0 +1,7350 @@
+{
+  "cases": 432,
+  "passed": true,
+  "records": [
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 100
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 224
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 352
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 100
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 224
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 352
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 100
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 224
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 352
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 100
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 224
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 352
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 100
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 224
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 352
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 100
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 224
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 352
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 100
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 224
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 352
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 100
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 224
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 352
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 100
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 224
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 352
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 100
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 224
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 352
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 100
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 224
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 352
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 100
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 224
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 352
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "arpeggios",
+      "seed": 0,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "arpeggios",
+      "seed": 1,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "arpeggios",
+      "seed": 9,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "arpeggios",
+      "seed": 3,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "arpeggios",
+      "seed": 4,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "arpeggios",
+      "seed": 5,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "arpeggios",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 114
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 252
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 396
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 114
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 252
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 396
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 114
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 252
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 396
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 114
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 252
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 396
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 114
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 252
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 396
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 114
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 252
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 396
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 114
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 252
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 396
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 114
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 252
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 396
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 114
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 252
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 396
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 114
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 252
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 396
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 114
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 252
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 396
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 114
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 252
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 396
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 75
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 168
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 264
+    },
+    {
+      "family": "chords",
+      "seed": 0,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 1,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 9,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "chords",
+      "seed": 3,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 150
+    },
+    {
+      "family": "chords",
+      "seed": 4,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 336
+    },
+    {
+      "family": "chords",
+      "seed": 5,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "chords",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 528
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "reverie",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "spacious",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "lyrical",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "flowing",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "driving",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "driving",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "driving",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "driving",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "4/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "3/4",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "6/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 0,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 0,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 1,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "major",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0,
+        "pace": 1,
+        "expression": 0
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 9,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "dorian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 0,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 22
+    },
+    {
+      "family": "pedal",
+      "seed": 3,
+      "bars": 16,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "developmental_arch",
+      "mode": "mixolydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 0.5,
+        "pace": 1,
+        "expression": 0.5
+      },
+      "failures": [],
+      "foreground_notes": 7
+    },
+    {
+      "family": "pedal",
+      "seed": 4,
+      "bars": 32,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "refrain",
+      "mode": "lydian",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 0,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 14
+    },
+    {
+      "family": "pedal",
+      "seed": 5,
+      "bars": 48,
+      "style": "unfolding",
+      "meter": "12/8",
+      "blueprint": "ground",
+      "mode": "minor",
+      "customization": {
+        "right_hand": "pedal",
+        "texture": 1,
+        "pace": 1,
+        "expression": 1
+      },
+      "failures": [],
+      "foreground_notes": 22
+    }
+  ]
+}

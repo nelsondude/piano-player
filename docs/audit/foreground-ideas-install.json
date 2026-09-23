@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "modules": 44,
+  "module_mismatches": [],
+  "records": [
+    {
+      "name": "arpeggios-waltz",
+      "score_matches": true,
+      "audio_sha256": "1d9e9f78c4a1d01c2f975eb6c607dba0895473754f51923ba50d190dbbf87c44"
+    },
+    {
+      "name": "arpeggios-spacious",
+      "score_matches": true,
+      "audio_sha256": "e5ef4195d71e3d9a316f7a2f9d30ff5ea472335ab45934b427b12a64570978a5"
+    },
+    {
+      "name": "arpeggios-rolling",
+      "score_matches": true,
+      "audio_sha256": "a2b7b7eb255730db8a4645a1d1d3f8fb29703e55ea89617265c1820f4d09ed28"
+    },
+    {
+      "name": "voiced-chords",
+      "score_matches": true,
+      "audio_sha256": "b3d2e72efa9dabe695a2c38b489b4efd245bd280ebd691df7b21a3e3bf9f12ce"
+    },
+    {
+      "name": "voiced-chords-lilting",
+      "score_matches": true,
+      "audio_sha256": "4a4e5af2f56f59e8cd4bd767c77bd3a49b4fb7790cec5abfaffd64312a00dc65"
+    },
+    {
+      "name": "held-top-note",
+      "score_matches": true,
+      "audio_sha256": "6aa16733f255a071a80f8af9615ffcf54b9992f61ee8f27bd7d65564fe0a3c59"
+    }
+  ]
+}

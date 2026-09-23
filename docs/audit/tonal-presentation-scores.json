@@ -1,0 +1,4930 @@
+{
+  "cases": 480,
+  "passed": true,
+  "records": [
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [
+        "emitted_palette"
+      ],
+      "baseline_diagnostics": [
+        "emitted_palette"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "baseline_diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "baseline_diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "baseline_diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [
+        "characteristic_colour_sounds"
+      ],
+      "baseline_diagnostics": [
+        "characteristic_colour_sounds"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [
+        "characteristic_colour_sounds"
+      ],
+      "baseline_diagnostics": [
+        "characteristic_colour_sounds"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "minor",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [
+        "characteristic_colour_sounds"
+      ],
+      "baseline_diagnostics": [
+        "characteristic_colour_sounds"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [
+        "characteristic_colour_sounds"
+      ],
+      "baseline_diagnostics": [
+        "characteristic_colour_sounds"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [
+        "emitted_palette",
+        "opening_establishes_tonic_quality",
+        "characteristic_colour_sounds"
+      ],
+      "baseline_diagnostics": [
+        "emitted_palette",
+        "opening_establishes_tonic_quality",
+        "characteristic_colour_sounds"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [
+        "opening_establishes_tonic_quality",
+        "characteristic_colour_sounds"
+      ],
+      "baseline_diagnostics": [
+        "opening_establishes_tonic_quality",
+        "characteristic_colour_sounds"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [
+        "emitted_palette"
+      ],
+      "baseline_diagnostics": [
+        "emitted_palette"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [
+        "opening_establishes_tonic_quality",
+        "characteristic_colour_sounds"
+      ],
+      "baseline_diagnostics": [
+        "opening_establishes_tonic_quality",
+        "characteristic_colour_sounds"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [
+        "emitted_palette"
+      ],
+      "baseline_diagnostics": [
+        "emitted_palette"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [
+        "structure_drives_dynamics"
+      ],
+      "baseline_diagnostics": [
+        "structure_drives_dynamics"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "major",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [
+        "emitted_palette"
+      ],
+      "baseline_diagnostics": [
+        "emitted_palette"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [
+        "emitted_palette"
+      ],
+      "baseline_diagnostics": [
+        "emitted_palette"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "baseline_diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "baseline_diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "baseline_diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [
+        "emitted_palette"
+      ],
+      "baseline_diagnostics": [
+        "emitted_palette"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [
+        "emitted_palette"
+      ],
+      "baseline_diagnostics": [
+        "emitted_palette"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "dorian",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [
+        "emitted_palette"
+      ],
+      "baseline_diagnostics": [
+        "emitted_palette"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "baseline_diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "baseline_diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "baseline_diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "baseline_diagnostics": [
+        "opening_establishes_tonic_quality"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [
+        "emitted_palette"
+      ],
+      "baseline_diagnostics": [
+        "emitted_palette"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "mixolydian",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "question",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "rocking",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "descending",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "reverie",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [
+        "characteristic_colour_sounds"
+      ],
+      "baseline_diagnostics": [
+        "characteristic_colour_sounds"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "spacious",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "4/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "3/4",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "6/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "lyrical",
+      "meter": "12/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "4/4",
+      "family": "pedal",
+      "diagnostics": [
+        "characteristic_colour_sounds"
+      ],
+      "baseline_diagnostics": [
+        "characteristic_colour_sounds"
+      ],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "3/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "6/8",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "flowing",
+      "meter": "12/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "4/4",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "3/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "6/8",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "driving",
+      "meter": "12/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "4/4",
+      "family": "chords",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "3/4",
+      "family": "melody",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "6/8",
+      "family": "pedal",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    },
+    {
+      "mode": "lydian",
+      "behavior": "hovering",
+      "style": "unfolding",
+      "meter": "12/8",
+      "family": "arpeggios",
+      "diagnostics": [],
+      "baseline_diagnostics": [],
+      "failures": []
+    }
+  ]
+}

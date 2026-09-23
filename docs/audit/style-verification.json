@@ -3,8 +3,8 @@
     "style": "reverie",
     "seed": 310,
     "path": "renders/styles/reverie/piece-310.wav",
-    "seconds": 137.25775510204082,
-    "peak": 0.329022616147995,
+    "seconds": 136.64578231292518,
+    "peak": 0.2813931107521057,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -27,11 +27,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "64902b99622503fb2541663704524c6c4822d5f54acfa5ded77bf8770968a318",
-    "score_sha256": "fe254b5ee8cfe83715a040bf3900824c5c37f1ab93d75ff06605ce021eb03057",
-    "notes_per_second": 2.6613489819415634,
+    "audio_sha256": "e9bc81db228a7ceee9c43ea9fea68d86d5548b5d11c5f781bc146dfa087711cf",
+    "score_sha256": "f89cc61c6bb258df733a5841f1d27059c2038b566e60ac64b2089caf9da71139",
+    "notes_per_second": 3.9488270261950342,
     "tempo_min": 66.86344001936583,
-    "tempo_max": 103.77687299100766,
+    "tempo_max": 103.11611871025274,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -45,16 +45,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.329022616147995,
-      "render_seconds": 1.7515473749954253
+      "pre_headroom_peak": 0.2813931107521057,
+      "render_seconds": 1.68092020903714
     }
   },
   {
     "style": "reverie",
     "seed": 311,
     "path": "renders/styles/reverie/piece-311.wav",
-    "seconds": 146.8243990929705,
-    "peak": 0.24944892525672913,
+    "seconds": 145.71421768707484,
+    "peak": 0.2720353305339813,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -77,11 +77,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "6c94a1ca94b5c8d3d1622e061ea330947ec2c6127b02e54161984d8499d06e4f",
-    "score_sha256": "21b007bd3b85a3d05c67694117a97395f739cb9080d253f5c2876c8069e2c94d",
-    "notes_per_second": 2.456340528033977,
+    "audio_sha256": "0cfbd83d71cd98aaa5ea95923af919eb0caa646ecef014d169cf38f43d9c35c5",
+    "score_sha256": "10b07ce37dfab4e45c7cf746f2536e732f295f46bce4a0eee1748bfc837ef46b",
+    "notes_per_second": 3.6089224646317613,
     "tempo_min": 63.06543897370443,
-    "tempo_max": 97.64347164332682,
+    "tempo_max": 97.80922380467439,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -95,16 +95,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.24944892525672913,
-      "render_seconds": 1.6201565830269828
+      "pre_headroom_peak": 0.2720353305339813,
+      "render_seconds": 1.728866915917024
     }
   },
   {
     "style": "reverie",
     "seed": 312,
     "path": "renders/styles/reverie/piece-312.wav",
-    "seconds": 132.16598639455782,
-    "peak": 0.25511860847473145,
+    "seconds": 131.40213151927438,
+    "peak": 0.2652534544467926,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -127,11 +127,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "2d827d9e76ffa1add9c4bf4b79740d169a563a35510878113201b0a8f37ec8c9",
-    "score_sha256": "6e8a153168a6ffa0d601f9932cb1a48dfba20d53590b4f81f7e17ea2af5cd435",
-    "notes_per_second": 2.826860997494386,
+    "audio_sha256": "7486c0b7f18ce12a8468a618d06fdc75cd027da8de9feb05415dc1e3442b70d4",
+    "score_sha256": "6f9d94dfed61ed3f49e212e0c63d97b986fb6e8aba0cf6d9659ff2ce4f259fca",
+    "notes_per_second": 3.6628212877727635,
     "tempo_min": 69.3235615018917,
-    "tempo_max": 108.25632937026148,
+    "tempo_max": 108.32329490451156,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -145,16 +145,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.25511860847473145,
-      "render_seconds": 1.4799825829686597
+      "pre_headroom_peak": 0.2652534544467926,
+      "render_seconds": 1.569846750004217
     }
   },
   {
     "style": "reverie",
     "seed": 313,
     "path": "renders/styles/reverie/piece-313.wav",
-    "seconds": 130.9610657596372,
-    "peak": 0.2567070424556732,
+    "seconds": 130.32566893424035,
+    "peak": 0.2305295765399933,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -177,11 +177,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "3ea7d83038822babf3d2c2d8a34adabceb7747a441adfa041047a7553780bf7c",
-    "score_sha256": "01dc30942bf088913a0f95524ccd2552420da4880bfb94959ab2a9763e9e5802",
-    "notes_per_second": 3.009082370246701,
+    "audio_sha256": "d248c50bb66fa247192e5fa94522300d34e803c19ed5c9b64e703c4ccf84b899",
+    "score_sha256": "237e3b24826d91f810a2375f74498496c339bdfcfff5c497b6ce8d2566014210",
+    "notes_per_second": 4.381745875579508,
     "tempo_min": 72.3519635551424,
-    "tempo_max": 108.36380834204871,
+    "tempo_max": 108.3362802006128,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -195,16 +195,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.2567070424556732,
-      "render_seconds": 1.3964282079832628
+      "pre_headroom_peak": 0.2305295765399933,
+      "render_seconds": 1.5933257499709725
     }
   },
   {
     "style": "reverie",
     "seed": 314,
     "path": "renders/styles/reverie/piece-314.wav",
-    "seconds": 145.30185941043084,
-    "peak": 0.275269478559494,
+    "seconds": 144.26337868480726,
+    "peak": 0.35781973600387573,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -227,11 +227,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "2f6b28d0fd5f7623db3eb4299ab6b5f3e7a5da488809182647b9a6f0ec0c18b1",
-    "score_sha256": "fbce4e1debc3b50d300590a1d7b8d9b8fca3000645bb79a60708b6025fd748a7",
-    "notes_per_second": 2.323347732869635,
+    "audio_sha256": "52ed20445f713dab2b2514c8cbd02b3902b6b52270836ed12c8af933389da07a",
+    "score_sha256": "26a43aba5585aa5f1f8fa5c5b2bdfe16320c2e1ae00f9f8159a6f502fd8c9c6e",
+    "notes_per_second": 3.3317827822932773,
     "tempo_min": 62.018414193948374,
-    "tempo_max": 98.25892224963984,
+    "tempo_max": 97.64412486909549,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -245,16 +245,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.275269478559494,
-      "render_seconds": 1.461570749990642
+      "pre_headroom_peak": 0.35781973600387573,
+      "render_seconds": 1.6859286660328507
     }
   },
   {
     "style": "reverie",
     "seed": 315,
     "path": "renders/styles/reverie/piece-315.wav",
-    "seconds": 131.63301587301586,
-    "peak": 0.26270267367362976,
+    "seconds": 130.74768707482994,
+    "peak": 0.30437418818473816,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -277,11 +277,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "513bfb56975818584317f285e4a9602c90e7bc50afe48afc015928b51caa6e95",
-    "score_sha256": "ba514dd652fe51e9adf28c9611a3980865dc0865112e6174aa7455265f8442d1",
-    "notes_per_second": 2.628747201284071,
+    "audio_sha256": "ed799e4ccd741abf1c852c1e9e75e43993993f852faae8bfa88f041dac1fd81e",
+    "score_sha256": "d009e6bf65a8d2e12761783b0e2f78f1927cc1588b5e75211adc1a0adbb16ee8",
+    "notes_per_second": 4.065249155291736,
     "tempo_min": 69.70761932517777,
-    "tempo_max": 108.55649754310612,
+    "tempo_max": 108.32456714636274,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -295,16 +295,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.26270267367362976,
-      "render_seconds": 1.3734798330115154
+      "pre_headroom_peak": 0.30437418818473816,
+      "render_seconds": 1.5519052079180256
     }
   },
   {
     "style": "reverie",
     "seed": 316,
     "path": "renders/styles/reverie/piece-316.wav",
-    "seconds": 135.50639455782314,
-    "peak": 0.3264137804508209,
+    "seconds": 134.42160997732427,
+    "peak": 0.3171767592430115,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -327,11 +327,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "9fc2ed7192d7c311846209c4da0484a2790aff8297d7aef60be495c17f888da3",
-    "score_sha256": "78cb50a60b53e98436fceae0dbc17aaf2d37620161ebbebfb47e34fd13fd8220",
-    "notes_per_second": 2.5410488003245892,
+    "audio_sha256": "ee27316509542a082e85a6707bbb36643d7ede4addd3d1e4e0040a3f70296ff9",
+    "score_sha256": "f6cbd5a68de496e23bf23d629049addeb6d2eda6423b6a7f580e88ceac283d0d",
+    "notes_per_second": 3.377586546087196,
     "tempo_min": 68.42648171323225,
-    "tempo_max": 104.67464,
+    "tempo_max": 104.75203252081772,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -345,16 +345,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.3264137804508209,
-      "render_seconds": 1.3816007919376716
+      "pre_headroom_peak": 0.3171767592430115,
+      "render_seconds": 1.529655084013939
     }
   },
   {
     "style": "reverie",
     "seed": 317,
     "path": "renders/styles/reverie/piece-317.wav",
-    "seconds": 132.2322448979592,
-    "peak": 0.27247557044029236,
+    "seconds": 131.20646258503402,
+    "peak": 0.2626796364784241,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -377,11 +377,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "b3d1940fbd10ff9c3630f25f37fce9d4309d4aa634ca5d86d89b05d74bed01ae",
-    "score_sha256": "6664d7df1e42fb0a0af2a665876f73bcb657bb9e336f90574e82a73bfec1697a",
-    "notes_per_second": 2.9541440217172568,
+    "audio_sha256": "a2f5afdfba77a10eaf6dd7ff76fd3e0f1e65cda8de6c89a77d80f4db73d2900d",
+    "score_sha256": "67e6957a57006803c26d6796205390442e3eef51bc3fbc4fdbf873dfb402bfe5",
+    "notes_per_second": 3.77415226128211,
     "tempo_min": 69.92721303962188,
-    "tempo_max": 107.57571275851481,
+    "tempo_max": 107.7530921693229,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -395,16 +395,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.27247557044029236,
-      "render_seconds": 1.4322508339537308
+      "pre_headroom_peak": 0.2626796364784241,
+      "render_seconds": 1.563403083011508
     }
   },
   {
     "style": "reverie",
     "seed": 318,
     "path": "renders/styles/reverie/piece-318.wav",
-    "seconds": 132.3443537414966,
-    "peak": 0.30895015597343445,
+    "seconds": 131.76469387755103,
+    "peak": 0.2832322120666504,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -427,11 +427,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "d9891d86fb001aa57149559664211c8da46c5877c79f8d3dd282ec6bf4462ccb",
-    "score_sha256": "3782eaa8f183e9b2132003ad17225adb39ec215411e45661ededb3b54a6aeb96",
-    "notes_per_second": 2.9434388074955233,
+    "audio_sha256": "993a4540db00ee43675418ddd5085535f34b80c4c84ab889a45972a16d499295",
+    "score_sha256": "0d67b973831fdfa8eb8afe80e5f1f41d657114c2bcf3dcb8c14e1c1357741a4a",
+    "notes_per_second": 4.2419204907997345,
     "tempo_min": 70.64327704581079,
-    "tempo_max": 106.90175999999998,
+    "tempo_max": 107.35226327705735,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -445,16 +445,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.30895015597343445,
-      "render_seconds": 1.3885969589464366
+      "pre_headroom_peak": 0.2832322120666504,
+      "render_seconds": 1.6085018330486491
     }
   },
   {
     "style": "reverie",
     "seed": 319,
     "path": "renders/styles/reverie/piece-319.wav",
-    "seconds": 131.7568253968254,
-    "peak": 0.29441186785697937,
+    "seconds": 131.5626530612245,
+    "peak": 0.3100196123123169,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -477,11 +477,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "3a8b39fab4cc20efd96b2f138b412562386c1e06e5342cf7572b690cdf4a9c89",
-    "score_sha256": "42022c738ff5ce9b5cd4af868e62cd70ec3ba515998d27ac16e3b6b46f33a388",
-    "notes_per_second": 2.96549291837463,
+    "audio_sha256": "1e9292bb5a8a2837888a7162b24e145e2ca175e33042adca13ae711960dc725a",
+    "score_sha256": "ef9ae7339610cf3bc808bc4928a2a08d2e31d482b1dd64e9d0115b6f206d7548",
+    "notes_per_second": 4.515927274892093,
     "tempo_min": 70.05395633205907,
-    "tempo_max": 107.03764559063964,
+    "tempo_max": 107.85123229288322,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -495,16 +495,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.29441186785697937,
-      "render_seconds": 1.397658500005491
+      "pre_headroom_peak": 0.3100196123123169,
+      "render_seconds": 1.6425894169369712
     }
   },
   {
     "style": "spacious",
     "seed": 310,
     "path": "renders/styles/spacious/piece-310.wav",
-    "seconds": 231.62462585034012,
-    "peak": 0.22463051974773407,
+    "seconds": 230.74104308390022,
+    "peak": 0.2552235424518585,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -527,11 +527,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "85a72c21930ca9778df6145f3211e21393365add43a5f26e4c49184654282bda",
-    "score_sha256": "dfadccd19eb5d5b92f188c4e8ba50d503938e178a394d3e764b340f25cec3cfb",
-    "notes_per_second": 0.5097828149467409,
-    "tempo_min": 39.17299188798153,
-    "tempo_max": 59.75818469999999,
+    "audio_sha256": "228e16747ff1627758c3acd2cb6620f37fad69ea9bb067561b6540d81a88f2e3",
+    "score_sha256": "357cbfaf6d1ba19b439e767bcac6bb9e30917648ede6c04a00d9489fb278d512",
+    "notes_per_second": 1.270533624795842,
+    "tempo_min": 38.5380020733747,
+    "tempo_max": 58.819527161213976,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -545,16 +545,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.22463051974773407,
-      "render_seconds": 2.2210258750710636
+      "pre_headroom_peak": 0.2552235424518585,
+      "render_seconds": 2.3510164170293137
     }
   },
   {
     "style": "spacious",
     "seed": 311,
     "path": "renders/styles/spacious/piece-311.wav",
-    "seconds": 226.69240362811792,
-    "peak": 0.30463430285453796,
+    "seconds": 226.54310657596372,
+    "peak": 0.2615121304988861,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -577,11 +577,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "6f76fca7579bd93719c87bc88b44006e0380e15c40c8f4f630ea5dc959a17cc8",
-    "score_sha256": "e00b94e94974d4d5fc3c9b41be28ef9a0ea2ca4229dbfc09b6778659b229e826",
-    "notes_per_second": 0.5807243017550471,
-    "tempo_min": 40.25758835976761,
-    "tempo_max": 60.864817749999986,
+    "audio_sha256": "2d77876ed7d8f9b2a91adb74123786b4c4d9ea2a87855901e9787011cdd37aec",
+    "score_sha256": "78d00c19c64c0e107cef592c86e2cbc7312776905eb29588a45aec59c5017a9f",
+    "notes_per_second": 1.3589995420583363,
+    "tempo_min": 40.4791226041953,
+    "tempo_max": 60.10640645751765,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -595,16 +595,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.30463430285453796,
-      "render_seconds": 2.2928449580213055
+      "pre_headroom_peak": 0.2615121304988861,
+      "render_seconds": 2.3182685000356287
     }
   },
   {
     "style": "spacious",
     "seed": 312,
     "path": "renders/styles/spacious/piece-312.wav",
-    "seconds": 248.6440589569161,
-    "peak": 0.20193573832511902,
+    "seconds": 247.92458049886622,
+    "peak": 0.24956433475017548,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -627,11 +627,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "df471ff83ac149dfdf011925b66585389fd8ba6bb3c3b94b67e2706d6f50bd4c",
-    "score_sha256": "d302c64b8071ff74401537ab243a2948d190fed6e19baa58f6dd6804686b90de",
-    "notes_per_second": 0.5319059017901908,
-    "tempo_min": 36.038916980660986,
-    "tempo_max": 55.33165249999999,
+    "audio_sha256": "2209b942a422aeb83b287a2bfad652e6fd8bf82cf2d779a89f3b3a4ee0a18dda",
+    "score_sha256": "3e1442c5a38792948ca47eae2c35ddfee9340d1f8d17463d30bf4c357a66c123",
+    "notes_per_second": 1.3254164955660253,
+    "tempo_min": 37.04064682163184,
+    "tempo_max": 54.59727058986937,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -645,16 +645,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.20193573832511902,
-      "render_seconds": 2.517092916998081
+      "pre_headroom_peak": 0.24956433475017548,
+      "render_seconds": 2.557944000000134
     }
   },
   {
     "style": "spacious",
     "seed": 313,
     "path": "renders/styles/spacious/piece-313.wav",
-    "seconds": 250.35746031746032,
-    "peak": 0.20183762907981873,
+    "seconds": 249.37861678004535,
+    "peak": 0.20609590411186218,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -677,11 +677,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "8d3ddf930e2a26ebbcb843234564d0223809ed385c979fd1a6437865fa203022",
-    "score_sha256": "f927880804347c9960a8f935848215b2b3a6c69104e730a27e267d4f1a65ac34",
-    "notes_per_second": 0.5322716156802861,
-    "tempo_min": 36.83511294607637,
-    "tempo_max": 55.33165249999999,
+    "audio_sha256": "b921de8224848a8bbfb7ba40cf8b74c4a0db9b00ed0afad95801aed22461aaa9",
+    "score_sha256": "e8503bfc1939a10641b932eed6f5a42d0af117d0a1373e40a15edb1107e5cf0f",
+    "notes_per_second": 1.520432856877181,
+    "tempo_min": 35.86956066497765,
+    "tempo_max": 54.302273029635344,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -695,16 +695,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.20183762907981873,
-      "render_seconds": 2.4699522079899907
+      "pre_headroom_peak": 0.20609590411186218,
+      "render_seconds": 2.5220061249565333
     }
   },
   {
     "style": "spacious",
     "seed": 314,
     "path": "renders/styles/spacious/piece-314.wav",
-    "seconds": 276.3418140589569,
-    "peak": 0.29465553164482117,
+    "seconds": 275.29471655328797,
+    "peak": 0.22072739899158478,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -727,11 +727,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "bab5481c9dec55711d52a80f83532a46c095070fca9fb0ff298577c61fac429c",
-    "score_sha256": "575dd8f7b3d18850d82b2de748b71a13271c2c49f7344096fef04fc9a4c613c7",
-    "notes_per_second": 0.4546439788091783,
-    "tempo_min": 32.018870810508545,
-    "tempo_max": 49.79848725,
+    "audio_sha256": "9c72d0b203daf055a4bb689c09159778c21f455be8c1c6cba650a603cc407902",
+    "score_sha256": "bc0ce3a5c236a08447a1e9ba6c431e9c18523011eda97630205369744b793f30",
+    "notes_per_second": 0.886661727649078,
+    "tempo_min": 32.62142243579806,
+    "tempo_max": 49.12778757437217,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -745,16 +745,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.29465553164482117,
-      "render_seconds": 2.8136187499621883
+      "pre_headroom_peak": 0.22072739899158478,
+      "render_seconds": 2.744517417042516
     }
   },
   {
     "style": "spacious",
     "seed": 315,
     "path": "renders/styles/spacious/piece-315.wav",
-    "seconds": 250.28172335600908,
-    "peak": 0.2986435890197754,
+    "seconds": 249.26784580498867,
+    "peak": 0.18524913489818573,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -777,11 +777,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "5f64ad5605db679ab7347a7bb4739f0c146978a984decc17978fae5ba2a74083",
-    "score_sha256": "12b51a247bfcde6cdfa951392ad641b1b5d81c0ac042d2c64247c08edc051ef4",
-    "notes_per_second": 0.49529114532234725,
-    "tempo_min": 35.86498177202996,
-    "tempo_max": 55.33165249999999,
+    "audio_sha256": "54a326d45a4590cedbe099840f0fcb750f6e14e6ca7f96361f0ccac7cb5845be",
+    "score_sha256": "11e7b92d5c21406d8eb13e69bf06538ac2afaf43a70febeb3f846d146330a3ee",
+    "notes_per_second": 0.8662570920240161,
+    "tempo_min": 35.34868336515408,
+    "tempo_max": 54.22768805182242,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -795,16 +795,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.2986435890197754,
-      "render_seconds": 2.473991958075203
+      "pre_headroom_peak": 0.18524913489818573,
+      "render_seconds": 2.4728052499704063
     }
   },
   {
     "style": "spacious",
     "seed": 316,
     "path": "renders/styles/spacious/piece-316.wav",
-    "seconds": 223.4755328798186,
-    "peak": 0.24448661506175995,
+    "seconds": 223.03009070294786,
+    "peak": 0.24105100333690643,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -827,11 +827,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "2be8fbebb003dce8f30f83e739c0f3401db65aa31b002ddd29e4866685e9730f",
-    "score_sha256": "7ae6516b7abc3157ed25224978a30c92a23c76be088a082a6ed3113a97ae6a70",
-    "notes_per_second": 0.5476259498496685,
-    "tempo_min": 40.68894949243918,
-    "tempo_max": 61.971450799999985,
+    "audio_sha256": "6369a47850ef638d9688d54b788e6b622380d0292fd53e3e6535dae5a5d8c154",
+    "score_sha256": "62bb9b9a28372c9a7a43c12ee18089428fa3d6ae4dc99dd6c41deae0741a79c5",
+    "notes_per_second": 1.548620330427213,
+    "tempo_min": 40.87414323154534,
+    "tempo_max": 61.00842874420942,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -845,16 +845,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.24448661506175995,
-      "render_seconds": 2.203432042035274
+      "pre_headroom_peak": 0.24105100333690643,
+      "render_seconds": 2.281986500020139
     }
   },
   {
     "style": "spacious",
     "seed": 317,
     "path": "renders/styles/spacious/piece-317.wav",
-    "seconds": 227.5638095238095,
-    "peak": 0.27042660117149353,
+    "seconds": 226.3832426303855,
+    "peak": 0.24242080748081207,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -877,11 +877,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "dd990002706d9a22df076d8c1d6a4d9e1cb29887b921cfb21e85e422269c9728",
-    "score_sha256": "a58db8add973f53c5527f6bc8a24327bc2acaa2d5ecdaf98149fa2282fe2d615",
-    "notes_per_second": 0.5784195044113528,
-    "tempo_min": 39.98800794287919,
-    "tempo_max": 60.864817749999986,
+    "audio_sha256": "a4857f33a1d37b87828e76de476b4325f2fbd9830e78a8fecc3cc2c3e4724dc3",
+    "score_sha256": "6dcb7c5985308515a99df8d007f3d69348639c9d057dc898f35099002cc7aef3",
+    "notes_per_second": 1.131039073232994,
+    "tempo_min": 40.93711046316376,
+    "tempo_max": 59.74871333018371,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -895,16 +895,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.27042660117149353,
-      "render_seconds": 2.174363625003025
+      "pre_headroom_peak": 0.24242080748081207,
+      "render_seconds": 2.3319700830616057
     }
   },
   {
     "style": "spacious",
     "seed": 318,
     "path": "renders/styles/spacious/piece-318.wav",
-    "seconds": 251.17292517006803,
-    "peak": 0.27023011445999146,
+    "seconds": 249.3835827664399,
+    "peak": 0.23927827179431915,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -927,11 +927,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "378fb9a966a1833df600bd4bd06e859ee4b8c307ee62a466798d4d0f9094787f",
-    "score_sha256": "b9b9dd80869014ef30801116982345958c1c98e4e5ba52c17d5eb68a47eed452",
-    "notes_per_second": 0.5140374878739585,
-    "tempo_min": 36.66645470974154,
-    "tempo_max": 55.33165249999999,
+    "audio_sha256": "352eef87f15d96cd6edb011c52d62d44f552251ec6d66826818bdcd7efd8594e",
+    "score_sha256": "0153a75f06e3e9f2a3da471fb65a10cc5fe84022d39cbcc0ee76783653e5463c",
+    "notes_per_second": 0.9735541392234701,
+    "tempo_min": 35.705323437071854,
+    "tempo_max": 55.194310003461865,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -945,16 +945,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.27023011445999146,
-      "render_seconds": 2.251904249889776
+      "pre_headroom_peak": 0.23927827179431915,
+      "render_seconds": 2.4226358339656144
     }
   },
   {
     "style": "spacious",
     "seed": 319,
     "path": "renders/styles/spacious/piece-319.wav",
-    "seconds": 223.80621315192744,
-    "peak": 0.21288320422172546,
+    "seconds": 222.50544217687076,
+    "peak": 0.2757178544998169,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -977,11 +977,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "dd656c23025477384644a3bb4a5bd89a61dd0e0c45db9f87e92e2a09fdc4ff1b",
-    "score_sha256": "bbc068e0bb9245f1214a14f1f317e019c96934c7ad18bea170a141d7ce54b4ee",
-    "notes_per_second": 0.5838570909865375,
-    "tempo_min": 40.788858811169376,
-    "tempo_max": 61.971450799999985,
+    "audio_sha256": "d2321c9745d68306b17489ce2c3ef573821c9db3205f65d78e4ce216768458fa",
+    "score_sha256": "ad8f7b3f83748fec84bb0ba228acd71eaac0a7a000ebf0b4bd234e5dfb46be63",
+    "notes_per_second": 1.5430842358402581,
+    "tempo_min": 39.86756133250626,
+    "tempo_max": 60.80750774142752,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -995,16 +995,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.21288320422172546,
-      "render_seconds": 2.098012415925041
+      "pre_headroom_peak": 0.2757178544998169,
+      "render_seconds": 2.4026390418875962
     }
   },
   {
     "style": "lyrical",
     "seed": 310,
     "path": "renders/styles/lyrical/piece-310.wav",
-    "seconds": 172.62283446712019,
-    "peak": 0.24154414236545563,
+    "seconds": 172.48399092970521,
+    "peak": 0.36423975229263306,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1027,11 +1027,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "f9e16fb34ef36da4f0aa22b6eae36535c0db3bc2b1939b5355465993eabec10e",
-    "score_sha256": "7fa5428eb16028128100e0392108de3f39d76284f09002d93e56be11fcbfbe2f",
-    "notes_per_second": 1.4821757462798923,
+    "audio_sha256": "1f1319219a17e65cca7fac6a146cfcf3f0a634d9260af59338552abad48c1ac6",
+    "score_sha256": "456059e0b446334b77281ec0c4818ae240c252608d08ad42f8eabbb814d8f359",
+    "notes_per_second": 2.9972520305759343,
     "tempo_min": 52.32790958037325,
-    "tempo_max": 80.17631999999999,
+    "tempo_max": 78.40817417880343,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1045,16 +1045,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.24154414236545563,
-      "render_seconds": 1.9194281250238419
+      "pre_headroom_peak": 0.36423975229263306,
+      "render_seconds": 2.051432583015412
     }
   },
   {
     "style": "lyrical",
     "seed": 311,
     "path": "renders/styles/lyrical/piece-311.wav",
-    "seconds": 187.85319727891155,
-    "peak": 0.3128772974014282,
+    "seconds": 187.54378684807256,
+    "peak": 0.3839865028858185,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1077,11 +1077,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "4df9d6dc0792b63a8d4a2bd154c1411ac504d50486b193ee8a4b2ccbc207476c",
-    "score_sha256": "fafcd07f9cb664d803c8000a2b1692b65197bdb89fbf46b424497e695a4667da",
-    "notes_per_second": 1.4178229091258527,
+    "audio_sha256": "085e4c36b5c99a9bbf9a1427080c9063b1145b3fb7f00bb1df27a5b0d02be8ad",
+    "score_sha256": "7d6a37ead9fba3ebd30e4980bd676c0839e078e60aa407f6e68f266c85ac155d",
+    "notes_per_second": 2.489643320497783,
     "tempo_min": 48.39905781702898,
-    "tempo_max": 73.49495999999999,
+    "tempo_max": 72.79097660547875,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1095,16 +1095,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.3128772974014282,
-      "render_seconds": 1.9555853339843452
+      "pre_headroom_peak": 0.3839865028858185,
+      "render_seconds": 2.132191166980192
     }
   },
   {
     "style": "lyrical",
     "seed": 312,
     "path": "renders/styles/lyrical/piece-312.wav",
-    "seconds": 164.25020408163266,
-    "peak": 0.2502081096172333,
+    "seconds": 163.93460317460318,
+    "peak": 0.27924010157585144,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1127,11 +1127,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "df81879b7eccc9ea93c36f18f0b52d1a96f9e38d37477e306b6334b72cfcf023",
-    "score_sha256": "00462f2282e4114e2a61f7db2c396ca3ff21d8a59186ef9d70f420ae675f3b24",
-    "notes_per_second": 1.7343975912686254,
+    "audio_sha256": "936f2cfc67b9bdbf8e547af13df1cb7c1f6bdfa3d86e5e355f7b2bb624c4cfe8",
+    "score_sha256": "f18b172b00e9fa984a77bcb044bd9b5895e84c1b76a8bb10691694ecbb3a1b4e",
+    "notes_per_second": 3.7643983024551666,
     "tempo_min": 54.881152855664276,
-    "tempo_max": 84.63055999999999,
+    "tempo_max": 83.26115193293398,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1145,16 +1145,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.2502081096172333,
-      "render_seconds": 1.8578339159721509
+      "pre_headroom_peak": 0.27924010157585144,
+      "render_seconds": 2.193099374999292
     }
   },
   {
     "style": "lyrical",
     "seed": 313,
     "path": "renders/styles/lyrical/piece-313.wav",
-    "seconds": 162.432947845805,
-    "peak": 0.2505311369895935,
+    "seconds": 162.10160997732427,
+    "peak": 0.34942251443862915,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1177,11 +1177,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "cf9a12745e0684e59ba3a5c811c7ebd49be1a87acdfbbe4c82c20afbe07d9118",
-    "score_sha256": "b793005a3f634fd6275d93d9c72ce97f374b7f864080267dcc937b25c2cff65f",
-    "notes_per_second": 1.800133892404845,
+    "audio_sha256": "4fedabff6a66e833cc4986289720b31c64bc7bed4dde5e146a4ca814cfc185e3",
+    "score_sha256": "3e292ff11c68bb77169f371534cbdd3dd43ffbfb6a55b9c7137113301e6f7793",
+    "notes_per_second": 2.9201508690106173,
     "tempo_min": 57.43403292521614,
-    "tempo_max": 85.74412,
+    "tempo_max": 83.6906826853613,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1195,16 +1195,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.2505311369895935,
-      "render_seconds": 1.732830208959058
+      "pre_headroom_peak": 0.34942251443862915,
+      "render_seconds": 1.8537690830416977
     }
   },
   {
     "style": "lyrical",
     "seed": 314,
     "path": "renders/styles/lyrical/piece-314.wav",
-    "seconds": 185.6544217687075,
-    "peak": 0.30647340416908264,
+    "seconds": 185.07850340136054,
+    "peak": 0.3443465828895569,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1227,11 +1227,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "6c20384d53528d7d078824e2e8f46f27d9ba0014034777fca8c80f9df589a48d",
-    "score_sha256": "f9cd806f0ad1b074d60b515317ea7ea6b9274a7e64695df4c81c4b2fe9f59b6b",
-    "notes_per_second": 1.3453083412944817,
+    "audio_sha256": "51a5dee643e1d14b0d18ed489132727e05e0f4431d493a362aa1c1d084b1dc59",
+    "score_sha256": "e3325d379d65a85281d34e068aaf10f61fd6cbb4a3a4c4f82f03c4165de0d24d",
+    "notes_per_second": 2.2814738551510545,
     "tempo_min": 47.76130748269586,
-    "tempo_max": 74.60852,
+    "tempo_max": 73.04990639784985,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1245,16 +1245,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.30647340416908264,
-      "render_seconds": 1.9316401249961928
+      "pre_headroom_peak": 0.3443465828895569,
+      "render_seconds": 2.0191642079735175
     }
   },
   {
     "style": "lyrical",
     "seed": 315,
     "path": "renders/styles/lyrical/piece-315.wav",
-    "seconds": 162.72850340136054,
-    "peak": 0.3398761749267578,
+    "seconds": 162.62145124716554,
+    "peak": 0.30867263674736023,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1277,11 +1277,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "4ec21b13962bd44555a6fbe6975dca690e2b61cd39be5ef7d89cd369ba2f629e",
-    "score_sha256": "b9e4821340eae57fc3cf90161ef010932ef5767416e40bea9fac784b671e6b56",
-    "notes_per_second": 1.5575668030061116,
+    "audio_sha256": "4f5d2bbf971a7c7243fd67f0fc3256f994a5feb51efed55a31fbaf24f5b042a9",
+    "score_sha256": "45fe9aa48b44fe62a2370d2f8f65f58de0e377ad5533a3988fe43a5728fff74b",
+    "notes_per_second": 2.6451696424577227,
     "tempo_min": 55.33491430967721,
-    "tempo_max": 85.74412,
+    "tempo_max": 83.60745265316456,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1295,16 +1295,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.3398761749267578,
-      "render_seconds": 1.808425166993402
+      "pre_headroom_peak": 0.30867263674736023,
+      "render_seconds": 1.9010917920386419
     }
   },
   {
     "style": "lyrical",
     "seed": 316,
     "path": "renders/styles/lyrical/piece-316.wav",
-    "seconds": 168.98827664399093,
-    "peak": 0.2639390230178833,
+    "seconds": 168.6077097505669,
+    "peak": 0.322092205286026,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1327,11 +1327,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "806e0d080ce2c1ddebf6ccbc717a7f2b21e0f27ad1a6b62015b9593c39c4db6e",
-    "score_sha256": "332ee1632f7cfd218b3bf396a6bee23c5448e60b1a0cb82518482a44442cf790",
-    "notes_per_second": 1.4783684231636056,
+    "audio_sha256": "fb018cd34e6c48d80eaf9ec24bed006559d5cee36750ca9c165a1fa35992875f",
+    "score_sha256": "f312b13570d8974e538fcafdd00ec0b96c724da99bd7c0ad4d8f3e8ca3d2850e",
+    "notes_per_second": 3.505435654297846,
     "tempo_min": 53.86765581679986,
-    "tempo_max": 82.40344,
+    "tempo_max": 80.28064674816689,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1345,16 +1345,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.2639390230178833,
-      "render_seconds": 1.8657017500372604
+      "pre_headroom_peak": 0.322092205286026,
+      "render_seconds": 2.0446450830204412
     }
   },
   {
     "style": "lyrical",
     "seed": 317,
     "path": "renders/styles/lyrical/piece-317.wav",
-    "seconds": 164.38877551020408,
-    "peak": 0.26642438769340515,
+    "seconds": 163.7608163265306,
+    "peak": 0.37837091088294983,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1377,11 +1377,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "b4fe1215404fb69e953aa765625078fcf5407c3e134a8cfde04578c84b4575d6",
-    "score_sha256": "1398c6226bc244f2d0f43e9de4999be538a74fcfebb1e4fe7b0ba4cd8bd015ca",
-    "notes_per_second": 1.7712266293040582,
+    "audio_sha256": "fefcd56a5704cc588a12ec1fa28bed56396f096b01305af7399383eb12eb2fa1",
+    "score_sha256": "992ab8f41016d6483678e6170ef0702ff2d7ab92527d0ddf4d0390c42bc18c67",
+    "notes_per_second": 2.407537155232012,
     "tempo_min": 55.35904365636733,
-    "tempo_max": 84.63055999999999,
+    "tempo_max": 82.93239266339405,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1395,16 +1395,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.26642438769340515,
-      "render_seconds": 2.0307980000507087
+      "pre_headroom_peak": 0.37837091088294983,
+      "render_seconds": 1.9139649999560788
     }
   },
   {
     "style": "lyrical",
     "seed": 318,
     "path": "renders/styles/lyrical/piece-318.wav",
-    "seconds": 164.6377097505669,
-    "peak": 0.2752942740917206,
+    "seconds": 164.33517006802722,
+    "peak": 0.3166024088859558,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1427,11 +1427,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "51f45c3412272da8f5c6b5fe5acf991665298587b2bb71135ab1fee330a85d42",
-    "score_sha256": "90a2ef5b7da080a7b6cbf476f73397bc03e2ccfebc1df206e11e8366057bb1d7",
-    "notes_per_second": 1.749259351460691,
+    "audio_sha256": "61d900d6201ab7a642c5c2423afbfb4e673ff9c6e5f7616b251348775bae5ad2",
+    "score_sha256": "f12383e963ef0516039887e9cf9fac839237de062fde9ae79cd784e18a8138db",
+    "notes_per_second": 3.1982566482112973,
     "tempo_min": 55.92592766126688,
-    "tempo_max": 84.63055999999999,
+    "tempo_max": 82.70240622806479,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1445,16 +1445,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.2752942740917206,
-      "render_seconds": 1.7829132080078125
+      "pre_headroom_peak": 0.3166024088859558,
+      "render_seconds": 1.919408458052203
     }
   },
   {
     "style": "lyrical",
     "seed": 319,
     "path": "renders/styles/lyrical/piece-319.wav",
-    "seconds": 163.7452380952381,
-    "peak": 0.2468358874320984,
+    "seconds": 164.15605442176872,
+    "peak": 0.29828572273254395,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1477,11 +1477,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "5add371d77a713c285110fcb580c735386b3348cf155da79981af62958a80bf6",
-    "score_sha256": "58564ee21ba8a59a886e2599813b3f78db4561cdd0afcd9a08ef94dd1390dbc3",
-    "notes_per_second": 1.7657038959640075,
+    "audio_sha256": "91890815bf24d4e82960decbd94685710bd3de529d762f1662f4da16640321fa",
+    "score_sha256": "6a157a4cc605ec22ff282b91463187929f1123d49b2cbfaaf937b72dc9391c14",
+    "notes_per_second": 2.9457710069558494,
     "tempo_min": 55.459382096213446,
-    "tempo_max": 84.63055999999999,
+    "tempo_max": 83.00623730918096,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1495,16 +1495,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.2468358874320984,
-      "render_seconds": 1.8162438749568537
+      "pre_headroom_peak": 0.29828572273254395,
+      "render_seconds": 1.9946075830375776
     }
   },
   {
     "style": "flowing",
     "seed": 310,
     "path": "renders/styles/flowing/piece-310.wav",
-    "seconds": 125.36061224489796,
-    "peak": 0.30417054891586304,
+    "seconds": 124.8948299319728,
+    "peak": 0.4939405918121338,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1527,11 +1527,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "542d49de763a31841ce7f66302c7dbdbae2a3b53419b43991b02672a983fe36a",
-    "score_sha256": "292649ae03eaa10b09125cb3468cdc7aeb2aa852269dcd268c21f9741a6a807b",
-    "notes_per_second": 2.496578622194325,
+    "audio_sha256": "898d1eb2d884bf83242bb8c3b180e5f46f164029d167bb787c374056b1967ddb",
+    "score_sha256": "b01128ee076d57f3f0976e32d460c5cc17446f9b1aebe897ff9b0c4cd9c2de06",
+    "notes_per_second": 4.183247167851843,
     "tempo_min": 73.40442871691248,
-    "tempo_max": 112.46955999999999,
+    "tempo_max": 109.17414140099046,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1545,16 +1545,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.30417054891586304,
-      "render_seconds": 1.4927342500304803
+      "pre_headroom_peak": 0.4939405918121338,
+      "render_seconds": 1.7311799169983715
     }
   },
   {
     "style": "flowing",
     "seed": 311,
     "path": "renders/styles/flowing/piece-311.wav",
-    "seconds": 152.3831746031746,
-    "peak": 0.38315391540527344,
+    "seconds": 152.08705215419502,
+    "peak": 0.43720924854278564,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1577,11 +1577,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "2ac9d10a0dc2a5c08ea26948c544d49b913fb5e02038af2517b8a5c3904ed6c4",
-    "score_sha256": "16e79907f20b1c95592db5de46958749b9b1b48ed5c5c5dc87402fc9d13b456b",
-    "notes_per_second": 1.987765986031352,
+    "audio_sha256": "ee453c2e1a97420fa7fd28d60e834b5f2a504335a123d17a3d6203634d199e3f",
+    "score_sha256": "4d5cdbc9143ee79c25d83be4fcc3ee26e83673707d7e26bb6407a8948aa86b4c",
+    "notes_per_second": 3.546466680924712,
     "tempo_min": 60.132162742369346,
-    "tempo_max": 91.31191999999999,
+    "tempo_max": 89.97631501188268,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1595,16 +1595,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.38315391540527344,
-      "render_seconds": 1.7057145000435412
+      "pre_headroom_peak": 0.43720924854278564,
+      "render_seconds": 2.156593583058566
     }
   },
   {
     "style": "flowing",
     "seed": 312,
     "path": "renders/styles/flowing/piece-312.wav",
-    "seconds": 136.83836734693878,
-    "peak": 0.2654450833797455,
+    "seconds": 136.42668934240362,
+    "peak": 0.4150373935699463,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1627,11 +1627,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "6523255d82ee6bda3749e89d9681e78bf7ab738379bab3a9df57dc062a011f2a",
-    "score_sha256": "dcf8736e402cd8f92a92c2defe32d5ced54838371adb5d32a482c8b385fdbda7",
-    "notes_per_second": 2.359545401600332,
+    "audio_sha256": "7df3173e530a85286b67b4afe98cffd9b9da797e5ea0250fb2fa6333455036be",
+    "score_sha256": "e8a43550215891c0c0414acb8353298df024ee380517df66048497af87ac3c4a",
+    "notes_per_second": 3.8621253336446086,
     "tempo_min": 66.43507977264623,
-    "tempo_max": 102.44752,
+    "tempo_max": 100.34313338998548,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1645,16 +1645,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.2654450833797455,
-      "render_seconds": 1.6728582920040935
+      "pre_headroom_peak": 0.4150373935699463,
+      "render_seconds": 1.8638132500927895
     }
   },
   {
     "style": "flowing",
     "seed": 313,
     "path": "renders/styles/flowing/piece-313.wav",
-    "seconds": 135.5070068027211,
-    "peak": 0.3106944262981415,
+    "seconds": 135.19598639455782,
+    "peak": 0.32438015937805176,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1677,11 +1677,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "21f721f76e8a9c1caa3d72e400ef05659d65668cad69a7ee570d1fd8ceb97a4c",
-    "score_sha256": "3a3a190a8b4e894c2c1d38f236ebb97d1d8e359a235da8def84ef957198f5bc7",
-    "notes_per_second": 2.564564519533778,
+    "audio_sha256": "e5f054289051832a35cdc2ab0bef9d702deaf43d32c4b3377fce7e1f9ee9f3f5",
+    "score_sha256": "0a77a8aec4fbc4ed9543ca3e6a8d656f7ce141733b17f61bb010efbe2a54f5e2",
+    "notes_per_second": 4.009560112103527,
     "tempo_min": 69.36837742915716,
-    "tempo_max": 103.56107999999999,
+    "tempo_max": 100.74480299212121,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1695,16 +1695,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.3106944262981415,
-      "render_seconds": 1.5774967080214992
+      "pre_headroom_peak": 0.32438015937805176,
+      "render_seconds": 1.6320705830585212
     }
   },
   {
     "style": "flowing",
     "seed": 314,
     "path": "renders/styles/flowing/piece-314.wav",
-    "seconds": 150.94408163265305,
-    "peak": 0.33826321363449097,
+    "seconds": 150.52369614512472,
+    "peak": 0.4067014753818512,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1727,11 +1727,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "2839b509f1f92f6ae00a862c1103508c01b4257fc8c75f9e3dc17134d35f5817",
-    "score_sha256": "890d0b65d2b0d8870b7fd7bdb17fb4ca76a03a7ed7ef6087d7cd5417d959df48",
-    "notes_per_second": 1.909837562089134,
+    "audio_sha256": "5324e536dd9d282721fef322acb4f6cc5f0f71695f5440d2dfbbedd8366caf56",
+    "score_sha256": "34d42b582c8a1ffa4b2af00da7f9ea18a11b0e0e2a265ea3741400eab899c9c4",
+    "notes_per_second": 3.367860947813318,
     "tempo_min": 59.16699285169786,
-    "tempo_max": 92.42548,
+    "tempo_max": 90.17112463102156,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1745,16 +1745,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.33826321363449097,
-      "render_seconds": 1.8575767499860376
+      "pre_headroom_peak": 0.4067014753818512,
+      "render_seconds": 1.86323783302214
     }
   },
   {
     "style": "flowing",
     "seed": 315,
     "path": "renders/styles/flowing/piece-315.wav",
-    "seconds": 136.00578231292516,
-    "peak": 0.3339889347553253,
+    "seconds": 135.60496598639455,
+    "peak": 0.34398987889289856,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1777,11 +1777,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "4aa436f047015a172de173964dd2840d4cf82e6800589b4c9c76796ce581a052",
-    "score_sha256": "e84b8b32785df7afc137c58cd8c10f71a413151ef58d9713130174829a130790",
-    "notes_per_second": 2.1327160945677877,
+    "audio_sha256": "cede2f72e136bbf9b57840afe8523c2c9126d1bbf080c73a738ed493b57c8255",
+    "score_sha256": "1386497a86f5370b14bf5a08d9b23d3bdd98d6bcfc5af14c0ce8b84d0744c9ab",
+    "notes_per_second": 3.5656914466601086,
     "tempo_min": 66.83307832207767,
-    "tempo_max": 103.56107999999999,
+    "tempo_max": 100.60531485894612,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1795,16 +1795,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.3339889347553253,
-      "render_seconds": 1.8353613750077784
+      "pre_headroom_peak": 0.34398987889289856,
+      "render_seconds": 1.6026582499034703
     }
   },
   {
     "style": "flowing",
     "seed": 316,
     "path": "renders/styles/flowing/piece-316.wav",
-    "seconds": 140.0666439909297,
-    "peak": 0.32828933000564575,
+    "seconds": 139.63587301587302,
+    "peak": 0.32094404101371765,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1827,11 +1827,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "a1480b282fbaa105355c86977c0a563b49c3ad8d3241a3bd4ace55ac2a1c06c8",
-    "score_sha256": "3e6761b2582512121af7c7775312f9c5fed3b680ec809e4af7359929cf780ebd",
-    "notes_per_second": 2.0595659641913713,
+    "audio_sha256": "c88a87eb3b2c47945e297c0196d88689d54a154dd5b64965e1256b5cfec39dc5",
+    "score_sha256": "124560216fb23424af8461a08b1decd8086ab0c66cba1888766a4a04e9439389",
+    "notes_per_second": 3.3197633007247243,
     "tempo_min": 65.51471653394577,
-    "tempo_max": 100.22039999999998,
+    "tempo_max": 97.3330411896459,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1845,16 +1845,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.32828933000564575,
-      "render_seconds": 1.6648801249684766
+      "pre_headroom_peak": 0.32094404101371765,
+      "render_seconds": 1.574574791942723
     }
   },
   {
     "style": "flowing",
     "seed": 317,
     "path": "renders/styles/flowing/piece-317.wav",
-    "seconds": 123.93578231292517,
-    "peak": 0.33344945311546326,
+    "seconds": 123.7881179138322,
+    "peak": 0.40570053458213806,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1877,11 +1877,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "452005735f891261e67fdaeadb12837066cbc83d4703e63581d981f84c4a4237",
-    "score_sha256": "d6a3251be935fb0c5aa710269853f07fd7d4808081aef98e7a8918f449eccad7",
-    "notes_per_second": 2.7083956019933653,
+    "audio_sha256": "5c5461d6ade8bd68ffaf2116108627b7187c04cd1b00cb744bdacc57ceb9605e",
+    "score_sha256": "4c01435451ab2a5dbb86e85ce69872d2c31de145e2b798841f7df91c82f37ba4",
+    "notes_per_second": 5.095514072639627,
     "tempo_min": 74.29766385459824,
-    "tempo_max": 113.58312,
+    "tempo_max": 110.56878189647942,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1895,16 +1895,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.33344945311546326,
-      "render_seconds": 1.632741624955088
+      "pre_headroom_peak": 0.40570053458213806,
+      "render_seconds": 1.5655135000124574
     }
   },
   {
     "style": "flowing",
     "seed": 318,
     "path": "renders/styles/flowing/piece-318.wav",
-    "seconds": 137.07818594104307,
-    "peak": 0.3019584119319916,
+    "seconds": 136.57387755102042,
+    "peak": 0.40484973788261414,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1927,11 +1927,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "bfcaac8e342432a6d5eb7423c4f9f1da74d9762a765063056c79464db8211d97",
-    "score_sha256": "204a4309e58eb44742adba2baeb639e49b88f4186df15bc109611546e4116e87",
-    "notes_per_second": 2.502359248315763,
+    "audio_sha256": "59cd8d7dfadf73f53db8be81fb9fc325d19f1ce67532343dc51c602bc4615483",
+    "score_sha256": "63989319b97aa29c8f850b69c2ffbe35c0de9e2d0f2ba9c1059e93079e1d9b9b",
+    "notes_per_second": 3.8032605220235616,
     "tempo_min": 67.69980716890201,
-    "tempo_max": 102.44752,
+    "tempo_max": 99.78102799259291,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1945,16 +1945,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.3019584119319916,
-      "render_seconds": 1.6070875000441447
+      "pre_headroom_peak": 0.40484973788261414,
+      "render_seconds": 1.5740370419807732
     }
   },
   {
     "style": "flowing",
     "seed": 319,
     "path": "renders/styles/flowing/piece-319.wav",
-    "seconds": 123.64242630385488,
-    "peak": 0.29657745361328125,
+    "seconds": 123.86081632653061,
+    "peak": 0.3704679012298584,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -1977,11 +1977,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "66e12058146ae0091fb4d4489bb658ae01337eb2f142e13bb257ce1a31a25308",
-    "score_sha256": "0e363aa9115e27859a09456e833150d7e833b3a25847f87bc0085f583de51a96",
-    "notes_per_second": 2.801739714333581,
+    "audio_sha256": "8cf32eb713c86e86f847b706a3dec10fad03aeecc3674116e4c50cb4aab62d0c",
+    "score_sha256": "f1805093ef6f0c9989d85fbb0ee4dc7494572bf74a0537349806d4fac3a31bb6",
+    "notes_per_second": 5.377141158405202,
     "tempo_min": 74.43232860281277,
-    "tempo_max": 113.58312,
+    "tempo_max": 110.66696019692006,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -1995,16 +1995,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.29657745361328125,
-      "render_seconds": 1.4968133750371635
+      "pre_headroom_peak": 0.3704679012298584,
+      "render_seconds": 1.6303816669387743
     }
   },
   {
     "style": "driving",
     "seed": 310,
     "path": "renders/styles/driving/piece-310.wav",
-    "seconds": 97.95204081632653,
-    "peak": 0.31020721793174744,
+    "seconds": 98.17097505668934,
+    "peak": 0.35683518648147583,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2027,11 +2027,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "298af00353809f4602fae6b65ffe61534afbb5ea7f78bd179ecf5d10d22a8f66",
-    "score_sha256": "cc36ed21388f0026a9574ffa2218f617048e6a4ac401fe2ee560233d13e0418b",
-    "notes_per_second": 3.590802028311773,
+    "audio_sha256": "56114d846d8ba218477a22e631f4dd2dbcf004ed678a5a741fe21e49234cae51",
+    "score_sha256": "2758f525b076d04ffc6b891adbec4c5426262d99ecabce06771a9e5e74d8c737",
+    "notes_per_second": 5.245589285618832,
     "tempo_min": 93.75417133150206,
-    "tempo_max": 143.64924,
+    "tempo_max": 138.57973349999997,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2045,16 +2045,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.31020721793174744,
-      "render_seconds": 1.244028624962084
+      "pre_headroom_peak": 0.35683518648147583,
+      "render_seconds": 1.221347750048153
     }
   },
   {
     "style": "driving",
     "seed": 311,
     "path": "renders/styles/driving/piece-311.wav",
-    "seconds": 96.47131519274376,
-    "peak": 0.3885675072669983,
+    "seconds": 97.09063492063493,
+    "peak": 0.40340474247932434,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2077,11 +2077,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "cdc407359055e722bd2a7cd19233f526ffdc9ac8c711d3eeaae6ca4c9c23f869",
-    "score_sha256": "c516444656ae848485cc247c2e2bb829111a8af6c9b412a6473161e48f492e3c",
-    "notes_per_second": 3.4926572420004893,
+    "audio_sha256": "b7df49a0f9f7fc3cf579c2f91fa364b28a9d90ac676b51bbcc615a2f5d0b9c5f",
+    "score_sha256": "cb2668449183211aa3fd37fc0134a1ae3d1bb227bce14340467f5e9f8d3740b4",
+    "notes_per_second": 5.466342550342658,
     "tempo_min": 96.0647965762242,
-    "tempo_max": 145.87635999999998,
+    "tempo_max": 140.31737499999997,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2095,16 +2095,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.3885675072669983,
-      "render_seconds": 1.139859874965623
+      "pre_headroom_peak": 0.40340474247932434,
+      "render_seconds": 1.2374506670748815
     }
   },
   {
     "style": "driving",
     "seed": 312,
     "path": "renders/styles/driving/piece-312.wav",
-    "seconds": 104.49079365079365,
-    "peak": 0.4249577522277832,
+    "seconds": 105.11598639455782,
+    "peak": 0.4485113322734833,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2127,11 +2127,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "9a1ae3e1bd8b578181169a46a34af266cee1bd1d14c3afec106fedb0d0ed9fce",
-    "score_sha256": "84111a1b449e6a0a1c1604629498d408c2c443b5360d72b496e098c3a3dcdf88",
-    "notes_per_second": 3.3992875963747258,
+    "audio_sha256": "5c6561ee5a83cf3c8284ce4a2ad88a42ff8fbd2faa3cebb2857a6c96fcfc8d28",
+    "score_sha256": "dc6b97cdfd23ca948f16b6380ccd90bd74d748ca636b3db523abaec3d0cff092",
+    "notes_per_second": 5.179373760785917,
     "tempo_min": 86.65445187736462,
-    "tempo_max": 133.6272,
+    "tempo_max": 128.53499999999997,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2145,16 +2145,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.4249577522277832,
-      "render_seconds": 1.3857932910323143
+      "pre_headroom_peak": 0.4485113322734833,
+      "render_seconds": 1.3119967499515042
     }
   },
   {
     "style": "driving",
     "seed": 313,
     "path": "renders/styles/driving/piece-313.wav",
-    "seconds": 103.89131519274376,
-    "peak": 0.37655919790267944,
+    "seconds": 104.25179138321995,
+    "peak": 0.5136234164237976,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2177,11 +2177,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "40eeaa308ecd72f787f980ea11d1210d98d544255039c97c10a0fb4f39f96dda",
-    "score_sha256": "c651c8b4696eee76d69c5d1e2a5ba2e68813461452c5b91327ebe250cc678256",
-    "notes_per_second": 3.7229645121704182,
+    "audio_sha256": "c1de41f3069bcbeca5c59168c1b6626f2e38a213e5fb3f411e3628cd79c2ecfe",
+    "score_sha256": "762db991f7b39effe75e97791d2b88bf6244bd4a6cbb8bbf0157c8a993f9c517",
+    "notes_per_second": 5.121981761859287,
     "tempo_min": 90.25348031105393,
-    "tempo_max": 134.74076,
+    "tempo_max": 129.98564149999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2195,16 +2195,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.37655919790267944,
-      "render_seconds": 1.287047249963507
+      "pre_headroom_peak": 0.5136234164237976,
+      "render_seconds": 1.2715120000066236
     }
   },
   {
     "style": "driving",
     "seed": 314,
     "path": "renders/styles/driving/piece-314.wav",
-    "seconds": 112.51922902494331,
-    "peak": 0.42347559332847595,
+    "seconds": 113.11913832199546,
+    "peak": 0.43616944551467896,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2227,11 +2227,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "5501c96a15ecbb137df0503b67d867292076084ccf818b21766f9666925338d1",
-    "score_sha256": "40c00ce546ae4c58ec421808e56580175fad6d6fee76d5f207a96162fbb5789c",
-    "notes_per_second": 2.8224468798514692,
+    "audio_sha256": "2f4c8556f0cadf984c2ae258a60541f4e4679ba06ab74693ae0276d756655a33",
+    "score_sha256": "84eba7c0696dcee6f54f90de1b2f98e940cfcfd90696b1ea23e26488ae878677",
+    "notes_per_second": 4.414038945997896,
     "tempo_min": 79.12694224745137,
-    "tempo_max": 123.60516,
+    "tempo_max": 118.89487499999998,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2245,16 +2245,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.42347559332847595,
-      "render_seconds": 1.2924887910485268
+      "pre_headroom_peak": 0.43616944551467896,
+      "render_seconds": 1.3256771659944206
     }
   },
   {
     "style": "driving",
     "seed": 315,
     "path": "renders/styles/driving/piece-315.wav",
-    "seconds": 104.13011337868481,
-    "peak": 0.357020765542984,
+    "seconds": 104.60673469387756,
+    "peak": 0.391964316368103,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2277,11 +2277,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "7c28d66932e3a7e4badc04470885980817d1cf98c435590ba0379ec65a4fb3e5",
-    "score_sha256": "538b786be1ed2a637aaeb5c9df1cc68a0d57f154729fdc10878f26f147844b40",
-    "notes_per_second": 3.089562002157263,
+    "audio_sha256": "415e7368b201db28bf0400ef5b6153438000296616ac9ee74c7f498e10127f27",
+    "score_sha256": "2d05c7464660022b2785f1ad9bdd6b36106cc2a6143573bebc18b0b16d1f1440",
+    "notes_per_second": 4.347522210455849,
     "tempo_min": 86.95486534377847,
-    "tempo_max": 134.74076,
+    "tempo_max": 129.606125,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2295,16 +2295,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.357020765542984,
-      "render_seconds": 1.3154128750320524
+      "pre_headroom_peak": 0.391964316368103,
+      "render_seconds": 1.2588597499998286
     }
   },
   {
     "style": "driving",
     "seed": 316,
     "path": "renders/styles/driving/piece-316.wav",
-    "seconds": 106.4815873015873,
-    "peak": 0.3481060564517975,
+    "seconds": 106.929410430839,
+    "peak": 0.3550499379634857,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2327,11 +2327,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "fb892a9b41a67f0880a99c2ff44405acf10d71fdb5c0ec42dd2d41d502728d1c",
-    "score_sha256": "63ee30ec5879397e4d25ae2829c8db31d6749393de38fbddddd6406b0877bc94",
-    "notes_per_second": 3.015792027407518,
+    "audio_sha256": "818dda3d76f9ad9210b63975930e55fb75bdcfe5051af088c14c8b790434c969",
+    "score_sha256": "e738fc05e4e464900999ffc41b49f07d5ad43895113e614862b9db3527f62dd1",
+    "notes_per_second": 5.286596771927188,
     "tempo_min": 85.89707278895114,
-    "tempo_max": 131.40007999999997,
+    "tempo_max": 126.39274999999998,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2345,16 +2345,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.3481060564517975,
-      "render_seconds": 1.364465165999718
+      "pre_headroom_peak": 0.3550499379634857,
+      "render_seconds": 1.3251487499801442
     }
   },
   {
     "style": "driving",
     "seed": 317,
     "path": "renders/styles/driving/piece-317.wav",
-    "seconds": 96.94757369614513,
-    "peak": 0.36567679047584534,
+    "seconds": 97.31727891156463,
+    "peak": 0.3713458180427551,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2377,11 +2377,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "cca486d575ce3534bdf40833b565fb3493983fe114f23bc86ad86ce552123752",
-    "score_sha256": "8a2ac364c291742bbfa73ba9fa40a28e4f5e564ebd131c06ebe6bef80e6acd26",
-    "notes_per_second": 3.777506062166462,
+    "audio_sha256": "583e6c915461784e8cf75fe6d89d1605a1e4ff4f425dd10552ce0ebd98f0a7d5",
+    "score_sha256": "2d5433a2e323d1d327159aeba7e82214ed9db51ff723e8eb0e70ce3a0d2ae2c7",
+    "notes_per_second": 4.971041722658529,
     "tempo_min": 94.69310099115462,
-    "tempo_max": 144.7628,
+    "tempo_max": 139.77391999999995,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2395,16 +2395,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.36567679047584534,
-      "render_seconds": 1.3473645410267636
+      "pre_headroom_peak": 0.3713458180427551,
+      "render_seconds": 1.2205221250187606
     }
   },
   {
     "style": "driving",
     "seed": 318,
     "path": "renders/styles/driving/piece-318.wav",
-    "seconds": 104.80902494331066,
-    "peak": 0.31361833214759827,
+    "seconds": 105.06142857142858,
+    "peak": 0.42257437109947205,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2427,11 +2427,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "b535fca9a0bdbd770a701825dd08e383e8454f8ffef275e302992101bc83b9c8",
-    "score_sha256": "499fbbec2252eb4de10d2ab37f1fe7202e21e0410d79bba7e8ebc8689f3856ad",
-    "notes_per_second": 3.6463537252962506,
+    "audio_sha256": "b4103e1275ec3a37f98db7a433ce861b84799d07161c1ae336fec6805dba51f3",
+    "score_sha256": "01ef1e08436cfa2871dffd2b6cbb6d27f1f11530e6a1379f26481971c4ac93f1",
+    "notes_per_second": 4.595027407638532,
     "tempo_min": 88.30409630726349,
-    "tempo_max": 133.6272,
+    "tempo_max": 128.91137999999998,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2445,16 +2445,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.31361833214759827,
-      "render_seconds": 1.2774596670642495
+      "pre_headroom_peak": 0.42257437109947205,
+      "render_seconds": 1.2746941660298035
     }
   },
   {
     "style": "driving",
     "seed": 319,
     "path": "renders/styles/driving/piece-319.wav",
-    "seconds": 96.91931972789115,
-    "peak": 0.294501930475235,
+    "seconds": 95.8902947845805,
+    "peak": 0.3749331533908844,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2477,11 +2477,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "6b82eb79662933606d1303ac930ca9ad65df2ea2f040c9fb73e999b3e4d99959",
-    "score_sha256": "a10411424a9caf6ed47573d9c9f0a16b039b54185c21d84f4f718688fe1f238b",
-    "notes_per_second": 3.9811367443210632,
+    "audio_sha256": "82c2d92e453df54a149be0b4382b27e87894760d8a91d5186887c722662e0295",
+    "score_sha256": "40be5e9bb2959945a8d11fd16e56bb859544d91238cb377155b8431e2565a304",
+    "notes_per_second": 6.030243354339023,
     "tempo_min": 94.86473253299667,
-    "tempo_max": 144.7628,
+    "tempo_max": 146.3032126556881,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2495,16 +2495,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.294501930475235,
-      "render_seconds": 1.269035916076973
+      "pre_headroom_peak": 0.3749331533908844,
+      "render_seconds": 1.389614082989283
     }
   },
   {
     "style": "unfolding",
     "seed": 310,
     "path": "renders/styles/unfolding/piece-310.wav",
-    "seconds": 180.3507029478458,
-    "peak": 0.3161086142063141,
+    "seconds": 187.92095238095237,
+    "peak": 0.300667405128479,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2527,11 +2527,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "89499a9cb9bcc4d4dc7c2f5f54c6cadec16b141dcc2242560f6c7e4c74ce0cea",
-    "score_sha256": "c28f522def3c7530ed491b809a65448496f2949c3453d0ef315d68cb61406cbd",
-    "notes_per_second": 1.241654342183598,
+    "audio_sha256": "762d76154e2ee291ab49b69c7756b69f1ec5c1011c7326aa89d0ee789e4e2aef",
+    "score_sha256": "7034184ffd414724f8c6614ca8f94a20695e2945918dd847128e86359c8075a3",
+    "notes_per_second": 2.295452313792867,
     "tempo_min": 44.17067586320298,
-    "tempo_max": 116.87049999999999,
+    "tempo_max": 78.1256195335277,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2545,16 +2545,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.3161086142063141,
-      "render_seconds": 1.9122814169386402
+      "pre_headroom_peak": 0.300667405128479,
+      "render_seconds": 1.9662245420040563
     }
   },
   {
     "style": "unfolding",
     "seed": 311,
     "path": "renders/styles/unfolding/piece-311.wav",
-    "seconds": 202.4078231292517,
-    "peak": 0.30902498960494995,
+    "seconds": 217.30131519274377,
+    "peak": 0.24033299088478088,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2577,11 +2577,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "e6e5a686d23254f61315a6812bc8e35f5f0368cd764acd61984f6c7866f8ce2f",
-    "score_sha256": "2d0b23ea960f820593b18723780ffe3d8d2a086e61b301f4796be53aa9c8b1b6",
-    "notes_per_second": 1.1316416511450011,
+    "audio_sha256": "ee5054fb7d08586eaef2e8c020a4c5ab74ee8a38b43eea7abf4da8b3b80ce05a",
+    "score_sha256": "29a4bd323ba73709338b44009bfe24284a4c89796ea4e195bb4a4c9ada64a2b1",
+    "notes_per_second": 1.3855621131131344,
     "tempo_min": 38.77563011608571,
-    "tempo_max": 107.64549999999998,
+    "tempo_max": 67.13749999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2595,16 +2595,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.30902498960494995,
-      "render_seconds": 2.0563947919290513
+      "pre_headroom_peak": 0.24033299088478088,
+      "render_seconds": 2.177582582924515
     }
   },
   {
     "style": "unfolding",
     "seed": 312,
     "path": "renders/styles/unfolding/piece-312.wav",
-    "seconds": 187.6204081632653,
-    "peak": 0.27616918087005615,
+    "seconds": 200.27861678004535,
+    "peak": 0.26648762822151184,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2627,11 +2627,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "0ea725d7c2be1d52b60f07a1926ec818ef8597f932d528234f67590e7855d720",
-    "score_sha256": "43f5520e5177d145ed26ee248e56a03242783297309104b64ac11f0b3db4475e",
-    "notes_per_second": 1.252641612386922,
+    "audio_sha256": "f898b59f2b6ab047f4603c11ee66c620bf538662821d304e9c2c532680c41e1e",
+    "score_sha256": "ff566fb19589b2a8478db948a200dd8226d1e831677efea61e14ba0fc1fc9dd8",
+    "notes_per_second": 1.6694522595786694,
     "tempo_min": 42.81936665825471,
-    "tempo_max": 112.77049999999998,
+    "tempo_max": 72.26249999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2645,16 +2645,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.27616918087005615,
-      "render_seconds": 2.1226180830271915
+      "pre_headroom_peak": 0.26648762822151184,
+      "render_seconds": 2.1019878749502823
     }
   },
   {
     "style": "unfolding",
     "seed": 313,
     "path": "renders/styles/unfolding/piece-313.wav",
-    "seconds": 191.88832199546485,
-    "peak": 0.2731950879096985,
+    "seconds": 199.526462585034,
+    "peak": 0.34435349702835083,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2677,11 +2677,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "5cd988806c739670a9fa86671b542ef1f4dd84116e3d6ef909ccc51f49767132",
-    "score_sha256": "cc33058146df756a56783049b04a11b3b0ec7d8846e67efed0174fcbf112b188",
-    "notes_per_second": 1.2561971099211462,
+    "audio_sha256": "e1150e2ba1be54123d02ea1d88203cb9844e65117f18f91f3657a8064d7c8616",
+    "score_sha256": "ccfa0e7d84a8ab119c012e44a01d9adfd22d44541a5097861837a5b877ce0bed",
+    "notes_per_second": 1.8744145685097402,
     "tempo_min": 41.46557908074142,
-    "tempo_max": 112.77049999999998,
+    "tempo_max": 74.02561953352769,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2695,16 +2695,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.2731950879096985,
-      "render_seconds": 2.031778624979779
+      "pre_headroom_peak": 0.34435349702835083,
+      "render_seconds": 2.0977533749537542
     }
   },
   {
     "style": "unfolding",
     "seed": 314,
     "path": "renders/styles/unfolding/piece-314.wav",
-    "seconds": 203.66832199546485,
-    "peak": 0.30235859751701355,
+    "seconds": 217.85104308390024,
+    "peak": 0.3025910258293152,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2727,11 +2727,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "4c7019974f446b0de888b0e10fbc73d24bcbafa691f9541fb6981d8160802f66",
-    "score_sha256": "7aacb5d9db7d4892f42d65696f0b812eab7d6d205be52d21844e7bd13db0203d",
-    "notes_per_second": 1.0783553931371757,
+    "audio_sha256": "2f3f5f35b14c14b98795a94d94cc202bda389bedd15b3287cc4d249a857047be",
+    "score_sha256": "ae9bfb6b0741c35860557d4f0af73a2e92b1c72fbfdd397d258778fd44bba6ea",
+    "notes_per_second": 1.982358354455576,
     "tempo_min": 38.192742380076155,
-    "tempo_max": 107.64549999999998,
+    "tempo_max": 67.13749999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2745,16 +2745,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.30235859751701355,
-      "render_seconds": 2.142099375021644
+      "pre_headroom_peak": 0.3025910258293152,
+      "render_seconds": 2.254435457987711
     }
   },
   {
     "style": "unfolding",
     "seed": 315,
     "path": "renders/styles/unfolding/piece-315.wav",
-    "seconds": 188.59362811791382,
-    "peak": 0.3519955277442932,
+    "seconds": 201.6078684807256,
+    "peak": 0.26723605394363403,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2777,11 +2777,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "582b07ce42c24b3a9a10ae610f9cb6d442ea06dc815c606551f6d7005fe3eec2",
-    "score_sha256": "7770c66742aa556e253c08b68c9b4574aaf67d376ac9a9da38f3e6c177e4331c",
-    "notes_per_second": 1.179443495921465,
+    "audio_sha256": "eaa118b372ee7d809d1acc4dc802ff4d0ce4b20a2b710c66b33677efdc695fe2",
+    "score_sha256": "1a800ab51b93fd8015e2c0aa9d59e15bc38b62ac482c4d9cefdf9dbf27abd276",
+    "notes_per_second": 1.5133681933134175,
     "tempo_min": 40.86343959347735,
-    "tempo_max": 112.77049999999998,
+    "tempo_max": 72.26249999999999,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2795,16 +2795,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.3519955277442932,
-      "render_seconds": 2.0881032090401277
+      "pre_headroom_peak": 0.26723605394363403,
+      "render_seconds": 2.1375120830489323
     }
   },
   {
     "style": "unfolding",
     "seed": 316,
     "path": "renders/styles/unfolding/piece-316.wav",
-    "seconds": 191.1642403628118,
-    "peak": 0.2789754867553711,
+    "seconds": 204.22630385487528,
+    "peak": 0.3757464587688446,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2827,11 +2827,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "88f49854914e3f7e66ace42854279cfbccb35482d51d3910741b7e038c3500b5",
-    "score_sha256": "d7f745b9cfa2a248a2e2ac30db4bed93d48adf7e1e4d8e6ad0f9d7ee47bfda68",
-    "notes_per_second": 1.1574310971850068,
+    "audio_sha256": "82d4b435c452b476084ded5ccdc2f53e30c8ec51281b9d4300d154702517c522",
+    "score_sha256": "4fba8dc5b12057e6d28da793ff3f9c269d82ed797b71c93aaaaaf374f13a8cd1",
+    "notes_per_second": 2.3187512064194977,
     "tempo_min": 41.441632249739975,
-    "tempo_max": 111.74549999999999,
+    "tempo_max": 71.2375,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2845,16 +2845,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.2789754867553711,
-      "render_seconds": 2.072528791963123
+      "pre_headroom_peak": 0.3757464587688446,
+      "render_seconds": 2.385698291938752
     }
   },
   {
     "style": "unfolding",
     "seed": 317,
     "path": "renders/styles/unfolding/piece-317.wav",
-    "seconds": 186.86256235827665,
-    "peak": 0.30742383003234863,
+    "seconds": 198.52975056689343,
+    "peak": 0.2897828221321106,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2877,11 +2877,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "74bf9d409bb04ff27060416e99df2c69161124614feb432c461d35efcd2db53a",
-    "score_sha256": "79524107e1a2f8ea081be6fefe4475952ba7bf2d48f97618d86c8ce682a9ea86",
-    "notes_per_second": 1.2579490710317267,
+    "audio_sha256": "f5e4a3bd5e0ccccc484497e30f3e4bad66c58ea421c99561a1ea80299bd6c244",
+    "score_sha256": "df74ab9c295d7e4bb3e84c5cad961ee9640bc7c80db2ed061591ca9afa535a24",
+    "notes_per_second": 2.1151551559730635,
     "tempo_min": 43.02156226307841,
-    "tempo_max": 112.77049999999998,
+    "tempo_max": 74.02561953352769,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2895,16 +2895,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.30742383003234863,
-      "render_seconds": 2.018108249991201
+      "pre_headroom_peak": 0.2897828221321106,
+      "render_seconds": 2.2574789590435103
     }
   },
   {
     "style": "unfolding",
     "seed": 318,
     "path": "renders/styles/unfolding/piece-318.wav",
-    "seconds": 191.29442176870748,
-    "peak": 0.3048945665359497,
+    "seconds": 199.74269841269842,
+    "peak": 0.31491607427597046,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2927,11 +2927,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "6b672c25dbcffa20f8949ee6d60e226c05e1bffe2b40920669fdeb20ca48eef0",
-    "score_sha256": "37b66b9d8c53ed517bd55fbd0f4853cf34591f6e3529cd021a6746dbe35e5d3d",
-    "notes_per_second": 1.2384445350503317,
+    "audio_sha256": "d80da41bfe6bd3982ad75aca4ad67cdb345f30d8a016911ccc5e6060cf54abc0",
+    "score_sha256": "6f85dd6afa2a69426951a463a31c2461223e985be14c8b61e653b62da2cdd04a",
+    "notes_per_second": 1.9244537780858317,
     "tempo_min": 41.27571916510608,
-    "tempo_max": 112.77049999999998,
+    "tempo_max": 74.02561953352769,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2945,16 +2945,16 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.3048945665359497,
-      "render_seconds": 1.9287720419233665
+      "pre_headroom_peak": 0.31491607427597046,
+      "render_seconds": 2.2519441249314696
     }
   },
   {
     "style": "unfolding",
     "seed": 319,
     "path": "renders/styles/unfolding/piece-319.wav",
-    "seconds": 185.07548752834467,
-    "peak": 0.28500646352767944,
+    "seconds": 192.5884580498866,
+    "peak": 0.3098926544189453,
     "checks": {
       "nontrivial_duration": true,
       "non_silent": true,
@@ -2977,11 +2977,11 @@
       "performance_follows_score_clock": true,
       "bass_marks_downbeats": true
     },
-    "audio_sha256": "3bb41dea96cf1db32485ec9644cbd24e0a1693b41f41cc51d7398793a6c8aa2a",
-    "score_sha256": "aaf925d26785cbe38b454c4518f6f6001d0c06de7317364a878c3503d170f081",
-    "notes_per_second": 1.2875862958124473,
+    "audio_sha256": "ce4109c301ef9a472e2bdeba57e8688725f21d03ff80d71884e47ec98eb9389f",
+    "score_sha256": "97cd54dcf749b9cec6370a2b56a15cc6eca3a69c21acf7320e0da0f946cdad0f",
+    "notes_per_second": 2.264496691583877,
     "tempo_min": 42.60599813576207,
-    "tempo_max": 114.82049999999998,
+    "tempo_max": 76.0756195335277,
     "render": {
       "instrument_manifest": {
         "instrument": "Kontakt 8 / NOIRE Felt",
@@ -2995,8 +2995,8 @@
       "sample_rate": 44100,
       "gain": 4.0,
       "effective_gain": 4.0,
-      "pre_headroom_peak": 0.28500646352767944,
-      "render_seconds": 1.9934867080301046
+      "pre_headroom_peak": 0.3098926544189453,
+      "render_seconds": 2.2948135000187904
     }
   }
 ]

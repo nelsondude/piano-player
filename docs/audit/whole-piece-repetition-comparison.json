@@ -1,0 +1,44 @@
+[
+  {
+    "name": "driving-ground-after",
+    "seconds": 97.04399092970522,
+    "peak": 0.30893272161483765,
+    "rms_dbfs": -26.800767860776983,
+    "rms_delta_db": -0.0009649937736794683
+  },
+  {
+    "name": "flowing-refrain-after",
+    "seconds": 66.9088888888889,
+    "peak": 0.3906974196434021,
+    "rms_dbfs": -24.62754378660858,
+    "rms_delta_db": -0.026393118274008597
+  },
+  {
+    "name": "lyrical-arch-after",
+    "seconds": 172.48399092970521,
+    "peak": 0.360766738653183,
+    "rms_dbfs": -28.810204848589027,
+    "rms_delta_db": -0.022550129656576684
+  },
+  {
+    "name": "reverie-refrain-after",
+    "seconds": 137.0361224489796,
+    "peak": 0.3002489507198334,
+    "rms_dbfs": -29.227118185041235,
+    "rms_delta_db": -0.03689114722929278
+  },
+  {
+    "name": "spacious-arch-after",
+    "seconds": 175.1624716553288,
+    "peak": 0.2238977551460266,
+    "rms_dbfs": -32.07320873209494,
+    "rms_delta_db": -0.03363307018259438
+  },
+  {
+    "name": "unfolding-ground-after",
+    "seconds": 162.09049886621315,
+    "peak": 0.2843568027019501,
+    "rms_dbfs": -30.19755877409959,
+    "rms_delta_db": -0.0051828997088627215
+  }
+]

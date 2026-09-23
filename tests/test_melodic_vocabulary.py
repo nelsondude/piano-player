@@ -109,4 +109,4 @@ class MelodicVocabularyTests(unittest.TestCase):
                 if b.get('recall') and b.get('melodic_gesture') and not b.get('crest_window'):
                     self.assertEqual(b['melodic_gesture'],p['story']['arrangement_plan']['home'])
                 if b.get('hand_coordination')=='right-active-left-half-density':
-                    self.assertTrue(any(n['bar']==i and n.get('voice')=='figuration' for n in p['notes']))
+                    self.assertTrue(any(n['bar']==i and n.get('voice') in ('figuration','countermelody') for n in p['notes']))

@@ -194,7 +194,7 @@ class DesktopEngine:
                     mode = command.get('mode', 'auto')
                     if journey not in ('smooth', 'shuffle'):
                         raise ValueError(f'Unknown journey: {journey}')
-                    if mode not in ('auto', 'minor', 'major', 'dorian', 'mixolydian'):
+                    if mode not in ('auto', 'minor', 'major', 'dorian', 'mixolydian', 'lydian'):
                         raise ValueError(f'Unknown mode: {mode}')
                     if style not in ('auto', *STYLES):
                         raise ValueError(f'Unknown style: {style}')
@@ -551,7 +551,12 @@ class DesktopEngine:
                         score_meter = current[0].get('meter', {})
                         resolved_meter = (f"{score_meter.get('numerator')}/{score_meter.get('denominator')}"
                                           if isinstance(score_meter, dict) and score_meter else current[3][3])
+                        from .foreground import LABELS, describe
+                        foreground = current[0].get('theme', {}).get('foreground_idea', {}).get('family', 'melody')
                         playing_details = dict(style=current[0]['character'], seed=current[0]['seed'],
+                                               right_hand=LABELS[foreground],
+                                               arpeggio_shape=describe(current[0].get("theme", {}).get("foreground_idea", {})),
+                                               chord_shape=current[0].get('theme', {}).get('foreground_idea', {}).get('chord_shape', '').replace('-', ' '),
                                                blueprint=current[0]['blueprint'], mode=current[0].get('mode', 'minor'),
                                   tonic=current[0]['tonic'],
                                                expression=current[0].get('performance', {}).get('label', 'Natural'),

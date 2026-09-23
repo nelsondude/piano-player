@@ -1,0 +1,84 @@
+{
+  "modules": 42,
+  "source_sha256": {
+    "arrangement.py": "fedae1a0bc144f34caa1655e29365f9aab6bb77224f9868d7ff10d82071685ca",
+    "melodic_vocabulary.py": "a44d4762875175d37f36b3ffce2a1954e5432d6f8406f22ba771030dfcffa300",
+    "_score_realization.py": "f655d0d38bdfbcc4a09a43b06f479d119294bc79d249aeb8339f55efc03564d3",
+    "playback.py": "6070dc057758f2ad1da82e58b486cfcced2a839fdfdc4855c7c082b002f2f20e",
+    "midi_output.py": "18a0d4892b637ddaf90fde6a9f3677d36dbcfb90a7214f9acd157b25eabcbc83",
+    "patterns.py": "ada6eb3baccbffe65292e146f2737c2b5d055d18e55470cdbfafa480364983b6",
+    "meter.py": "4e200d2d1c8d5ce3c2aa05bcfd5bd4f011a78ce3f8e6a8811718accc05d74f10",
+    "score_clock.py": "e85720ef7fb581cd68577f3196a25900a1525127e8f92ded2ea99f290f17678f",
+    "render.py": "297cea0be363c8c952b13adf9e84763680ac18c1ef91e743c8274df9f8884832",
+    "_phrase_realization.py": "b752b39e219050d2ef6d4d4e511b9429348a26285dc3a41b2f0bcf29ab3c293e",
+    "session.py": "0b78110f451a67e6bf8f833dd185e05ec5113bdd339f093b0310df70fdbcf9c2",
+    "__init__.py": "50a4d8a10485e2a4c17cf622edd952d5e979410361911631427c2869be7e95ea",
+    "blueprints.py": "9b5d371bc3e79545304993852f6653ef7e536037402eaafd6cd42c20b8abc43c",
+    "harmony.py": "c3e514a31f69a4eab162e6851ee82c2d20c5acca1a418c04df803391cc2d94fa",
+    "repetition_texture.py": "4c621668a183df903de8e2ab3fe0d056e139e7d8e141b10005040c63066fd079",
+    "harmonic_behavior.py": "2f88bc8aded8313d032ff02f8a87b4b630f6a0bfe1dac68adb2f67666cf8e26f",
+    "validate.py": "7011f860c97520eb463f75cc8fad3a3b825c353c6e8cced6a41e079818a4a85b",
+    "form.py": "6e8ce059004ad28bfaf764d974015dd36194bc2f2bdd23f6694ef214047eae36",
+    "cli.py": "835083547444e1e664c95c3e893d48bc7ac449aa83f14aeb531c49a9fdcfbf76",
+    "tonality.py": "f405c860a561cfe34ec387c576c40b294f40eb288709912760e809784ea29a0f",
+    "ideas.py": "1ff2ddd1dee11824352874c025ec9a1c46e027d49bf1c2a432c94827160cff4a",
+    "journey.py": "55c47eb92c296409f8f6433806ca3d0c8bde6aec7ca59406e7b800f980b3f912",
+    "_composition_pipeline.py": "20f72fcfe5abab17cc6179029da708a5afd9380ce6b87c62630565666ffb5006",
+    "role_policy.py": "6d9456b99a07f40c99dacb60ea730ceec17391b1eab14a3555225d4ff7108cf3",
+    "crest.py": "4a2699ebdf7e9bf9c45eeddc8e6087b45cc11dafed54b9ad9f334953591a4f6a",
+    "styles.py": "0be434d1cf9c0c3717cbc7242b844ae7f7715fc5443cdb1b332c0dd03875225e",
+    "live.py": "356717a6d99931367802c7a78cf6db96121fdb0db9855ba0aac8c7ff8d32b839",
+    "repetition.py": "5d69b9b98dbcc9df9c1344d0589d967632f52766e470f69d74b720530ac4ff78",
+    "reverie.py": "5f94e50fc069233585fdaa89c084351eef20f85655f15440b804965ff34ceee1",
+    "composition.py": "9364f382509e7de10af2976848ed02a79a379bd00c08b0c9547c4365e60d4b52",
+    "episodes.py": "3a1f7e13a19583dff176a2f1babb8668e23ad45789b021fac31de1be323d7961",
+    "system_audio.py": "c63c0bddee1142c1401c717e13975c72809b54142bf507b025fc2a5b7154dd27",
+    "_score_finalization.py": "c6d04eda7f8682fab8fed6b50ca904ebb48d9b1e264699dde317fafe2e979d84",
+    "expression.py": "ef2d14939e958d84ab815aeeac66eba7d882d6e783b59e38929da28061f4b0e2",
+    "customization.py": "e0728d91d737932e640896fa8754b2e884bc9489c459567227c3648bdf3d2f51",
+    "__main__.py": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+    "voicing.py": "2d206310e2d65fbb381a1ef2b51995cfeed6856373078351035e87edf040d240",
+    "score.py": "3e06dc8296bbe5357bfa49a550d87893e6c87998b76421fd907d8ede8997ade6",
+    "countermelody.py": "4d740cecca03f942a20a90d0f5f2189fc1cdb4a20c7025ec73bd96d195557d42",
+    "impact.py": "da3c04e54187b6786770e673921b68e29c15a001e3299b32c1069bcf7a8aaabc",
+    "desktop.py": "4398bb57be5273918ee215fecbc651c39a76180f48d750b10ce9db577af3ff16",
+    "history.py": "aa58e9deccb6d6387ca02c58e8aa9e0f146eeaafcf1939391e32859c3f65e395"
+  },
+  "scores": [
+    {
+      "path": "/Users/alex/Documents/ChatGPT/piano-player/renders/astra/repetition/lyrical-arch-after.json",
+      "exact": true
+    },
+    {
+      "path": "/Users/alex/Documents/ChatGPT/piano-player/renders/astra/repetition/spacious-arch-after.json",
+      "exact": true
+    },
+    {
+      "path": "/Users/alex/Documents/ChatGPT/piano-player/renders/astra/repetition/flowing-refrain-after.json",
+      "exact": true
+    },
+    {
+      "path": "/Users/alex/Documents/ChatGPT/piano-player/renders/astra/repetition/reverie-refrain-after.json",
+      "exact": true
+    },
+    {
+      "path": "/Users/alex/Documents/ChatGPT/piano-player/renders/astra/repetition/driving-ground-after.json",
+      "exact": true
+    },
+    {
+      "path": "/Users/alex/Documents/ChatGPT/piano-player/renders/astra/repetition/unfolding-ground-after.json",
+      "exact": true
+    }
+  ],
+  "verification": {
+    "full_suite_tests": 274,
+    "full_suite_passed": true,
+    "focused_tests": 5,
+    "focused_passed": true,
+    "score_cases": 720,
+    "new_score_failures": 0,
+    "existing_score_failures": 20,
+    "full_noire_renders": 12,
+    "running_app_requires_relaunch": true
+  }
+}

@@ -96,7 +96,7 @@ class CompositionTests(unittest.TestCase):
                        "iv": (3, 7), "V": (4, 7), "V7": (4, 7, 10),
                        "VI": (4, 7), "VII": (4, 7), "I": (4, 7), "ii": (3, 7),
                        "iii": (3, 7), "IV": (4, 7), "vi": (3, 7), "vii°": (3, 6),
-                       "v": (3, 7), "vi°": (3, 6), "iii°": (3, 6)}[metadata["chord"]]
+                       "v": (3, 7), "vi°": (3, 6), "iii°": (3, 6), "II": (4, 7), "#iv°": (3, 6), "vii": (3, 7)}[metadata["chord"]]
             tones = {(metadata["root"] + interval) % 12 for interval in (0, *quality)}
             self.assertIn(arrivals[0]["pitch"] % 12, tones)
         self.assertGreater(inspected, 8)
@@ -131,7 +131,7 @@ class CompositionTests(unittest.TestCase):
 
     def test_left_hand_releases_keys_before_wide_leaps(self):
         from piano_player.styles import STYLES
-        right_hand = {"melody-harmony", "motif", "appoggiatura", "resolution", "inner-answer",
+        right_hand = {"melody-harmony", "motif", "appoggiatura", "resolution", "inner-answer", "counter-melody",
                       "suspension-preparation", "suspension",
                       "suspension-resolution", "final-neighbor", "melodic-figure"}
         for style in STYLES:
@@ -245,7 +245,7 @@ class CompositionTests(unittest.TestCase):
             # palette. It must still move and keep its actual closing cadence.
             self.assertGreaterEqual(len({bar['root'] for bar in piece['bars']}), 2)
             cadence = {'minor': ['V7', 'i'], 'major': ['V7', 'I'],
-                       'dorian': ['IV', 'i'], 'mixolydian': ['VII', 'I']}[piece.get('mode', 'minor')]
+                       'dorian': ['IV', 'i'], 'mixolydian': ['VII', 'I'], 'lydian': ['II', 'I']}[piece.get('mode', 'minor')]
             self.assertEqual([b['chord'] for b in piece['bars'][-2:]], cadence)
 
     def test_profiles_have_materially_different_pace(self):

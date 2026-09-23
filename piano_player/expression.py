@@ -79,10 +79,10 @@ def apply_expression(piece):
         tension = sum(plan[i]['tension'] for i in ids) / len(ids)
         if 'development_bpm' in item:
             pace = .8 + .4 * piece['customization']['pace']
-            center = item['development_bpm'] * pace * (1.5 if width == 6 else 1.)
+            center = item['development_bpm'] * pace * (1.5 if piece['meter']['denominator'] == 8 else 1.)
         elif style == 'unfolding':
             pace = .8 + .4 * piece['customization']['pace']
-            unit = 1.5 if width == 6 else 1.
+            unit = 1.5 if piece['meter']['denominator'] == 8 else 1.
             planned = sum(bar_tempo(STYLES[style], base / pace / unit,
                           plan[i]['section'], plan[i]['local'], plan[i]['length'], plan[i]['tension'])
                           for i in ids) / len(ids) * pace * unit
@@ -107,6 +107,14 @@ def apply_expression(piece):
             x = (beat - a) / (b - a - 1)
             tempos[beat] = _arch(x, crest, start, peak, end)
             shading[beat] = _arch(x, crest, touch_start, dynamic_span * .5, -dynamic_span * .5)
+        # Directional within-bar motion: push the first half, relax the second.
+        # Fade at phrase edges and keep the authored crest/cadence magnitudes.
+        original_peak = max(tempos[a:b])
+        for beat in range(a + 1, b - 1):
+            position = (beat % width + .5) / width
+            envelope = math.sin(math.pi * (beat-a) / (b-a-1)) ** 2
+            tempos[beat] *= 1 + .025 * strength * math.sin(2*math.pi*position) * envelope
+        tempos[a:b] = end + (tempos[a:b] - end) * (original_peak-end) / max(.001, max(tempos[a:b])-end)
         prior_tempo, prior_touch = end, -dynamic_span * .5
         phrases.append(dict(phrase=name, first_beat=a, end_beat=b, important=important,
                             release_target_percent=round(release * 100, 4),
@@ -122,7 +130,7 @@ def apply_expression(piece):
     for ids in units.values():
         a, b = ids[0] * width, (ids[-1] + 1) * width
         target = plan[ids[0]]['development_bpm'] * (.8 + .4 * piece['customization']['pace'])
-        target *= 1.5 if width == 6 else 1.
+        target *= 1.5 if piece['meter']['denominator'] == 8 else 1.
         bar_means = [width / np.sum(1 / tempos[i*width:(i+1)*width]) for i in ids]
         tempos[a:b] *= target / float(np.median(bar_means))
     for phrase in phrases:
@@ -184,7 +192,7 @@ def apply_expression(piece):
                    tempo_bpm=round(float(tempos[i*width]), 6))
     piece['duration'] = round(clock.duration.value, 6)
     piece['tempo_map'] = [{'beat': i, 'bpm': float(value)} for i, value in enumerate(tempos)]
-    piece['performance'] = dict(version=1, expression=amount,
+    piece['performance'] = dict(version=2, expression=amount, rubato_shape='push-relax',
         label='Restrained' if amount == 0 else 'Natural' if amount == .5 else 'Expansive' if amount == 1 else 'Custom',
         phrases=phrases)
     return piece

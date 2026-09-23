@@ -37,5 +37,6 @@ class PieceSectionTests(unittest.TestCase):
         self.assertEqual(spans[2]['role'], 'development')
         self.assertIn('Motif: continuation', spans[2]['details'])
         self.assertIn('Development: melody', spans[2]['details'])
-        self.assertIn('Phrase variant: 1', spans[2]['details'])
+        variant = piece['bars'][spans[2]['first_bar']-1]['melody_variant']
+        self.assertIn(f'Phrase variant: {variant}', spans[2]['details'])
         self.assertIn('Register offset: +7 semitones', spans[6]['details'])

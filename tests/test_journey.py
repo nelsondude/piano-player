@@ -46,7 +46,7 @@ class JourneyTests(unittest.TestCase):
                 self.assertTrue(a['passed'],(index,meter,{k:v for k,v in a['checks'].items() if not v}))
                 modes.add(piece['mode'])
                 previous=piece
-        self.assertEqual(modes,{'minor','major','dorian','mixolydian'})
+        self.assertEqual(modes,{'minor','major','dorian','mixolydian','lydian'})
 
     def test_handover_finishes_all_keys_and_keeps_context(self):
         a=compose(1,24,tonic=9,style='flowing',mode='minor')

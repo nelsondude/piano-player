@@ -58,6 +58,16 @@ def _mode_recipes(mode: str, behavior: str) -> _ModeBehavior:
             "hovering": ((0, 0, 3, 3), (0, 0, 5, 0), (0, 0, 5, 0), (0, 0, 5, 0),
                           (0, 2, 3, 3), (0, 0, 5, 5), (3, 3, 5, 5), (5, 5, 0, 0), (0, 3, -1, -1)),
         },
+        "lydian": {
+            "question": ((0,0,1,0), (0,5,1,0), (0,2,1,0), (0,0,1,0),
+                         (0,5,1,0), (5,2,1,1), (1,0,5,0), (5,1,1,0), (0,5,1,1)),
+            "rocking": ((0,1,0,1), (0,1,5,0), (1,0,1,0), (0,1,0,0),
+                        (0,1,0,1), (5,1,5,0), (1,0,1,0), (5,1,1,0), (0,5,1,1)),
+            "descending": ((0,6,5,0), (0,6,1,0), (5,2,1,0), (0,2,5,0),
+                            (0,2,1,0), (2,5,0,1), (5,2,0,1), (5,1,2,0), (2,5,1,1)),
+            "hovering": ((0,0,1,1), (0,0,5,0), (0,0,1,0), (0,0,1,0),
+                          (0,2,1,1), (0,0,5,5), (1,1,5,5), (5,1,0,0), (0,5,1,1)),
+        },
         "dorian": {
             "question": ((0, 0, 3, 3), (0, 4, 3, 0), (0, 4, 3, 0), (0, 0, 3, 0),
                          (0, 4, 3, 0), (4, 1, 3, 3), (3, 0, 4, 0), (4, 3, 3, 0), (0, 4, 3, 3)),
@@ -81,7 +91,7 @@ def _mode_recipes(mode: str, behavior: str) -> _ModeBehavior:
     }
     if mode not in table or behavior not in table[mode]:
         raise ValueError(f"unknown harmonic behavior {behavior!r}")
-    approach = {"minor": 4, "major": 4, "dorian": 3, "mixolydian": 6}[mode]
+    approach = {"minor": 4, "major": 4, "dorian": 3, "mixolydian": 6, "lydian": 1}[mode]
     names = ("question", "answer", "release", "return", "departure",
              "continuation", "extension", "arrival", "prepare")
     roles = tuple((name, tuple(approach if degree == -1 else degree
@@ -98,7 +108,7 @@ def choose_behavior(seed, mode, recent=(), requested=None):
     chooser still returns a valid behavior rather than failing composition.
     ``requested`` is useful for explicit reproduction and tests.
     """
-    if mode not in ("minor", "major", "dorian", "mixolydian"):
+    if mode not in ("minor", "major", "dorian", "mixolydian", "lydian"):
         raise ValueError("unsupported harmonic mode")
     if requested is not None:
         if requested not in BEHAVIORS:
@@ -124,3 +134,18 @@ def choose_behavior(seed, mode, recent=(), requested=None):
 def recipe(mode: str, behavior: str, role: str) -> tuple[int, ...]:
     """Return a four-bar mode-native role recipe for the harmonic planner."""
     return _mode_recipes(mode, behavior).recipe(role)
+
+
+def presentation(mode: str, behavior: str) -> tuple[int, ...]:
+    """Two sustained chords for a slow statement, distinct from a departure.
+
+    Minor establishes i/iv before brighter continuation material. Keeping this
+    choice at the harmonic-planning seam covers every theme and character.
+    Other modes retain their established presentation palettes: minor feedback
+    is not evidence that their intentional major/modal contrast is unwanted.
+    """
+    if mode == 'minor':
+        pair = (3,0) if behavior in ('rocking','descending') else (0,3)
+    else:
+        pair = recipe(mode,behavior,'departure')[:2]
+    return (pair[0],pair[0],pair[1],pair[1])

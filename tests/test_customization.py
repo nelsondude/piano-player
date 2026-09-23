@@ -5,8 +5,13 @@ from piano_player.styles import STYLES
 
 
 class CustomizationTests(unittest.TestCase):
+    def test_earlier_pattern_preference_migrates_without_changing_an_explicit_new_choice(self):
+        self.assertEqual(normalize({'pattern_focus':'arpeggios'})['right_hand'],'arpeggios')
+        self.assertEqual(normalize({'pattern_focus':'arpeggios','right_hand':'auto'})['right_hand'],'auto')
+
     def test_invalid_controls_fail_early(self):
-        for value in ([], 1, {'unknown': .2}, {'pace': True}, {'touch': float('nan')}, {'texture': -1}):
+        for value in ([], 1, {'unknown': .2}, {'pace': True}, {'touch': float('nan')}, {'texture': -1},
+                      {'right_hand': 'unknown'}, {'chord_shape':'unknown'}):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 compose(710, customization=value)
 

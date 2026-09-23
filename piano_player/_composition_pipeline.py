@@ -104,14 +104,7 @@ def _normalise_tonic(tonic: int | None, rng: random.Random) -> int:
 
 
 def _chord_pcs(harmony: Harmony, tonic: int, scale=MINOR) -> tuple[int, ...]:
-    third = (harmony.degree + 2) % 7
-    fifth = (harmony.degree + 4) % 7
-    tones = [scale[harmony.degree], scale[third], scale[fifth]]
-    if harmony.degree == 4 and scale == MINOR:
-        tones[1] = 11
-    if harmony.seventh:
-        tones.append((tones[0] + 10) % 12)
-    return tuple((tonic + tone) % 12 for tone in tones)
+    return harmony.pitch_classes(tonic, scale)
 
 
 def _nearest(pc: int, target: int, low: int, high: int) -> int:
@@ -231,7 +224,7 @@ def _alternative_story_plan(blueprint: str, bars: int, style) -> list[dict[str, 
     return plan
 
 
-def _develop_sentences(plan, profile, bpm, ground: bool = False):
+def _develop_sentences(plan, profile, bpm, ground: bool = False, seed=0):
     """Grow four-bar sentences with a shared, bounded melodic policy."""
 
     for section, group in groupby(plan, key=lambda item: item["section"]):
@@ -242,9 +235,11 @@ def _develop_sentences(plan, profile, bpm, ground: bool = False):
         units = [unit for unit in units if len(unit) == 4]
         register, stride = 0, 3
         pulse = bar_tempo(profile, bpm, "development", 0, len(development), .34)
-        axes = ("melody", "accompaniment", "melody", "melody", "register", "melody", "pacing")
+        from .repetition import development_axis
+        previous_axis = None
         for unit, phrase_items in enumerate(units):
-            axis = "establish" if unit == 0 else axes[(unit - 1) % len(axes)]
+            axis = development_axis(seed, unit, phrase_items[0]["harmonic_role"], previous_axis)
+            previous_axis = axis
             if axis == "accompaniment":
                 stride = 2 if stride == 3 else 1 if stride == 2 else 2
             elif axis == "register":
@@ -270,7 +265,7 @@ def _develop_sentences(plan, profile, bpm, ground: bool = False):
                 item.update(**updates)
 
 
-def _coordinate_variation(plan, harmonies, blueprint):
+def _coordinate_variation(plan, harmonies, blueprint, seed=0, coherence=.7):
     """Keep one layer familiar over each four-bar unit of a growing passage."""
 
     for section, group in groupby(plan, key=lambda item: item["section"]):
@@ -301,10 +296,14 @@ def _coordinate_variation(plan, harmonies, blueprint):
                     axis = "register"
                 elif section == "opening_out" or blueprint == "ground" or unit[0].get("development_change") == "melody":
                     axis = "melody"
-                    variant = (variant + 1) % 4
+                    from .repetition import choose_variant
+                    variant = choose_variant(seed, section, unit_index,
+                                             unit[0]['harmonic_role'], coherence)
                 else:
-                    axis = unit[0].get("development_change", "hold")
+                    axis = unit[0].get('development_change', 'hold')
             for item in unit:
+                from .repetition import strategy
+                item['repetition_strategy'] = strategy(variant)
                 item["variation_axis"] = axis
                 item["variation_unit"] = unit_index
                 if section == "opening_out":
@@ -313,6 +312,24 @@ def _coordinate_variation(plan, harmonies, blueprint):
                     item["melody_variant"] = variant
                     item["melody_literal"] = variant == 0
             previous_harmony, previous_register = harmony, register
+        # A whole development of literal copies has used up its familiarity
+        # budget. Develop one eligible stable-harmony unit, without dictating
+        # where ordinary exact/subtle/developed repetitions must occur.
+        variant_key = 'episode_variant' if section == 'opening_out' else 'melody_variant'
+        eligible = [unit for unit in units if len(unit) == 4
+                    and unit[0].get('variation_axis') in ('melody', 'accompaniment', 'hold')]
+        if eligible and not any(item.get(variant_key, 0) for item in passage):
+            chosen = random.Random(f'repetition-budget:{seed}:{section}').choice(eligible)
+            for item in chosen:
+                item['variation_axis'] = 'melody'
+                item['development_change'] = 'melody'
+            for item in passage:
+                if item['bar'] < chosen[0]['bar']:
+                    continue
+                item[variant_key] = 1
+                item['repetition_strategy'] = 'subtle'
+                if section == 'development':
+                    item['melody_literal'] = False
 
 
 def _validate(request: CompositionRequest) -> None:
@@ -354,6 +371,9 @@ def resolve_composition(request: CompositionRequest) -> CompositionPlan:
     if is_reverie:
         theme = reverie.theme(request.seed, theme)
     theme = shape_theme(theme, request.seed, character)
+    from .foreground import select_idea, build_theme
+    theme = select_idea(theme, request.seed, customization['right_hand'], meter,
+                        customization['arpeggio_shape'], customization['chord_shape'])
     plan = (
         _story_plan(request.bars, variant, profile, arrangement)
         if blueprint_name == "developmental_arch"
@@ -377,6 +397,7 @@ def resolve_composition(request: CompositionRequest) -> CompositionPlan:
     harmonies = harmonic_plan.chords
     recalls = harmonic_plan.recalls
     source_bars = harmonic_plan.source_bars
+    theme = build_theme(theme, source_bars * 4)
     for item, chord, bass_degree in zip(plan, harmonies, harmonic_plan.bass_degrees):
         interval = (bass_degree - chord.degree) % 7
         item["inversion"] = {0: "root", 2: "first", 4: "second"}[interval]
@@ -401,13 +422,14 @@ def resolve_composition(request: CompositionRequest) -> CompositionPlan:
         last = plan[phrase.start + phrase.length - 1]
         last["cadence"] = phrase.cadence
         last["local_arrival"] = last["section"] == "development" and phrase.cadence == "local-tonic"
-    _develop_sentences(plan, profile, bpm, ground=blueprint_name == "ground")
-    _coordinate_variation(plan, harmonies, blueprint_name)
+    _develop_sentences(plan, profile, bpm, ground=blueprint_name == "ground", seed=request.seed)
+    _coordinate_variation(plan, harmonies, blueprint_name, request.seed, request.coherence)
     intensity_plan = shape_arch(plan, character, request.coherence) if blueprint_name == "developmental_arch" else None
     # Resolve through the owning module at the seam. Besides keeping ownership
     # clear, this leaves the adapter replaceable in focused realization tests.
     from .arrangement import plan_arrangement
-    arrangement_plan = plan_arrangement(plan, harmonic_plan, seed=request.seed, style=character, meter=meter)
+    arrangement_plan = plan_arrangement(plan, harmonic_plan, seed=request.seed, style=character, meter=meter,
+                                        right_hand=theme.get('foreground_idea', {}).get('family', 'melody'))
     pattern_palette = dict(arrangement_plan.accompaniment_palette)
     for item, name in zip(plan, arrangement_plan.accompaniment):
         item.update(

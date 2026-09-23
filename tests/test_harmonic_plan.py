@@ -76,3 +76,42 @@ class HarmonicPlanTests(unittest.TestCase):
                       mode='dorian',tonic=9,coherence=1,
                       customization={k:1 for k in ('pace','texture','touch','expression')})
         self.assertTrue(safety_checks(piece)['melody_foreground'])
+
+    def test_modal_interchange_is_real_sparse_and_contextual(self):
+        cases = (
+            ("major", 1, "iv", 5, [5, 8, 0]),
+            ("minor", 2, "bII", 1, [1, 5, 8]),
+        )
+        for mode, seed, label, root, pitch_classes in cases:
+            with self.subTest(mode=mode):
+                piece = compose(seed, 48, tonic=0, style="driving",
+                                mode=mode, blueprint="developmental_arch")
+                repeated = compose(seed, 48, tonic=0, style="driving",
+                                   mode=mode, blueprint="developmental_arch")
+                self.assertEqual(piece["bars"], repeated["bars"])
+                borrowed = [(index, bar) for index, bar in enumerate(piece["bars"])
+                            if bar.get("harmonic_borrowed")]
+                self.assertEqual(len(borrowed), 1)
+                index, bar = borrowed[0]
+                self.assertEqual(bar["chord"], label)
+                self.assertEqual(bar["root"], root)
+                self.assertEqual(bar["harmonic_pitch_classes"], pitch_classes)
+                self.assertIn(bar["section"], ("opening_out", "development"))
+                self.assertFalse(bar["recall"])
+                self.assertEqual(piece["bars"][-2]["chord"], "V7")
+                self.assertEqual(piece["bars"][-1]["chord"], "i" if mode == "minor" else "I")
+                self.assertFalse(piece["bars"][-2].get("harmonic_borrowed"))
+                self.assertFalse(piece["bars"][-1].get("harmonic_borrowed"))
+                bass = [note for note in piece["notes"]
+                        if note["bar"] == index and note["role"] == "bass"]
+                self.assertTrue(bass)
+                self.assertEqual(bass[0]["pitch"] % 12, root)
+                if mode == "minor":
+                    self.assertEqual(piece["bars"][index + 1]["chord"], "V7")
+
+        # Restraint is part of the policy: another stable major seed keeps
+        # its authored diatonic plan with no added color chord.
+        restrained = compose(2, 48, tonic=0, style="driving", mode="major",
+                             blueprint="developmental_arch")
+        self.assertFalse(any(bar.get("harmonic_borrowed")
+                             for bar in restrained["bars"]))

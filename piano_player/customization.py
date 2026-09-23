@@ -1,16 +1,38 @@
 """Small, bounded musical controls shared by CLI and desktop cache keys."""
 import math
 
-DEFAULTS = {"pace": .5, "texture": .5, "touch": .5, "expression": .5}
+DEFAULTS = {"pace": .5, "texture": .5, "touch": .5, "expression": .5,
+            "right_hand": "melody", "arpeggio_shape": "auto", "chord_shape": "auto"}
 
 
 def normalize(value=None):
     if value is None:
         return dict(DEFAULTS)
+    if isinstance(value, dict) and 'pattern_focus' in value:
+        value = dict(value)
+        previous = value.pop('pattern_focus')
+        value.setdefault('right_hand', previous)
     if not isinstance(value, dict) or set(value) - DEFAULTS.keys():
-        raise ValueError("Customization must contain only pace, texture, touch and expression")
+        raise ValueError("Unknown customization control")
     result = dict(DEFAULTS)
     for key, number in value.items():
+        if key == "arpeggio_shape":
+            from .foreground import SHAPE_LABELS
+            if not isinstance(number,str) or number not in SHAPE_LABELS:
+                raise ValueError("Unknown arpeggio shape")
+            result[key] = number
+            continue
+        if key == "chord_shape":
+            from .foreground import CHORD_SHAPE_LABELS
+            if not isinstance(number, str) or number not in CHORD_SHAPE_LABELS:
+                raise ValueError("Unknown chord shape")
+            result[key] = number
+            continue
+        if key == "right_hand":
+            if number not in ("auto", "melody", "arpeggios", "chords", "pedal"):
+                raise ValueError("Right-hand idea must be auto, melody, arpeggios, chords or pedal")
+            result[key] = number
+            continue
         if key == "expression" and number == "auto":
             result[key] = "auto"
             continue

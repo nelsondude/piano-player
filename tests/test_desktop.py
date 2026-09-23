@@ -228,14 +228,14 @@ class DesktopEngineTests(unittest.TestCase):
         self.input.send({'command': 'play', 'style': 'flowing', 'meter': 'auto'})
         self.wait_for(lambda: len([e for e in self.events() if e['state'] == 'playing']) >= 2)
         playing = [e for e in self.events() if e['state'] == 'playing'][:2]
-        self.assertTrue(all(c[4] in ('4/4', '3/4', '12/8') for c in self.compositions))
+        self.assertTrue(all(c[4] in ('4/4', '3/4', '6/8', '12/8') for c in self.compositions))
         self.assertEqual([e['meter'] for e in playing],
                          [resolve_meter('auto', e['seed']) for e in playing])
 
     def test_auto_meter_is_seeded_and_allows_repeats_and_changes(self):
         meters = [resolve_meter('auto', seed) for seed in range(200)]
         self.assertEqual(meters, [resolve_meter('auto', seed) for seed in range(200)])
-        self.assertEqual(set(meters), {'4/4', '3/4', '12/8'})
+        self.assertEqual(set(meters), {'4/4', '3/4', '6/8', '12/8'})
         self.assertTrue(any(left == right for left, right in zip(meters, meters[1:])))
         self.assertTrue(any(left != right for left, right in zip(meters, meters[1:])))
 

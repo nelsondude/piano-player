@@ -108,7 +108,7 @@ class IdeaBankTests(unittest.TestCase):
                 self.assertEqual(len({event["beat"] for event in events}), len(events))
                 self.assertTrue(all(0 <= event["beat"] + event["duration"] <= 8
                                     for event in events))
-            self.assertEqual(phrase_variant(theme, 2), phrase_variant(theme, 6))
+            self.assertEqual(phrase_variant(theme, 2), phrase_variant(theme, 8))
 
     def test_accompaniment_patterns_have_distinct_useful_densities(self):
         names = ("tolling", "broken", "pendulum", "eighths", "triplets", "driving")

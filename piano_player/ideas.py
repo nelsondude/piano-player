@@ -194,8 +194,8 @@ def phrase_variant(theme: dict[str, Any], variant: int, span_beats: float = 8,
                    cadence: str = "open") -> list[dict[str, float | int]]:
     """Return a related continuation with a literal opening head.
 
-    The four variants preserve the whole phrase and alter at most one tail
-    event: its pitch, onset, or articulation. Variant zero is the familiar
+    Variants 1–3 alter one tail event; 4 sequences the tail and 5 turns
+    its contour around the retained head. Variant zero is the familiar
     question. The scheduler decides when the other layer leaves room to vary.
     """
     if isinstance(variant, bool) or not isinstance(variant, int):
@@ -208,7 +208,17 @@ def phrase_variant(theme: dict[str, Any], variant: int, span_beats: float = 8,
     degrees[-1] = int(theme.get('question_end_degree', degrees[-1]))
     tail = max(_theme_head_length(theme, degrees), len(degrees) - 2)
     tail = min(tail, len(degrees) - 1)
-    choice = variant % 4
+    choice = variant % 6
+    if choice in (4, 5):
+        head = _theme_head_length(theme, degrees)
+        anchor = degrees[head-1]
+        for index in range(head, len(degrees)-1):
+            original = degrees[index]
+            degrees[index] = (anchor + max(-3, min(3, original-anchor+1)) if choice == 4
+                              else anchor - max(-3, min(3, original-anchor)) + (1 if (index-head)%2==0 else -1))
+        # Preserve the cadence tone and all attacks: development remains audible
+        # as a related contour, not a new unbounded stream of ornaments.
+    choice = choice if choice < 4 else 0
     if choice == 1:
         target = degrees[-1]
         degrees[tail] += 1 if target >= degrees[tail] else -1

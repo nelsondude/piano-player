@@ -12,7 +12,7 @@ from scripts.audit_blueprints import audit_piece
 
 # Independently specified acceptance expectations, not imported implementation.
 PALETTES = {'minor': {0,2,3,5,7,8,10,11}, 'major': {0,2,4,5,7,9,11},
-            'dorian': {0,2,3,5,7,9,10}, 'mixolydian': {0,2,4,5,7,9,10}}
+            'dorian': {0,2,3,5,7,9,10}, 'mixolydian': {0,2,4,5,7,9,10}, 'lydian': {0,2,4,6,7,9,11}}
 
 
 def inspect(piece):
@@ -21,13 +21,21 @@ def inspect(piece):
     exposure = Counter()
     for n in notes:
         exposure[(n['pitch'] - tonic) % 12] += n['duration']
+    def in_palette(note):
+        relative = (note['pitch'] - tonic) % 12
+        if relative in PALETTES[mode]:
+            return True
+        bar = piece['bars'][note['bar']]
+        borrowed = {(pc - tonic) % 12 for pc in bar['harmonic_pitch_classes']}
+        return bool(bar.get('harmonic_borrowed') and note['pitch'] % 12 in bar['harmonic_pitch_classes']
+                    and relative in borrowed)
     third = 3 if mode in ('minor', 'dorian') else 4
-    characteristic = {'minor': 8, 'major': 11, 'dorian': 9, 'mixolydian': 10}[mode]
+    characteristic = {'minor': 8, 'major': 11, 'dorian': 9, 'mixolydian': 10, 'lydian': 6}[mode]
     opening = { (n['pitch']-tonic)%12 for n in notes if n['bar'] < 2 }
     last = len(piece['bars']) - 1
-    roots = {'minor': 7, 'major': 7, 'dorian': 5, 'mixolydian': 10}
+    roots = {'minor': 7, 'major': 7, 'dorian': 5, 'mixolydian': 10, 'lydian': 2}
     checks = {
-        'emitted_palette': set(exposure) <= PALETTES[mode],
+        'emitted_palette': all(in_palette(note) for note in notes),
         'opening_establishes_tonic_quality': {0, third, 7} <= opening,
         'characteristic_colour_sounds': exposure[characteristic] > .1,
         'cadence_bass_sounds': all(any(n['bar'] == bar and n['role'] == 'bass'
