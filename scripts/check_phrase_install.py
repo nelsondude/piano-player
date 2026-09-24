@@ -37,7 +37,7 @@ for path in json.loads(sys.stdin.read()):
     rows.append(dict(path=path,exact=revised==original))
 print(json.dumps(rows))
 '''
-    result=subprocess.run([str(engine/'.venv/bin/python'),'-c',code],input=json.dumps(paths),
+    result=subprocess.run([str(engine/'python/bin/python3.12'),'-c',code],input=json.dumps(paths),
                           cwd=engine,text=True,capture_output=True,check=True)
     rows=json.loads(result.stdout)
     report=dict(version=plistlib.loads((app/'Contents/Info.plist').read_bytes())['CFBundleShortVersionString'],

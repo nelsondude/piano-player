@@ -25,7 +25,7 @@ print(json.dumps([dict(path=j['path'], identical=
     json.loads(json.dumps(compose(**j['args']))) == json.loads(Path(j['path']).read_text()))
     for j in jobs]))
 '''
-    result = subprocess.run([str(engine / '.venv/bin/python'), '-c', code],
+    result = subprocess.run([str(engine / 'python/bin/python3.12'), '-c', code],
                             input=json.dumps(jobs), cwd=engine, text=True,
                             capture_output=True, check=True)
     rows = json.loads(result.stdout)

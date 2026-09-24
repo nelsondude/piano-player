@@ -19,7 +19,7 @@ from pathlib import Path
 from piano_player.composition import compose
 print(json.dumps([dict(path=j['path'],identical=json.loads(json.dumps(compose(**j['args'])))==json.loads(Path(j['path']).read_text())) for j in json.loads(sys.stdin.read())]))
 '''
-    result=subprocess.run([str(engine/'.venv/bin/python'),'-c',code],input=json.dumps(jobs),cwd=engine,text=True,capture_output=True,check=True)
+    result=subprocess.run([str(engine/'python/bin/python3.12'),'-c',code],input=json.dumps(jobs),cwd=engine,text=True,capture_output=True,check=True)
     rows=json.loads(result.stdout)
     Path('docs/audit/phrase-crest-install.json').write_text(json.dumps(dict(modules=hashes,scores=rows),indent=2)+'\n')
     assert all(r['identical'] for r in rows),[r for r in rows if not r['identical']]

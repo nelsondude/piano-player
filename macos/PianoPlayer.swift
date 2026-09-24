@@ -271,7 +271,7 @@ final class Player: ObservableObject {
     private func startEngine() throws {
         if process?.isRunning == true { return }
         let root = try engineRoot()
-        let python = root + "/.venv/bin/python"
+        let python = root + "/python/bin/python3.12"
         guard FileManager.default.isExecutableFile(atPath: python) else {
             appendLog("engine_missing python=\(python)")
             throw NSError(domain: "Player", code: 2, userInfo: [NSLocalizedDescriptionKey:

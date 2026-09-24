@@ -3,7 +3,7 @@ set -eu
 PIANO_ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$PIANO_ROOT"
 uv sync --inexact --quiet
-PIANO_APP="/Applications/Piano Player.app"
+PIANO_APP="${PIANO_APP:-/Applications/Piano Player.app}"
 PIANO_BINARY="$PIANO_APP/Contents/MacOS/PianoPlayer"
 PIANO_ICON="$PIANO_APP/Contents/Resources/PianoPlayer.icns"
 PIANO_ENGINE="$PIANO_APP/Contents/Resources/engine"
@@ -46,33 +46,36 @@ if [[ ! -f "$PIANO_ICON" || macos/PianoPlayerIcon.svg -nt "$PIANO_ICON" ]]; then
   iconutil -c icns "$ICONSET" -o "$PIANO_ICON"
   rm -rf "${ICONSET:h}"
 fi
-uv sync --project "$PIANO_ENGINE" --inexact --quiet
+uv sync --project "$PIANO_ENGINE" --quiet
 "$PIANO_ENGINE/.venv/bin/python" - "$PIANO_ENGINE" <<'PY'
 import os, shutil, sys
 from pathlib import Path
 
 engine = Path(sys.argv[1])
-# uv virtualenvs link to a Python installation in uv's local cache. Embed the
-# resolved interpreter after syncing, then redirect the venv link to it.
+# Put the installed packages beside the embedded interpreter. A virtualenv
+# records its build-machine location in pyvenv.cfg and its hidden .venv folder
+# can be omitted by app transfer tools; neither belongs in a portable runtime.
 embedded = engine / 'python'
 source = Path(os.path.realpath(sys.executable)).parent.parent
 if source != embedded:
     if embedded.exists():
         shutil.rmtree(embedded)
     shutil.copytree(source, embedded, symlinks=True)
-venv_python = engine / '.venv' / 'bin' / 'python'
-venv_python.unlink()
-venv_python.symlink_to('../../python/bin/' + Path(sys.executable).name)
-# pyvenv.cfg is normally written with uv's cache path.  Without this rewrite
-# Python follows that builder-only path and cannot import even `encodings` on
-# a different Mac.
-config = engine / '.venv' / 'pyvenv.cfg'
-lines = config.read_text().splitlines()
-config.write_text('\n'.join(
-    ('home = ' + str(embedded / 'bin')) if line.startswith('home = ') else line
-    for line in lines
-) + '\n')
+version = f'python{sys.version_info.major}.{sys.version_info.minor}'
+packages = embedded / 'lib' / version / 'site-packages'
+if packages.exists():
+    shutil.rmtree(packages)
+shutil.copytree(engine / '.venv' / 'lib' / version / 'site-packages', packages,
+                dirs_exist_ok=True, symlinks=True,
+                ignore=shutil.ignore_patterns('__pycache__', '*.pyc',
+                                              '_virtualenv.pth', '_virtualenv.py'))
 PY
+if [[ ! -x "$PIANO_ENGINE/python/bin/python3.12" ]]; then
+  echo "Embedded Python is missing" >&2
+  exit 1
+fi
+(cd "$PIANO_ENGINE" && ./python/bin/python3.12 -c 'import piano_player.desktop, numpy, pedalboard, rtmidi, sounddevice, soundfile')
+rm -rf "$PIANO_ENGINE/.venv"
 if [[ ! -f "$PIANO_BINARY" || "$PIANO_ROOT/player" -nt "$PIANO_BINARY" || macos/PianoPlayer.swift -nt "$PIANO_BINARY" || macos/AuroraRenderer.swift -nt "$PIANO_BINARY" ]]; then
   swiftc -O -target "$(uname -m)-apple-macosx13.0" -swift-version 5 -parse-as-library macos/PianoPlayer.swift macos/AuroraRenderer.swift -o "$PIANO_BINARY" -framework SwiftUI -framework AppKit
 fi

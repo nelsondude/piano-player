@@ -19,7 +19,7 @@ for path in json.loads(sys.stdin.read()):
  q=compose(p['seed'],len(p['bars']),tonic=p['tonic'] if reported else None,style=p['character'],coherence=p['coherence'],customization=p['customization'],blueprint='auto' if reported else p['blueprint'],mode=p['tonality']['policy'],meter=f"{m['numerator']}/{m['denominator']}")
  rows.append(dict(path=path,exact=p==q))
 print(json.dumps(rows))'''
-    result=subprocess.run([str(engine/'.venv/bin/python'),'-c',code],input=json.dumps(paths),cwd=engine,text=True,capture_output=True,check=True)
+    result=subprocess.run([str(engine/'python/bin/python3.12'),'-c',code],input=json.dumps(paths),cwd=engine,text=True,capture_output=True,check=True)
     rows=json.loads(result.stdout)
     assert len(rows)==7 and all(r['exact'] for r in rows),rows
     Path('docs/audit/phrase-endings-install.json').write_text(json.dumps(dict(modules=len(hashes),source_sha256=hashes,scores=rows),indent=2))

@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-09-24 — Make the portable playback runtime independent of build paths
+
+- A recipient's log showed `engine_missing` for the hidden `.venv/bin/python` path. The previous archive carried a virtual environment whose `pyvenv.cfg` named `/Applications/Piano Player.app` on the builder. Replacing that path with an unavailable one in an extracted copy reproduced a Python startup failure, while removing the hidden environment reproduced the app's exact missing-engine check.
+- Keep uv's virtual environment only during packaging. Copy its installed packages into the embedded Python's visible `site-packages`, remove `.venv`, and launch that embedded interpreter directly. This keeps plug-ins and user state outside the archive.
+- Packaging builds a clean staged app, then unzips the final archive into a fresh directory and verifies the Python executable, confined symlinks, playback imports and strict app signature. A broken old bundle fails this check; the rebuilt bundle passes. The installed app is ad-hoc signed and verified. A bundled-engine desktop protocol probe reached real Kontakt Noire playback, then stopped cleanly. Recipient-side launch still needs confirmation on the other Mac.
+- The full suite passes (300 tests). Official uv guidance describes its managed Python distributions as self-contained and portable, while Apple requires Developer ID signing and notarization for smooth public distribution. No signing identity is available on this maintainer Mac; this archive remains ad-hoc signed, with the documented first-launch exception.
+- The repository is private, so macOS GitHub Actions minutes could be billed. For v0.1.10, disable the automatic tag build and publish the locally verified archive directly as a GitHub Release. This avoids paid runner usage while retaining a tagged, downloadable artifact for authorized repository users.
+
 ## 2026-09-10 — Show the meter currently being heard
 
 - The live transport status now shows the resolved meter from the active piece record, including the concrete value selected by **Auto · Varied**. It remains visible while paused, so it describes the retained playhead rather than the editable preference for a subsequent piece.
