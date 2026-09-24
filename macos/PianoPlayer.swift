@@ -152,6 +152,7 @@ final class Player: ObservableObject {
         ?? UserDefaults.standard.string(forKey: "patternFocus") ?? "auto"
     @Published var resolvedExpression = ""
     @Published var expression = UserDefaults.standard.object(forKey: "expression") as? Double ?? 0.5
+    @Published var autoOptions = UserDefaults.standard.dictionary(forKey: "autoOptions") as? [String: [String]] ?? [:]
     @Published var touch = UserDefaults.standard.object(forKey: "touch") as? Double ?? 0.5
     @Published var outputMode = UserDefaults.standard.string(forKey: "outputMode") ?? "instrument"
     @Published var showKeyboard = UserDefaults.standard.object(forKey: "showKeyboard") as? Bool ?? true
@@ -238,6 +239,33 @@ final class Player: ObservableObject {
         // -1 is only the native preference tag; the engine receives "auto".
         if expression == -1 { values["expression"] = "auto" }
         return values
+    }
+
+    func selectedOptions(_ key: String, preference: String, all: [String]) -> [String] {
+        if preference != "auto" { return all.contains(preference) ? [preference] : all }
+        let saved = autoOptions[key] ?? (key == "blueprint" ? ["developmental_arch", "refrain"] : all)
+        let valid = all.filter { saved.contains($0) }
+        return valid.isEmpty ? all : valid
+    }
+
+    func toggleOption(_ key: String, value: String, preference: String, all: [String]) -> String? {
+        guard !parametersLocked else { return nil }
+        var selected = selectedOptions(key, preference: preference, all: all)
+        if selected.contains(value) {
+            guard selected.count > 1 else { return nil }
+            selected.removeAll { $0 == value }
+        } else {
+            selected.append(value)
+        }
+        autoOptions[key] = all.filter { selected.contains($0) }
+        UserDefaults.standard.set(autoOptions, forKey: "autoOptions")
+        return selected.count == 1 ? selected[0] : "auto"
+    }
+
+    func selectAllOptions(_ key: String, all: [String]) {
+        guard !parametersLocked else { return }
+        autoOptions[key] = all
+        UserDefaults.standard.set(autoOptions, forKey: "autoOptions")
     }
 
     private func startEngine() throws {
@@ -372,7 +400,7 @@ final class Player: ObservableObject {
             send(["command": "volume", "value": volume])
             guard send(["command": "editor", "style": character, "coherence": coherence,
                         "customization": customization, "meter": meter,
-                        "journey": journey, "mode": mood, "blueprint": blueprint]) else { return }
+                        "journey": journey, "mode": mood, "blueprint": blueprint, "auto_options": autoOptions]) else { return }
             editorOpening = true
             state = "loading"
             detail = "Loading \(instrumentName)…"
@@ -663,7 +691,7 @@ final class Player: ObservableObject {
             send(["command": "volume", "value": volume])
             guard send(["command": "prepare", "style": character, "coherence": coherence,
                         "customization": customization, "meter": meter,
-                        "journey": journey, "mode": mood, "blueprint": blueprint,
+                        "journey": journey, "mode": mood, "blueprint": blueprint, "auto_options": autoOptions,
                         "output_mode": outputMode]) else { return }
             state = "preparing"
             detail = outputMode == "midi" ? "Preparing MIDI… Play whenever you’re ready."
@@ -694,7 +722,7 @@ final class Player: ObservableObject {
                 send(["command": "volume", "value": volume])
                 guard send(["command": "play", "style": character, "coherence": coherence,
                             "customization": customization, "meter": meter,
-                            "journey": journey, "mode": mood, "blueprint": blueprint,
+                            "journey": journey, "mode": mood, "blueprint": blueprint, "auto_options": autoOptions,
                             "output_mode": outputMode]) else { return }
                 UserDefaults.standard.set(character, forKey: "character")
                 state = "loading"
@@ -743,7 +771,7 @@ final class Player: ObservableObject {
             send(["command": "volume", "value": volume])
             guard send(["command": "play", "style": character, "coherence": coherence,
                         "customization": customization, "meter": meter,
-                        "journey": journey, "mode": mood, "blueprint": blueprint,
+                        "journey": journey, "mode": mood, "blueprint": blueprint, "auto_options": autoOptions,
                         "output_mode": outputMode]) else { return }
             clearKeyboard()
             UserDefaults.standard.set(character, forKey: "character")
@@ -785,7 +813,7 @@ final class Player: ObservableObject {
             send(["command": "volume", "value": volume])
             guard send(["command": "editor", "style": character, "coherence": coherence,
                         "customization": customization, "meter": meter,
-                        "journey": journey, "mode": mood, "blueprint": blueprint]) else { return }
+                        "journey": journey, "mode": mood, "blueprint": blueprint, "auto_options": autoOptions]) else { return }
             editorOpening = true
         } catch {
             editorOpening = false
@@ -817,14 +845,14 @@ final class Player: ObservableObject {
     }
 
     func changeMood(_ value: String) {
-        guard !parametersLocked && value != mood else { return }
+        guard !parametersLocked else { return }
         mood = value
         UserDefaults.standard.set(value, forKey: "mood")
         prepare()
     }
 
     func changeBlueprint(_ value: String) {
-        guard !parametersLocked && value != blueprint else { return }
+        guard !parametersLocked else { return }
         blueprint = value
         UserDefaults.standard.set(value, forKey: "blueprint")
         prepare()
@@ -1305,6 +1333,93 @@ struct PlayerView: View {
         "refrain": "Alternates contrasting episodes with a familiar returning theme.",
         "auto": "Chooses a Developmental Arch or Refrain & Episodes each song."
     ]
+    private func selectorFace(_ summary: String) -> some View {
+        HStack(spacing: 6) {
+            Text(summary).font(.body).lineLimit(1).truncationMode(.tail)
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.up.chevron.down").font(.caption2)
+        }
+        .padding(.horizontal, 12)
+        .frame(width: 166, height: 36)
+        .background(RoundedRectangle(cornerRadius: 7)
+            .fill(Color.primary.opacity(0.10)))
+        .overlay(RoundedRectangle(cornerRadius: 7)
+            .stroke(Color.primary.opacity(0.06), lineWidth: 1))
+    }
+
+    private func singleChoiceControl(_ title: String, value: String,
+                                     choices: [(String, String)], disabled: Bool,
+                                     onChange: @escaping (String) -> Void) -> some View {
+        let summary = choices.first { $0.0 == value }?.1 ?? value
+        return HStack(spacing: 0) {
+            Text(title).foregroundStyle(.secondary)
+                .frame(width: 110, alignment: .leading)
+            Spacer(minLength: 0)
+            Menu {
+                ForEach(choices, id: \.0) { option, label in
+                    Button(label) { onChange(option) }
+                }
+            } label: {
+                selectorFace(summary)
+            }
+            .menuStyle(.button)
+            .buttonStyle(.plain)
+            .menuIndicator(.hidden)
+            .frame(width: 166, height: 36)
+            .background(RoundedRectangle(cornerRadius: 7).fill(Color.primary.opacity(0.12)))
+            .disabled(disabled)
+            .accessibilityLabel("\(title): \(summary)")
+        }
+        .frame(maxWidth: .infinity, alignment: .trailing)
+    }
+
+    private func choiceControl(_ title: String, key: String, preference: String,
+                               choices: [(String, String)], onChange: @escaping (String) -> Void) -> some View {
+        let all = choices.map(\.0)
+        let selected = player.selectedOptions(key, preference: preference, all: all)
+        let summary = selected.count == all.count ? "All choices" :
+            selected.count == 1 ? (choices.first { $0.0 == selected[0] }?.1 ?? selected[0]) :
+            selected.count == 2 ? choices.filter { selected.contains($0.0) }.map(\.1).joined(separator: " + ") :
+            "\(selected.count) selected"
+        return HStack(spacing: 0) {
+            Text(title).foregroundStyle(.secondary)
+                .lineLimit(1).minimumScaleFactor(0.85)
+                .frame(width: 110, alignment: .leading)
+            Spacer(minLength: 0)
+            Menu {
+                ForEach(choices, id: \.0) { value, label in
+                    Button {
+                        if let next = player.toggleOption(key, value: value,
+                                                          preference: preference, all: all) {
+                            onChange(next)
+                        }
+                    } label: {
+                        if selected.contains(value) {
+                            Label(label, systemImage: "checkmark")
+                        } else {
+                            Text(label)
+                        }
+                    }
+                }
+                Divider()
+                Button("Select all") {
+                    player.selectAllOptions(key, all: all)
+                    onChange("auto")
+                }
+            } label: {
+                selectorFace(summary)
+            }
+            .menuStyle(.button)
+            .buttonStyle(.plain)
+            .menuIndicator(.hidden)
+            .frame(width: 166, height: 36)
+            .background(RoundedRectangle(cornerRadius: 7).fill(Color.primary.opacity(0.12)))
+            .disabled(player.parametersLocked)
+            .accessibilityLabel("\(title): \(summary). Select one or more choices")
+        }
+        .frame(maxWidth: .infinity, alignment: .trailing)
+        .help("Select one to keep it fixed, or several to vary between them each piece.")
+    }
     var body: some View {
         GeometryReader { proxy in
             if immersiveVisualizer {
@@ -1607,18 +1722,10 @@ struct PlayerView: View {
             Text("Changes apply to the next piece.")
                 .font(.caption).foregroundStyle(.secondary)
             Divider()
-            HStack {
-                Text("Output").foregroundStyle(.secondary)
-                Spacer()
-                Picker("Output", selection: Binding(
-                    get: { player.outputMode }, set: { player.changeOutputMode($0) }
-                )) {
-                    Text("Instrument").tag("instrument")
-                    Text("MIDI").tag("midi")
-                    Text("Both").tag("both")
-                }
-                .labelsHidden().frame(width: 195).disabled(player.active)
-            }
+            singleChoiceControl("Output", value: player.outputMode,
+                                choices: [("instrument", "Instrument"), ("midi", "MIDI"),
+                                          ("both", "Both")], disabled: player.active,
+                                onChange: player.changeOutputMode)
             Text(player.outputMode == "midi"
                  ? "Sends expressive notes and sustain through the Piano Player virtual MIDI port."
                  : player.outputMode == "both"
@@ -1627,174 +1734,98 @@ struct PlayerView: View {
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            HStack {
-                Text("Journey").foregroundStyle(.secondary)
-                Spacer()
-                Picker("Journey", selection: Binding(
-                    get: { player.journey }, set: { player.changeJourney($0) }
-                )) {
-                    Text("Auto · Smooth journey").tag("smooth")
-                    Text("Shuffle").tag("shuffle")
-                }
-                .labelsHidden()
-                .disabled(player.parametersLocked)
-            }
+            singleChoiceControl("Journey", value: player.journey,
+                                choices: [("smooth", "Smooth journey"), ("shuffle", "Shuffle")],
+                                disabled: player.parametersLocked,
+                                onChange: player.changeJourney)
             Text(player.journey == "smooth"
                  ? "Connects related tonal moods with gentle changes in pace and touch."
                  : "Chooses each piece’s tonal mood independently.")
                 .font(.caption).foregroundStyle(.secondary)
-            HStack {
-                Text("Mood").foregroundStyle(.secondary)
-                Spacer()
-                Picker("Mood", selection: Binding(
-                    get: { player.mood }, set: { player.changeMood($0) }
-                )) {
-                    Text("Auto").tag("auto")
-                    Text("Minor").tag("minor")
-                    Text("Major").tag("major")
-                    Text("Dorian").tag("dorian")
-                    Text("Mixolydian").tag("mixolydian")
-                    Text("Lydian").tag("lydian")
-                }
-                .labelsHidden().frame(width: 195).disabled(player.parametersLocked)
-            }
+            choiceControl("Mood", key: "mode", preference: player.mood,
+                          choices: [("minor", "Minor"), ("major", "Major"), ("dorian", "Dorian"),
+                                    ("mixolydian", "Mixolydian"), ("lydian", "Lydian")],
+                          onChange: player.changeMood)
             Text(player.mood == "auto"
-                 ? "Chooses a tonal mood for each piece."
+                 ? "Varies between the selected moods each piece."
                  : "Keeps every new piece in \(player.mood.capitalized).")
                 .font(.caption).foregroundStyle(.secondary)
-            HStack {
-                Text("Character").foregroundStyle(.secondary)
-                Spacer()
-                Picker("Character", selection: Binding(get: { player.character }, set: { player.character = $0; player.prepare() })) {
-                    ForEach(choices, id: \.0) { Text($0.1).tag($0.0) }
-                }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
+            choiceControl("Character", key: "style", preference: player.character,
+                          choices: Array(choices.dropFirst())) { value in
+                player.character = value
+                player.prepare()
             }
-            Text(characterDescriptions[player.character] ?? characterDescriptions["auto"]!)
+            Text(player.character == "auto"
+                 ? "Varies between the selected characters each piece."
+                 : characterDescriptions[player.character] ?? "")
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            HStack {
-                Text("Right-hand idea").foregroundStyle(.secondary)
-                Spacer()
-                Picker("Right-hand idea", selection: Binding(
-                    get: { player.rightHandIdea }, set: { player.changeRightHandIdea($0) }
-                )) {
-                    Text("Auto · each piece").tag("auto")
-                    Text("Melodic line").tag("melody")
-                    Text("Arpeggios").tag("arpeggios")
-                    Text("Voiced chords").tag("chords")
-                    Text("Held top note").tag("pedal")
-                }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
-            }
+            choiceControl("Right-hand idea", key: "right_hand", preference: player.rightHandIdea,
+                          choices: [("melody", "Melodic line"), ("arpeggios", "Arpeggios"),
+                                    ("chords", "Voiced chords"), ("pedal", "Held top note")],
+                          onChange: player.changeRightHandIdea)
             Text(player.rightHandIdea == "auto"
-                 ? (player.resolvedRightHandIdea.isEmpty ? "Chooses the main right-hand idea for each piece."
+                 ? (player.resolvedRightHandIdea.isEmpty ? "Varies between the selected ideas each piece."
                     : "This piece: \(player.resolvedRightHandIdea). Chooses again for the next piece.")
                  : player.rightHandIdea == "arpeggios" ? "A repeating broken-chord shape carries the tune and follows the harmony."
                  : player.rightHandIdea == "chords" ? "A moving top line shapes block, spread, split or rolled chords."
                  : player.rightHandIdea == "pedal" ? "An upper note carries across changing harmony and can resolve gently."
                  : "A melodic theme develops through the existing phrase and ornament vocabulary.")
                 .font(.caption).foregroundStyle(.secondary)
-            if player.rightHandIdea == "auto" || player.rightHandIdea == "arpeggios" {
-                HStack {
-                    Text("Arpeggio shape").foregroundStyle(.secondary)
-                    Spacer()
-                    Picker("Arpeggio shape", selection: Binding(
-                        get: { player.arpeggioShape }, set: { player.changeArpeggioShape($0) }
-                    )) {
-                        Text("Auto · each piece").tag("auto")
-                        Text("Rising").tag("rising")
-                        Text("Falling").tag("falling")
-                        Text("Wave").tag("wave")
-                        Text("Rolling").tag("rolling")
-                        Text("Anchored").tag("anchored")
-                        Text("Converging / diverging").tag("expanding")
-                        Text("Fixed irregular").tag("irregular")
-                    }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
-                }
-                Text(player.resolvedArpeggioShape.isEmpty
-                     ? "Shapes arpeggio pieces; register, rhythm and cycle develop automatically."
-                     : "This piece: \(player.resolvedArpeggioShape).")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
-            if player.rightHandIdea == "auto" || player.rightHandIdea == "chords" {
-                HStack {
-                    Text("Chord shape").foregroundStyle(.secondary)
-                    Spacer()
-                    Picker("Chord shape", selection: Binding(
-                        get: { player.chordShape }, set: { player.changeChordShape($0) }
-                    )) {
-                        Text("Auto · each piece").tag("auto")
-                        Text("Block chords").tag("block")
-                        Text("Spread chords").tag("spread")
-                        Text("Thumb then upper pair").tag("thumb-dyad")
-                        Text("Upper pair then thumb").tag("dyad-thumb")
-                        Text("Roll upward").tag("roll-up")
-                        Text("Roll downward").tag("roll-down")
-                    }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
-                }
-                Text(player.resolvedChordShape.isEmpty
-                     ? "Shapes voiced-chord pieces; Auto varies development and phrase entrances."
-                     : "This piece: \(player.resolvedChordShape).")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
-            HStack {
-                Text("Blueprint").foregroundStyle(.secondary)
-                Spacer()
-                Picker("Blueprint", selection: Binding(
-                    get: { player.blueprint }, set: { player.changeBlueprint($0) }
-                )) {
-                    ForEach(blueprintChoices, id: \.0) { Text($0.1).tag($0.0) }
-                }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
-            }
-            Text(blueprintDescriptions[player.blueprint] ?? blueprintDescriptions["developmental_arch"]!)
+            choiceControl("Arpeggio shape", key: "arpeggio_shape", preference: player.arpeggioShape,
+                          choices: [("rising", "Rising"), ("falling", "Falling"),
+                                    ("wave", "Wave"), ("rolling", "Rolling"), ("anchored", "Anchored"),
+                                    ("expanding", "Converging / diverging"), ("irregular", "Fixed irregular")],
+                          onChange: player.changeArpeggioShape)
+            Text(player.resolvedArpeggioShape.isEmpty
+                 ? "Used when an arpeggio idea is chosen."
+                 : "This piece: \(player.resolvedArpeggioShape).")
+                .font(.caption).foregroundStyle(.secondary)
+            choiceControl("Chord shape", key: "chord_shape", preference: player.chordShape,
+                          choices: [("block", "Block chords"), ("spread", "Spread chords"),
+                                    ("thumb-dyad", "Thumb then upper pair"), ("dyad-thumb", "Upper pair then thumb"),
+                                    ("roll-up", "Roll upward"), ("roll-down", "Roll downward")],
+                          onChange: player.changeChordShape)
+            Text(player.resolvedChordShape.isEmpty
+                 ? "Used when a voiced-chord idea is chosen."
+                 : "This piece: \(player.resolvedChordShape).")
+                .font(.caption).foregroundStyle(.secondary)
+            choiceControl("Blueprint", key: "blueprint", preference: player.blueprint,
+                          choices: Array(blueprintChoices.dropLast()),
+                          onChange: player.changeBlueprint)
+            Text(player.blueprint == "auto"
+                 ? "Varies between the selected forms each piece."
+                 : blueprintDescriptions[player.blueprint] ?? "")
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .help("Blueprint shapes the form of each piece. Random makes a new seeded choice at each song boundary.")
-            HStack {
-                Text("Meter").foregroundStyle(.secondary)
-                Spacer()
-                Picker("Meter", selection: Binding(get: { player.meter }, set: {
-                    player.meter = $0
-                    UserDefaults.standard.set($0, forKey: "meter")
-                    player.prepare()
-                })) {
-                    Text("Auto · Varied").tag("auto")
-                    Text("4/4 · Steady").tag("4/4")
-                    Text("3/4 · Waltz").tag("3/4")
-                    Text("6/8 · Lilting").tag("6/8")
-                    Text("12/8 · Rolling").tag("12/8")
-                }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
+            choiceControl("Meter", key: "meter", preference: player.meter,
+                          choices: [("4/4", "4/4 · Steady"), ("3/4", "3/4 · Waltz"),
+                                    ("6/8", "6/8 · Lilting"), ("12/8", "12/8 · Rolling")]) { value in
+                player.meter = value
+                UserDefaults.standard.set(value, forKey: "meter")
+                player.prepare()
             }
-            Text(player.meter == "auto" ? "Chooses for each piece, sometimes keeping the previous meter." :
+            Text(player.meter == "auto" ? "Varies between the selected meters each piece." :
                  player.meter == "3/4" ? "Three beats per bar, with a gentle sway." :
                  player.meter == "6/8" ? "Two lilting pulses, each divided into three." :
                  player.meter == "12/8" ? "Four rolling pulses, each divided into three." :
                  "Four beats per bar, with natural breathing.")
                 .font(.caption).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .help("Meter shapes every piece. Auto makes a seeded choice at each song boundary and may repeat.")
-            VStack(alignment: .leading, spacing: 5) {
-                HStack {
-                    Text("Expression").foregroundStyle(.secondary)
-                    Spacer()
-                    Picker("Expression", selection: Binding(
-                    get: { player.expression }, set: { player.changeExpression($0) }
-                )) {
-                    Text("Auto · each piece").tag(-1.0)
-                    Text("Restrained").tag(0.0)
-                    Text("Natural").tag(0.5)
-                    Text("Expansive").tag(1.0)
-                    }.labelsHidden().frame(width: 195).disabled(player.parametersLocked)
-                }
-                Text(player.expression == -1
-                     ? (player.state == "playing" && !player.resolvedExpression.isEmpty
-                        ? "This piece: \(player.resolvedExpression). Chooses again for the next piece."
-                        : "Chooses for each piece. Usually Natural, with gentler or broader variations.")
-                     : "Shapes tempo and dynamic breathing around each phrase.")
-                    .font(.caption).foregroundStyle(.secondary)
+            choiceControl("Expression", key: "expression",
+                          preference: player.expression == -1 ? "auto" :
+                              player.expression == 0 ? "0" : player.expression == 1 ? "1" : "0.5",
+                          choices: [("0", "Restrained"), ("0.5", "Natural"), ("1", "Expansive")]) { value in
+                player.changeExpression(value == "auto" ? -1 : (Double(value) ?? 0.5))
             }
-            .help("Auto varies expression between pieces to suit the character and blueprint. Natural follows the character and blueprint. Expansive makes swells and slowdowns more pronounced. Pause to edit; changes apply to the next piece.")
+            Text(player.expression == -1
+                 ? (player.state == "playing" && !player.resolvedExpression.isEmpty
+                    ? "This piece: \(player.resolvedExpression). Chooses again for the next piece."
+                    : "Varies between the selected expression levels each piece.")
+                 : "Shapes tempo and dynamic breathing around each phrase.")
+                .font(.caption).foregroundStyle(.secondary)
             DisclosureGroup("Personalize", isExpanded: $personalizationExpanded) {
                 VStack(spacing: 8) {
                     personalizationSlider("Pace", low: "Slower", high: "Quicker",
@@ -1825,21 +1856,14 @@ struct PlayerView: View {
                 .disabled(player.parametersLocked)
             }
             VStack(spacing: 6) {
-                HStack {
-                    Text("Instrument").foregroundStyle(.secondary)
-                    Spacer()
-                    Picker("Instrument", selection: Binding(
-                        get: { player.pluginPath }, set: { player.selectInstrument($0) }
-                    )) {
-                        ForEach(player.availablePluginPaths, id: \.self) { path in
-                            Text(URL(fileURLWithPath: path).deletingPathExtension().lastPathComponent)
-                                .tag(path)
-                        }
-                    }
-                    .labelsHidden().frame(width: 195)
-                        .disabled(player.outputMode == "midi" || player.active || player.editorVisible || player.editorOpening)
-                        .help(player.pluginPath)
-                }
+                singleChoiceControl("Instrument", value: player.pluginPath,
+                                    choices: player.availablePluginPaths.map { path in
+                                        (path, URL(fileURLWithPath: path).deletingPathExtension().lastPathComponent)
+                                    },
+                                    disabled: player.outputMode == "midi" || player.active ||
+                                        player.editorVisible || player.editorOpening,
+                                    onChange: player.selectInstrument)
+                    .help(player.pluginPath)
                 Button("Browse for VST3…", action: player.chooseInstrument)
                     .disabled(player.outputMode == "midi" || player.active || player.editorVisible || player.editorOpening)
                     .help("Choose a VST3 outside the standard system or user plug-in folders.")
@@ -1859,8 +1883,9 @@ struct PlayerView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(24)
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(nsColor: .windowBackgroundColor))
     }
 

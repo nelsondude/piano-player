@@ -1839,3 +1839,22 @@ generated audio. The local native executable is arm64 and its ad-hoc signature
 verifies. The release workflow will build its own archive from the pushed tag.
 The full discovered Python suite passed all 300 tests in 220.178 seconds, and
 `git diff --check` passed.
+
+## 2026-09-23 — Limit the choices used by Auto controls
+
+The macOS settings panel now uses one multi-select control for tonal mood,
+character, right-hand idea, arpeggio shape, chord shape, blueprint, meter, and
+expression. Selecting one value fixes it; selecting several varies between only those values per piece.
+The selectors share one aligned control column. Selections persist in UserDefaults and apply at the next piece boundary.
+At least one option must remain selected. Explicit settings ignore the Auto pool.
+The desktop protocol carries validated option pools in `auto_options`; the engine
+resolves a restricted pool reproducibly per piece using its seed. Unchanged pools
+retain their established Auto algorithms and weights. Blueprint Auto still defaults
+to Developmental Arch and Refrain & Episodes; Ground Variations can be added in
+the same selector. Archived settings now accept the eighth field so replay and subsequent
+pieces retain the pool. The native UI was checked with a Mixolydian/Lydian
+subset and the previous Major preference was restored afterward. All 300
+Python tests pass; a 32-bar Lydian piece rendered through the user-owned
+Kontakt Noire passed every audio check (`docs/audit/auto-subsets-audio.json`).
+The v0.1.9 app and portable archive were rebuilt and the archive excludes
+instrument state, samples, and generated audio.

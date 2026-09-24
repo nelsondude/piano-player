@@ -22,6 +22,7 @@ from .composition import compose
 from .blueprints import BLUEPRINTS
 from .customization import normalize
 from .meter import normalize_meter_preference, resolve_meter
+from .auto_options import normalize as normalize_auto_options, choose as choose_auto
 from .live import MidiSequence, Headroom
 from .render import DEFAULT_PLUGIN, DEFAULT_STATE, Renderer, messages
 from .midi_output import VirtualMidiOutput
@@ -205,6 +206,7 @@ class DesktopEngine:
                         raise ValueError('Coherence must be between 0 and 1')
                     command = dict(command, style=style, coherence=float(coherence),
                                    blueprint=blueprint, journey=journey, mode=mode,
+                                   auto_options=normalize_auto_options(command.get('auto_options')),
                                    customization=normalize(command.get('customization')),
                                    meter=normalize_meter_preference(command.get('meter', '4/4')))
                     output_mode = command.get('output_mode', 'instrument')
@@ -299,9 +301,19 @@ class DesktopEngine:
         style, coherence, customization, meter, blueprint = settings[:5]
         journey = settings[5] if len(settings)>5 else 'shuffle'
         mode = settings[6] if len(settings)>6 else 'auto'
+        auto_options = normalize_auto_options(settings[7]) if len(settings)>7 else {}
         seed = secrets.randbelow(2**31) if seed is None else seed
+        style = choose_auto('style', style, auto_options, seed)
+        mode = choose_auto('mode', mode, auto_options, seed)
+        blueprint = choose_auto('blueprint', blueprint, auto_options, seed)
+        meter = choose_auto('meter', meter, auto_options, seed)
+        customization = dict(customization)
+        for key in ('right_hand', 'arpeggio_shape', 'chord_shape', 'expression'):
+            if key in customization:
+                customization[key] = choose_auto(key, customization[key], auto_options, seed)
         resolved_meter = resolve_meter(meter, seed)
-        planner = planner or SessionPlanner(seed, bars=None, style=style, journey=journey, mode=mode)
+        planner = SessionPlanner(planner.seed if planner else seed, bars=None, style=style,
+                                 journey=journey, mode=mode)
         plan = planner.next_piece(index, previous['tonic'] if previous else None,
                                   previous['character'] if previous else None, previous=previous)
         started = time.monotonic()
@@ -485,7 +497,8 @@ class DesktopEngine:
                             primed = True
                         settings = None if name == 'replay' else (
                             command['style'], command['coherence'], command['customization'],
-                            command['meter'], command['blueprint'], command['journey'], command['mode'])
+                            command['meter'], command['blueprint'], command['journey'], command['mode'],
+                            command['auto_options'])
                         if current is not None:
                             close_output()
                         if name == 'prepare':

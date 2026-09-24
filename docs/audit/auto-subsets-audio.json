@@ -1,0 +1,40 @@
+{
+  "selected_modes": [
+    "lydian",
+    "mixolydian"
+  ],
+  "rendered_mode": "lydian",
+  "seed": 0,
+  "bars": 32,
+  "checks": {
+    "nontrivial_duration": true,
+    "non_silent": true,
+    "expected_duration": true,
+    "prompt_first_onset": true,
+    "note_region_coverage": true,
+    "no_clipping": true,
+    "velocity_variety": true,
+    "structure_drives_dynamics": true,
+    "bounded_microtiming": true,
+    "present_microtiming": true,
+    "pedal_changes": true,
+    "pitch_movement": true,
+    "harmonic_movement": true,
+    "declared_meter_matches_score": true,
+    "four_beats_per_bar": true,
+    "notes_in_assigned_bars": true,
+    "regular_melody_subdivisions": true,
+    "intentional_subdivisions": true,
+    "performance_follows_score_clock": true,
+    "bass_marks_downbeats": true
+  },
+  "passed": true,
+  "audio": {
+    "seconds": 105.46462585034014,
+    "peak": 0.40719807147979736,
+    "rms": 0.044313670138561675,
+    "sha256": "12cc684a6973d541c1cbd81b4092fb9ec074f9c207898bbdf7b5de1db35a31f8"
+  },
+  "instrument": "Kontakt 8",
+  "state_sha256": "b2474fba56d6ea5f981b58d8e224eb917fd82a5b3531fb46849ba8382ee275d7"
+}
