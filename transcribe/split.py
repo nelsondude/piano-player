@@ -1,0 +1,121 @@
+"""On the M1 Max, for lists marked 'split': separate the piano, convert it, and keep everything else as accompaniment."""
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import time
+
+from worker import ROOT, audio, bad, jobs, midi
+
+SEPARATOR = Path.home() / '.local/share/uv/tools/audio-separator/bin/audio-separator'
+MODEL, MODELS = 'BS-Rofo-SW-Fixed.ckpt', Path.home() / 'models/uvr-flat'
+RATE = 22050
+os.environ['PYTORCH_ENABLE_MPS_FALLBACK'] = '1'
+
+
+def log(*words):
+    print(time.strftime('%H:%M'), *words, flush=True)
+
+
+def run(*command):
+    result = subprocess.run([str(part) for part in command], capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError((result.stderr or result.stdout).strip()[-200:])
+    return result.stdout
+
+
+def loudness(path):
+    """Mean power in half-second steps."""
+    import numpy as np
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-ac', '1', '-ar', str(RATE), '-f', 'f32le', '-'],
+                         capture_output=True, check=True).stdout
+    samples, step = np.frombuffer(raw, '<f4'), RATE // 2
+    return (samples[:len(samples) // step * step].reshape(-1, step).astype(float) ** 2).mean(1)
+
+
+def separate(source, folder):
+    """Six stems, each one's share of the sound, how often others are heard, and how often the piano is."""
+    shutil.rmtree(folder, ignore_errors=True)
+    run(SEPARATOR, source, '--model_filename', MODEL, '--model_file_dir', MODELS, '--output_dir', folder, '--output_format', 'FLAC')
+    stems = {re.search(r'\((\w+)\)', path.name)[1]: path for path in folder.glob('*.flac')}
+    power = {name: loudness(path) for name, path in stems.items()}
+    total = sum(power.values())
+    share = {name: round(float(p.sum() / total.sum()), 4) for name, p in power.items()}
+    loud = total > total.mean() * .05
+    others = float((((total - power['piano']) / (total + 1e-12))[loud] > .1).mean())
+    piano = float((power['piano'][loud] / (total[loud] + 1e-12) > .05).mean())
+    return stems, share, others, piano
+
+
+def sample(source, length, target):
+    """Three 12-second cuts, which settle most songs."""
+    cuts = [part for at in (.2, .5, .8) for part in ('-ss', length * at, '-t', 12, '-i', source)]
+    run('ffmpeg', '-y', '-v', 'error', *cuts, '-filter_complex', 'concat=n=3:v=0:a=1', target)
+
+
+def accompany(stems, target):
+    """Everything but the piano, mono for the left channel, at -18 LUFS."""
+    others = [path for name, path in stems.items() if name != 'piano']
+    part = target.with_suffix('.part.m4a')
+    run('ffmpeg', '-y', '-v', 'error', *(x for path in others for x in ('-i', path)), '-filter_complex',
+        f'amix=inputs={len(others)}:normalize=0,loudnorm=I=-18:TP=-2,aformat=channel_layouts=mono,aresample=44100',
+        '-c:a', 'aac_at', '-b:a', '96k', '-movflags', '+faststart', part)
+    part.rename(target)
+
+
+def process(job):
+    video = job['id']
+    source, folder = audio(video), ROOT / f'stems/{video}'
+    length = float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', source))
+    only_piano = False
+    if length > 90:
+        clip = ROOT / f'stems/{video}-sample.wav'
+        sample(source, length, clip)
+        stems, share, others, piano = separate(clip, folder)
+        clip.unlink()
+        only_piano = share['piano'] > .99 and others < .03
+    if not only_piano:
+        stems, share, others, piano = separate(source, folder)
+    if share['piano'] > .97 and others < .05:
+        kind = 'solo'
+    elif share['piano'] < .03 and piano < .15:
+        kind = 'no piano'
+    else:
+        kind = 'with accompaniment'
+    if kind == 'with accompaniment' or kind == 'solo' and not midi(video).exists():
+        part = ROOT / f'midi/{video}.part.mid'
+        run(ROOT / '.venv/bin/transkun', source if kind == 'solo' else stems['piano'], part, '--device', 'mps')
+        if kind != 'solo':
+            accompany(stems, ROOT / f'accomp/{video}.m4a')
+        part.rename(midi(video))
+    (ROOT / f'meta/{video}.json').write_text(json.dumps(
+        dict(kind=kind, energy=share, often=round(others, 3), piano_heard=round(piano, 3))))
+    shutil.rmtree(folder)
+    log('OK', kind, job['title'], share['piano'], round(piano, 2))
+
+
+def main():
+    for folder in ('accomp', 'meta', 'stems', 'bad'):
+        (ROOT / folder).mkdir(exist_ok=True)
+    failed = set()
+    while True:
+        waiting = [job for _, _, job in jobs('split') if audio(job['id']).exists() and not bad(job['id']).exists()
+                   and not (ROOT / f"meta/{job['id']}.json").exists()]
+        for job in waiting[:1]:                 # then look again, so a list put first really is next
+            try:
+                process(job)
+            except Exception as error:
+                if job['id'] in failed:
+                    bad(job['id']).touch()      # twice is enough
+                failed.add(job['id'])
+                log('FAIL', job['title'], str(error).replace('\n', ' ')[-160:])
+        if not waiting:
+            if (ROOT / 'downloads-done').exists():
+                return
+            time.sleep(60)
+
+
+if __name__ == '__main__':
+    main()

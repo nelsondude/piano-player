@@ -1,0 +1,80 @@
+"""Copy finished MIDI and accompaniment from the M1 Max into the library. Safe to run at any time.
+
+    PYTHONPATH=. uv run --no-sync python transcribe/collect.py        (from the repository root)
+"""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+from piano_player import library
+
+WORK = Path(__file__).resolve().parents[1] / '.local/transcribe'
+DETAILS = ('genre', 'album', 'performer', 'playlist', 'playlist_position')
+
+
+def copy(folder, partial):
+    (WORK / folder).mkdir(parents=True, exist_ok=True)
+    subprocess.run(['rsync', '-a', f'--exclude={partial}', f'm1max:piano-library/{folder}/', str(WORK / folder)], check=True)
+
+
+def seconds(path):
+    return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+                                capture_output=True, text=True, check=True).stdout)
+
+
+def write(name, data):
+    target = library.ROOT / name
+    temporary = target.with_suffix('.tmp')
+    temporary.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    temporary.replace(target)
+
+
+def replace(source, midi):
+    """A song converted whole, and since separated from its other instruments, keeps its entry but gets the new notes."""
+    entries, data = library.load_manifest(), midi.read_bytes()
+    entry = next((e for e in entries if e.get('source') == source), None)
+    digest = hashlib.sha256(data).hexdigest()
+    if not entry or entry['sha256'] == digest or any(e['sha256'] == digest for e in entries):
+        return
+    piece = library.read_midi(midi)
+    (library.ROOT / entry['file']).write_bytes(data)
+    entry.update(sha256=digest, duration=round(piece['duration'], 2), check=library.check(piece))
+    entry.update(library.browse(entry))
+    library._save_manifest(entries, library.ROOT)
+    print('~', entry['composer'], '|', entry['title'])
+
+
+def main():
+    copy('midi', '*.part.mid')
+    copy('accomp', '*.part.m4a')
+    lengths_file = library.ROOT / 'accompaniment.json'
+    lengths = json.loads(lengths_file.read_text()) if lengths_file.exists() else {}
+    (library.ROOT / 'accompaniment').mkdir(exist_ok=True)
+    playlists = {}
+    names = [file for file in sorted((library.ROOT / 'jobs').glob('*.json')) if file.name != 'lists.json']
+    for job in [job for file in names for job in json.loads(file.read_text())]:
+        midi, others = WORK / f"midi/{job['id']}.mid", WORK / f"accomp/{job['id']}.m4a"
+        if not midi.exists():
+            continue
+        source = 'https://www.youtube.com/watch?v=' + job['id']
+        if others.exists():
+            replace(source, midi)
+        entry, new = library.register(midi, job['title'], job['composer'], method='transkun', license='personal use only',
+                                      source=source,
+                                      **{key: job[key] for key in DETAILS if job.get(key)})
+        if job.get('playlist'):
+            playlists.setdefault(job['playlist'], {})[entry['id']] = job['playlist_position']
+        if others.exists() and entry['id'] not in lengths:
+            shutil.copyfile(others, library.ROOT / f"accompaniment/{entry['id']}.m4a")
+            lengths[entry['id']] = seconds(others)
+        if new:
+            print('+', entry['composer'], '|', entry['title'], '|', *entry['check']['warnings'])
+    write('playlists.json', playlists)
+    write('accompaniment.json', lengths)
+    print(len(library.load_manifest()), 'in the library')
+
+
+if __name__ == '__main__':
+    main()

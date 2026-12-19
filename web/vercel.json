@@ -1,0 +1,23 @@
+{
+  "outputDirectory": "public",
+  "buildCommand": "",
+  "framework": null,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "regions": ["sfo1"],
+  "rewrites": [
+    {
+      "source": "/songs/:id.band",
+      "destination": "/api/band?id=:id"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Piano radio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141213">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.png"><meta name="apple-mobile-web-app-title" content="Piano radio"><link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <header id="brand"><h1>Piano radio</h1><button id="connect">Connect piano</button></header>
+  <div id="head" hidden>
+    <button id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div><h2 id="name" tabindex="-1"></h2><p><span id="count" role="status"></span><a id="listlink" target="_blank" rel="noopener" hidden>Open in Spotify</a></p></div>
+    <button id="start" class="go" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></svg></button>
+  </div>
+  <div class="find"><input id="search" type="search" autocomplete="off"><select id="sort" aria-label="Order" hidden></select></div>
+  <div id="moods" class="split" role="group" aria-label="Filter by mood" hidden></div>
+  <p id="note" role="status">Loading songs…</p>
+  <div id="home"></div>
+  <ul id="rows"></ul>
+  <ul id="list"></ul>
+</main>
+
+<section id="now" aria-label="Now playing">
+  <button id="close" aria-label="Back to songs"><svg viewBox="0 0 24 24"><path d="M5 8.5 12 15.5 19 8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <p id="state" role="status">Nothing playing yet</p>
+  <h2 id="title">Choose some music</h2>
+  <p id="composer">&nbsp;</p>
+  <canvas id="keys" aria-hidden="true"></canvas>
+  <input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Position in song" disabled>
+  <div class="times"><span id="elapsed">0:00</span><span id="length">0:00</span></div>
+  <div class="controls">
+    <button id="prev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM19 5v14L9.5 12z"/></svg></button>
+    <button id="play" aria-label="Play" disabled><svg viewBox="0 0 24 24"><path class="glyph" d="M8 4.5v15l12-7.5z"/></svg></button>
+    <button id="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5v14l9.5-7z"/></svg></button>
+  </div>
+  <div class="options">
+    <button id="shuffle" aria-pressed="true">Shuffle</button>
+    <button id="band" aria-pressed="true" hidden>Backing track</button>
+    <button id="love" aria-pressed="false" disabled>Favorite</button>
+    <select id="timer" aria-label="When to stop">
+      <option value="">Keep playing</option><option value="0">Stop after this song</option>
+      <option value="30">Stop in 30 minutes</option><option value="60">Stop in 1 hour</option><option value="120">Stop in 2 hours</option>
+    </select>
+    <a id="songlink" target="_blank" rel="noopener" hidden>Open in Spotify</a>
+  </div>
+  <label class="loud"><span>Softer</span><input id="loud" type="range" min="0.2" max="1" step="0.05" value="1" aria-label="How firmly the piano plays"><span>Louder</span></label>
+  <div id="after" hidden><h3>Up next</h3><ul id="upnext"></ul></div>
+</section>
+
+<div id="mini" role="group" aria-label="Player" hidden>
+  <i id="bar"></i>
+  <button id="open" aria-label="Open player"><b id="minititle"></b><small id="ministate"></small></button>
+  <button id="miniplay" aria-label="Play"><svg viewBox="0 0 24 24"><path class="glyph" d="M8 4.5v15l12-7.5z"/></svg></button>
+  <button id="mininext" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5v14l9.5-7z"/></svg></button>
+</div>
+
+<dialog id="help" aria-labelledby="helptitle">
+  <h2 id="helptitle">Connect the piano</h2>
+  <ol>
+    <li>In your phone’s Bluetooth settings, connect to <b>B06+</b>.</li>
+    <li>Turn on Do Not Disturb, so alerts don’t mix into the music.</li>
+    <li>Set the phone’s volume to about three quarters and leave it there. Use <b>Softer / Louder</b> in the player instead.</li>
+    <li>Press <b>Test the piano</b>. Three notes should play and ring together.</li>
+  </ol>
+  <p>A harsh buzz means the sound is coming from the phone’s speaker, not the piano. Press pause and check Bluetooth.</p>
+  <label id="lagbox" hidden><b>Speakers and piano out of step?</b> Move the speakers <span id="lagvalue">in step</span>
+    <input id="lag" type="range" min="-600" max="600" step="20" value="0" aria-label="Delay of the speakers compared with the piano"></label>
+  <p id="verdict" role="status"></p>
+  <div class="buttons"><button id="test">Test the piano</button><button id="done">Done</button></div>
+</dialog>
+<audio id="audio" preload="auto"></audio>
+<script src="/encoder.js"></script>
+<script src="/state.js"></script>
+<script src="/player.js"></script>
+<script src="/screen.js"></script>
+<script src="/browse.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

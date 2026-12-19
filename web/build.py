@@ -1,0 +1,147 @@
+"""Export the MIDI library as small event files for the web player.
+
+    uv run --no-sync python web/build.py        (from the repository root)
+
+Each song is the exact message stream the Mac app sends to PianoDisc:
+milliseconds since the previous event, key and velocity for each, where key 64+128 is the pedal. In a .notes file
+the key and velocity are one byte each, and the milliseconds use 7 bits a byte, with the top bit set when more follow.
+"""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from piano_player import library                             # noqa: E402
+from piano_player.pianodisc import NOTE_ON, message_bytes   # noqa: E402
+from piano_player.render import messages                    # noqa: E402
+
+PEDAL = 64 + 128
+
+PART, OVERLAP = 20, 0.05        # seconds
+LIMIT = 900e6                   # bytes of backing tracks; Vercel Blob is free up to 1 GB
+
+def pack(source, length, target):
+    """Cut accompaniment into overlapping AAC parts in one file: a header size, a JSON header, then the parts.
+
+    Safari's decoder slows down sharply with length, so the player decodes the parts one by one and crossfades them.
+    """
+    parts = []
+    with tempfile.TemporaryDirectory() as folder:
+        piece = Path(folder) / 'part.m4a'
+        for start in range(0, max(1, round(length + .49)), PART):
+            begin = max(0, start - OVERLAP)
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', source, '-af',
+                            f'atrim={begin}:{start + PART + OVERLAP},asetpts=PTS-STARTPTS,alimiter=limit=0.8:level=0',
+                            '-ac', '1', '-ar', '44100', '-c:a', 'aac_at', '-b:a', '48k', piece], check=True)
+            parts.append(piece.read_bytes())
+    header = json.dumps(dict(part=PART, overlap=OVERLAP, seconds=length, sizes=[len(p) for p in parts])).encode()
+    temporary = target.with_suffix('.tmp')
+    temporary.write_bytes(len(header).to_bytes(4, 'little') + header + b''.join(parts))
+    temporary.replace(target)
+
+
+def events(piece):
+    flat, last = [], 0
+    for message in messages(piece):
+        encoded = message_bytes(message)
+        if encoded is None:
+            continue
+        status, (key, value) = encoded
+        now = max(last, round(message.time * 1000))
+        flat += [now - last, key if status == NOTE_ON else PEDAL, value]
+        last = now
+    return flat
+
+
+def compact(flat):
+    out = bytearray()
+    for wait, key, value in zip(*[iter(flat)] * 3):
+        while wait > 127:
+            out.append(wait & 127 | 128)
+            wait >>= 7
+        out += bytes((wait, key, value))
+    return bytes(out)
+
+
+def main():
+    songs = HERE / 'public/songs'
+    packs = HERE / 'backing'                    # goes to Vercel Blob, not into the deployment
+    songs.mkdir(parents=True, exist_ok=True)
+    packs.mkdir(exist_ok=True)
+    skip = {line.split('#')[0].strip() for line in (HERE / 'exclude.txt').read_text().splitlines()} - {''}
+    catalog = []
+    try:                                        # {playlist name: {piece id: position}}
+        playlists = json.loads((library.ROOT / 'playlists.json').read_text())
+    except FileNotFoundError:
+        playlists = {}
+    try:                                        # {piece id: seconds}
+        backing = json.loads((library.ROOT / 'accompaniment.json').read_text())
+    except FileNotFoundError:
+        backing = {}
+    try:                                        # {playlist name: {id, tracks: [Spotify id by position]}}
+        spotify = json.loads((library.ROOT / 'spotify.json').read_text())
+    except FileNotFoundError:
+        spotify = {}
+    for entry in library.load_manifest():
+        if entry['id'] in skip:
+            continue
+        piece = library.playable(entry, switch_pedal=True)
+        (songs / f"{entry['id']}.notes").write_bytes(compact(events(piece)))
+        lists = {name: order[entry['id']] for name, order in playlists.items() if entry['id'] in order}
+        if entry.get('playlist'):
+            lists.setdefault(entry['playlist'], entry['playlist_position'])
+        catalog.append(dict(id=entry['id'], title=entry['title'], composer=entry['composer'],
+                            seconds=round(piece['duration'], 1), **library.browse(entry), **({'lists': lists} if lists else {})))
+        for name, position in lists.items():
+            if name in spotify:
+                catalog[-1]['spotify'] = spotify[name]['tracks'][position - 1]
+        if 'Disklavier' in (entry.get('method') or ''):  # keys and pedal captured as played, not estimated
+            catalog[-1]['captured'] = True
+        if (length := backing.get(entry['id'])):        # other instruments, for the left channel
+            catalog[-1].update(backing=True, seconds=round(max(piece['duration'], length), 1))
+    room = LIMIT
+    left_out = []
+    tracks = library.ROOT / 'accompaniment'
+    for song in sorted((s for s in catalog if s.get('backing')), key=lambda s: (tracks / f"{s['id']}.m4a").stat().st_mtime):
+        source, packed = tracks / f"{song['id']}.m4a", packs / f"{song['id']}.band"
+        room -= backing[song['id']] * 6600      # what a packed second takes, at most
+        if room < 0:                            # newest last, so what is already published stays
+            del song['backing']
+            left_out.append(song['title'])
+            continue
+        if not packed.exists() or packed.stat().st_mtime < source.stat().st_mtime:
+            pack(source, backing[song['id']], packed)
+    keep = {f"{s['id']}.band" for s in catalog if s.get('backing')}
+    for stale in packs.glob('*.band'):
+        if stale.name not in keep:
+            stale.unlink()
+    if subprocess.run(['node', 'upload.mjs'], cwd=HERE).returncode:
+        print('Some backing tracks could not be uploaded; the next build tries again')
+    try:                                        # {file name: version}
+        uploaded = json.loads((packs / 'uploaded.json').read_text())
+    except FileNotFoundError:
+        uploaded = {}
+    for song in catalog:
+        if song.get('backing') and not (version := uploaded.get(f"{song['id']}.band")):
+            del song['backing']                 # piano only until its track is there
+        elif song.get('backing'):
+            song['backing'] = version
+    catalog.sort(key=lambda s: (s['title'].casefold(), s['composer'].casefold()))
+    (songs / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, separators=(',', ':')))
+    (songs / 'playlists.json').write_text(json.dumps({name: p['id'] for name, p in spotify.items()}, ensure_ascii=False))
+    keep = {f"{s['id']}.notes" for s in catalog} | {'catalog.json', 'playlists.json'}
+    for stale in [*songs.glob('*.json'), *songs.glob('*.notes')]:
+        if stale.name not in keep:
+            stale.unlink()
+    size = sum(f.stat().st_size for f in songs.iterdir())
+    stored = sum(f.stat().st_size for f in packs.glob('*.band'))
+    print(f'{len(catalog)} songs, {size / 1e6:.1f} MB, and {stored / 1e6:.1f} MB of backing tracks')
+    if left_out:
+        print('No room for the backing tracks of:', ', '.join(left_out))
+
+
+if __name__ == '__main__':
+    main()

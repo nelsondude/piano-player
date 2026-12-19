@@ -1,0 +1,6 @@
+public/songs/
+node_modules/
+.vercel/
+.env*
+.vercel
+backing/

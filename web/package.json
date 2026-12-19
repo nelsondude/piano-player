@@ -1,0 +1,11 @@
+{
+  "name": "piano-radio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.0"
+  }
+}
