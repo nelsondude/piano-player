@@ -11,6 +11,7 @@ from worker import ROOT, audio, bad, jobs, midi
 
 SEPARATOR = Path.home() / '.local/share/uv/tools/audio-separator/bin/audio-separator'
 MODEL, MODELS = 'BS-Rofo-SW-Fixed.ckpt', Path.home() / 'models/uvr-flat'
+VOICE = 'becruily_deux.ckpt', '--mdxc_overlap', 2, '--use_soundfile'     # cleaner than six stems for a singer and a piano
 RATE = 22050
 os.environ['PYTORCH_ENABLE_MPS_FALLBACK'] = '1'
 
@@ -35,11 +36,13 @@ def loudness(path):
     return (samples[:len(samples) // step * step].reshape(-1, step).astype(float) ** 2).mean(1)
 
 
-def separate(source, folder):
-    """Six stems, each one's share of the sound, how often others are heard, and how often the piano is."""
+def separate(source, folder, model=(MODEL,)):
+    """The stems, each one's share of the sound, how often others are heard, and how often the piano is."""
     shutil.rmtree(folder, ignore_errors=True)
-    run(SEPARATOR, source, '--model_filename', MODEL, '--model_file_dir', MODELS, '--output_dir', folder, '--output_format', 'FLAC')
-    stems = {re.search(r'\((\w+)\)', path.name)[1]: path for path in folder.glob('*.flac')}
+    run(SEPARATOR, source, '--model_filename', *model, '--model_file_dir', MODELS, '--output_dir', folder, '--output_format', 'FLAC')
+    stems = {re.search(r'\((\w+)\)', path.name)[1].lower(): path for path in folder.glob('*.flac')}
+    if 'instrumental' in stems:         # what is left without the voice is the piano
+        stems['piano'] = stems.pop('instrumental')
     power = {name: loudness(path) for name, path in stems.items()}
     total = sum(power.values())
     share = {name: round(float(p.sum() / total.sum()), 4) for name, p in power.items()}
@@ -72,20 +75,29 @@ def audible(path):
     return float(re.search(r'mean_volume: (-?[\d.]+|-inf) dB', heard)[1]) > -45
 
 
+def voice_and_piano(share):
+    """Whether six stems found a singer, and next to nothing else besides the piano."""
+    return share['vocals'] > .05 and share['piano'] + share['vocals'] > .95
+
+
 def process(job):
     video = job['id']
     source, folder = audio(video), ROOT / f'stems/{video}'
     length = float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', source))
-    only_piano = False
-    if length > 90:
+    only_piano = duet = False
+    sampled = None
+    if job.get('solo'):                 # known to be piano alone, whatever the stems say
+        only_piano, share, others, piano = True, {'piano': 1.0}, 0.0, 1.0
+    elif length > 90:
         clip = ROOT / f'stems/{video}-sample.wav'
         sample(source, length, clip)
         stems, share, others, piano = separate(clip, folder)
         clip.unlink()
         only_piano = share['piano'] > .99 and others < .03
+        duet, sampled = voice_and_piano(share), share
     if not only_piano:
-        stems, share, others, piano = separate(source, folder)
-    if share['piano'] > .95:            # traces of others are mostly the piano itself, and cost it notes
+        stems, share, others, piano = separate(source, folder, VOICE if duet else (MODEL,))
+    if share['piano'] > .95 and not duet:            # traces of others are mostly the piano itself, and cost it notes
         kind = 'solo'
     elif share['piano'] < .03 and piano < .15:
         kind = 'no piano'
@@ -100,8 +112,8 @@ def process(job):
         run(ROOT / '.venv/bin/transkun', source if kind == 'solo' else stems['piano'], part, '--device', 'mps')
         part.rename(midi(video))
     (ROOT / f'meta/{video}.json').write_text(json.dumps(
-        dict(kind=kind, energy=share, often=round(others, 3), piano_heard=round(piano, 3))))
-    shutil.rmtree(folder)
+        dict(kind=kind, energy=share, sampled=sampled, often=round(others, 3), piano_heard=round(piano, 3))))
+    shutil.rmtree(folder, ignore_errors=True)
     log('OK', kind, job['title'], share['piano'], round(piano, 2))
 
 

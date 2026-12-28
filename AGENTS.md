@@ -3,6 +3,7 @@ Use uv/uvx for Python packages. No substitute piano engine: render using user-ow
 
 ## Agent skills
 - Listening feedback: `.codex/skills/collect-feedback/SKILL.md`.
+- Adding songs from a link, playlist or description: `.codex/skills/add-music/SKILL.md`.
 - Issue tracker: local markdown. See docs/agents/issue-tracker.md.
 - Triage: standard vocabulary. See docs/agents/triage-labels.md.
 - Domain: CONTEXT.md and docs/adr/. See docs/agents/domain.md.

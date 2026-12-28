@@ -73,8 +73,22 @@ def lock(video):
 
 # --- Downloading ----------------------------------------------------------------------
 
-def fetch(video):
-    """Empty when the recording arrived, otherwise YouTube's complaint."""
+def fetch(job):
+    """Empty when the recording arrived, otherwise YouTube's complaint. Songs cut from one video share its download."""
+    whole = job.get('video', job['id'])
+    problem = '' if audio(whole).exists() else fetch_video(whole)
+    if problem or whole == job['id']:
+        return problem
+    part = ROOT / f"incoming/{job['id']}.wav"
+    result = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', str(job['start']), '-to', str(job['end']),
+                             '-i', str(audio(whole)), str(part)], capture_output=True, text=True)
+    if result.returncode:
+        return result.stderr.strip() or 'failed'
+    part.rename(audio(job['id']))
+    return ''
+
+
+def fetch_video(video):
     result = subprocess.run(
         [str(ROOT / '.venv/bin/yt-dlp'), '-q', '--no-warnings', '--no-playlist', '-x', '--audio-format', 'wav',
          '-o', str(ROOT / f'incoming/{video}.%(ext)s'), 'https://www.youtube.com/watch?v=' + video],
@@ -106,7 +120,7 @@ def download():
             time.sleep(10)
             continue
         kind, name, job = now[0]
-        problem = fetch(job['id'])
+        problem = fetch(job)
         if not problem:
             blocks = 0
             recent.append(0)

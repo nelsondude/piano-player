@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-12-28 — Songs from chaptered videos, singers with piano, and Rousseau
+
+- The `add-music` skill (`.codex/skills/add-music/`) is the one way to add songs from a link, playlist or description. `transcribe/youtube.py` makes one song per chapter, `transcribe/known.py` finds songs already here, and `transcribe/swap.py` moves an entry to another recording, keeping its id, favorites and playlist places.
+- Each long video gets its own playlist in the video's order. Songs already in the library are not added twice; the playlist points at the existing version.
+- Songs with only a singer and a piano are separated with Becruily's Deux vocal model instead of six stems. A six-stem sample decides which songs qualify. Overlap 2 takes about 4 minutes a song; overlap 8 took about 15. Songs with another instrument are dropped (Olivia Dean's *Carmen* has a bass, Billy Joel's *And So It Goes* a soft pitched layer); applause is not a reason to drop one.
+- A job marked `solo` skips separation. Applause on Arabesque No. 1 had been taken for a backing track.
+- The listener prefers Rousseau's recordings. Eleven songs by other pianists were swapped for Rousseau's versions, and the nine songs made from files on this Mac now come from YouTube performances.
+
 ## 2026-12-28 — The website uses Vite+ for checks, not for building
 
 - `vp check` and `vp test` format, lint and test `web/`. The site stays plain files served as they are: its scripts share one scope and `sw.js` lists them by name, so a Vite build would mean rewriting them as modules and gain little.
@@ -1955,3 +1963,9 @@ music here: Hanukkah pieces and little-known carols and classical pieces were ta
 
 Later that day 16 dark-sounding pieces came out (every *Carol of the Bells*, *What Child Is This*, *God Rest Ye*, *We Three Kings* and similar),
 leaving 91. The listener wants bright or warm holiday music, not brooding minor-key pieces. They are kept in `.local/removed-holiday-dark`.
+
+## 2026-12-28 — Links in Piano radio
+
+Views, single songs, search, mood and order are in the website's address, all after the `#`. Paths or a plain `?` would reload the page and
+stop the music whenever a link is opened where something is playing. A song link opens a page for that song and never plays by itself.
+Settings stay on the phone.

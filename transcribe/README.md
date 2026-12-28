@@ -5,6 +5,9 @@ A song goes: playlist → YouTube recording → M1 Max downloads and converts it
 | Where | Script | What it does |
 | --- | --- | --- |
 | MacBook | `playlist.py` | Saves a Spotify playlist's tracks to `library/playlists/` |
+| MacBook | `youtube.py` | Makes a song list from a YouTube link, one song per chapter or playlist entry |
+| MacBook | `known.py` | Shows what the library may already have of a list |
+| MacBook | `swap.py` | Takes a library song from another recording, keeping its id |
 | MacBook | `match.py` | Finds a recording of each track and writes a song list to `library/jobs/` |
 | MacBook | `find.py` | Without a playlist: searches for solo piano recordings of a hand-written list in `library/wanted/` |
 | MacBook | `deploy.sh` | Copies scripts and lists to the M1 Max |
@@ -13,6 +16,8 @@ A song goes: playlist → YouTube recording → M1 Max downloads and converts it
 | M1 Max | `split.py` | For lists marked `split`: separates the piano and keeps the rest as a backing track |
 | MacBook | `helper.py` | Optional second converter. Downloads nothing itself |
 | MacBook | `sync.sh` | Every ten minutes: `collect.py`, `web/build.py`, and publishing |
+
+To add songs from any link or description, an agent follows `.codex/skills/add-music/SKILL.md`.
 
 ```sh
 zsh transcribe/deploy.sh
@@ -31,6 +36,12 @@ On the M1 Max, `~/piano-library/work.log` shows progress, and `bad/` holds songs
 
 Mark new lists `split` in `lists.json`, also when they should be solo piano: `piano` skips the check for other instruments.
 For songs that are already converted, `split` keeps the notes when the recording is solo, and otherwise redoes them from the piano stem.
+
+**A singer and a piano:** when six short samples hold a voice and piano and under 5% of anything else, the whole song is split by a dedicated
+vocal model (Becruily Deux) instead of the six-stem one. `sampled` in `meta/ID.json` shows what the samples held.
+
+**Known solo piano:** give a song `"solo": true` in its list to skip splitting. Live recordings need it, as applause can pass for drums.
+To correct a song that got a backing track by mistake, add it, delete the song from `meta/`, `midi/` and `accomp/` on the M1 Max, and convert again.
 
 **When a song gets a backing track** (`split.py`): the piano is at most 95% of the sound, and the rest is audible above 250 Hz. Otherwise the song
 counts as piano alone and its notes come from the whole recording, so nothing is lost to a wrong split. `collect.py` drops a backing that no

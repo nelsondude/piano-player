@@ -32,7 +32,7 @@ def write(name, data):
 
 
 def replace(source, midi):
-    """A song converted whole, and since separated from its other instruments, keeps its entry but gets the new notes."""
+    """A song converted again, or now taken from another recording (see swap.py), keeps its entry but gets the new notes."""
     entries, data = library.load_manifest(), midi.read_bytes()
     entry = next((e for e in entries if e.get('source') == source), None)
     digest = hashlib.sha256(data).hexdigest()
@@ -60,12 +60,14 @@ def main():
         midi, others = WORK / f"midi/{job['id']}.mid", WORK / f"accomp/{job['id']}.m4a"
         if not midi.exists():
             continue
-        source = 'https://www.youtube.com/watch?v=' + job['id']
+        source = 'https://www.youtube.com/watch?v=' + job.get('video', job['id'])
+        if 'start' in job:                          # cut from a longer video
+            source += f"&t={int(job['start'])}"
         about = WORK / f"meta/{job['id']}.json"
         about = json.loads(about.read_text()) if about.exists() else {}
         backed = others.exists() and about.get('kind') != 'solo'
         known = sources.get(source)
-        if backed or known in lengths:
+        if known:
             replace(source, midi)
         if not backed and known in lengths:         # the check has since found it to be piano alone
             del lengths[known]
