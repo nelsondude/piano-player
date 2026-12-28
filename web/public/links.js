@@ -1,0 +1,46 @@
+// Addresses. What is on screen is written after the #, so a view can be shared, reloaded and left with Back:
+//   #genre:jazz?q=blue&mood=calm&sort=short
+// It stays after the # because a link opened where music is playing then changes the view without reloading the page.
+'use strict';
+const plain = t => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const split = id => {
+  const i = id.indexOf(':');
+  return i < 0 ? [id, ''] : [id.slice(0, i), id.slice(i + 1)];
+};
+// Also escapes what apps leave out when they turn text into a link, such as a closing bracket.
+const escaped = text =>
+  encodeURIComponent(text)
+    .replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase())
+    .replace(/%3A/g, ':');
+// The address of a view, or '' for home as it opens.
+function linkTo({ id = '', words = '', mood = '', sort = '' }) {
+  const more = new URLSearchParams(Object.entries({ q: words, mood, sort }).filter(([, value]) => value)).toString();
+  return id || more ? '#' + escaped(id) + (more && '?' + more) : '';
+}
+function readLink(hash) {
+  const text = hash.replace(/^#/, ''),
+    i = text.indexOf('?'),
+    more = new URLSearchParams(i < 0 ? '' : text.slice(i + 1));
+  let id = i < 0 ? text : text.slice(0, i);
+  try {
+    id = decodeURIComponent(id);
+  } catch {} // not one of ours, so nothing will be found under it
+  return { id, words: more.get('q') ?? '', mood: more.get('mood') ?? '', sort: more.get('sort') ?? '' };
+}
+// The id as the catalog spells it, also when a link differs in accents or capitals. Null if there is no such thing.
+const alone = ['', 'artists', 'all', 'loved', 'captured', 'backed', 'downloaded'];
+const namesIn = {
+  song: s => [s.id],
+  artist: s => [s.composer],
+  list: s => Object.keys(s.lists ?? {}),
+  genre: s => [s.genre],
+  mood: s => [s.mood],
+};
+function findId(id, songs) {
+  if (alone.includes(id)) return id;
+  const [kind, name] = split(id);
+  if (!Object.hasOwn(namesIn, kind) || !name) return null;
+  const names = [...new Set(songs.flatMap(namesIn[kind]))].filter(Boolean),
+    found = names.includes(name) ? name : names.find(n => plain(n) === plain(name));
+  return found === undefined ? null : `${kind}:${found}`;
+}

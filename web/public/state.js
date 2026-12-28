@@ -53,8 +53,7 @@ let people = saved('people', false); // leave out the songs Piano Player wrote i
 
 // ---- collections
 const inSeason = new Date().getMonth() === 11;
-const plain = t => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(),
-  by = new Intl.Collator('en', { sensitivity: 'base', numeric: true }).compare;
+const by = new Intl.Collator('en', { sensitivity: 'base', numeric: true }).compare;
 // A collection is 'all', 'loved', 'captured' (keys and pedal recorded as played),
 // 'backed' (other instruments on a backing track), or one of these kinds and a name, such as 'genre:jazz'.
 const kinds = {
@@ -67,14 +66,11 @@ const kinds = {
   genre: (s, name) => s.genre === name,
   list: (s, name) => name in (s.lists ?? {}),
   artist: (s, name) => s.composer === name,
+  song: (s, name) => s.id === name,
 };
 // No YouTube link is not a sign of a generated song: the Disklavier recordings have none either.
 const generated = s => /(^|\/ )Piano Player$/.test(s.composer),
   offered = () => (people ? songs.filter(s => !generated(s)) : songs);
-const split = id => {
-  const i = id.indexOf(':');
-  return i < 0 ? [id, ''] : [id.slice(0, i), id.slice(i + 1)];
-};
 const orders = {
   title: () => 0,
   artist: (a, b) => by(a.composer, b.composer),
@@ -96,6 +92,7 @@ function nameOf(id) {
     downloaded: 'Downloaded',
   };
   if (kind in fixed) return fixed[kind];
+  if (kind === 'song') return songs.find(s => s.id === name)?.title ?? '';
   if (kind === 'artist') return name;
   if (kind === 'list') return name.replace(/^Study Music 100$/, 'Study Music').split(' - ')[0];
   return name === 'film and tv' ? 'Film and TV' : name[0].toUpperCase() + name.slice(1);

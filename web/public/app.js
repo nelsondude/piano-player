@@ -2,18 +2,19 @@
 'use strict';
 $('play').onclick = $('miniplay').onclick = toggle;
 $('next').onclick = $('mininext').onclick = () => step(1);
-$('start').onclick = () => begin({ id: view, mood, sort });
+$('start').onclick = () =>
+  view.startsWith('song:') ? choose(songsIn({ id: view })[0]) : begin({ id: view, mood, sort });
 for (const m of ['', 'calm', 'flowing', 'lively']) {
   const b = make('button', { value: m, textContent: m ? nameOf('mood:' + m) : 'All' });
   b.onclick = () => {
     mood = m;
-    list();
+    refine();
   };
   $('moods').append(b);
 }
 $('sort').onchange = () => {
   sort = $('sort').value;
-  list();
+  refine();
 };
 $('back').onclick = () => {
   if (depth()) return history.back();
@@ -29,25 +30,42 @@ function reveal(on) {
   document.querySelector('main').inert = $('mini').inert = narrow.matches && on;
 }
 function openPlayer() {
-  if (!narrow.matches || document.body.classList.contains('player')) return;
-  history.pushState({ depth: depth() + 1, player: true }, '');
+  if (!narrow.matches || playerOpen()) return;
+  keepPlace();
+  history.pushState({ depth: depth() + 1, player: true, behind: asked(), y: scrollY }, '');
   reveal(true);
+  follow();
   $('close').focus({ preventScroll: true });
 }
 $('open').onclick = openPlayer;
 $('close').onclick = () => history.back();
 history.scrollRestoration = 'manual';
 addEventListener('popstate', () => {
-  const was = document.body.classList.contains('player');
+  const was = playerOpen();
   reveal(narrow.matches && !!history.state?.player);
-  if (was) $('open').focus({ preventScroll: true });
-  if (was || history.state?.player) return; // the songs behind the player haven't changed
+  if (was && !playerOpen()) $('open').focus({ preventScroll: true });
+  follow();
+  if (asked() === onScreen) return; // the songs behind the player haven't changed
   route();
   scrollTo(0, history.state?.y ?? 0);
 });
-narrow.onchange = () => reveal(document.body.classList.contains('player'));
-if (history.state?.player) history.replaceState({ depth: depth() }, '');
+narrow.onchange = () => reveal(playerOpen());
 reveal(false);
+let settling;
+addEventListener('scroll', () => {
+  clearTimeout(settling);
+  settling = setTimeout(keepPlace, 200); // for a reload: Chrome ignores it once the page is on its way out
+});
+// The player was open before a reload. It opens again once its song is back; without that, the song's own page does.
+function reopen() {
+  if (!history.state?.player || playerOpen()) return;
+  if (narrow.matches && current && 'song:' + current.song.id === readLink(location.hash).id) {
+    reveal(true);
+    return follow();
+  }
+  rewrite({ depth: depth() });
+  route();
+}
 $('connect').onclick = $('sound').onclick = () => {
   $('verdict').textContent = '';
   showOutput();
@@ -84,6 +102,16 @@ $('band').onclick = () => {
   else prepare();
 };
 $('band').setAttribute('aria-pressed', band);
+$('share').onclick = async () => {
+  const { id, title, composer } = current.song,
+    url = new URL(linkTo({ id: 'song:' + id }), location.origin).href;
+  try {
+    if (navigator.share) return await navigator.share({ title: `${title} · ${composer}`, url });
+    await navigator.clipboard.writeText(url);
+    $('share').textContent = 'Link copied';
+    setTimeout(() => ($('share').textContent = 'Share song'), 2000);
+  } catch {} // closed without sharing
+};
 $('love').onclick = () => current && love(current.song.id);
 $('seek').oninput = () => {
   dragging = true;
@@ -164,7 +192,7 @@ for (const event of ['online', 'offline'])
     check();
   });
 showOutput();
-$('search').oninput = list;
+$('search').oninput = refine;
 $('test').onclick = () =>
   play({ id: 'test', title: 'Piano test', composer: 'Three notes, ringing together', seconds: 6 });
 cache.set(
@@ -231,12 +259,16 @@ Promise.all([
     showOutput();
     if (!songsIn(source).length) source = { id: 'all' };
     route();
+    scrollTo(0, history.state?.y ?? 0);
     tidyDownloads();
     check();
     $('play').disabled = false;
     const last = saved('last', null),
       song = last && songs.find(s => s.id === last.id);
-    if (!song) return fill();
+    if (!song) {
+      reopen();
+      return fill();
+    }
     fill(song);
     eventsFor(song)
       .then(events => {
@@ -247,7 +279,8 @@ Promise.all([
         show();
         say('Press play to carry on');
       })
-      .catch(() => {});
+      .catch(() => {})
+      .then(reopen);
   })
   .catch(() => {
     $('note').textContent = 'The songs didn’t load. Check your connection and refresh.';

@@ -18,6 +18,7 @@ site, put its id in `exclude.txt`.
 | File in `public/` | Holds |
 | --- | --- |
 | `encoder.js` | Song to PianoDisc signal, run in workers |
+| `links.js` | Reading and writing the address of a view |
 | `state.js` | Settings, the catalog, and the collections songs are grouped into |
 | `offline.js` | Downloads: songs and the virtual piano's samples |
 | `virtual.js` | Song to audio on the virtual piano: which sample sounds when |
@@ -32,11 +33,11 @@ site, put its id in `exclude.txt`.
 They are plain scripts that share one scope and load in that order; there is no build step.
 
 Checks use [Vite+](https://viteplus.dev/guide/), set up in `vite.config.ts`: `npm run check` (format and lint), `npm run format`, and
-`npm test` (the virtual piano's reverb).
+`npm test` (the virtual piano's reverb, and links).
 
 Browser tests, with the local preview running (`cd test && npm i` once):
 
-    for t in people browse play taps radio queue align offline virtual seek tone rhodes downloads; do node test/site.mjs $t mini; done      # also: se, chrome
+    for t in people browse links play taps radio queue align offline virtual seek tone rhodes downloads; do node test/site.mjs $t mini; done      # also: se, chrome
 
 `downloads` proves the offline part by stopping the server: start `dev.mjs` yourself and pass its process id as `SERVER`.
 `WEBKIT` can name another WebKit build to run.
@@ -68,8 +69,13 @@ Browser tests, with the local preview running (`cd test && npm i` once):
   the next visit. Songs that aren't on the phone are dimmed and passed over. A Home Screen app and Safari don't share downloads.
 - **Softer / Louder** changes strike velocity. The phone's own volume sets the signal level and should stay put.
 - **Browsing:** the address after `#` is the screen: empty for home, `artists`, or a collection such as `genre:jazz`,
-  `list:<playlist>`, `artist:<name>`, `mood:calm`, `loved`, `captured`, `backed` or `all`. Mood and order filter inside a collection. Browsing
+  `list:<playlist>`, `artist:<name>`, `mood:calm`, `loved`, `captured`, `backed`, `downloaded` or `all`, or one song, `song:<id>`. Browsing
   never changes the queue; a play button or a song sets `source`, which the queue is filled from.
+- **Links:** search, mood and order follow a `?`, as in `#genre:jazz?q=blue&mood=calm&sort=short` (`sort` is `title`, `artist`, `short` or
+  `long`). They change the address in place; moving to another view adds to the history. The open player on a phone has the address of
+  the song that is on, and its title, artist and "Up next from" lead to their views. A link never starts or stops music. Names match without
+  accents or capitals, and one that is gone opens home and says so. The password page passes the link on. It all stays after the `#`, so
+  opening a link doesn't reload the page. `loved` and `downloaded` show what is on the phone that opens them; settings are not in links.
 - **Only real pianists:** the switch on home hides songs credited to Piano Player, everywhere. `offered()` is the list to show;
   `songs` stays complete, so downloads of hidden songs are kept.
 - **Queue:** `waiting` holds the songs someone queued. `place()` keeps them right after the current song in `queue`, which never

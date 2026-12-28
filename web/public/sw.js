@@ -6,6 +6,7 @@ const SHELL = [
   '/',
   '/style.css',
   '/encoder.js',
+  '/links.js',
   '/state.js',
   '/offline.js',
   '/player.js',

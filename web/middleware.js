@@ -5,6 +5,7 @@ export const config = { matcher: '/((?!icon\\.png|manifest\\.webmanifest).*)' };
 
 const YEAR = 31536000;
 
+// The browser keeps what is after the # to itself, so the form carries it to the page that opens.
 const page = (message, status) =>
   new Response(
     `<!DOCTYPE html><html lang="en"><meta charset="utf-8">
@@ -15,7 +16,8 @@ form{width:min(320px,calc(100vw - 40px));display:grid;gap:14px}h1{font:500 34px/
 input,button{font:inherit;padding:13px 14px;border-radius:10px;border:1px solid #57504f;background:#1f1c1d;color:inherit}
 button{background:#b3202f;border:0;color:#fff;font-weight:600;cursor:pointer}:focus-visible{outline:3px solid #f6f0e4;outline-offset:2px}</style>
 <form method="post" action="/login"><h1>Piano radio</h1><label for="p">Family password</label>
-<input id="p" name="password" type="password" autocomplete="current-password" required autofocus>${message ? `<p role="alert">${message}</p>` : ''}<button>Open</button></form></html>`,
+<input id="p" name="password" type="password" autocomplete="current-password" required autofocus>${message ? `<p role="alert">${message}</p>` : ''}<button>Open</button></form>
+<script>document.forms[0].action = '/login' + location.hash</script></html>`,
     { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } },
   );
 

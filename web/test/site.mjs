@@ -1,5 +1,5 @@
 // Drives the real site in a browser, muted. Start `SITE_PASSWORD=test-pass node dev.mjs` first, then:
-//   node test/site.mjs people|browse|play|taps|radio|queue|speed|align|offline|virtual|seek|tone|rhodes|downloads  mini|se|chrome
+//   node test/site.mjs people|browse|links|play|taps|radio|queue|speed|align|offline|virtual|seek|tone|rhodes|downloads  mini|se|chrome
 import assert from 'node:assert/strict';
 import { chromium, webkit, devices } from 'playwright-core';
 
@@ -14,7 +14,7 @@ const screens = {
 const browser = phone ? await webkit.launch({ executablePath: process.env.WEBKIT }) : await chromium.launch({ channel: 'chrome', args: ['--mute-audio'] });
 const context = await browser.newContext(screens[screen]);
 await context.addInitScript(phone => {
-  localStorage.opened = 'true';
+  try { localStorage.opened = 'true'; } catch {}                      // about:blank has none
   const play = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function () {
     if (phone) this.muted = true;                                   // Chrome has --mute-audio, and runs muted players slowly
@@ -63,6 +63,7 @@ const tests = {
     await until(() => playing && !generated(current.song), 'a pianist next');
     await page.fill('#search', 'bembe');
     assert.equal((await now()).songs, 0);
+    await page.fill('#search', '');
     await page.reload();
     await page.waitForSelector('#home .row');
     assert.equal((await count()).shown, after.shown, 'remembered');
@@ -121,7 +122,7 @@ const tests = {
     assert.match(await page.textContent('#note'), /Nothing matches/);
     await page.fill('#search', '');
 
-    await page.click('#home .tiles button >> nth=0');
+    await page.click('#home .tiles a >> nth=0');
     await page.locator('#list .heart').first().click();
     await page.reload();
     await page.waitForSelector('#list li');
@@ -134,6 +135,133 @@ const tests = {
     await page.reload();
     await page.waitForSelector('#home .row');
     assert.equal((await now()).view, '');
+  },
+  async links() {
+    const hash = () => page.evaluate(() => location.hash), length = () => page.evaluate(() => history.length);
+    const loaded = () => until(() => songs.length && !$('play').disabled && onScreen === asked(), 'the view');
+    const shown = () => page.$$eval('#list b', all => all.map(b => b.textContent));
+    const popped = async () => { await page.goBack(); await wait(350); };
+
+    // Filters and search are kept in place; Back leaves the view, and a reload keeps it.
+    await page.click('#home .tiles a:has-text("Jazz")');
+    const before = await length();
+    await page.click('#moods button:has-text("Calm")');
+    await page.selectOption('#sort', 'short');
+    await page.locator('#search').pressSequentially('b');
+    assert.equal(await hash(), '#genre:jazz?q=b&mood=calm&sort=short');
+    assert.equal(await length(), before);
+    const jazz = await shown();
+    const down = await page.evaluate(() => (scrollTo(0, 300), scrollY)); // a short list on a tall screen may not scroll
+    await wait(400);
+    await page.reload();
+    await loaded();
+    assert.deepEqual(await shown(), jazz);
+    assert.deepEqual(await page.evaluate(() => [$('search').value, mood, $('sort').value, scrollY]), ['b', 'calm', 'short', down]);
+    await popped();
+    assert.deepEqual([await hash(), (await now()).view], ['', '']);
+    await page.goForward();
+    await wait(300);
+    assert.deepEqual(await shown(), jazz);
+
+    // Opened from elsewhere: names with accents and other spellings, links from before, and what is gone.
+    const visitAs = async link => { await page.goto('about:blank'); await page.goto(url + '/' + link); await loaded(); return now(); };
+    const chopin = await visitAs('#artist:Fr%C3%A9d%C3%A9ric%20Chopin');
+    assert.ok(chopin.songs > 10);
+    assert.equal((await visitAs('#artist%3AFr%C3%A9d%C3%A9ric%20Chopin')).songs, chopin.songs);
+    assert.equal((await visitAs('#artist:frederic%20chopin')).songs, chopin.songs);
+    await back();                                                   // nothing of ours before it, so home
+    assert.deepEqual([page.url(), (await now()).view], [url + '/', '']);
+    for (const gone of ['#song:nope', '#list:Nope', '#%E0%A4%A', '#constructor']) {
+      assert.equal((await visitAs(gone)).view, '');
+      assert.match(await page.textContent('#note'), /isn’t here any more/);
+    }
+    await page.fill('#search', 'chopin');
+    assert.equal(await hash(), '#?q=chopin');
+    await visitAs('#artist:Piano%20Player');
+    await back();
+    await page.click('#peoplerow');
+    await visitAs('#artist:Piano%20Player');
+    assert.match(await page.textContent('#note'), /Only real pianists/);
+    await page.click('#peoplerow');
+    assert.equal((await now()).view, 'artist:Piano Player');
+
+    // A song's link shows it without playing; pressing play carries on with its genre.
+    const [one, two] = await page.evaluate(() => songs.filter(s => s.genre === 'jazz' && s.lists && s.seconds > 60 && artists().find(([n]) => n === s.composer)[1] > 1).map(s => ({ id: s.id, title: s.title, composer: s.composer })));
+    const link = '#song:' + one.id;
+    await visitAs(link);
+    assert.deepEqual([await page.textContent('#name'), await page.textContent('#count'), (await now()).sound], [one.title, one.composer, 'none']);
+    assert.ok((await page.locator('#more .row').count()) >= 3);
+    if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+    await page.click('#start');
+    await playing();
+    assert.deepEqual([(await now()).title, await page.evaluate(() => source.id)], [one.title, 'genre:jazz']);
+
+    // A link opened while it plays leaves the music alone.
+    const sound = await page.evaluate(() => live);
+    await page.evaluate(to => (location.hash = to), 'song:' + two.id);
+    await until(() => view.startsWith('song:') && $('name').textContent !== $('title').textContent, 'the other song');
+    assert.deepEqual([(await now()).title, (await now()).sound, await page.evaluate(() => live)], [one.title, 'song', sound]);
+
+    if (phone) {                                                    // the open player has the address of its song
+      await page.evaluate(() => go('mood:calm'));
+      await page.evaluate(() => scrollTo(0, 500));
+      await page.click('#open');
+      await wait(400);
+      assert.equal(await hash(), link);
+      assert.match(await page.title(), new RegExp('^' + one.title.slice(0, 5).replace(/\W/g, '.')));
+      const entries = await length();
+      await page.evaluate(() => $('next').click());
+      await until(`playing && location.hash === '#song:' + current.song.id && current.song.id !== ${JSON.stringify(one.id)}`, 'the address of the next song');
+      assert.equal(await length(), entries);
+      if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT.replace('.png', '-player.png') });
+      const at = await hash();
+      await page.reload();
+      await until(() => playerOpen(), 'the player again');
+      assert.deepEqual([await hash(), (await now()).sound, (await now()).view], [at, 'none', 'mood:calm']);
+      await page.click('#composer a');                              // to the artist, and back to the player, and to the songs
+      await until(() => view.startsWith('artist:') && !playerOpen(), 'the artist');
+      await wait(350);
+      await popped();
+      assert.deepEqual([await hash(), await page.evaluate(() => playerOpen())], [at, true]);
+      await page.click('#close');
+      await wait(400);
+      assert.deepEqual([await hash(), (await now()).view, (await now()).y], ['#mood:calm', 'mood:calm', 500]);
+      await page.click('#open');
+      await wait(400);
+      await page.click('#title a');
+      await until(() => view.startsWith('song:') && !playerOpen(), 'the page of the song');
+      await popped();
+      await page.click('#from');
+      await until(() => view === 'genre:jazz' && !playerOpen(), 'where the music is from');
+      await page.evaluate(() => { localStorage.removeItem('last'); });
+    } else {
+      await page.click('#composer a');
+      await until(() => view.startsWith('artist:'), 'the artist');
+    }
+
+    // The copied link.
+    await page.evaluate(() => { window.sent = null; Object.defineProperty(navigator, 'share', { configurable: true, value: async x => (window.sent = x) }); $('share').click(); });
+    assert.match(await page.evaluate(() => sent.url), /\/#song:[\w-]+$/);
+
+    // Before signing in: the password page passes the link on, also after a wrong password.
+    await context.clearCookies();
+    await page.goto('about:blank');
+    await page.goto(url + '/#artist:Fr%C3%A9d%C3%A9ric%20Chopin?sort=long');
+    for (const password of ['wrong', process.env.SITE_PASSWORD ?? 'test-pass']) {
+      await page.fill('#p', password);
+      await page.click('button');
+      await page.waitForLoadState();
+    }
+    await loaded();
+    assert.deepEqual([(await now()).view, await page.evaluate(() => sort)], ['artist:Frédéric Chopin', 'long']);
+
+    // Without internet.
+    if (process.env.SERVER) {
+      await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 8000 });
+      await until(async () => (await (await caches.open('shell')).keys()).length >= 18, 'the site saved');
+      await goOffline();
+      assert.equal((await visitAs(link)).view, 'song:' + one.id);
+    }
   },
   async play() {
     await page.click('#home .go:not(.quiet)');

@@ -1,10 +1,12 @@
 // Home, artists, and the songs of a collection.
 'use strict';
-// The address after # says what is on screen: nothing for home, 'artists', or a collection. Looking around
-// never changes what is playing. Only a play button or a song does.
+// links.js reads and writes the address of what is on screen: nothing for home, 'artists', or a collection. A song
+// is a collection of one. Looking around never changes what is playing. Only a play button or a song does.
 let view = '',
   mood = '',
   sort = '',
+  missing = '', // why home is showing instead of what the address asks for
+  onScreen = '', // the address that was drawn
   spotify = {}, // playlist name to its Spotify id
   picks = {}; // hand-picked playlists: name to { about, songs: { id: note } }
 const make = (tag, props, ...inside) => {
@@ -40,42 +42,37 @@ function row(id, size, main, about = '') {
   // opens on the left, plays on the right
   const name = nameOf(id),
     open = make(
-      'button',
-      { className: 'open' },
+      'a',
+      { className: 'open', href: linkTo({ id }) },
       make('b', { textContent: name }),
       make('small', { textContent: size ? songCount(size) + (about && ` · ${about}`) : 'Tap a heart to add one' }),
     );
   const start = make('button', { className: main ? 'go' : 'go quiet', disabled: !size }, icon('M8 4.5v15l12-7.5z'));
   start.setAttribute('aria-label', `Play ${name}`);
-  open.onclick = () => go(id);
   start.onclick = () => begin({ id });
   return make('li', { className: 'row' }, open, start);
 }
 function link(id, size) {
-  const b = make(
-    'button',
-    { className: 'open' },
+  const a = make(
+    'a',
+    { className: 'open', href: linkTo({ id }) },
     make('b', { textContent: id === 'artists' ? 'Artists' : nameOf(id) }),
     make('small', { textContent: id === 'artists' ? `${size} artists` : songCount(size) }),
     icon('M8.5 5 7 6.5 12.500 12 7 17.500 8.500 19l7-7z'),
   );
-  b.onclick = () => go(id);
-  return make('li', { className: 'row' }, b);
+  return make('li', { className: 'row' }, a);
 }
 function section(title, ...inside) {
   return make('section', {}, make('h3', { textContent: title }), ...inside);
 }
 function home() {
-  const tile = (id, size) => {
-    const b = make(
-      'button',
-      {},
+  const tile = (id, size) =>
+    make(
+      'a',
+      { href: linkTo({ id }) },
       make('b', { textContent: nameOf(id) }),
       ...(size ? [make('small', { textContent: size })] : []),
     );
-    b.onclick = () => go(id);
-    return b;
-  };
   const lists = playlists().filter(([name]) => !picks[name]);
   $('home').replaceChildren(
     ...(Object.keys(picks).length
@@ -110,6 +107,27 @@ function home() {
     section('Genres', make('div', { className: 'tiles' }, ...genres().map(([g, size]) => tile('genre:' + g, size)))),
   );
 }
+// What else there is around a song: its artist, playlists and genre.
+function around(song) {
+  const rows = [
+    'artist:' + song.composer,
+    ...Object.keys(song.lists ?? {}).map(n => 'list:' + n),
+    'genre:' + song.genre,
+  ]
+    .map(id => [id, songsIn({ id }).length])
+    .filter(([, size]) => size > 1)
+    .map(([id, size]) => row(id, size, false, { artist: 'Artist', list: 'Playlist', genre: 'Genre' }[split(id)[0]]));
+  return rows.length ? [section('More like this', make('ul', {}, ...rows))] : [];
+}
+function choose(song) {
+  if (song === current?.song) return want ? openPlayer() : toggle();
+  turn++;
+  // One song opened by itself carries on with its genre.
+  source = view.startsWith('song:') ? { id: 'genre:' + song.genre } : { id: view || 'all', mood, sort };
+  save('source', source);
+  fill(song);
+  play(song);
+}
 function list() {
   const words = plain($('search').value).split(/\s+/).filter(Boolean),
     has = text => words.every(w => text.includes(w));
@@ -141,7 +159,12 @@ function list() {
       .map(([id, size]) => row(id, size));
   $('home').hidden = !!view || searching;
   $('count').textContent =
-    view === 'artists' ? `${rows.length} ${rows.length === 1 ? 'artist' : 'artists'}` : songCount(found.length);
+    view === 'artists'
+      ? `${rows.length} ${rows.length === 1 ? 'artist' : 'artists'}`
+      : kind === 'song'
+        ? found[0].composer
+        : songCount(found.length);
+  $('more').replaceChildren(...(kind === 'song' ? around(found[0]) : []));
   $('start').disabled = !found.length;
   for (const b of $('moods').children) {
     b.setAttribute('aria-pressed', b.value === mood);
@@ -149,7 +172,7 @@ function list() {
   }
   const empty =
     !$('home').hidden || found.length || rows.length
-      ? ''
+      ? missing
       : view === 'loved' && !all.length
         ? 'No favorites yet. Tap a heart next to a song to add it.'
         : mood
@@ -177,14 +200,7 @@ function list() {
         make('span', { textContent: song.composer }),
       );
       if (song.backing) go.children[1].append(make('i', { textContent: song.part ?? 'Backing' }));
-      go.onclick = () => {
-        if (song === current?.song) return want ? openPlayer() : toggle();
-        turn++;
-        source = { id: view || 'all', mood, sort };
-        save('source', source);
-        fill(song);
-        play(song);
-      };
+      go.onclick = () => choose(song);
       const remark = kind === 'list' && picks[name]?.songs[song.id];
       if (remark) go.append(make('p', { textContent: remark }));
       add.className = 'queue';
@@ -205,12 +221,17 @@ function list() {
 }
 // Draws the screen the address asks for.
 function route() {
-  let id = '';
-  try {
-    id = decodeURIComponent(location.hash.slice(1));
-  } catch {}
-  view = id === 'artists' || (id && songsIn({ id }).length) || id === 'loved' || id === 'downloaded' ? id : '';
-  mood = sort = '';
+  if (!songs.length) return; // still loading
+  onScreen = asked();
+  const link = readLink(onScreen),
+    id = findId(link.id, songs),
+    some = ['', 'artists', 'loved', 'downloaded'].includes(id) || (id && songsIn({ id }).length);
+  view = some ? id : '';
+  missing = some
+    ? ''
+    : id && people
+      ? 'That link leads to music Piano Player generated. Turn off Only real pianists to see it.'
+      : 'That link leads to something that isn’t here any more.';
   const [kind] = split(view),
     ways =
       view === 'artists'
@@ -231,16 +252,19 @@ function route() {
           ];
   $('brand').hidden = $('peoplerow').hidden = !!view;
   $('head').hidden = $('sort').hidden = !view;
+  $('find').hidden = kind === 'song';
   $('start').hidden = view === 'artists';
-  $('moods').hidden = !view || view === 'artists' || kind === 'mood';
+  $('moods').hidden = !view || view === 'artists' || kind === 'mood' || kind === 'song';
+  mood = !$('moods').hidden && [...$('moods').children].some(b => b.value === link.mood) ? link.mood : '';
+  sort = view && ways.some(([value]) => value === link.sort) ? link.sort : '';
   $('sort').replaceChildren(...ways.map(([value, text]) => make('option', { value, textContent: text })));
-  $('sort').value = '';
-  $('search').value = history.state?.words ?? '';
+  $('sort').value = sort;
+  $('search').value = some && kind !== 'song' ? link.words : '';
   $('search').placeholder = !view ? 'Search songs and artists' : view === 'artists' ? 'Search artists' : 'Search here';
   $('search').setAttribute('aria-label', $('search').placeholder);
   $('name').textContent = view === 'artists' ? 'Artists' : view ? nameOf(view) : '';
   $('start').setAttribute('aria-label', `Play ${$('name').textContent}`);
-  document.title = view ? `${$('name').textContent} · Piano radio` : 'Piano radio';
+  showPageTitle();
   const onSpotify = kind === 'list' && spotify[split(view)[1]];
   $('listlink').hidden = !onSpotify;
   $('listlink').href = `https://open.spotify.com/playlist/${onSpotify}`;
@@ -248,11 +272,53 @@ function route() {
   list();
   showDownloads();
 }
-const depth = () => history.state?.depth ?? 0;
-function go(id) {
-  history.replaceState({ ...history.state, words: $('search').value, y: scrollY }, '');
-  history.pushState({ depth: depth() + 1 }, '', '#' + encodeURIComponent(id));
+
+// ---- the address
+// Every entry in the history knows how many of ours came before it (`depth`) and how far down it was (`y`). The open
+// player has the address of its song, and remembers the address of the songs it covers (`behind`).
+const depth = () => history.state?.depth ?? 0,
+  asked = () => (history.state?.player ? history.state.behind : location.hash);
+const playerOpen = () => document.body.classList.contains('player');
+function rewrite(state, address = location.hash) {
+  try {
+    history.replaceState(state, '', address || location.pathname);
+  } catch {} // Safari refuses after 100 in a few seconds
+}
+const keepPlace = () => rewrite({ ...history.state, y: scrollY });
+// Searching, filtering and ordering change the address in place, so Back leaves the view.
+function refine() {
+  if (!songs.length) return;
+  missing = '';
+  rewrite({ depth: depth() }, linkTo({ id: view, words: $('search').value, mood, sort }));
+  onScreen = location.hash;
+  list();
+}
+function visit(address) {
+  if (address !== asked()) {
+    keepPlace();
+    history.pushState({ depth: depth() + 1 }, '', address || location.pathname);
+  } else if (playerOpen()) return history.back(); // it is right behind the player
+  reveal(false);
   route();
   scrollTo(0, 0);
   $('name').focus({ preventScroll: true });
+}
+const go = id => visit(linkTo({ id }));
+// Links are real ones, so they can be copied and opened in a new tab. A plain click stays on this page.
+document.addEventListener('click', event => {
+  const a = event.target.closest('a[href^="#"]');
+  if (!a || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  visit(a.hash);
+});
+// While the player is open the address is the song that is on.
+function follow() {
+  const song = current?.song;
+  if (playerOpen() && history.state?.player && song && song.id !== 'test')
+    rewrite(history.state, linkTo({ id: 'song:' + song.id }));
+  showPageTitle();
+}
+function showPageTitle() {
+  const name = (playerOpen() && current?.song.title) || $('name').textContent;
+  document.title = name ? `${name} · Piano radio` : 'Piano radio';
 }

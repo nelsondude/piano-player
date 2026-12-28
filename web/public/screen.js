@@ -23,6 +23,8 @@ function next() {
   const coming = [];
   for (let i = 1; i <= Math.min(Math.max(8, waiting.length + 3), queue.length - 1); i++) coming.push(upcoming(i));
   $('after').hidden = !coming.length;
+  $('from').textContent = `from ${nameOf(source.id)}`;
+  $('from').href = linkTo(source);
   $('upnext').replaceChildren(
     ...coming.map(song => {
       const li = document.createElement('li'),
@@ -48,11 +50,21 @@ function buttons() {
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = want ? 'playing' : 'paused';
   showAlign();
 }
+// A name that leads to its view, if it has one.
+function naming(a, text, id) {
+  a.textContent = text;
+  if (id) a.href = linkTo({ id });
+  else a.removeAttribute('href');
+}
 function show() {
   const song = current?.song;
-  $('title').textContent = $('minititle').textContent = song?.title ?? 'Choose some music';
+  const real = song && song.id !== 'test';
+  $('minititle').textContent = song?.title ?? 'Choose some music';
+  naming($('title').firstChild, $('minititle').textContent, real && 'song:' + song.id);
   $('mini').hidden = !song && !pending;
-  $('composer').textContent = song?.composer || '\u00a0';
+  naming($('composer').firstChild, song?.composer || '\u00a0', real && song.composer && 'artist:' + song.composer);
+  $('share').hidden = !real;
+  follow();
   buttons();
   $('band').hidden = !song?.backing;
   $('alignsong').hidden = !song?.backing || virtual();
@@ -121,7 +133,7 @@ function showDownloads() {
   const list = view && view !== 'artists' ? songsIn({ id: view }) : [],
     here = list.filter(kept).length,
     all = !!list.length && list.every(s => wanted.has(s.id));
-  $('keep').hidden = !list.length || !globalThis.caches;
+  $('keep').hidden = !list.length || view.startsWith('song:') || !globalThis.caches;
   $('keep').setAttribute('aria-pressed', all);
   $('keep').setAttribute('aria-label', `${all ? 'Remove download of' : 'Download'} ${$('name').textContent}`);
   $('kept').textContent = !all ? '' : here < list.length ? ` · ${here} downloaded` : ' · Downloaded';
