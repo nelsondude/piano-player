@@ -184,6 +184,50 @@ header h1 {
   padding: 0 30px 0 12px;
   background: var(--chevron) right 10px center/14px no-repeat var(--panel);
 }
+#peoplerow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  margin: 12px 0 0;
+  cursor: pointer;
+}
+#peoplerow small {
+  display: block;
+  color: var(--dim);
+}
+#people {
+  flex: none;
+  appearance: none;
+  width: 50px;
+  height: 30px;
+  margin: 0;
+  border-radius: 15px;
+  background: var(--line);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+#people::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 3px;
+  border-radius: 50%;
+  background: var(--ivory);
+  transition: transform 0.15s;
+}
+#people:checked {
+  background: var(--felt);
+}
+#people:checked::before {
+  transform: translateX(20px);
+}
+#people:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
 .split {
   display: grid;
   grid-auto-flow: column;

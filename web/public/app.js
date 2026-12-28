@@ -67,6 +67,14 @@ $('shuffle').onclick = () => {
   $('shuffle').setAttribute('aria-pressed', shuffle);
   fill(current?.song.id === 'test' ? null : current?.song);
 };
+$('people').checked = people;
+$('people').onchange = () => {
+  people = $('people').checked;
+  save('people', people);
+  if (!songsIn(source).length) source = { id: 'all' };
+  fill(current?.song.id === 'test' ? null : current?.song); // the song playing now may finish
+  route();
+};
 $('band').onclick = () => {
   band = !band;
   save('band', band);

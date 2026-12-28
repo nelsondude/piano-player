@@ -1,5 +1,5 @@
 // Drives the real site in a browser, muted. Start `SITE_PASSWORD=test-pass node dev.mjs` first, then:
-//   node test/site.mjs browse|play|taps|radio|queue|speed|align|offline|virtual|seek|tone|rhodes|downloads  mini|se|chrome
+//   node test/site.mjs people|browse|play|taps|radio|queue|speed|align|offline|virtual|seek|tone|rhodes|downloads  mini|se|chrome
 import assert from 'node:assert/strict';
 import { chromium, webkit, devices } from 'playwright-core';
 
@@ -48,6 +48,27 @@ const open = name => page.click(`#home .open:has-text("${name}")`);
 const back = () => page.click('#back');
 
 const tests = {
+  async people() {
+    const count = () => page.evaluate(() => ({ all: songs.length, shown: offered().length, row: $('home').textContent }));
+    const before = await count();
+    assert.equal(before.shown, before.all);
+    assert.ok(await page.evaluate(() => (begin({ id: 'artist:Piano Player' }), generated(queue[at + 1] ?? queue[at]))));
+    await playing();
+    await page.click('#peoplerow');
+    const after = await count();
+    assert.ok(after.shown < after.all && after.row.includes(`${after.shown} songs`), 'the count follows');
+    assert.equal(await page.evaluate(() => queue.filter(generated).length), 1, 'only the song playing now stays');
+    assert.ok(await page.evaluate(() => songs.filter(s => s.captured).every(s => offered().includes(s))), 'people on a Disklavier stay');
+    await page.evaluate(() => $('next').click());
+    await until(() => playing && !generated(current.song), 'a pianist next');
+    await page.fill('#search', 'bembe');
+    assert.equal((await now()).songs, 0);
+    await page.reload();
+    await page.waitForSelector('#home .row');
+    assert.equal((await count()).shown, after.shown, 'remembered');
+    await page.click('#peoplerow');
+    assert.equal((await count()).shown, before.all);
+  },
   async browse() {
     await open('Relaxing Piano Solo');
     const all = await now();

@@ -20,7 +20,7 @@ const songCount = n => `${n} ${n === 1 ? 'song' : 'songs'}`,
   };
 function tally(of) {
   const sizes = new Map();
-  for (const s of songs) for (const key of of(s)) sizes.set(key, (sizes.get(key) ?? 0) + 1);
+  for (const s of offered()) for (const key of of(s)) sizes.set(key, (sizes.get(key) ?? 0) + 1);
   return [...sizes];
 }
 const artists = () => tally(s => [s.composer]),
@@ -85,9 +85,10 @@ function home() {
             make(
               'ul',
               {},
-              ...Object.entries(picks).map(([name, { about }]) =>
-                row('list:' + name, songsIn({ id: 'list:' + name }).length, false, about),
-              ),
+              ...Object.entries(picks)
+                .map(([name, { about }]) => [name, songsIn({ id: 'list:' + name }).length, about])
+                .filter(([, size]) => size)
+                .map(([name, size, about]) => row('list:' + name, size, false, about)),
             ),
           ),
         ]
@@ -95,7 +96,7 @@ function home() {
     make(
       'ul',
       {},
-      row('all', songs.length, true),
+      row('all', offered().length, true),
       row('loved', songsIn({ id: 'loved' }).length),
       ...(wanted.size ? [row('downloaded', songsIn({ id: 'downloaded' }).length)] : []),
       link('artists', artists().length),
@@ -113,12 +114,12 @@ function list() {
   const words = plain($('search').value).split(/\s+/).filter(Boolean),
     has = text => words.every(w => text.includes(w));
   const collection = view && view !== 'artists',
-    all = collection ? songsIn({ id: view }) : songs,
+    all = collection ? songsIn({ id: view }) : offered(),
     searching = words.length > 0;
   const found = collection
     ? songsIn({ id: view, mood, sort }).filter(s => has(s.key))
     : !view && searching
-      ? songs.filter(s => has(s.key))
+      ? offered().filter(s => has(s.key))
       : [];
   const [kind, name] = split(view);
   let rows = [];
@@ -228,7 +229,7 @@ function route() {
             ['short', 'Shortest'],
             ['long', 'Longest'],
           ];
-  $('brand').hidden = !!view;
+  $('brand').hidden = $('peoplerow').hidden = !!view;
   $('head').hidden = $('sort').hidden = !view;
   $('start').hidden = view === 'artists';
   $('moods').hidden = !view || view === 'artists' || kind === 'mood';

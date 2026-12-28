@@ -36,7 +36,7 @@ Checks use [Vite+](https://viteplus.dev/guide/), set up in `vite.config.ts`: `np
 
 Browser tests, with the local preview running (`cd test && npm i` once):
 
-    for t in browse play taps radio queue align offline virtual seek tone rhodes downloads; do node test/site.mjs $t mini; done      # also: se, chrome
+    for t in people browse play taps radio queue align offline virtual seek tone rhodes downloads; do node test/site.mjs $t mini; done      # also: se, chrome
 
 `downloads` proves the offline part by stopping the server: start `dev.mjs` yourself and pass its process id as `SERVER`.
 `WEBKIT` can name another WebKit build to run.
@@ -70,6 +70,8 @@ Browser tests, with the local preview running (`cd test && npm i` once):
 - **Browsing:** the address after `#` is the screen: empty for home, `artists`, or a collection such as `genre:jazz`,
   `list:<playlist>`, `artist:<name>`, `mood:calm`, `loved`, `captured`, `backed` or `all`. Mood and order filter inside a collection. Browsing
   never changes the queue; a play button or a song sets `source`, which the queue is filled from.
+- **Only real pianists:** the switch on home hides songs credited to Piano Player, everywhere. `offered()` is the list to show;
+  `songs` stays complete, so downloads of hidden songs are kept.
 - **Queue:** `waiting` holds the songs someone queued. `place()` keeps them right after the current song in `queue`, which never
   holds a song twice. They outlast picking another song, but not reloading the page.
 - **YouTube links:** `build.py` takes the video id from a song's `source` in the library: the recording it was converted from.

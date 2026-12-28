@@ -49,6 +49,7 @@ const virtual = () => output === 'virtual',
   levelKey = () => (virtual() ? 'mix' : 'level'); // the backing's volume is set apart for each
 let level = saved(levelKey(), 1); // how loud the speakers are
 const loved = new Set(saved('loved', []));
+let people = saved('people', false); // leave out the songs Piano Player wrote itself
 
 // ---- collections
 const inSeason = new Date().getMonth() === 11;
@@ -67,6 +68,9 @@ const kinds = {
   list: (s, name) => name in (s.lists ?? {}),
   artist: (s, name) => s.composer === name,
 };
+// No YouTube link is not a sign of a generated song: the Disklavier recordings have none either.
+const generated = s => /(^|\/ )Piano Player$/.test(s.composer),
+  offered = () => (people ? songs.filter(s => !generated(s)) : songs);
 const split = id => {
   const i = id.indexOf(':');
   return i < 0 ? [id, ''] : [id.slice(0, i), id.slice(i + 1)];
@@ -79,7 +83,7 @@ const orders = {
 }; // the catalog is in title order
 function songsIn({ id, mood, sort }) {
   const [kind, name] = split(id),
-    found = songs.filter(s => kinds[kind]?.(s, name) && (!mood || s.mood === mood));
+    found = offered().filter(s => kinds[kind]?.(s, name) && (!mood || s.mood === mood));
   return found.sort(orders[sort] ?? (kind === 'list' ? (a, b) => a.lists[name] - b.lists[name] : orders.title));
 }
 function nameOf(id) {
