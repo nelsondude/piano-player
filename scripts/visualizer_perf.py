@@ -25,6 +25,8 @@ if 'AuroraMetalView(' not in source:
     source = source.replace('        var context = original', '        AuroraFrameProbe.presented(ProcessInfo.processInfo.systemUptime)\n        var context = original')
 else:
     source += '\n' + (root / 'macos/AuroraRenderer.swift').read_text()
+if 'LibraryView(' in source:
+    source += '\n' + (root / 'macos/LibraryView.swift').read_text()
 if args.immersive:
     source = source.replace('@State private var immersiveVisualizer = false', '@State private var immersiveVisualizer = true')
 source += r'''

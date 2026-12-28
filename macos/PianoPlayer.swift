@@ -155,10 +155,15 @@ final class Player: ObservableObject {
     @Published var autoOptions = UserDefaults.standard.dictionary(forKey: "autoOptions") as? [String: [String]] ?? [:]
     @Published var touch = UserDefaults.standard.object(forKey: "touch") as? Double ?? 0.5
     @Published var outputMode = UserDefaults.standard.string(forKey: "outputMode") ?? "instrument"
+    /// MIDI-only and PianoDisc output never load the instrument plug-in.
+    var usesInstrument: Bool { outputMode == "instrument" || outputMode == "both" }
     @Published var showKeyboard = UserDefaults.standard.object(forKey: "showKeyboard") as? Bool ?? true
     let visualState = PerformanceVisualState()
     @Published var history = PieceRecord.load()
     @Published var currentPieceID: String?
+    /// Set while a library piece is current; nil while playing original music.
+    @Published private(set) var libraryPiece: LibraryPiece?
+    private var libraryQueue: [LibraryPiece] = []
     @Published var editorVisible = false
     @Published var editorOpening = false
     @Published var pluginPath: String
@@ -195,8 +200,10 @@ final class Player: ObservableObject {
     var active: Bool { ["loading", "playing", "paused", "stopping"].contains(state) }
     var canReplayHistory: Bool { !["loading", "playing", "stopping"].contains(state) }
     var parametersLocked: Bool { ["loading", "playing", "preparing", "stopping"].contains(state) }
+    var libraryBusy: Bool { state == "loading" || state == "stopping" }
     var currentDuration: Double {
         guard let id = currentPieceID else { return 0 }
+        if let piece = libraryPiece, piece.id == id { return piece.duration }
         return history.first(where: { $0.id == id })?.duration ?? 0
     }
     var currentMeter: String? {
@@ -204,7 +211,8 @@ final class Player: ObservableObject {
         return history.first(where: { $0.id == id })?.meter
     }
     var previousPieceID: String? {
-        history.first(where: { $0.id != currentPieceID })?.id
+        if let piece = libraryPiece { return piece.id }
+        return history.first(where: { $0.id != currentPieceID })?.id
     }
     var instrumentName: String {
         Self.pluginName(pluginPath)
@@ -496,6 +504,19 @@ final class Player: ObservableObject {
                 let tonic = event["tonic"] as? Int
                 let names = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"]
                 let mood = tonic.map { names[(($0 % 12) + 12) % 12] + " " + mode } ?? mode
+                if let id = event["library_id"] as? String {
+                    let piece = LibraryPiece(id: id, title: event["title"] as? String ?? "",
+                                             composer: event["composer"] as? String ?? "",
+                                             duration: event["duration"] as? Double ?? 0)
+                    libraryPiece = piece
+                    sections = []
+                    currentPieceID = id
+                    playbackOffset = event["position"] as? Double ?? 0
+                    currentPieceStartedAt = Date()
+                    detail = "\(piece.title) · \(piece.composer)"
+                    continue
+                }
+                libraryPiece = nil
                 remember(event)
                 detail = "\(style == "Auto" ? "Original" : style) piano · \(mood.isEmpty ? "continuous play" : mood)"
             case "paused":
@@ -587,11 +608,11 @@ final class Player: ObservableObject {
     }
 
     func currentPosition(for id: String, at date: Date = Date()) -> Double {
-        guard id == currentPieceID,
-              let piece = history.first(where: { $0.id == id }) else { return 0 }
-        if state == "paused" { return min(piece.duration, max(0, playbackOffset)) }
+        let duration = currentDuration
+        guard id == currentPieceID, duration > 0 else { return 0 }
+        if state == "paused" { return min(duration, max(0, playbackOffset)) }
         guard state == "playing", let started = currentPieceStartedAt else { return 0 }
-        return min(piece.duration, max(0, playbackOffset + date.timeIntervalSince(started)))
+        return min(duration, max(0, playbackOffset + date.timeIntervalSince(started)))
     }
 
     private func syncFeedback(_ piece: PieceRecord) {
@@ -695,7 +716,8 @@ final class Player: ObservableObject {
                         "output_mode": outputMode]) else { return }
             state = "preparing"
             detail = outputMode == "midi" ? "Preparing MIDI… Play whenever you’re ready."
-                                          : "Warming your piano… Play whenever you’re ready."
+                   : outputMode == "pianodisc" ? "Preparing PianoDisc… Play whenever you’re ready."
+                   : "Warming your piano… Play whenever you’re ready."
         } catch {
             state = "error"
             detail = error.localizedDescription
@@ -744,7 +766,44 @@ final class Player: ObservableObject {
         state = "stopping"
     }
 
+    /// Play performed MIDI files in order, starting at `index`; the queue repeats.
+    func playLibrary(_ queue: [LibraryPiece], at index: Int) {
+        guard !queue.isEmpty, !libraryBusy else { return }
+        let start = (index % queue.count + queue.count) % queue.count
+        do {
+            customizationPreparation?.cancel()
+            wantsPlayback = true
+            try startEngine()
+            send(["command": "volume", "value": volume])
+            guard send(["command": "library", "piece_ids": (queue[start...] + queue[..<start]).map(\.id),
+                        "output_mode": outputMode]) else { return }
+            libraryQueue = queue
+            clearKeyboard()
+            state = "loading"
+            detail = "Preparing \(queue[start].title)…"
+        } catch {
+            wantsPlayback = false
+            state = "error"
+            detail = error.localizedDescription
+        }
+    }
+
+    private func stepLibrary(_ step: Int) -> Bool {
+        guard let piece = libraryPiece,
+              let index = libraryQueue.firstIndex(where: { $0.id == piece.id }) else { return false }
+        playLibrary(libraryQueue, at: index + step)
+        return true
+    }
+
+    /// Leave the library and return to newly composed music.
+    func playOriginal() {
+        guard !libraryBusy else { return }
+        libraryPiece = nil
+        next()
+    }
+
     func previous() {
+        if stepLibrary(-1) { return }
         guard let id = previousPieceID, state != "loading", state != "stopping" else { return }
         do {
             customizationPreparation?.cancel()
@@ -763,6 +822,7 @@ final class Player: ObservableObject {
     }
 
     func next() {
+        if stepLibrary(1) { return }
         guard state != "loading", state != "stopping" else { return }
         do {
             customizationPreparation?.cancel()
@@ -1308,6 +1368,7 @@ struct PlayerView: View {
     @State private var enteredFullScreenForAurora = false
     @State private var personalizationExpanded = false
     @State private var showingHistory = false
+    @Environment(\.openWindow) private var openWindow
     @State private var feedbackTarget: FeedbackNoteTarget?
     private let choices = [("auto", "A little of everything"), ("spacious", "Spacious"),
                            ("lyrical", "Lyrical"), ("flowing", "Flowing"),
@@ -1650,6 +1711,17 @@ struct PlayerView: View {
             }
             HStack(spacing: 14) {
                 Button {
+                    openWindow(id: "library")
+                } label: {
+                    Label("Library", systemImage: "music.note.list")
+                }
+                .help("Play real pieces from your MIDI library")
+                if player.libraryPiece != nil {
+                    Button("Original music", action: player.playOriginal)
+                        .disabled(player.libraryBusy)
+                        .help("Return to newly composed pieces")
+                }
+                Button {
                     showingHistory = true
                 } label: {
                     Label("History", systemImage: "clock.arrow.circlepath")
@@ -1724,10 +1796,13 @@ struct PlayerView: View {
             Divider()
             singleChoiceControl("Output", value: player.outputMode,
                                 choices: [("instrument", "Instrument"), ("midi", "MIDI"),
-                                          ("both", "Both")], disabled: player.active,
+                                          ("both", "Both"), ("pianodisc", "PianoDisc")],
+                                disabled: player.active,
                                 onChange: player.changeOutputMode)
             Text(player.outputMode == "midi"
                  ? "Sends expressive notes and sustain through the Piano Player virtual MIDI port."
+                 : player.outputMode == "pianodisc"
+                 ? "Plays a PianoDisc player piano: sends its encoded control signal to the audio output selected in macOS, such as a Bluetooth receiver on the piano. Leave the Mac's volume at a level that works and use this app's volume slider for loudness: it changes how hard the keys strike, never the pedal."
                  : player.outputMode == "both"
                  ? "Plays through System Default and sends the same performance over MIDI."
                  : "System Default: follows the audio output selected in macOS.")
@@ -1860,15 +1935,15 @@ struct PlayerView: View {
                                     choices: player.availablePluginPaths.map { path in
                                         (path, URL(fileURLWithPath: path).deletingPathExtension().lastPathComponent)
                                     },
-                                    disabled: player.outputMode == "midi" || player.active ||
+                                    disabled: !player.usesInstrument || player.active ||
                                         player.editorVisible || player.editorOpening,
                                     onChange: player.selectInstrument)
                     .help(player.pluginPath)
                 Button("Browse for VST3…", action: player.chooseInstrument)
-                    .disabled(player.outputMode == "midi" || player.active || player.editorVisible || player.editorOpening)
+                    .disabled(!player.usesInstrument || player.active || player.editorVisible || player.editorOpening)
                     .help("Choose a VST3 outside the standard system or user plug-in folders.")
                 Button(player.editorVisible ? "Close instrument" : "Instrument…", action: player.toggleEditor)
-                    .disabled(player.outputMode == "midi" || player.editorOpening)
+                    .disabled(!player.usesInstrument || player.editorOpening)
                     .help("Open the piano instrument to adjust its sound.")
                 if player.editorVisible {
                     Text("Changes in the instrument are heard as it plays.")
@@ -1895,7 +1970,7 @@ struct PlayerView: View {
                 Image(systemName: "speaker.fill").foregroundStyle(.secondary).accessibilityHidden(true)
                 Slider(value: Binding(get: { player.volume }, set: { player.changeVolume($0) }), in: 0...1)
                     .accessibilityLabel("Volume")
-                    .disabled(player.outputMode == "midi")
+                    .disabled(!player.usesInstrument && player.outputMode != "pianodisc")
                 Image(systemName: "speaker.wave.3.fill").foregroundStyle(.secondary).accessibilityHidden(true)
             }
             Button("Panic · Release all notes", action: player.panic)
@@ -2090,5 +2165,8 @@ struct PianoPlayerApp: App {
                     Button("Show Diagnostics…") { delegate.player.showDiagnostics() }
                 }
             }
+        Window("Library", id: "library") { LibraryView(player: delegate.player) }
+            .defaultSize(width: 1_180, height: 800)
+            .keyboardShortcut("l", modifiers: .command)
     }
 }

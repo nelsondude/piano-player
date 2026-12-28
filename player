@@ -17,7 +17,8 @@ if existing.exists() and plistlib.loads(existing.read_bytes()).get('CFBundleIden
     raise SystemExit('A different Piano Player.app already exists; choose another installation path.')
 for name in ('pyproject.toml','uv.lock'):
     shutil.copy2(root/name,engine/name)
-(engine/'.python-version').write_text(f'{sys.version_info.major}.{sys.version_info.minor}\n')
+# The app launches python3.12 by name, whatever version the development venv uses.
+(engine/'.python-version').write_text('3.12\n')
 for stale in (engine/'piano_player').glob('*.py'):
     if not (root/'piano_player'/stale.name).exists():
         stale.unlink()
@@ -76,8 +77,8 @@ if [[ ! -x "$PIANO_ENGINE/python/bin/python3.12" ]]; then
 fi
 (cd "$PIANO_ENGINE" && ./python/bin/python3.12 -c 'import piano_player.desktop, numpy, pedalboard, rtmidi, sounddevice, soundfile')
 rm -rf "$PIANO_ENGINE/.venv"
-if [[ ! -f "$PIANO_BINARY" || "$PIANO_ROOT/player" -nt "$PIANO_BINARY" || macos/PianoPlayer.swift -nt "$PIANO_BINARY" || macos/AuroraRenderer.swift -nt "$PIANO_BINARY" ]]; then
-  swiftc -O -target "$(uname -m)-apple-macosx13.0" -swift-version 5 -parse-as-library macos/PianoPlayer.swift macos/AuroraRenderer.swift -o "$PIANO_BINARY" -framework SwiftUI -framework AppKit
+if [[ ! -f "$PIANO_BINARY" || "$PIANO_ROOT/player" -nt "$PIANO_BINARY" || macos/PianoPlayer.swift -nt "$PIANO_BINARY" || macos/AuroraRenderer.swift -nt "$PIANO_BINARY" || macos/LibraryView.swift -nt "$PIANO_BINARY" ]]; then
+  swiftc -O -target "$(uname -m)-apple-macosx13.0" -swift-version 5 -parse-as-library macos/PianoPlayer.swift macos/AuroraRenderer.swift macos/LibraryView.swift -o "$PIANO_BINARY" -framework SwiftUI -framework AppKit
 fi
 codesign --force --sign - "$PIANO_APP" >/dev/null 2>&1
 if [[ "${1:-}" != "--build-only" ]]; then

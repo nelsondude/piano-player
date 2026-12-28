@@ -1,5 +1,5 @@
 // Drives the real site in a browser, muted. Start `SITE_PASSWORD=test-pass node dev.mjs` first, then:
-//   node test/site.mjs browse|play|taps|radio|offline  mini|se|chrome
+//   node test/site.mjs browse|play|taps|radio|queue|speed|align|offline|virtual|seek|tone|rhodes|downloads  mini|se|chrome
 import assert from 'node:assert/strict';
 import { chromium, webkit, devices } from 'playwright-core';
 
@@ -11,18 +11,18 @@ const screens = {
   se: { ...devices['iPhone SE'], viewport: { width: 320, height: 568 } },
   chrome: { viewport: { width: 1280, height: 800 } },
 };
-const browser = phone ? await webkit.launch() : await chromium.launch({ channel: 'chrome', args: ['--mute-audio'] });
+const browser = phone ? await webkit.launch({ executablePath: process.env.WEBKIT }) : await chromium.launch({ channel: 'chrome', args: ['--mute-audio'] });
 const context = await browser.newContext(screens[screen]);
-await context.addInitScript(() => {
+await context.addInitScript(phone => {
   localStorage.opened = 'true';
   const play = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function () {
-    this.muted = true;
+    if (phone) this.muted = true;                                   // Chrome has --mute-audio, and runs muted players slowly
     return play.call(this);
   };
   window.ends = 0;
   document.addEventListener('ended', () => window.ends++, true);
-});
+}, phone);
 const page = await context.newPage();
 page.setDefaultTimeout(8000);
 const errors = [];
@@ -105,8 +105,8 @@ const tests = {
     await page.reload();
     await page.waitForSelector('#list li');
     await back();
-    assert.match(await page.textContent('#home .row >> nth=1'), /1 song$/);
-    await page.click('#home .go >> nth=1');                         // plays favorites in one tap
+    assert.match(await page.textContent('#home .row:has-text("Favorites")'), /1 song$/);
+    await page.click('#home .row:has-text("Favorites") .go');                         // plays favorites in one tap
     await playing();
     assert.equal((await now()).queue, 1);
     await page.goto(url + '/#genre%3Anope');
@@ -115,7 +115,7 @@ const tests = {
     assert.equal((await now()).view, '');
   },
   async play() {
-    await page.click('#home .go');
+    await page.click('#home .go:not(.quiet)');
     await playing();
     await wait(1500);
     await toggle();
@@ -139,7 +139,7 @@ const tests = {
     await until(() => playing && /Clair/.test($('title').textContent), 'picked song');
   },
   async taps() {
-    await page.click('#home .go');
+    await page.click('#home .go:not(.quiet)');
     await toggle();                                                 // while it is still getting ready
     await wait(1500);
     assert.equal((await now()).button, 'Play');
@@ -159,7 +159,7 @@ const tests = {
   },
   async radio() {
     await page.evaluate(() => { window.requestAnimationFrame = () => 0; });   // a hidden page gets no animation frames
-    await page.click('#home .go');
+    await page.click('#home .go:not(.quiet)');
     for (let i = 0; i < 2; i++) {
       await playing();
       await until(() => ready, 'next song ready');
@@ -172,8 +172,162 @@ const tests = {
     await nearEnd(2);
     await until(() => !playing && /timer/.test($('state').textContent), 'sleep timer');
   },
+  async queue() {
+    const next = () => page.evaluate(() => [1, 2, 3].map(i => upcoming(i).title));
+    const add = n => page.locator('#list .queue').nth(n).click();
+    const titles = () => page.$$eval('#list b', all => all.map(b => b.textContent));
+    await page.click('#home .go:not(.quiet)');
+    await playing();
+    const size = (await now()).queue;
+    await page.evaluate(() => go('captured'));
+    const t = await titles(), playingNow = (await now()).title, pick = [4, 2, 7].filter(n => t[n] !== playingNow).slice(0, 2);
+    for (const n of pick) await add(n);
+    assert.deepEqual((await next()).slice(0, 2), pick.map(n => t[n]), 'in the order they were added');
+    assert.equal((await now()).queue, size, 'no song twice');
+    assert.equal(await page.locator('#list .queue[aria-pressed=true]').count(), 2);
+    assert.match(await page.textContent('#upnext li'), /Queued/);
+    await add(pick[0]);                                             // changed my mind
+    assert.equal((await next())[0], t[pick[1]]);
+    await add(pick[0]);
+    await until(`ready?.song.title === ${JSON.stringify(t[pick[1]])}`, 'the queued song prepared');
+    await nearEnd(3);
+    await until(`playing && $('title').textContent === ${JSON.stringify(t[pick[1]])}`, 'the first queued song by itself');
+    assert.equal((await next())[0], t[pick[0]]);
+    await page.evaluate(() => go('mood:calm'));                     // another song picked by hand: the queue waits
+    await page.locator('#list .song').nth(30).click();
+    await playing();
+    assert.equal((await next())[0], t[pick[0]]);
+    await page.evaluate(() => $('shuffle').click());                // and survives shuffle being switched
+    assert.equal((await next())[0], t[pick[0]]);
+    await page.evaluate(() => $('next').click());
+    await until(`playing && $('title').textContent === ${JSON.stringify(t[pick[0]])}`, 'the second queued song');
+    assert.equal(await page.evaluate(() => waiting.length), 0);
+  },
+  async speed() {
+    const drag = async (id, share) => {                             // a real drag, from where the slider is
+      const box = await page.locator('#' + id).boundingBox(), y = box.y + box.height / 2;
+      const now = await page.evaluate(id => ($(id).value - $(id).min) / ($(id).max - $(id).min), id);
+      await page.mouse.move(box.x + 11 + (box.width - 22) * now, y);
+      await page.mouse.down();
+      await page.mouse.move(box.x + 11 + (box.width - 22) * share, y, { steps: 6 });
+      await page.mouse.up();
+    };
+    const pace = async () => {                                      // song seconds that pass in a second of sound
+      const read = () => page.evaluate(() => [position(), audio.currentTime * 1000]);
+      await page.waitForFunction(() => playing && audio.src === live && audio.currentTime > LEAD + 0.2);
+      const a = await read();
+      await wait(1500);
+      const b = await read();
+      return (b[0] - a[0]) / (b[1] - a[1]);
+    };
+    const restarted = was => page.waitForFunction(was => playing && live !== was && audio.src === live, was);
+    for (const backed of [false, true]) {
+      await page.evaluate(backed => { const song = songs.find(s => !!s.backing === backed && s.seconds > 120); fill(song); play(song); }, backed);
+      await until(`playing && !!current.song.backing === ${backed} && audio.src === live`, 'the song');
+      if (phone && !backed) { await page.click('#open'); await wait(400); }
+      await page.evaluate(() => play(current.song, 60000));
+      await wait(1500);
+      await playing();
+      for (const [share, value] of [[0, 0.5], [1, 2], [1 / 3, 1]]) {
+        const was = await page.evaluate(() => live), before = (await now()).ms;
+        await drag('speed', share);
+        assert.equal(await page.textContent('#speedvalue'), `${value * 100}%`);
+        await restarted(was);
+        assert.ok(Math.abs((await now()).ms - before) < 4000, 'same place in the song');
+        assert.ok(Math.abs((await pace()) - value) < 0.1, `at ${value}`);
+        const speakers = await page.evaluate(async () => {
+          const wav = await (await fetch(live)).arrayBuffer(), small = new Uint8Array(wav)[34] === 8;   // long pieces are 8-bit
+          const x = small ? new Uint8Array(wav, 44) : new Int16Array(wav, 44);
+          return { heard: x.some((v, i) => i % 2 === 0 && v !== (small ? 128 : 0)), slider: !$('backing').hidden };
+        });
+        assert.deepEqual(speakers, { heard: backed && value === 1, slider: backed && value === 1 }, 'a backing track only as played');
+        const { long, song, from } = await page.evaluate(() => ({ long: audio.duration, song: current.song.seconds, from: current.from / 1000 }));
+        assert.ok(Math.abs(long - ((song - from) / value + 2.1)) < 1.5, `${long} s of sound`);
+      }
+    }
+    await drag('speed', 0);
+    await until(() => ready?.rate === 0.5, 'the next song prepared at this speed');
+    await nearEnd(1);
+    await until(() => playing && current.from === 0 && current.speed === 0.5, 'the next song at this speed');
+  },
+  async align() {                                                   // a listener whose speakers need to wait 230 ms
+    await page.click('#home .go:not(.quiet)');
+    await playing();
+    const { title } = await now();
+    await page.click('#connect');
+    await page.click('#align');
+    await page.click('#beat');
+    const onBeat = () => until(() => playing && current.song === beats && audio.src === live, 'the beat');
+    const gap = () => page.evaluate(async () => {                   // ms from the note in the events to the click in the real signal
+      const x = new Int16Array(await (await fetch(live)).arrayBuffer(), 44);
+      let first = 0, top = 0;
+      for (let i = 0; i < x.length; i += 2) top = Math.max(top, Math.abs(x[i]));
+      while (Math.abs(x[first]) < top / 3) first += 2;
+      return { ms: first / 2 / 44.1 - (LEAD * 1000 + 1000), top };
+    });
+    await onBeat();
+    assert.ok(Math.abs((await gap()).ms) < 3, 'together to begin with');
+    let answers = 0;
+    for (; answers < 15; answers++) {
+      const off = 230 - (await page.evaluate(() => shift));
+      if (Math.abs(off) <= 20) break;
+      await page.click(off > 0 ? '#speakersfirst' : '#pianofirst');
+      await wait(300);
+      await onBeat();
+    }
+    const { ms, top } = await gap(), set = await page.evaluate(() => shift);
+    assert.ok(answers < 10 && Math.abs(ms - set) < 3, `${answers} answers, click ${ms} ms, set to ${set}`);
+    const slide = (id, to) =>
+      page.evaluate(([id, to]) => {
+        $(id).value = to;
+        for (const type of ['input', 'change']) $(id).dispatchEvent(new Event(type));
+      }, [id, to]);
+    await slide('level', 0.5);
+    await wait(300);
+    await onBeat();
+    assert.ok(Math.abs((await gap()).top / top - 0.5) < 0.02, 'half as loud');
+    await nearEnd(1);
+    await wait(2500);
+    await onBeat();                                                 // starts again by itself
+    await page.click('#together');
+    assert.match(await page.textContent('#aligned'), /saved/);
+    await page.click('#aligndone');
+    assert.equal((await now()).title, title, 'back to the song');
+    await page.evaluate(() => { const song = songs.find(s => s.backing); fill(song); play(song); });
+    await until(() => playing && current.song.backing && audio.src === live, 'a song with a backing track');
+    const loudest = () => page.evaluate(async () => {               // [speakers, piano]
+      const x = new Int16Array(await (await fetch(live)).arrayBuffer(), 44), top = [0, 0];
+      for (let i = 0; i < x.length; i++) top[i % 2] = Math.max(top[i % 2], Math.abs(x[i]));
+      return top;
+    });
+    assert.equal(await page.evaluate(() => $('backing').hidden), false);
+    const half = await loudest(), was = await page.evaluate(() => live);
+    await slide('bandlevel', 0.25);                                 // on the player itself
+    await page.waitForFunction(was => playing && live !== was && audio.src === live, was);
+    const quarter = await loudest();
+    assert.ok(Math.abs(quarter[0] / half[0] - 0.5) < 0.03 && Math.abs(quarter[1] / half[1] - 1) < 0.02, `${half} then ${quarter}`);
+    assert.equal(await page.textContent('#bandvalue'), '25%');
+    await page.evaluate(() => $('alignsong').click());              // and under Line up speakers, while the song plays
+    const then = await page.evaluate(() => live);
+    const box = await page.locator('#level').boundingBox();         // a real drag
+    await page.mouse.move(box.x + 11 + (box.width - 22) * (0.2 / 0.95), box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.6, box.y + box.height / 2, { steps: 5 });
+    await page.mouse.up();
+    await page.waitForFunction(was => playing && live !== was && audio.src === live, then);
+    const dragged = await page.evaluate(() => level), louder = await loudest();
+    assert.ok(dragged > 0.4 && Math.abs(louder[0] / quarter[0] / (dragged / 0.25) - 1) < 0.05, `${quarter} then ${louder} at ${dragged}`);
+    await slide('level', 0.25);
+    await page.click('#aligndone');
+    await page.evaluate(() => $('band').click());
+    assert.equal(await page.evaluate(() => $('backing').hidden), true, 'no slider without the backing track');
+    await page.reload();
+    await page.waitForSelector('#home .row');
+    assert.deepEqual(await page.evaluate(() => [shift, level]), [set, 0.25]);
+    console.log(`     ${answers} answers, speakers ${set} ms later`);
+  },
   async offline() {
-    await page.click('#home .go');
+    await page.click('#home .go:not(.quiet)');
     await playing();
     await until(() => ready && cache.size > 6, 'songs kept ahead');
     await context.setOffline(true);
@@ -189,6 +343,228 @@ const tests = {
     await page.evaluate(() => audio.play());
     await until(() => playing && $('state').textContent === 'Playing', 'resumed by the phone');
   },
+};
+
+// The virtual piano, and playing after a cold start without internet.
+const slide = (id, to) =>
+  page.evaluate(([id, to]) => {
+    $(id).value = to;
+    for (const type of ['input', 'change']) $(id).dispatchEvent(new Event(type));
+  }, [id, to]);
+const useVirtual = async () => {
+  await page.click('#connect');
+  await page.click('#outputs [value=virtual]');
+  assert.equal(await page.isVisible('#discpane'), false);
+  await page.click('#done');
+};
+const loudness = () => page.evaluate(async () => {                  // of the song in the audio element: [left, right, peak]
+  const x = new Int16Array(await (await fetch(live)).arrayBuffer(), 44), sum = [0, 0];
+  let top = 0;
+  for (let i = 0; i < x.length; i++) { sum[i % 2] += x[i] * x[i]; top = Math.max(top, Math.abs(x[i])); }
+  return [...sum.map(s => Math.sqrt((s / x.length) * 2)), top];
+});
+const remade = was => page.waitForFunction(was => playing && live !== was && audio.src === live, was, { timeout: 20000 });
+Object.assign(tests, {
+  async virtual() {
+    await useVirtual();
+    await page.evaluate(() => { const song = songs.find(s => s.backing && s.seconds < 200); fill(song); play(song); });
+    await until(() => playing && audio.src === live && audio.currentTime > 0.3, 'the virtual piano');
+    const [left, right, top] = await loudness();
+    assert.ok(left > 300 && right > 300 && top < 32700, `both ears, no clipping: ${left} ${right} ${top}`);
+    assert.equal(await page.isVisible('#alignsong'), false);
+    let was = await page.evaluate(() => live);
+    await page.evaluate(() => $('band').click());                   // the backing track goes, the piano stays, in place
+    const before = (await now()).ms;
+    await remade(was);
+    const after = (await now()).ms;
+    assert.ok(after >= before - 300 && after < before + 8000, `carries on: ${before} then ${after}`);
+    assert.ok((await loudness())[0] < left, 'without the backing');
+    was = await page.evaluate(() => live);
+    await slide('wet', 0.8);
+    await remade(was);
+    await toggle();
+    const { ms } = await now();
+    assert.equal((await now()).sound, 'none');
+    await toggle();
+    await until(() => playing && audio.src === live && audio.currentTime > 0.1, 'resumed');
+    assert.ok(Math.abs((await now()).ms - ms) < 1500, 'from the same place');
+    await until(() => ready, 'the next song prepared');
+    const { title } = await now();
+    await nearEnd(2);
+    await until(`playing && $('title').textContent !== ${JSON.stringify(title)}`, 'the next song by itself');
+    assert.equal((await now()).ends, 0);
+    await page.click('#connect');                                   // back to the piano: the music stops
+    await page.click('#outputs [value=disc]');
+    await page.click('#done');
+    assert.equal((await now()).button, 'Play');
+    await toggle();
+    await playing();
+    assert.equal(await page.evaluate(() => current.lead), 1.3);
+    await page.reload();
+    await page.waitForSelector('#home .row');
+    assert.deepEqual(await page.evaluate(() => [output, wet, band]), ['disc', 0.8, false]);
+  },
+  async tone() {                                                    // felt to bright: only the color changes, not the loudness
+    await useVirtual();
+    const heard = await page.evaluate(async () => {
+      const db = x => 10 * Math.log10(x), all = [];
+      for (const song of [songs.find(s => /Clair de/.test(s.title) && /Debussy/.test(s.composer)), songs.find(s => s.title === 'Honky Tonk Train Blues')]) {
+        const events = (await eventsFor(song)).slice(0, 900), row = [];
+        for (const timbre of [-1, -0.5, 0, 0.5, 1]) {
+          const make = async events => new Int16Array(await (await VirtualPiano.render({ events, timbre }, { key: String(Math.random()), rush: true })).arrayBuffer());
+          const x = await make(events), y = await make([events[0] + 1300, ...events.slice(1)]);
+          const again = await make(events);
+          if (!x.every((v, i) => v === again[i])) throw Error('the same song came out differently');
+          let sum = 0, change = 0, top = 0, seam = 0;                 // `change` is what is above 2 kHz
+          const low = [0, 0, 0, 0], k = 1 - Math.exp((-2 * Math.PI * 2000) / 44100);
+          for (let i = 2; i < x.length - 200000; i++) {
+            sum += x[i] ** 2; const c = i % 2; low[c] += k * (x[i] - low[c]); const h = x[i] - low[c]; low[2 + c] += k * (h - low[2 + c]); change += (h - low[2 + c]) ** 2; top = Math.max(top, Math.abs(x[i]));
+            seam = Math.max(seam, Math.abs(x[i] - y[i + 57330 * 2]));
+          }
+          row.push({ loud: db(sum / x.length / 32768 ** 2), bright: db(change / sum), top, seam });
+        }
+        all.push(row);
+      }
+      return all;
+    });
+    for (const row of heard) {
+      console.log('     ' + row.map(r => `${r.loud.toFixed(1)}/${r.bright.toFixed(1)}/${r.top}/${r.seam}`).join('  '), '(loudness, brightness, peak, seam)');
+      row.forEach((r, i) => {
+        assert.ok(!i || r.bright > row[i - 1].bright + 0.5, 'each step is brighter');
+        assert.ok(Math.abs(r.loud - row[2].loud) < 2, 'as loud as before');
+        assert.ok(r.seam < r.top * 0.04, 'no seams');
+      });
+    }
+    await page.evaluate(() => { const song = songs.find(s => !s.backing && s.seconds < 200); fill(song); play(song); });
+    await until(() => playing && audio.src === live && audio.currentTime > 0.1, 'the song');
+    const was = await page.evaluate(() => live);
+    await slide('timbre', -1);
+    await remade(was);
+    await page.reload();
+    await page.waitForSelector('#home .row');
+    assert.equal(await page.evaluate(() => timbre), -1);
+  },
+  async rhodes() {                                                  // the electric piano: in time, louder when played harder, swaying
+    const found = await page.evaluate(async () => {
+      const make = async (events, more) => new Int16Array(await (await VirtualPiano.render({ events, instrument: 'rhodes', ...more }, { key: String(Math.random()), rush: true })).arrayBuffer());
+      const rms = (x, c = 0) => { let sum = 0; for (let i = c; i < 176400; i += 2) sum += x[i] ** 2; return 10 * Math.log10(sum / 88200 / 32768 ** 2); };
+      const starts = [], steps = [], tune = [];
+      for (const key of [30, 45, 60, 73, 88]) {
+        const x = await make([1000, key, 80, 700, key, 0]);
+        let top = 0, i = 0;
+        for (const v of x) top = Math.max(top, Math.abs(v));
+        while (Math.abs(x[i]) < top / 10) i++;
+        starts.push(i / 88.2 - 1000);
+        const at = f => { let a = 0, b = 0; for (let n = 48000; n < 70000; n++) { const w = 0.5 - 0.5 * Math.cos((2 * Math.PI * (n - 48000)) / 22000), t = (2 * Math.PI * f * n) / 44100; a += w * x[2 * n] * Math.cos(t); b += w * x[2 * n] * Math.sin(t); } return a * a + b * b; };
+        let best = 0, cents = 0;
+        for (let c = -60; c <= 60; c += 2) { const e = at(440 * 2 ** ((key - 69) / 12 + c / 1200)); if (e > best) { best = e; cents = c; } }
+        tune.push(cents);
+      }
+      for (const key of [40, 60, 81]) steps.push(await Promise.all([20, 35, 50, 65, 80, 95, 110, 125].map(async v => +rms(await make([0, key, v, 1500, key, 0])).toFixed(1))));
+      const chord = [0, 48, 80, 0, 60, 80, 0, 64, 80, 3000, 48, 0, 0, 60, 0, 0, 64, 0], still = await make(chord), moving = await make(chord, { sway: 1 });
+      const side = x => { let most = 0; for (let t = 0; t < 40; t++) { let l = 0, r = 0; for (let i = t * 4410; i < (t + 1) * 4410; i += 2) { l += x[i] ** 2; r += x[i + 1] ** 2; } most = Math.max(most, Math.abs(10 * Math.log10(l / r))); } return most; };
+      const song = songs.find(s => /Clair de/.test(s.title) && /Debussy/.test(s.composer)), events = (await eventsFor(song)).slice(0, 1500);
+      const loud = async instrument => { const x = await make(events, { instrument }); let sum = 0, top = 0; for (const v of x) { sum += v * v; top = Math.max(top, Math.abs(v)); } return [10 * Math.log10(sum / x.length / 32768 ** 2), top]; };
+      return { starts, tune, steps, still: side(still), moving: side(moving), grand: await loud('piano'), rhodes: await loud('rhodes') };
+    });
+    console.log('     ' + JSON.stringify(found, (k, v) => (typeof v === 'number' ? +v.toFixed(1) : v)));
+    assert.ok(found.starts.every(ms => Math.abs(ms) < 8), 'in time');
+    assert.ok(found.tune.every(c => Math.abs(c) <= 12), 'in tune');
+    for (const row of found.steps) row.forEach((level, i) => assert.ok(!i || level > row[i - 1], 'harder is louder'));
+    assert.ok(found.moving > found.still + 4, 'sways');
+    assert.ok(Math.abs(found.grand[0] - found.rhodes[0]) < 3, 'about as loud as the grand');
+    await useVirtual();
+    await page.evaluate(() => { const song = songs.find(s => !s.backing && s.seconds < 200); fill(song); play(song); });
+    await until(() => playing && audio.src === live && audio.currentTime > 0.3, 'the grand');
+    const was = await page.evaluate(() => live);
+    await page.click('#connect');
+    await page.click('#instruments [value=rhodes]');                // while it plays
+    assert.ok(await page.isVisible('#sway'));
+    await remade(was);
+    if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+    await page.click('#done');
+    await page.reload();
+    await page.waitForSelector('#home .row');
+    assert.equal(await page.evaluate(() => instrument), 'rhodes');
+  },
+  async seek() {
+    await useVirtual();
+    await page.evaluate(() => { const song = songs.find(s => !s.backing && s.seconds > 150 && s.seconds < 200); fill(song); play(song); });
+    await until(() => playing && audio.src === live && audio.currentTime > 0.1, 'the song');
+    const jump = await page.evaluate(async () => {
+      const t = performance.now();
+      $('seek').value = 100;
+      for (const type of ['input', 'change']) $('seek').dispatchEvent(new Event(type));
+      const was = live;
+      while (live === was) await new Promise(ok => setTimeout(ok, 5));
+      return performance.now() - t;
+    });
+    assert.ok(jump < 500, `seeks at once: ${jump} ms`);
+    await wait(500);
+    assert.ok(Math.abs((await now()).ms - 100500) < 1200);
+    const was = await page.evaluate(() => live);
+    await slide('speed', 0.5);
+    await remade(was);
+    await until(() => audio.duration > 0, 'its length');
+    const { long, song, from } = await page.evaluate(() => ({ long: audio.duration, song: current.song.seconds, from: current.from / 1000 }));
+    assert.ok(from > 99 && long > (song - from) / 0.5, `${long} s left of ${song} from ${from}`);
+  },
+  async downloads() {
+    await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 8000 });
+    await until(async () => (await (await caches.open('shell')).keys()).length >= 17, 'the site saved');
+    await page.click('#connect');
+    await page.click('#outputs [value=virtual]');
+    for (const kind of ['rhodes', 'piano']) {
+      await page.click(`#instruments [value=${kind}]`);
+      await page.click('#pack');
+      await page.waitForFunction(kind => packKept(kind), kind, { timeout: 20000 });
+      assert.match(await page.textContent('#packstate'), /without internet/);
+    }
+    await page.click('#done');
+    const name = await page.evaluate(() => {                        // the shortest playlist with a backing track, and no very long pieces
+      const size = n => songsIn({ id: 'list:' + n }).length;
+      return playlists().map(([n]) => n).filter(n => { const all = songsIn({ id: 'list:' + n }); return all.some(s => s.backing) && all.every(s => s.seconds < 420); }).sort((a, b) => size(a) - size(b))[0];
+    });
+    page.on('dialog', dialog => dialog.accept());
+    await page.evaluate(name => go('list:' + name), name);
+    const size = (await now()).songs;
+    await page.click('#keep');
+    await page.waitForFunction(() => !fetching && /Downloaded/.test($('kept').textContent), null, { timeout: 30000 });
+    assert.equal(await page.locator('#list .keep[data-state=yes]').count(), size);
+    await page.evaluate(() => go('mood:calm'));                     // and one song by itself
+    const single = await page.evaluate(() => [...$('list').children].findIndex(li => li.querySelector('.keep').dataset.state === 'no'));
+    await page.locator('#list .keep').nth(single).click();
+    await until(() => !fetching && songs.filter(s => wanted.has(s.id)).every(kept), 'one song');
+    await page.evaluate(() => (location.hash = ''));
+
+    await goOffline();
+    await page.goto(url + '/', { waitUntil: 'load' });              // a cold start, as from the home screen
+    await page.waitForSelector('#home .row');
+    await until(() => !$('play').disabled, 'the songs without internet');
+    await page.click('#home .row:has-text("Downloaded") .go');
+    assert.equal(await page.evaluate(() => queue.length), size + 1);
+    const plays = async what => {
+      const song = await page.evaluate(() => { const song = queue.find(s => s.backing); play(song); return song.title; });
+      await page.waitForFunction(title => playing && !pending && current.song.title === title && audio.src === live && audio.currentTime > 0.2, song, { timeout: 20000 });
+      const sound = await loudness();
+      assert.ok(sound[0] > 100 && sound[1] > 100, `${what} without internet: ${sound}`);
+      await page.waitForFunction(() => ready, null, { timeout: 20000 });
+    };
+    await plays('the virtual piano');
+    await page.evaluate(() => { $('instruments').children[1].click(); pause(); });
+    await plays('the electric piano');
+    await page.evaluate(() => setOutput('disc'));
+    await plays('PianoDisc');
+    await page.evaluate(() => go('all'));
+    assert.ok((await page.locator('#list .away').count()) > 1000, 'the others are dimmed');
+    await page.evaluate(() => { setOutput('virtual'); go('downloaded'); });
+    await page.click('#keep');                                      // remove them all again
+    await until(() => ![...stored.keys()].some(p => p.startsWith('/songs/')), 'removed');
+  },
+});
+const goOffline = async () => {
+  if (process.env.SERVER) process.kill(Number(process.env.SERVER));  // the surest way: the site is gone
+  else await context.setOffline(true);
 };
 
 try {

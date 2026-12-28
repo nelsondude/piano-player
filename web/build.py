@@ -6,6 +6,7 @@ Each song is the exact message stream the Mac app sends to PianoDisc:
 milliseconds since the previous event, key and velocity for each, where key 64+128 is the pedal. In a .notes file
 the key and velocity are one byte each, and the milliseconds use 7 bits a byte, with the top bit set when more follow.
 """
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -21,6 +22,7 @@ from piano_player.render import messages                    # noqa: E402
 PEDAL = 64 + 128
 
 PART, OVERLAP = 20, 0.05        # seconds
+PARTS = {'bass': 'Bass', 'drums': 'Drums', 'vocals': 'Voice', 'guitar': 'Guitar'}     # a backing track that is only this
 LIMIT = 900e6                   # bytes of backing tracks; Vercel Blob is free up to 1 GB
 
 def pack(source, length, target):
@@ -81,27 +83,41 @@ def main():
         backing = json.loads((library.ROOT / 'accompaniment.json').read_text())
     except FileNotFoundError:
         backing = {}
+    try:
+        mostly = json.loads((library.ROOT / 'backing.json').read_text())
+    except FileNotFoundError:
+        mostly = {}
     try:                                        # {playlist name: {id, tracks: [Spotify id by position]}}
         spotify = json.loads((library.ROOT / 'spotify.json').read_text())
     except FileNotFoundError:
         spotify = {}
+    try:                                        # {playlist name: {about, songs: {piece id: note}}}
+        curated = json.loads((library.ROOT / 'curated.json').read_text())
+    except FileNotFoundError:
+        curated = {}
     for entry in library.load_manifest():
         if entry['id'] in skip:
             continue
         piece = library.playable(entry, switch_pedal=True)
-        (songs / f"{entry['id']}.notes").write_bytes(compact(events(piece)))
+        notes = compact(events(piece))
+        (songs / f"{entry['id']}.notes").write_bytes(notes)
         lists = {name: order[entry['id']] for name, order in playlists.items() if entry['id'] in order}
         if entry.get('playlist'):
             lists.setdefault(entry['playlist'], entry['playlist_position'])
         catalog.append(dict(id=entry['id'], title=entry['title'], composer=entry['composer'],
-                            seconds=round(piece['duration'], 1), **library.browse(entry), **({'lists': lists} if lists else {})))
+                            seconds=round(piece['duration'], 1), notes=hashlib.sha256(notes).hexdigest()[:8], **library.browse(entry), **({'lists': lists} if lists else {})))
         for name, position in lists.items():
             if name in spotify:
                 catalog[-1]['spotify'] = spotify[name]['tracks'][position - 1]
+        video = (entry.get('source') or '').partition('youtube.com/watch?v=')[2]
+        if video:                               # the recording the notes came from
+            catalog[-1]['youtube'] = video
         if 'Disklavier' in (entry.get('method') or ''):  # keys and pedal captured as played, not estimated
             catalog[-1]['captured'] = True
         if (length := backing.get(entry['id'])):        # other instruments, for the left channel
             catalog[-1].update(backing=True, seconds=round(max(piece['duration'], length), 1))
+            if name := PARTS.get(mostly.get(entry['id'])):
+                catalog[-1]['part'] = name
     room = LIMIT
     left_out = []
     tracks = library.ROOT / 'accompaniment'
@@ -132,7 +148,8 @@ def main():
     catalog.sort(key=lambda s: (s['title'].casefold(), s['composer'].casefold()))
     (songs / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, separators=(',', ':')))
     (songs / 'playlists.json').write_text(json.dumps({name: p['id'] for name, p in spotify.items()}, ensure_ascii=False))
-    keep = {f"{s['id']}.notes" for s in catalog} | {'catalog.json', 'playlists.json'}
+    (songs / 'curated.json').write_text(json.dumps(curated, ensure_ascii=False, separators=(',', ':')))
+    keep = {f"{s['id']}.notes" for s in catalog} | {'catalog.json', 'playlists.json', 'curated.json'}
     for stale in [*songs.glob('*.json'), *songs.glob('*.notes')]:
         if stale.name not in keep:
             stale.unlink()

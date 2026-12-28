@@ -17,11 +17,13 @@
   <header id="brand"><h1>Piano radio</h1><button id="connect">Connect piano</button></header>
   <div id="head" hidden>
     <button id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div><h2 id="name" tabindex="-1"></h2><p><span id="count" role="status"></span><a id="listlink" target="_blank" rel="noopener" hidden>Open in Spotify</a></p></div>
+    <div><h2 id="name" tabindex="-1"></h2><p><span><span id="count" role="status"></span><span id="kept"></span></span><a id="listlink" target="_blank" rel="noopener" hidden>Open in Spotify</a></p></div>
+    <button id="keep" class="go quiet" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v8.200l3.300-3.300 1.400 1.400L12 16l-5.700-5.700 1.400-1.400 3.300 3.300zM5 18h14v2H5z"/></svg></button>
     <button id="start" class="go" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></svg></button>
   </div>
   <div class="find"><input id="search" type="search" autocomplete="off"><select id="sort" aria-label="Order" hidden></select></div>
   <div id="moods" class="split" role="group" aria-label="Filter by mood" hidden></div>
+  <p id="fetching" role="status" hidden></p>
   <p id="note" role="status">Loading songs…</p>
   <div id="home"></div>
   <ul id="rows"></ul>
@@ -41,17 +43,22 @@
     <button id="play" aria-label="Play" disabled><svg viewBox="0 0 24 24"><path class="glyph" d="M8 4.5v15l12-7.5z"/></svg></button>
     <button id="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5v14l9.5-7z"/></svg></button>
   </div>
+  <label class="loud"><span>Softer</span><input id="loud" type="range" min="0.2" max="1" step="0.05" value="1" aria-label="How firmly the piano plays"><span>Louder</span></label>
+  <label class="loud"><span>Speed</span><input id="speed" type="range" min="0.5" max="2" step="0.05" value="1" autocomplete="off" aria-label="Speed"><span id="speedvalue">100%</span></label>
+  <label id="backing" class="loud" hidden><span>Backing</span><input id="bandlevel" type="range" min="0.05" max="1" step="0.05" value="1" aria-label="Backing track volume"><span id="bandvalue">100%</span></label>
   <div class="options">
     <button id="shuffle" aria-pressed="true">Shuffle</button>
     <button id="band" aria-pressed="true" hidden>Backing track</button>
+    <button id="sound">PianoDisc</button>
+    <button id="alignsong" hidden>Line up speakers</button>
     <button id="love" aria-pressed="false" disabled>Favorite</button>
     <select id="timer" aria-label="When to stop">
       <option value="">Keep playing</option><option value="0">Stop after this song</option>
       <option value="30">Stop in 30 minutes</option><option value="60">Stop in 1 hour</option><option value="120">Stop in 2 hours</option>
     </select>
-    <a id="songlink" target="_blank" rel="noopener" hidden>Open in Spotify</a>
+    <a id="videolink" target="_blank" rel="noopener" hidden aria-label="Watch on YouTube">YouTube</a>
+    <a id="songlink" target="_blank" rel="noopener" hidden aria-label="Open in Spotify">Spotify</a>
   </div>
-  <label class="loud"><span>Softer</span><input id="loud" type="range" min="0.2" max="1" step="0.05" value="1" aria-label="How firmly the piano plays"><span>Louder</span></label>
   <div id="after" hidden><h3>Up next</h3><ul id="upnext"></ul></div>
 </section>
 
@@ -63,7 +70,11 @@
 </div>
 
 <dialog id="help" aria-labelledby="helptitle">
-  <h2 id="helptitle">Connect the piano</h2>
+  <h2 id="helptitle">Where to play</h2>
+  <div id="outputs" class="split" role="group" aria-label="Where to play">
+    <button value="disc">PianoDisc</button><button value="virtual">Virtual piano</button>
+  </div>
+  <div id="discpane">
   <ol>
     <li>In your phone’s Bluetooth settings, connect to <b>B06+</b>.</li>
     <li>Turn on Do Not Disturb, so alerts don’t mix into the music.</li>
@@ -71,17 +82,50 @@
     <li>Press <b>Test the piano</b>. Three notes should play and ring together.</li>
   </ol>
   <p>A harsh buzz means the sound is coming from the phone’s speaker, not the piano. Press pause and check Bluetooth.</p>
-  <label id="lagbox" hidden><b>Speakers and piano out of step?</b> Move the speakers <span id="lagvalue">in step</span>
-    <input id="lag" type="range" min="-600" max="600" step="20" value="0" aria-label="Delay of the speakers compared with the piano"></label>
+  </div>
+  <div id="virtualpane" hidden>
+    <p>Plays through your headphones or speakers. Connect those instead of the piano.</p>
+    <div id="instruments" class="split" role="group" aria-label="Instrument">
+      <button value="piano">Grand</button><button value="rhodes">Electric (Rhodes)</button>
+    </div>
+    <label class="loud"><span id="mellow">Felt</span><input id="timbre" type="range" min="-1" max="1" step="0.25" aria-label="Tone, from mellow to bright"><span>Bright</span></label>
+    <label id="swayrow" class="loud" hidden><span>Tremolo</span><input id="sway" type="range" min="0" max="1" step="0.1" aria-label="Tremolo from side to side"><span id="swayvalue"></span></label>
+    <label class="loud"><span>Reverb</span><input id="wet" type="range" min="0" max="1" step="0.05" aria-label="How much reverb"><span id="wetvalue"></span></label>
+    <label class="loud"><span>Length</span><input id="decay" type="range" min="0.5" max="6" step="0.25" aria-label="How long the reverb lasts"><span id="decayvalue"></span></label>
+    <p id="packstate" role="status"></p>
+    <div class="buttons"><button id="pack"></button></div>
+    <p id="rhodescredit" class="credit" hidden>Samples from <a href="https://github.com/sfzinstruments/jlearman.jRhodes3d" target="_blank" rel="noopener">jRhodes3d</a> by Jeff Learman, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, shortened and compressed.</p>
+    <p id="grandcredit" class="credit">Salamander Grand Piano by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, shortened and compressed.</p>
+  </div>
+  <p id="homehint" hidden>To listen without internet, first add this page to your Home Screen, and download from there. Safari keeps its downloads apart.</p>
   <p id="verdict" role="status"></p>
-  <div class="buttons"><button id="test">Test the piano</button><button id="done">Done</button></div>
+  <div class="buttons"><button id="test">Test the piano</button><button id="align" hidden>Line up the speakers</button><button id="done">Done</button></div>
+</dialog>
+
+<dialog id="aligner" aria-labelledby="aligntitle">
+  <h2 id="aligntitle">Line up the speakers</h2>
+  <p>Some songs play other instruments through the speakers. Press Start: a piano note and a click should sound together every few seconds.</p>
+  <button id="beat">Start</button>
+  <h3 id="whichtitle">Which do you hear first?</h3>
+  <div id="which" class="split" role="group" aria-labelledby="whichtitle">
+    <button id="pianofirst">Piano</button><button id="together">Together</button><button id="speakersfirst">Click</button>
+  </div>
+  <p id="aligned" role="status"></p>
+  <label><b>Speakers</b> <span id="lagvalue">no change</span>
+    <input id="lag" type="range" min="-800" max="800" step="10" value="0" aria-label="Delay of the speakers compared with the piano"></label>
+  <label><b>Backing volume</b>
+    <input id="level" type="range" min="0.05" max="1" step="0.05" value="1"></label>
+  <div class="buttons"><button id="aligndone">Done</button></div>
 </dialog>
 <audio id="audio" preload="auto"></audio>
 <script src="/encoder.js"></script>
 <script src="/state.js"></script>
+<script src="/offline.js"></script>
+<script src="/virtual.js"></script>
 <script src="/player.js"></script>
 <script src="/screen.js"></script>
 <script src="/browse.js"></script>
+<script src="/align.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

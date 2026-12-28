@@ -48,8 +48,9 @@ addEventListener('popstate', () => {
 narrow.onchange = () => reveal(document.body.classList.contains('player'));
 if (history.state?.player) history.replaceState({ depth: depth() }, '');
 reveal(false);
-$('connect').onclick = () => {
+$('connect').onclick = $('sound').onclick = () => {
   $('verdict').textContent = '';
+  showOutput();
   $('help').showModal();
 };
 $('done').onclick = () => $('help').close();
@@ -70,8 +71,8 @@ $('band').onclick = () => {
   band = !band;
   save('band', band);
   $('band').setAttribute('aria-pressed', band);
-  if (want && (pending?.song ?? current?.song)?.backing)
-    play(pending?.song ?? current.song, pending ? pending.from : position());
+  $('backing').hidden = !band || speed !== 1;
+  if ((pending?.song ?? current?.song)?.backing) replay();
   else prepare();
 };
 $('band').setAttribute('aria-pressed', band);
@@ -98,23 +99,63 @@ $('loud').oninput = () => paint($('loud'));
 $('loud').onchange = () => {
   loud = Number($('loud').value);
   save('loud', loud);
-  if (want) play(pending?.song ?? current.song, pending ? pending.from : position());
+  replay();
 };
-const lag = () => {
-  $('lagvalue').textContent = shift ? `${Math.abs(shift) / 1000} s ${shift > 0 ? 'later' : 'earlier'}` : 'in step';
+const showSpeed = () => {
+  $('speedvalue').textContent = `${Math.round($('speed').value * 100)}%`;
+  paint($('speed'));
 };
-$('lag').value = shift;
-paint($('lag'));
-lag();
-$('lag').oninput = () => {
-  paint($('lag'));
-  shift = Number($('lag').value);
-  lag();
+showSpeed();
+$('speed').oninput = showSpeed;
+$('speed').onchange = () => {
+  speed = Number($('speed').value);
+  show();
+  const song = pending?.song ?? current?.song;
+  if (song?.id !== 'test') replay();
+  else prepare();
 };
-$('lag').onchange = () => {
-  save('shift', shift);
-  if (want) play(pending?.song ?? current.song, pending ? pending.from : position());
+for (const b of $('outputs').children) b.onclick = () => setOutput(b.value);
+for (const b of $('instruments').children)
+  b.onclick = () => {
+    if (b.value === instrument) return;
+    save('instrument', (instrument = b.value));
+    showOutput();
+    replay();
+  };
+for (const [id, set] of [
+  ['timbre', v => save('timbre', (timbre = v))],
+  ['sway', v => save('sway', (sway = v))],
+  ['wet', v => save('wet', (wet = v))],
+  ['decay', v => save('decay', (decay = v))],
+]) {
+  $(id).oninput = () => {
+    paint($(id));
+    showReverb();
+  };
+  $(id).onchange = () => {
+    set(Number($(id).value));
+    if (virtual()) replay();
+  };
+}
+$('timbre').value = timbre;
+$('sway').value = sway;
+$('wet').value = wet;
+$('decay').value = decay;
+$('pack').onclick = () => {
+  if (!packKept(instrument)) return downloadPack(instrument);
+  if (confirm(`Remove the ${packs[instrument].name} from this phone?`)) removePack(instrument);
 };
+$('keep').onclick = () => {
+  const list = songsIn({ id: view });
+  if (!list.every(s => wanted.has(s.id))) return download(list);
+  if (confirm(`Remove ${songCount(list.length)} from this phone?`)) remove(list);
+};
+for (const event of ['online', 'offline'])
+  addEventListener(event, () => {
+    connection();
+    check();
+  });
+showOutput();
 $('search').oninput = list;
 $('test').onclick = () =>
   play({ id: 'test', title: 'Piano test', composer: 'Three notes, ringing together', seconds: 6 });
@@ -168,15 +209,22 @@ Promise.all([
   fetch('/songs/playlists.json')
     .then(r => r.json())
     .catch(() => ({})),
+  fetch('/songs/curated.json')
+    .then(r => r.json())
+    .catch(() => ({})),
   idleReady,
+  shelfReady,
 ])
-  .then(([all, links]) => {
+  .then(([all, links, chosen]) => {
     songs = all;
     spotify = links;
+    picks = chosen;
     for (const s of songs) s.key = plain(`${s.title} ${s.composer}`);
-    $('lagbox').hidden = !songs.some(s => s.backing);
+    showOutput();
     if (!songsIn(source).length) source = { id: 'all' };
     route();
+    tidyDownloads();
+    check();
     $('play').disabled = false;
     const last = saved('last', null),
       song = last && songs.find(s => s.id === last.id);
@@ -186,7 +234,7 @@ Promise.all([
       .then(events => {
         // offer the song that was on last time
         if (current || turn) return;
-        current = { song, events, from: 0 };
+        current = { song, events, from: 0, lead: 0 };
         paused = last.ms;
         show();
         say('Press play to carry on');

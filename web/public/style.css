@@ -94,8 +94,8 @@ header h1 {
   top: 0;
   z-index: 1;
   display: grid;
-  grid-template-columns: 44px 1fr auto;
-  gap: 4px;
+  grid-template-columns: 44px 1fr auto auto;
+  gap: 4px 8px;
   align-items: center;
   background: var(--black);
   margin: calc(-18px - env(safe-area-inset-top)) -16px 8px;
@@ -225,6 +225,12 @@ header h1 {
 #home section {
   margin-top: 28px;
 }
+#home section:first-child {
+  margin-top: 16px;
+}
+#home section + ul {
+  margin-top: 28px;
+}
 #home h3 {
   font-size: 19px;
   font-weight: 600;
@@ -289,7 +295,7 @@ header h1 {
 }
 #list li {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto auto;
   border-bottom: 1px solid var(--line);
   content-visibility: auto;
   contain-intrinsic-size: auto 66px;
@@ -303,9 +309,7 @@ header h1 {
 }
 #list .song {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0 14px;
-  align-items: center;
+  align-content: center;
 }
 #list b,
 #upnext b {
@@ -314,20 +318,70 @@ header h1 {
 }
 #list small {
   grid-row: 2;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   white-space: nowrap;
   font-size: 14.5px;
   color: var(--dim);
 }
+#list small span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#list small i {
+  flex: none;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 12px;
+  font-style: normal;
+}
+#list p {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
 #list time {
-  grid-row: 1/3;
-  grid-column: 2;
-  color: var(--dim);
+  flex: none;
   font-variant-numeric: tabular-nums;
 }
+#list .queue,
+#list .keep {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  color: var(--dim);
+}
+#list .queue svg,
+#list .keep svg {
+  width: 24px;
+}
+#list .queue[aria-pressed='true'],
+#list .keep[data-state='yes'],
+#keep[aria-pressed='true'] {
+  color: var(--glow);
+}
+#list .keep[data-state='coming'] {
+  animation: coming 1.2s ease-in-out infinite alternate;
+}
+@keyframes coming {
+  to {
+    opacity: 0.3;
+  }
+}
+.offline #list .away .song {
+  opacity: 0.4;
+}
+#fetching {
+  color: var(--dim);
+  margin: 12px 0 0;
+}
+#list .queue:disabled {
+  opacity: 0.35;
+}
 #list .heart {
-  width: 48px;
+  width: 42px;
   text-align: center;
   font-size: 22px;
   color: var(--dim);
@@ -374,7 +428,8 @@ header h1 {
   width: 28px;
 }
 #state {
-  margin: clamp(0px, 3svh, 28px) 0 0;
+  margin: -16px 0 0; /* beside the close button */
+  pointer-events: none;
   color: var(--dim);
   font-size: 15px;
 }
@@ -443,7 +498,7 @@ input[type='range']::-moz-range-thumb {
   justify-content: center;
   align-items: center;
   gap: 28px;
-  margin: 8px 0 18px;
+  margin: 8px 0 12px;
 }
 .controls button {
   display: grid;
@@ -471,6 +526,7 @@ input[type='range']::-moz-range-thumb {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
+  margin-top: 12px;
 }
 .options > * {
   min-height: 44px;
@@ -499,12 +555,17 @@ input[type='range']::-moz-range-thumb {
 }
 .loud {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 60px 1fr 52px;
   gap: 14px;
   align-items: center;
-  margin-top: 12px;
   color: var(--dim);
   font-size: 15px;
+}
+.loud span:first-child {
+  text-align: left;
+}
+.loud span:last-child {
+  text-align: right;
 }
 #after {
   margin-top: 22px;
@@ -606,6 +667,16 @@ dialog li {
 dialog p {
   color: var(--dim);
 }
+#outputs,
+#instruments {
+  margin: 16px 0;
+}
+.credit {
+  font-size: 13px;
+}
+.credit a {
+  color: inherit;
+}
 #verdict {
   color: var(--ivory);
   font-weight: 600;
@@ -664,14 +735,40 @@ dialog p {
   #mini {
     display: none !important;
   }
+  #state {
+    margin-top: 28px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   #now,
   .player #now {
     transition: none;
   }
+  #list .keep {
+    animation: none !important;
+  }
 }
-#lagbox {
+dialog label {
   display: block;
-  margin: 12px 0;
+  margin: 14px 0;
+}
+dialog h3 {
+  margin: 18px 0 8px;
+}
+#which button:disabled {
+  opacity: 0.45;
+}
+#aligned {
+  color: var(--ivory);
+  min-height: 1.5em;
+  margin: 10px 0;
+}
+#beat {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ivory);
+  color: var(--black);
+  font-weight: 600;
 }

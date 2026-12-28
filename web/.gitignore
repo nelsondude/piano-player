@@ -1,4 +1,8 @@
 public/songs/
+public/piano/
+public/rhodes/
+.salamander/
+.rhodes/
 node_modules/
 .vercel/
 .env*

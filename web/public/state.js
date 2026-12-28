@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id),
   audio = $('audio'),
   { stateAt } = PianoSignal,
-  LEAD = 1.3;
+  LEAD = 1.3; // seconds of idle signal before a song, for the piano to lock on
 const saved = (key, fallback) => {
   try {
     return JSON.parse(localStorage.getItem(key)) ?? fallback;
@@ -21,6 +21,7 @@ const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(
 let songs = [],
   queue = [],
   at = -1; // play order, and where we are in it
+let waiting = []; // songs the listener queued, in order. They sit right after the current one in `queue`
 let current = null; // { song, events, from } for the signal in the audio element
 let paused = 0,
   playing = false,
@@ -34,19 +35,33 @@ let ready = null; // the next song, encoded ahead so it can start with the scree
 let shuffle = saved('shuffle', true),
   source = saved('source', { id: 'all' }),
   loud = saved('loud', 1),
-  shift = saved('shift', 0),
-  band = saved('band', true);
+  shift = saved('shift', 0), // ms the speakers are held back, to match the piano
+  band = saved('band', true),
+  speed = 1; // 1 as played. Not saved, so a reload is back to normal
+let output = saved('output', 'disc'), // 'disc' sends the PianoDisc signal, 'virtual' plays the virtual piano
+  instrument = saved('instrument', 'piano'), // or 'rhodes', an electric piano
+  sway = saved('sway', 0.4), // the electric piano's tremolo, from side to side
+  timbre = saved('timbre', 0), // its tone: -1 felt, 0 as recorded, 1 bright
+  wet = saved('wet', 0.25), // how much reverb the virtual piano has
+  decay = saved('decay', 2); // and how long it lasts, in seconds
+const virtual = () => output === 'virtual',
+  electric = () => instrument === 'rhodes',
+  levelKey = () => (virtual() ? 'mix' : 'level'); // the backing's volume is set apart for each
+let level = saved(levelKey(), 1); // how loud the speakers are
 const loved = new Set(saved('loved', []));
 
 // ---- collections
 const inSeason = new Date().getMonth() === 11;
 const plain = t => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(),
   by = new Intl.Collator('en', { sensitivity: 'base', numeric: true }).compare;
-// A collection is 'all', 'loved', 'captured' (keys and pedal recorded as played), or one of these kinds and a name, such as 'genre:jazz'.
+// A collection is 'all', 'loved', 'captured' (keys and pedal recorded as played),
+// 'backed' (other instruments on a backing track), or one of these kinds and a name, such as 'genre:jazz'.
 const kinds = {
   all: () => true,
   loved: s => loved.has(s.id),
   captured: s => !!s.captured,
+  backed: s => !!s.backing,
+  downloaded: s => wanted.has(s.id),
   mood: (s, name) => s.mood === name,
   genre: (s, name) => s.genre === name,
   list: (s, name) => name in (s.lists ?? {}),
@@ -69,7 +84,13 @@ function songsIn({ id, mood, sort }) {
 }
 function nameOf(id) {
   const [kind, name] = split(id);
-  const fixed = { all: 'All songs', loved: 'Favorites', captured: 'Recorded on a real piano' };
+  const fixed = {
+    all: 'All songs',
+    loved: 'Favorites',
+    captured: 'Recorded on a real piano',
+    backed: 'With a backing track',
+    downloaded: 'Downloaded',
+  };
   if (kind in fixed) return fixed[kind];
   if (kind === 'artist') return name;
   if (kind === 'list') return name.replace(/^Study Music 100$/, 'Study Music').split(' - ')[0];

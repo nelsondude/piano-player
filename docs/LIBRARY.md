@@ -23,6 +23,8 @@ Pause the desktop app first: only one program should drive the piano. While play
   use. Clair de Lune is cut from a 2006 recording of the full *Suite bergamasque*.
 - **Transcriptions** (the rest, mostly the Study Music playlist): made from recordings with Transkun; a
   few older files used ByteDance's model. Timing, velocity and pedal are estimates. Personal use only.
+- **Superhuman** (22 pieces, genre `experimental`): composed by code in `scripts/superhuman/`. `--install` replaces them.
+- **Gospel Piano** and **Polyrhythms**: curated from the `gospel.json` and `patterns.json` jobs, solo piano only. Polyrhythms also lists the six pieces in `scripts/superhuman/rhythms.py`.
 - Bulk transcription runs on the M1 Max in `~/piano-library`. See `transcribe/README.md`. `add` runs Transkun locally in an isolated
   `uvx` environment. Playback never loads it.
 

@@ -1866,3 +1866,84 @@ Python tests pass; a 32-bar Lydian piece rendered through the user-owned
 Kontakt Noire passed every audio check (`docs/audit/auto-subsets-audio.json`).
 The v0.1.9 app and portable archive were rebuilt and the archive excludes
 instrument state, samples, and generated audio.
+
+## 2026-12-18 — PianoDisc output
+
+Added **Output → PianoDisc** for a family PianoDisc player piano that takes
+audio over a Bluetooth receiver. The audio-encoded MIDI format is undocumented,
+so it was measured from two PianoDisc iQ library MP3s: half-cycle symbols on a
+2004.5 Hz square-wave carrier, a marker bit plus MSB-first bytes, and channel-1
+note-on/sustain MIDI. Re-encoding the decoded messages reproduced the reference
+bursts exactly. The reference files stay out of Git. PianoDisc's decoy notes
+(CC21/CC22-bracketed) are not emitted. Status is re-sent after idle gaps for
+robustness. The live encoder runs on the existing frame-accurate audio worker,
+drains releases on Stop/Pause instead of aborting, and needs no plug-in. Details
+and codec checks: docs/PIANODISC.md. The remaining unverified step is playback
+on the piano itself.
+
+## 2026-12-18 — PianoDisc listening roadmap proposed
+
+[The PianoDisc roadmap](PIANODISC_ROADMAP.md) tracks the hardware baseline,
+shared playback foundations, original generation, playlist recreation and
+listening acceptance. The first implementation milestone is pending approval
+of the proposed scope and pass criteria. The next check uses the local
+Tropical Breeze iQ recording, seed 41 WAV and native app through B06+.
+
+## 2026-12-21 — Virtual piano and offline playing on the Piano radio site
+
+The site can now also play through headphones, on Salamander Grand Piano V3 (CC BY 3.0). The owner asked for this library;
+it is an exception, for the web player only, to rendering with user-owned plugins. The Mac app is unchanged.
+
+Tone.js was used directly at first, and replaced the same day (below). `@tonejs/piano` decodes every layer up front (gigabytes on a phone), stops at 32 notes including
+pedalled ones, and its loudness jumps down by about 9 dB where one velocity layer hands over to the next. Songs are rendered
+ahead to the existing audio element instead of played live, because a locked phone suspends live Web Audio.
+
+Checked in WebKit and Chrome: attacks land 1-3 ms after their time and the backing on the exact sample; loudness rises
+steadily with velocity; the seams between rendered chunks differ by at most 2 of 32767; a 260 s piece renders in 2.6 s and a
+825 s one in about 10 s on a Mac. With the server stopped, a cold start plays downloaded songs with their backing in both
+modes. Not yet checked: a real iPhone, and how it sounds to a listener.
+
+The same day a Felt to Bright slider joined it. It moves the energy above 2 kHz by about 12 dB from end to end and the loudness by
+less than 2 dB. It imitates felt with gently struck recordings; a real felt piano would need its own sample pack.
+
+Also added an electric piano, sampled from Jeff Learman's 1977 Rhodes Mark I (jRhodes3d, CC BY 4.0), as a separate 10 MB download.
+Checked: attacks within 3 ms, within 10 cents of pitch, steadily louder with velocity, and whole songs about as loud as on the grand.
+
+Tone.js then made way for our own mixer (`web/public/mixer.js`). Repeated WebKit renders of one passage differed in about 1 of 12:
+its AudioBufferSourceNode gives silence for a 128-sample block when it can't take its lock, and the note plays on late. No setting
+avoids that. The mixer gave identical audio in 112 renders under load, has no seams between chunks, matches plain convolution
+for the reverb, and takes as long (a 260 s piece in 2.4 s).
+
+## 2026-12-21 — A Superhuman playlist
+
+22 pieces no two hands could play, in an ordinary playlist: no tab, controls or new interface. They are composed by code in
+`scripts/superhuman/` (`inventions`, `grooves`, `classics`) with fixed seeds. `uv run --no-sync python -m scripts.superhuman --install`
+replaces them in the library; then run `web/build.py`. *Clair de Lune with Echoes* starts from the MAESTRO recording and keeps its licence.
+
+Limits keep them kind to a real action: 45 onsets in any second, 20 keys held, 125 ms between strikes of a key, velocity 108, and
+no note over 45 ms late on the PianoDisc signal. The library's own extremes are 63, 21, 43 ms, 126 and 60 ms. The limits come from
+those files, not from a PianoDisc specification.
+
+Checked: all 22 rendered through Noire without silence or clipping, all 22 PianoDisc signals decode to the same events, and the
+playlist opens and plays on the local site. The staircase's average pitch and Faster Forever's note rate stay level, so the illusions
+are in the notes. Not checked: how any of it sounds to a listener, and how it behaves on the real piano.
+
+## 2026-12-21 — Gospel Piano and Polyrhythms playlists
+
+Two curated playlists from YouTube recordings, transcribed like the rest (`library/jobs/gospel.json` and `patterns.json`, both
+`split`). Only solo piano is listed: 7 gospel and 3 polyrhythm videos came back with other instruments and are kept in the library
+but left out of the playlists. **Gospel Piano** has 15 hymns and church songs. **Polyrhythms** has 27: Ligeti and Nancarrow études,
+Bartók's Bulgarian dances, Reich's Piano Phase, Dan Tepfer, Hiromi and others, plus six generated pieces from
+`scripts/superhuman/rhythms.py` (Rhythmicon, Kotekan, Bembé, Two Against Three, a 4-against-6 Nocturne and a Tihai in 7). Those six
+are in the library and in Polyrhythms but not in Superhuman, which stays at 22. They meet the same limits and render through Noire.
+
+The listener preferred the recordings to the generated pieces, so new experimental material should come from YouTube first.
+
+## 2026-12-25 — Holiday grown from 25 to 107
+
+82 solo piano recordings from YouTube (`library/jobs/holiday-2.json`, `split`), chosen from song-by-song and broad searches. A song already
+in the library got a second version only when the arrangement or performer is clearly different. The listener wants well-known holiday
+music here: Hanukkah pieces and little-known carols and classical pieces were taken out. All 82 passed the solo piano check.
+
+Later that day 16 dark-sounding pieces came out (every *Carol of the Bells*, *What Child Is This*, *God Rest Ye*, *We Three Kings* and similar),
+leaving 91. The listener wants bright or warm holiday music, not brooding minor-key pieces. They are kept in `.local/removed-holiday-dark`.

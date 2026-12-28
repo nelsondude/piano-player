@@ -5,7 +5,8 @@
 let view = '',
   mood = '',
   sort = '',
-  spotify = {}; // spotify: playlist name to its Spotify id
+  spotify = {}, // playlist name to its Spotify id
+  picks = {}; // hand-picked playlists: name to { about, songs: { id: note } }
 const make = (tag, props, ...inside) => {
   const e = Object.assign(document.createElement(tag), props);
   e.append(...inside);
@@ -35,14 +36,14 @@ function begin(from) {
   fill();
   step(1);
 }
-function row(id, size, main) {
+function row(id, size, main, about = '') {
   // opens on the left, plays on the right
   const name = nameOf(id),
     open = make(
       'button',
       { className: 'open' },
       make('b', { textContent: name }),
-      make('small', { textContent: size ? songCount(size) : 'Tap a heart to add one' }),
+      make('small', { textContent: size ? songCount(size) + (about && ` · ${about}`) : 'Tap a heart to add one' }),
     );
   const start = make('button', { className: main ? 'go' : 'go quiet', disabled: !size }, icon('M8 4.5v15l12-7.5z'));
   start.setAttribute('aria-label', `Play ${name}`);
@@ -75,15 +76,31 @@ function home() {
     b.onclick = () => go(id);
     return b;
   };
-  const lists = playlists();
+  const lists = playlists().filter(([name]) => !picks[name]);
   $('home').replaceChildren(
+    ...(Object.keys(picks).length
+      ? [
+          section(
+            'Start here',
+            make(
+              'ul',
+              {},
+              ...Object.entries(picks).map(([name, { about }]) =>
+                row('list:' + name, songsIn({ id: 'list:' + name }).length, false, about),
+              ),
+            ),
+          ),
+        ]
+      : []),
     make(
       'ul',
       {},
       row('all', songs.length, true),
       row('loved', songsIn({ id: 'loved' }).length),
+      ...(wanted.size ? [row('downloaded', songsIn({ id: 'downloaded' }).length)] : []),
       link('artists', artists().length),
       row('captured', songsIn({ id: 'captured' }).length),
+      row('backed', songsIn({ id: 'backed' }).length),
     ),
     ...(lists.length
       ? [section('Playlists', make('ul', {}, ...lists.map(([name, size]) => row('list:' + name, size))))]
@@ -103,6 +120,7 @@ function list() {
     : !view && searching
       ? songs.filter(s => has(s.key))
       : [];
+  const [kind, name] = split(view);
   let rows = [];
   if (view === 'artists')
     rows = artists()
@@ -143,16 +161,21 @@ function list() {
     ...found.map(song => {
       const li = document.createElement('li'),
         go = document.createElement('button'),
+        add = document.createElement('button'),
         like = document.createElement('button');
       li.dataset.id = song.id;
       li.setAttribute('aria-current', song === current?.song);
       go.className = 'song';
       for (const [tag, text] of [
         ['b', song.title],
-        ['small', song.composer],
-        ['time', clock(song.seconds)],
+        ['small', ''],
       ])
-        go.append(Object.assign(document.createElement(tag), { textContent: text }));
+        go.append(make(tag, { textContent: text }));
+      go.children[1].append(
+        make('time', { textContent: clock(song.seconds) }),
+        make('span', { textContent: song.composer }),
+      );
+      if (song.backing) go.children[1].append(make('i', { textContent: song.part ?? 'Backing' }));
       go.onclick = () => {
         if (song === current?.song) return want ? openPlayer() : toggle();
         turn++;
@@ -161,11 +184,20 @@ function list() {
         fill(song);
         play(song);
       };
+      const remark = kind === 'list' && picks[name]?.songs[song.id];
+      if (remark) go.append(make('p', { textContent: remark }));
+      add.className = 'queue';
+      add.setAttribute('aria-label', `Queue ${song.title}`);
+      queued(add, song.id);
+      add.onclick = () => enqueue(song);
       like.className = 'heart';
       like.setAttribute('aria-label', `Favorite ${song.title}`);
       heart(like, song.id);
       like.onclick = () => love(song.id);
-      li.append(go, like);
+      const hold = make('button', { className: 'keep', hidden: !globalThis.caches });
+      hold.onclick = () => (wanted.has(song.id) ? remove([song]) : download([song]));
+      li.append(go, hold, add, like);
+      saving(li);
       return li;
     }),
   );
@@ -176,7 +208,7 @@ function route() {
   try {
     id = decodeURIComponent(location.hash.slice(1));
   } catch {}
-  view = id === 'artists' || (id && songsIn({ id }).length) || id === 'loved' ? id : '';
+  view = id === 'artists' || (id && songsIn({ id }).length) || id === 'loved' || id === 'downloaded' ? id : '';
   mood = sort = '';
   const [kind] = split(view),
     ways =
@@ -213,6 +245,7 @@ function route() {
   $('listlink').href = `https://open.spotify.com/playlist/${onSpotify}`;
   if (!view) home();
   list();
+  showDownloads();
 }
 const depth = () => history.state?.depth ?? 0;
 function go(id) {

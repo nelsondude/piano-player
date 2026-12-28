@@ -47,32 +47,50 @@ def replace(source, midi):
 
 
 def main():
+    copy('meta', '*.part.json')                 # first, so that a song's notes are never older than what is said of them
     copy('midi', '*.part.mid')
     copy('accomp', '*.part.m4a')
     lengths_file = library.ROOT / 'accompaniment.json'
     lengths = json.loads(lengths_file.read_text()) if lengths_file.exists() else {}
     (library.ROOT / 'accompaniment').mkdir(exist_ok=True)
-    playlists = {}
+    playlists, mostly = {}, {}
+    sources = {entry.get('source'): entry['id'] for entry in library.load_manifest()}
     names = [file for file in sorted((library.ROOT / 'jobs').glob('*.json')) if file.name != 'lists.json']
     for job in [job for file in names for job in json.loads(file.read_text())]:
         midi, others = WORK / f"midi/{job['id']}.mid", WORK / f"accomp/{job['id']}.m4a"
         if not midi.exists():
             continue
         source = 'https://www.youtube.com/watch?v=' + job['id']
-        if others.exists():
+        about = WORK / f"meta/{job['id']}.json"
+        about = json.loads(about.read_text()) if about.exists() else {}
+        backed = others.exists() and about.get('kind') != 'solo'
+        known = sources.get(source)
+        if backed or known in lengths:
             replace(source, midi)
+        if not backed and known in lengths:         # the check has since found it to be piano alone
+            del lengths[known]
+            (library.ROOT / f'accompaniment/{known}.m4a').unlink(missing_ok=True)
+            print('- backing of', job['title'])
         entry, new = library.register(midi, job['title'], job['composer'], method='transkun', license='personal use only',
                                       source=source,
                                       **{key: job[key] for key in DETAILS if job.get(key)})
         if job.get('playlist'):
             playlists.setdefault(job['playlist'], {})[entry['id']] = job['playlist_position']
-        if others.exists() and entry['id'] not in lengths:
+        if backed:
+            parts = {name: part for name, part in about.get('energy', {}).items() if name != 'piano'}
+            if parts and max(parts.values()) > .9 * sum(parts.values()):
+                mostly[entry['id']] = max(parts, key=parts.get)
+        if backed and entry['id'] not in lengths:
             shutil.copyfile(others, library.ROOT / f"accompaniment/{entry['id']}.m4a")
             lengths[entry['id']] = seconds(others)
         if new:
             print('+', entry['composer'], '|', entry['title'], '|', *entry['check']['warnings'])
+    chosen = library.ROOT / 'curated.json'      # hand-picked playlists: {name: {about, songs: {piece id: note}}}
+    for name, picks in (json.loads(chosen.read_text()) if chosen.exists() else {}).items():
+        playlists[name] = {piece: place for place, piece in enumerate(picks['songs'], 1)}
     write('playlists.json', playlists)
     write('accompaniment.json', lengths)
+    write('backing.json', mostly)               # what is heard, where it is one thing: bass, drums, vocals, guitar or other
     print(len(library.load_manifest()), 'in the library')
 
 

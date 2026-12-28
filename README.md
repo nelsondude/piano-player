@@ -2,6 +2,8 @@
 
 Fresh, seeded neo-classical performances played through a real instrument plugin. The default configuration is your installed Kontakt 8 with NOIRE Felt, and the desktop app can switch to other installed VST3 instruments. No fallback sound engine is included.
 
+It also plays a library of performed MIDI, drives a PianoDisc player piano, and has a phone player. See [How it works](#how-it-works).
+
 ```sh
 ./play
 ```
@@ -34,6 +36,151 @@ Composition plans the whole piece before realizing notes: question, partial answ
 Verification checks real audio duration, activity, peak, velocity spread and structural correlation, bounded timing, sustain events, pitch/harmonic movement and distinct renders across seeds. These checks catch defects; they do not prove artistic quality or that a listener will mistake it for a pianist. See `docs/DECISIONS.md` for checkpoint evidence and current limitations.
 
 Musical profiles are `spacious`, `lyrical`, `flowing`, `driving`, and `unfolding`; `auto` varies them across consecutive pieces. Profiles change phrase length, accompaniment, texture, rubato and tempo trajectory. Themes are generated from a constrained idea grammar and developed through question/answer, sequence, fragmentation and return. Reference measurements and their limits are documented in `docs/audit/REFERENCE_AUDIT.md`. To exercise all five profiles through the actual plugin: `uv run python -m scripts.verify_styles --count 10`.
+
+## How it works
+
+There are three ways to get music in, one common form in the middle (performed notes), and three ways to play it.
+
+```mermaid
+flowchart LR
+  REC[Recording] --> DL[Download on the M1 Max]
+  DL --> SPLIT[Split into six stems]
+  SPLIT -->|piano| AMT[Transkun: audio to MIDI]
+  SPLIT -->|everything else| BACK[Backing track]
+  CAP[Disklavier captures<br/>MAESTRO] --> LIB
+  COMP[Seeded composer] --> NOTES
+  AMT --> LIB[(MIDI library)]
+  LIB --> NOTES[Notes, velocity, pedal]
+  NOTES --> VST[VST3 instrument<br/>Mac app]
+  NOTES --> PD[PianoDisc signal<br/>Mac app and web]
+  NOTES --> VP[Sampled piano<br/>web]
+  BACK --> PD
+  BACK --> VP
+```
+
+| Part | Code | More |
+| --- | --- | --- |
+| Composer and playback engine | `piano_player/` | [Decisions](docs/DECISIONS.md), [ADRs](docs/adr/) |
+| Native Mac app | `macos/` | [below](#native-macos-player) |
+| Recordings to MIDI | `transcribe/` | [transcribe/README.md](transcribe/README.md) |
+| Library | `piano_player/library.py` | [docs/LIBRARY.md](docs/LIBRARY.md) |
+| PianoDisc signal | `piano_player/pianodisc.py`, `web/public/encoder.js` | [docs/PIANODISC.md](docs/PIANODISC.md) |
+| Phone player, "Piano radio" | `web/` | [web/README.md](web/README.md) |
+
+### We store notes, not recordings
+
+A song is a list of events: which key, how hard, when, and when the pedal moves. The sound is made again at playback,
+by a real piano, a plug-in or a sampled piano. This has a few consequences:
+
+- **It is tiny.** The site's 1,862 songs, about 107 hours of music, take 17 MB as notes. As CD audio they would take about 68 GB.
+- **One file plays anywhere**, and speed or touch can change without degrading audio.
+- **It downloads quickly for offline use.**
+
+The library keeps the original MIDI unchanged and adapts it only at playback. For the web, `web/build.py` packs each event into a
+few bytes: milliseconds since the last event (7 bits per byte), key, and velocity. Key 192 means the pedal.
+
+The exception is the backing track, for songs that are not piano alone. Voices, drums and strings can't be reduced to piano
+notes, so 250 songs also keep compressed audio of everything *except* the piano (about 390 MB as published).
+
+The library, backing tracks, samples and plug-in state are not in this repository. Only the code is.
+
+### The ML pipeline: recording to MIDI
+
+Two pretrained models do the work, on an M1 Max reached over SSH. Nothing is trained here.
+
+1. **Find.** `match.py` finds a recording for each track of a playlist, and `find.py` searches from a hand-written list.
+2. **Download.** `worker.py` fetches one recording at a time, pausing between them and slowing down when refused.
+3. **Split** (`split.py`). BS-RoFormer, run through `audio-separator`, separates a recording into six stems: piano, vocals,
+   drums, bass, guitar and other. Lists already known to be solo piano skip this step.
+4. **Decide what the song is.** Separation is imperfect, so the share of energy in each stem is measured:
+   - *Solo:* the piano is over 95% of the sound, or the rest is inaudible above 250 Hz. The notes come from the **original
+     recording**, because traces in the other stems are mostly the piano itself, and splitting would lose notes.
+   - *With accompaniment:* the notes come from the **piano stem**, and the other stems become the backing track.
+   - *No piano:* the song is skipped.
+
+   For anything over 90 seconds, six 5-second samples are split first. If they are clearly piano alone, the full split is skipped.
+5. **Transcribe.** [Transkun](https://github.com/Yujia-Yan/Transkun) turns piano audio into notes with onset, release, velocity and pedal.
+6. **Collect.** `collect.py` copies results to the MacBook, removes duplicates by hash, runs basic checks and adds them to the
+   library. `sync.sh` repeats this every ten minutes and publishes the site.
+
+Transcribed timing, velocity and pedal are estimates. The MAESTRO pieces are different: a Disklavier recorded the pianist's actual
+keys and pedal, so the library marks them as recorded on a real piano.
+
+### Reverse engineering the PianoDisc signal
+
+A PianoDisc system plays a real piano from ordinary stereo audio: music for the speakers on the left channel, and control data
+for the keys on the right, which sounds like a harsh buzz. The format is undocumented, so it was worked out from two
+PianoDisc iQ library MP3s by measuring the right channel:
+
+1. **Carrier.** It is a continuous square wave at a constant level (about −19 dBFS). With no notes, it idles at 2004.5 Hz.
+2. **Bits.** The time between zero crossings takes only two values, 11 samples or 5.5 samples at 44.1 kHz. Each half-cycle is one
+   bit: long is 0, short is 1.
+3. **Bytes.** Idle is all zeros, so a 1 marks the start of a byte. Eight data bits follow, most significant first, with no stop bit.
+4. **Meaning.** The bytes are plain MIDI on channel 1: note-on (velocity 0 is a release) and sustain pedal (CC64, on or off).
+5. **Decoys.** The files also hold loud fake notes, bracketed by CC21 and CC22, which the piano ignores. We don't send any.
+
+```
+idle          0     0     0          long half-cycles, 2004.5 Hz
+byte 0x90     1   1 0 0 1 0 0 0 0    marker, then 8 bits
+middle C on   0x90  0x3C  velocity   three bytes, about 5 ms
+```
+
+To check the reading, the decoded messages were encoded again. All 6,854 messages in a four-minute reference decoded identically, and the
+bursts matched symbol for symbol. The reference files are not in the repository.
+
+### Recreating the PianoDisc signal
+
+`piano_player/pianodisc.py` is the encoder, with a matching decoder for tests. `web/public/encoder.js` is the same encoder in the browser.
+The Mac app streams it block by block; the web player renders a whole song to a WAV in a worker.
+
+- **Exact timing.** A short half-cycle is 5.5 samples, so edges can fall inside a sample. That sample gets an in-between value, which
+  keeps the edge in place without drift.
+- **Locking on.** About a second of idle carrier comes first, so the piano's decoder is ready for the first note.
+- **Lossy links.** The MIDI status byte is sent again after every idle gap, so a dropped byte does less damage. Our decoder reads the
+  signal back correctly after SBC (the usual Bluetooth codec), 128 kbps MP3, and Apple AAC.
+- **Volume is velocity.** Turning the audio down would weaken the data, so the app's volume changes how hard keys are struck. The signal level stays fixed.
+- **Nothing stays held.** Stop, pause, skip and seek release every held key and the pedal first.
+- **On/off pedal.** PianoDisc has no half-pedal, so pedal values become up or down.
+
+### Putting the stems back together
+
+The original mix is never restored. The piano part is played by the piano, and everything else comes from the speakers:
+
+```
+left channel    vocals + drums + bass + guitar + other   →  speakers
+right channel   piano notes as PianoDisc data            →  keys and pedal
+```
+
+1. **Mix.** `split.py` sums the five non-piano stems to one mono track, at −18 LUFS so songs are about equally loud.
+2. **Pack.** `web/build.py` cuts it into 20-second AAC parts that overlap slightly, because Safari decodes long files very slowly.
+   They are kept in private storage, apart from the site.
+3. **Rejoin.** The browser decodes the parts and crossfades the overlaps into one continuous track.
+4. **Combine.** The encoder writes the backing to the left channel and the data to the right, in **one stereo file**. Both share the
+   same samples, so they can't drift apart.
+5. **Line up.** A piano's hammers and the speakers don't respond equally fast. **Line up the speakers** plays a note and a click
+   together, asks which came first, and saves the delay on that phone.
+
+At any speed other than 100%, the piano plays alone, because only notes can be respaced. The Mac app does not play backing tracks yet.
+
+### The virtual piano
+
+For headphones, the web player renders the same notes on a sampled Yamaha C5 (Salamander Grand Piano) or a 1977 Rhodes.
+`virtual.js` picks a sample for each note and blends loudness between velocity layers; `mixer.js` adds them up with reverb and the backing track.
+
+The whole song is rendered to a WAV before it plays, instead of live, because a locked phone suspends live Web Audio. The mixer is
+plain arithmetic for a related reason: Safari's own sample players sometimes dropped audio, and this gives the same result every time.
+
+### The composer
+
+Original pieces use no ML model. They come from seeded rules: the whole piece is planned first (form, harmony, theme, one main climax,
+a changed return), and only then turned into notes with rubato, dynamics and pedalling. The same seed and settings give the same piece.
+The rest of this README is mostly about using it. `scripts/superhuman/` separately composes library pieces that no two hands could play.
+
+### What has not been proven
+
+The checks confirm that signals decode, audio is present and timing holds. They can't say whether a transcription is musical. Library
+pieces stay unreviewed until someone listens. The PianoDisc output has played on a real piano with the right notes; see
+[the notes from that session](docs/LIBRARY.md#real-piano) about its pedal.
 
 ## Right-hand ideas
 
@@ -81,6 +228,8 @@ Builds and opens **Piano Player.app** in `/Applications`. After the first build,
 The window is native SwiftUI, with no browser runtime. Choose **Keyboard** for performed keys, **Aurora** for luminous ribbons, **Orbit** for a celestial map of moving pitches, or **Kaleidoscope** for a shaded 3D tunnel of mirrored facets. The Metal visualizers keep moving while paused. Their expand button opens edge-to-edge full screen with a compact, always-visible playback dock: previous/next, ±10-second seek, play/pause, and a timeline scrubber. Press **Space** to play/pause or **Escape** to return. The visualizer can also be shown or hidden. A persistent Python process keeps the selected instrument loaded between Stop and Play. Desktop playback processes short MIDI/audio blocks, so you can leave **Instrument…** open and hear edits while music plays. The next score is composed ahead of time. The app prepares a fresh score on launch and after musical setting changes. Plug-in startup time varies; Kontakt is comparatively slow on this machine. Closing the app shuts down its engine, with a bounded grace period for a stuck plugin.
 
 Choose **Output → MIDI** to expose a virtual macOS MIDI source named **Piano Player** without loading an instrument, or **Both** to send the performed MIDI while also playing the selected plug-in. Notes, velocities, releases, and sustain retain the composed performance timing. In Ableton Live, enable the Piano Player input, arm a MIDI track, and monitor that track through any instrument and effects you choose. **Panic · Release all notes** and Stop clear queued events and send sustain-off, all-notes-off, and all-sound-off on every MIDI channel.
+
+Choose **Output → PianoDisc** to play a PianoDisc player piano: the app streams PianoDisc's audio-encoded MIDI (data on the right channel) to the current macOS output, such as a Bluetooth receiver connected to the piano's audio input, without loading an instrument. See [PianoDisc output](docs/PIANODISC.md).
 
 Playback follows the current macOS default output, including headphones, AirPods, and external audio devices. If the default changes while music is playing, the app moves the live stream to the new device without reloading Kontakt. Choose the desired device in macOS Control Center when more than one output is connected.
 

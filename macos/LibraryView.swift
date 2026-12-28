@@ -11,6 +11,8 @@ struct LibraryPiece: Decodable, Identifiable, Hashable {
     var method: String? = nil
     /// Playlist name to position. Comes from playlists.json, not the manifest.
     var lists: [String: Int]? = nil
+    /// Other instruments kept as a backing track. Comes from accompaniment.json; only the website plays it so far.
+    var hasBacking: Bool? = nil
 
     /// Keys and pedal captured as they were played, instead of estimated from a recording.
     var isCaptured: Bool { method?.contains("Disklavier") ?? false }
@@ -27,14 +29,18 @@ struct LibraryPiece: Decodable, Identifiable, Hashable {
         for (name, songs) in read("playlists.json", as: [String: [String: Int]].self) ?? [:] {
             for (id, position) in songs { lists[id, default: [:]][name] = position }
         }
-        for index in pieces.indices { pieces[index].lists = lists[pieces[index].id] }
+        let backing = read("accompaniment.json", as: [String: Double].self) ?? [:]
+        for index in pieces.indices {
+            pieces[index].lists = lists[pieces[index].id]
+            pieces[index].hasBacking = backing[pieces[index].id] != nil
+        }
         return pieces
     }
 }
 
 /// What the sidebar or an artist card can open.
 enum LibraryPage: Hashable {
-    case songs, artists, favorites, captured, playlist(String), genre(String), mood(String), artist(String)
+    case songs, artists, favorites, captured, backed, playlist(String), genre(String), mood(String), artist(String)
 
     var title: String {
         switch self {
@@ -42,6 +48,7 @@ enum LibraryPage: Hashable {
         case .artists: return "Artists"
         case .favorites: return "Favorites"
         case .captured: return "Recorded on a Real Piano"
+        case .backed: return "With a Backing Track"
         case .playlist("Study Music 100"): return "Study Music"
         case .playlist(let name): return name.components(separatedBy: " - ")[0]
         case .genre("film and tv"): return "Film and TV"
@@ -55,6 +62,7 @@ enum LibraryPage: Hashable {
         case .artists, .artist: return "person.2"
         case .favorites: return "heart"
         case .captured: return "pianokeys.inverse"
+        case .backed: return "music.quarternote.3"
         case .playlist: return "music.note.list"
         case .genre("classical"): return "building.columns"
         case .genre("jazz"): return "wineglass"
@@ -78,6 +86,7 @@ enum LibraryPage: Hashable {
         case .songs, .artists: return true
         case .favorites: return favorites.contains(piece.id)
         case .captured: return piece.isCaptured
+        case .backed: return piece.hasBacking ?? false
         case .playlist(let name): return piece.lists?[name] != nil
         case .genre(let name): return (piece.genre ?? "modern") == name
         case .mood(let name): return (piece.mood ?? "flowing") == name
@@ -171,7 +180,7 @@ struct LibraryView: View {
     var body: some View {
         NavigationSplitView {
             List(selection: $page) {
-                Section("Library") { ForEach([LibraryPage.songs, .artists, .favorites, .captured], id: \.self, content: link) }
+                Section("Library") { ForEach([LibraryPage.songs, .artists, .favorites, .captured, .backed], id: \.self, content: link) }
                 if !playlists.isEmpty {
                     Section("Playlists") { ForEach(playlists, id: \.self, content: link) }
                 }
@@ -306,6 +315,12 @@ struct LibraryView: View {
                     .help("Show everything by \(piece.composer)")
             }
             Spacer(minLength: 12)
+            if piece.hasBacking ?? false {
+                Text("Backing track").font(.caption).foregroundStyle(.secondary)
+                    .padding(.horizontal, 8).padding(.vertical, 2)
+                    .overlay(Capsule().strokeBorder(Color.secondary.opacity(0.4)))
+                    .help("Other instruments play along on the website. This app plays the piano part only.")
+            }
             Text((piece.mood ?? "").capitalized).font(.callout).foregroundStyle(.secondary).frame(width: 70, alignment: .leading)
             Button { toggleFavorite(piece.id) } label: {
                 Image(systemName: loved ? "heart.fill" : "heart").foregroundStyle(loved ? Color.pink : Color.secondary)

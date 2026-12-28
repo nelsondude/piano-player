@@ -28,3 +28,10 @@ On the M1 Max, `~/piano-library/work.log` shows progress, and `bad/` holds songs
 - Transkun needs torch 2.9.1: newer versions removed `torch.jit.script`. Helper environment:
   `uv venv -p 3.11 .local/transcribe/venv && uv pip install -p .local/transcribe/venv 'torch==2.9.1' 'torchaudio==2.9.1' 'setuptools<81' transkun`
 - Recordings (about 45 MB a song) stay in `~/piano-library/audio` on the M1 Max.
+
+Mark new lists `split` in `lists.json`, also when they should be solo piano: `piano` skips the check for other instruments.
+For songs that are already converted, `split` keeps the notes when the recording is solo, and otherwise redoes them from the piano stem.
+
+**When a song gets a backing track** (`split.py`): the piano is at most 95% of the sound, and the rest is audible above 250 Hz. Otherwise the song
+counts as piano alone and its notes come from the whole recording, so nothing is lost to a wrong split. `collect.py` drops a backing that no
+longer qualifies, and `backing.json` names the instrument where it is only one, which the site shows instead of "Backing".

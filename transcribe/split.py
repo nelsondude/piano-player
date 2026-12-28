@@ -19,11 +19,11 @@ def log(*words):
     print(time.strftime('%H:%M'), *words, flush=True)
 
 
-def run(*command):
+def run(*command, errors=False):
     result = subprocess.run([str(part) for part in command], capture_output=True, text=True)
     if result.returncode:
         raise RuntimeError((result.stderr or result.stdout).strip()[-200:])
-    return result.stdout
+    return result.stderr if errors else result.stdout
 
 
 def loudness(path):
@@ -50,9 +50,9 @@ def separate(source, folder):
 
 
 def sample(source, length, target):
-    """Three 12-second cuts, which settle most songs."""
-    cuts = [part for at in (.2, .5, .8) for part in ('-ss', length * at, '-t', 12, '-i', source)]
-    run('ffmpeg', '-y', '-v', 'error', *cuts, '-filter_complex', 'concat=n=3:v=0:a=1', target)
+    """Six 5-second cuts from start to end, which settle most songs."""
+    cuts = [part for at in (.02, .2, .37, .54, .71, .88) for part in ('-ss', length * at, '-t', 5, '-i', source)]
+    run('ffmpeg', '-y', '-v', 'error', *cuts, '-filter_complex', 'concat=n=6:v=0:a=1', target)
 
 
 def accompany(stems, target):
@@ -63,6 +63,13 @@ def accompany(stems, target):
         f'amix=inputs={len(others)}:normalize=0,loudnorm=I=-18:TP=-2,aformat=channel_layouts=mono,aresample=44100',
         '-c:a', 'aac_at', '-b:a', '96k', '-movflags', '+faststart', part)
     part.rename(target)
+
+
+def audible(path):
+    """Whether small speakers have anything to play: rumble below 250 Hz is not a backing track."""
+    heard = run('ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af',
+                'highpass=f=250:p=2,highpass=f=250:p=2,volumedetect', '-f', 'null', '-', errors=True)
+    return float(re.search(r'mean_volume: (-?[\d.]+|-inf) dB', heard)[1]) > -45
 
 
 def process(job):
@@ -78,17 +85,19 @@ def process(job):
         only_piano = share['piano'] > .99 and others < .03
     if not only_piano:
         stems, share, others, piano = separate(source, folder)
-    if share['piano'] > .97 and others < .05:
+    if share['piano'] > .95:            # traces of others are mostly the piano itself, and cost it notes
         kind = 'solo'
     elif share['piano'] < .03 and piano < .15:
         kind = 'no piano'
     else:
         kind = 'with accompaniment'
+        accompany(stems, ROOT / f'accomp/{video}.m4a')
+        if not audible(ROOT / f'accomp/{video}.m4a'):
+            (ROOT / f'accomp/{video}.m4a').unlink()
+            kind = 'solo'
     if kind == 'with accompaniment' or kind == 'solo' and not midi(video).exists():
         part = ROOT / f'midi/{video}.part.mid'
         run(ROOT / '.venv/bin/transkun', source if kind == 'solo' else stems['piano'], part, '--device', 'mps')
-        if kind != 'solo':
-            accompany(stems, ROOT / f'accomp/{video}.m4a')
         part.rename(midi(video))
     (ROOT / f'meta/{video}.json').write_text(json.dumps(
         dict(kind=kind, energy=share, often=round(others, 3), piano_heard=round(piano, 3))))

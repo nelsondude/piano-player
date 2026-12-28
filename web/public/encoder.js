@@ -26,7 +26,10 @@
     return { held: [...held], pedal };
   }
 
+  // speed: 1 as played, 0.5 half as fast. `from` and `seconds` are always times in the song as played.
+  // It moves the notes only, so a backing needs speed 1.
   // backing: mono samples at 44.1 kHz. shift: ms to delay them, to line the speakers up with the keys.
+  // level: how loud they are.
   // release: keys to lift first. lead: seconds of idle carrier so the piano can lock on before `from` (ms).
   function encode({
     events = [],
@@ -37,6 +40,8 @@
     seconds = 0,
     backing = null,
     shift = 0,
+    level = 1,
+    speed = 1,
   }) {
     const queue = [],
       at = (s, status, key, value) => queue.push([Math.round(s * RATE), status, key, value]);
@@ -50,14 +55,14 @@
       if (t < from) continue;
       const key = events[i + 1],
         value = events[i + 2],
-        s = lead + (t - from) / 1000;
+        s = lead + (t - from) / 1000 / speed;
       if (key === PEDAL) at(s, 0xb0, 64, value);
       else {
         at(s, 0x90, key, value ? soften(value, loud) : 0);
         value ? down.add(key) : down.delete(key);
       }
     }
-    const body = lead + Math.max(seconds - from / 1000, (t - from) / 1000, 0);
+    const body = lead + Math.max(seconds - from / 1000, (t - from) / 1000, 0) / speed;
     for (const key of down) at(body, 0x90, key, 0);
     at(body, 0xb0, 64, 0);
 
@@ -88,7 +93,7 @@
     let head = 0,
       next = 0,
       running = 0,
-      level = 1,
+      side = 1,
       edge = 2 * UNIT,
       cursor = 0;
     const byte = v => {
@@ -97,11 +102,11 @@
     };
     while (edge < frames) {
       const whole = Math.floor(edge),
-        full = zero + Math.round(level * peak);
+        full = zero + Math.round(side * peak);
       for (let i = cursor; i < whole; i++) out[2 * i + 1] = full;
-      out[2 * whole + 1] = zero + Math.round(level * (2 * (edge - whole) - 1) * peak);
+      out[2 * whole + 1] = zero + Math.round(side * (2 * (edge - whole) - 1) * peak);
       cursor = whole + 1;
-      level = -level;
+      side = -side;
       while (next < queue.length && queue[next][0] <= edge) {
         const [, status, key, value] = queue[next++];
         if (status !== running) byte(status);
@@ -118,11 +123,11 @@
         edge += 2 * UNIT;
       }
     }
-    for (let i = cursor; i < frames; i++) out[2 * i + 1] = zero + Math.round(level * peak);
+    for (let i = cursor; i < frames; i++) out[2 * i + 1] = zero + Math.round(side * peak);
     if (backing) {
       const skip = Math.round((from / 1000 - lead - shift / 1000) * RATE),
         first = Math.max(0, Math.round(lead * RATE), -skip);
-      const gain = Math.max(0.1, loud) * 32767,
+      const gain = Math.max(0.1, loud) * level * 32767,
         last = Math.min(frames, backing.length - skip);
       for (let i = first; i < last; i++)
         out[2 * i] = Math.max(-32767, Math.min(32767, backing[i + skip] * gain * Math.min(1, (i - first) / 882)));

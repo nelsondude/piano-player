@@ -7,3 +7,6 @@ exclude.txt
 README.md
 backing
 upload.mjs
+.salamander
+.rhodes
+piano.py
