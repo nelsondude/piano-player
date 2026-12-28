@@ -8,8 +8,6 @@ exclude.txt
 README.md
 backing
 upload.mjs
-station.*
-!api/station.js
 .salamander
 .rhodes
 piano.py

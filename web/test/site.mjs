@@ -1,5 +1,5 @@
 // Drives the real site in a browser, muted. Start `SITE_PASSWORD=test-pass node dev.mjs` first, then:
-//   node test/site.mjs station|browse|play|taps|radio|queue|speed|align|offline|virtual|seek|tone|rhodes|downloads  mini|se|chrome
+//   node test/site.mjs browse|play|taps|radio|queue|speed|align|offline|virtual|seek|tone|rhodes|downloads  mini|se|chrome
 import assert from 'node:assert/strict';
 import { chromium, webkit, devices } from 'playwright-core';
 
@@ -48,25 +48,6 @@ const open = name => page.click(`#home .open:has-text("${name}")`);
 const back = () => page.click('#back');
 
 const tests = {
-  // Needs web/station.json: uv run --no-sync python web/station.py --local
-  async station() {
-    const row = '#home .row:has-text("New from Aria")';
-    const inAll = await page.evaluate(() => songsIn({ id: 'all' }).some(s => s.aria) || artists().some(([name]) => name === 'Aria'));
-    assert.equal(inAll, false, 'the library stays apart');
-    await page.click(row + ' .go');
-    await playing();
-    assert.match((await now()).title, /^After /);
-    await page.evaluate(() => $('next').click());
-    await wait(500);
-    await playing();
-    const loved = await page.evaluate(() => (love(current.song.id), current.song.id));
-    await page.route('**/songs/station.json', route => route.fulfill({ json: [] }));
-    await page.reload();
-    await page.waitForSelector('#home .row');
-    assert.deepEqual(await page.evaluate(() => songsIn({ id: 'loved' }).map(s => s.id)), [loved], 'a favorite outlives the station');
-    await page.click('#home .row:has-text("Favorites") .go');
-    await playing();
-  },
   async browse() {
     await open('Relaxing Piano Solo');
     const all = await now();

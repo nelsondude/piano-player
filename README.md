@@ -6,7 +6,7 @@ This repository holds **two separate apps** that share one MIDI library:
 | | [Desktop app](#desktop-app) | [Web app, "Piano radio"](#web-app) |
 | --- | --- | --- |
 | What it is | Native macOS app and command line | Password-protected website for a phone |
-| Plays | New pieces, from its own composer or the Aria model, and the library | The library, and a changing station by Aria |
+| Plays | New pieces it composes, and the library | The library only |
 | Sound comes from | Your VST3 plug-in (such as Noire), MIDI out, or a PianoDisc piano | A sampled piano or Rhodes, or a PianoDisc piano |
 | Backing tracks | Not yet | Yes |
 | Works offline | Yes | Yes, for downloaded songs |
@@ -46,7 +46,6 @@ flowchart LR
 | Native Mac app | Desktop | `macos/` | [below](#native-macos-player) |
 | Recordings to MIDI | Both | `transcribe/` | [transcribe/README.md](transcribe/README.md) |
 | Library | Both | `piano_player/library.py` | [docs/LIBRARY.md](docs/LIBRARY.md) |
-| New music from the Aria model | Both | `aria/`, `piano_player/aria.py`, `web/station.py` | [docs/ARIA.md](docs/ARIA.md) |
 | PianoDisc signal | Both, one version each | `piano_player/pianodisc.py`, `web/public/encoder.js` | [docs/PIANODISC.md](docs/PIANODISC.md) |
 | Phone player, "Piano radio" | Web | `web/` | [web/README.md](web/README.md) |
 

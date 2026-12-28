@@ -34,11 +34,7 @@ createServer(async (req, res) => {
     return res.end(await reply.text());
   }
   const path = normalize(url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname));
-  const file = path.endsWith('.band')
-    ? join(root, '../backing', basename(path)) // these two are in Blob, when live
-    : path === '/songs/station.json'
-      ? join(root, '../station.json')
-      : join(root, path);
+  const file = path.endsWith('.band') ? join(root, '../backing', basename(path)) : join(root, path); // Blob, when live
   try {
     const body = await readFile(file);
     res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });

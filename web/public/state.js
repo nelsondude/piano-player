@@ -57,14 +57,13 @@ const plain = t => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(),
 // A collection is 'all', 'loved', 'captured' (keys and pedal recorded as played),
 // 'backed' (other instruments on a backing track), or one of these kinds and a name, such as 'genre:jazz'.
 const kinds = {
-  all: s => !s.aria,
-  aria: s => !!s.aria, // written by the Aria model, not in the library
+  all: () => true,
   loved: s => loved.has(s.id),
   captured: s => !!s.captured,
   backed: s => !!s.backing,
   downloaded: s => wanted.has(s.id),
-  mood: (s, name) => s.mood === name && !s.aria,
-  genre: (s, name) => s.genre === name && !s.aria,
+  mood: (s, name) => s.mood === name,
+  genre: (s, name) => s.genre === name,
   list: (s, name) => name in (s.lists ?? {}),
   artist: (s, name) => s.composer === name,
 };
@@ -87,7 +86,6 @@ function nameOf(id) {
   const [kind, name] = split(id);
   const fixed = {
     all: 'All songs',
-    aria: 'New from Aria',
     loved: 'Favorites',
     captured: 'Recorded on a real piano',
     backed: 'With a backing track',

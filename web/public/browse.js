@@ -20,7 +20,7 @@ const songCount = n => `${n} ${n === 1 ? 'song' : 'songs'}`,
   };
 function tally(of) {
   const sizes = new Map();
-  for (const s of songs) if (!s.aria) for (const key of of(s)) sizes.set(key, (sizes.get(key) ?? 0) + 1);
+  for (const s of songs) for (const key of of(s)) sizes.set(key, (sizes.get(key) ?? 0) + 1);
   return [...sizes];
 }
 const artists = () => tally(s => [s.composer]),
@@ -95,8 +95,7 @@ function home() {
     make(
       'ul',
       {},
-      row('all', songsIn({ id: 'all' }).length, true),
-      ...(songsIn({ id: 'aria' }).length ? [row('aria', songsIn({ id: 'aria' }).length, false, 'written by AI')] : []),
+      row('all', songs.length, true),
       row('loved', songsIn({ id: 'loved' }).length),
       ...(wanted.size ? [row('downloaded', songsIn({ id: 'downloaded' }).length)] : []),
       link('artists', artists().length),
@@ -195,7 +194,7 @@ function list() {
       like.setAttribute('aria-label', `Favorite ${song.title}`);
       heart(like, song.id);
       like.onclick = () => love(song.id);
-      const hold = make('button', { className: 'keep', hidden: song.aria || !globalThis.caches });
+      const hold = make('button', { className: 'keep', hidden: !globalThis.caches });
       hold.onclick = () => (wanted.has(song.id) ? remove([song]) : download([song]));
       li.append(go, hold, add, like);
       saving(li);

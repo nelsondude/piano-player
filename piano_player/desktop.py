@@ -27,7 +27,6 @@ from .live import MidiSequence, Headroom
 from .render import DEFAULT_PLUGIN, DEFAULT_STATE, Renderer, messages
 from .midi_output import VirtualMidiOutput
 from .pianodisc import PianoDiscEncoder, soften
-from . import aria
 from .history import PieceHistory
 from .session import SessionPlanner
 from .styles import STYLES
@@ -86,7 +85,7 @@ class DesktopEngine:
                  stdin=sys.stdin, stdout=sys.stdout, renderer_factory=Renderer,
                  compose_fn=compose, stream_factory=None, device_query=None,
                  midi_factory=VirtualMidiOutput,
-                 history=None, library_root=None, aria_factory=aria.Generator,
+                 history=None, library_root=None,
                  diagnostics_path=Path.home() / "Library/Logs/Piano Player/engine.jsonl"):
         if not np.isfinite(gain) or gain <= 0:
             raise ValueError('Gain must be positive and finite')
@@ -97,7 +96,6 @@ class DesktopEngine:
         self._midi_factory = midi_factory
         self.history = history or PieceHistory()
         self._library_root = library_root
-        self._aria = aria_factory()
         self.commands, self.ui_commands = queue.Queue(), queue.Queue()
         self.quit_requested = threading.Event()
         self.editor_close_requested = threading.Event()
@@ -188,7 +186,7 @@ class DesktopEngine:
                         rating = 'good' if command['resonated'] else 'unmarked'
                     self.history.set_feedback(command.get('piece_id'), rating, command.get('notes'))
                     continue
-                if name not in ('play', 'replay', 'library', 'aria', 'prepare', 'pause', 'resume', 'seek', 'stop', 'quit'):
+                if name not in ('play', 'replay', 'library', 'prepare', 'pause', 'resume', 'seek', 'stop', 'quit'):
                     raise ValueError(f'Unknown command: {name}')
                 if name == 'seek':
                     value = command.get('seconds')
@@ -196,15 +194,7 @@ class DesktopEngine:
                             or not np.isfinite(value)):
                         raise ValueError('Seek position must be finite')
                     command = dict(command, seconds=float(value))
-                if name == 'aria':
-                    if command.get('genre', 'any') not in aria.GENRES:
-                        raise ValueError(f"Unknown genre: {command['genre']}")
-                    if command.get('output_mode', 'instrument') not in OUTPUT_MODES:
-                        raise ValueError(f"Unknown output mode: {command['output_mode']}")
-                    command['settings'] = 'aria', command.get('genre', 'any')
-                    with self._control_lock:
-                        self._requested_output_mode = command.get('output_mode', 'instrument')
-                elif name in ('play', 'prepare'):
+                if name in ('play', 'prepare'):
                     style, coherence = command.get('style', 'auto'), command.get('coherence', .7)
                     blueprint = command.get('blueprint', 'developmental_arch')
                     journey = command.get('journey', 'smooth')
@@ -324,12 +314,6 @@ class DesktopEngine:
         if settings[0] == 'library':
             from .library import queued_piece
             return queued_piece(settings, index), None, index, settings
-        if settings[0] == 'aria':
-            from .library import ROOT
-            piece = aria.compose(settings[1], generator=self._aria, root=self._library_root or ROOT)
-            self.diagnose('aria', seconds=piece['took'], seed=piece['seed'], after=piece['after'],
-                          genre=piece['genre'], duration=piece['duration'])
-            return piece, None, index, settings
         style, coherence, customization, meter, blueprint = settings[:5]
         journey = settings[5] if len(settings)>5 else 'shuffle'
         mode = settings[6] if len(settings)>6 else 'auto'
@@ -376,7 +360,6 @@ class DesktopEngine:
         max_process = blocks = 0
         composer = ThreadPoolExecutor(max_workers=1, thread_name_prefix="next-piece")
         next_piece = None
-        spare = None        # an Aria piece asked for but not yet heard: (settings, future)
         primed = False
         output_mode = "instrument"
         encoder = None
@@ -386,21 +369,6 @@ class DesktopEngine:
         def anticipate(current):
             piece, planner, index, settings = current
             return composer.submit(self._piece, settings, piece["seed"]+1, planner, index+1, piece)
-
-        def from_aria(command):
-            """The piece already on its way, or a new one. None if another command came first."""
-            nonlocal spare
-            settings = command['settings']
-            if spare and (spare[0] != settings or (spare[1].done() and spare[1].exception())):
-                if not spare[1].done():
-                    self._aria.close()
-                spare = None
-            spare = spare or (settings, composer.submit(self._piece, settings))
-            while not spare[1].done():
-                if self.quit_requested.wait(.1) or command['generation'] != self._generation:
-                    return None
-            future, spare = spare[1], None
-            return future.result()
 
         def end_stream(old_stream):
             # Do not drain a wireless device's long output queue on Stop, except
@@ -421,12 +389,9 @@ class DesktopEngine:
             stream.write(encoder.preamble(.25))
 
         def close_output():
-            nonlocal context, stream, output_device, output_name, current, sequence, next_piece, paused, encoder, spare
+            nonlocal context, stream, output_device, output_name, current, sequence, next_piece, paused, encoder
             if next_piece is not None:
-                if current is not None and current[3][0] == 'aria':
-                    spare = current[3], next_piece
-                else:
-                    next_piece.cancel()
+                next_piece.cancel()
                 next_piece = None
             try:
                 if output_mode == 'pianodisc':
@@ -585,7 +550,7 @@ class DesktopEngine:
                             # Preparation warms the processor without opening an audio device.
                             renderer.live_block([])
                             primed = True
-                        settings = None if name == 'replay' else command['settings'] if name in ('library', 'aria') else (
+                        settings = None if name == 'replay' else command['settings'] if name == 'library' else (
                             command['style'], command['coherence'], command['customization'],
                             command['meter'], command['blueprint'], command['journey'], command['mode'],
                             command['auto_options'])
@@ -595,31 +560,18 @@ class DesktopEngine:
                             self.emit('idle', ready=True)
                             continue
                         self.emit('loading')
-                        if name == 'aria':
-                            piece = from_aria(command)
-                            if piece is None or command.get('prepare'):
-                                if piece is not None:
-                                    self.emit('idle', ready=True)
-                                continue
-                            current = piece
-                        elif name == 'replay':
+                        if name == 'replay':
                             piece, settings = self.history.load(command['piece_id'])
-                            if settings[0] == 'aria':
-                                current = piece, None, 0, settings
-                            else:
-                                journey = piece.get('journey', {})
-                                current = (piece, SessionPlanner(journey.get('planner_seed', piece['seed']), bars=None,
-                                    style=settings[0], journey=settings[5] if len(settings)>5 else 'shuffle',
-                                    mode=settings[6] if len(settings)>6 else piece.get('mode', 'auto')),
-                                    journey.get('index', 0), settings)
+                            context = piece.get('journey', {})
+                            current = (piece, SessionPlanner(context.get('planner_seed', piece['seed']), bars=None,
+                                style=settings[0], journey=settings[5] if len(settings)>5 else 'shuffle',
+                                mode=settings[6] if len(settings)>6 else piece.get('mode', 'auto')),
+                                context.get('index', 0), settings)
                         else:
                             current = prepared if prepared is not None and prepared[3] == settings else self._piece(settings, previous=last_played)
                         prepared = None
                         sequence = MidiSequence(current[0], rate)
-                        if spare and spare[0] == current[3]:
-                            next_piece, spare = spare[1], None      # replaying: one is already on its way
-                        else:
-                            next_piece = anticipate(current)
+                        next_piece = anticipate(current)
                         headroom = Headroom(self.gain)
                         if output_mode in AUDIO_MODES:
                             context, stream, output_device, output_name = self._open_output(rate)
@@ -678,7 +630,7 @@ class DesktopEngine:
                         score_meter = current[0].get('meter', {})
                         resolved_meter = (f"{score_meter.get('numerator')}/{score_meter.get('denominator')}"
                                           if isinstance(score_meter, dict) and score_meter
-                                          else '' if library_id or current[3][0] == 'aria' else current[3][3])
+                                          else '' if library_id else current[3][3])
                         from .foreground import LABELS, describe
                         foreground = current[0].get('theme', {}).get('foreground_idea', {}).get('family', 'melody')
                         playing_details = dict(style=current[0]['character'], seed=current[0]['seed'],
@@ -693,9 +645,8 @@ class DesktopEngine:
                                                sections=piece_sections(current[0]),
                                                rating=history['rating'], notes=history['notes'])
                         if library_id:
-                            playing_details.update(library_id=library_id)
-                        if 'title' in current[0]:
-                            playing_details.update(title=current[0]['title'], composer=current[0]['composer'])
+                            playing_details.update(library_id=library_id, title=current[0]['title'],
+                                                   composer=current[0]['composer'])
                         self.emit('playing', position=0, **playing_details)
                         self.diagnose('first_audio', style=current[0]['character'], seed=current[0]['seed'],
                                       uptime_seconds=time.monotonic()-self._started_at, live=True)
@@ -704,8 +655,6 @@ class DesktopEngine:
                         following = next_piece.result()[0]
                         gap = following.get('journey', {}).get('gap_before_seconds', 1.25)
                         sequence.end = math.ceil((current[0]['duration'] + gap) * rate)
-                    if sequence.done and current[3][0] == 'aria' and not (next_piece and next_piece.done()):
-                        continue        # stay on the air, silent, until Aria's next piece arrives
                     if sequence.done:
                         self.diagnose('live_piece', seed=current[0]['seed'], blocks=blocks,
                                       max_process_seconds=max_process, effective_gain=headroom.gain)
@@ -792,7 +741,6 @@ class DesktopEngine:
         finally:
             self.quit_requested.set()
             self.editor_close_requested.set()
-            self._aria.close()
             if self._worker is not None:
                 self._worker.join(timeout=2)
             if self._midi_output is not None:

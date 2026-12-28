@@ -16,10 +16,6 @@
   "regions": ["sfo1"],
   "rewrites": [
     {
-      "source": "/songs/station.json",
-      "destination": "/api/station"
-    },
-    {
       "source": "/songs/:id.band",
       "destination": "/api/band?id=:id"
     }

@@ -9,7 +9,6 @@ piano's samples, but no recordings of songs. Both work without internet once dow
     cd web && npm i && npx vercel env pull          # once, for the backing track storage
     cd web && SITE_PASSWORD=test node dev.mjs       # local preview at http://localhost:4173
     cd web && npx vercel deploy --prod              # publish
-    uv run --no-sync python web/station.py          # new pieces by Aria; shows at once, without a deploy
 
 To add music: add pieces to the library (docs/LIBRARY.md), run `build.py`, deploy. To leave a song off the
 site, put its id in `exclude.txt`.
@@ -37,7 +36,7 @@ Checks use [Vite+](https://viteplus.dev/guide/), set up in `vite.config.ts`: `np
 
 Browser tests, with the local preview running (`cd test && npm i` once):
 
-    for t in station browse play taps radio queue align offline virtual seek tone rhodes downloads; do node test/site.mjs $t mini; done      # also: se, chrome
+    for t in browse play taps radio queue align offline virtual seek tone rhodes downloads; do node test/site.mjs $t mini; done      # also: se, chrome
 
 `downloads` proves the offline part by stopping the server: start `dev.mjs` yourself and pass its process id as `SERVER`.
 `WEBKIT` can name another WebKit build to run.
@@ -71,10 +70,6 @@ Browser tests, with the local preview running (`cd test && npm i` once):
 - **Browsing:** the address after `#` is the screen: empty for home, `artists`, or a collection such as `genre:jazz`,
   `list:<playlist>`, `artist:<name>`, `mood:calm`, `loved`, `captured`, `backed` or `all`. Mood and order filter inside a collection. Browsing
   never changes the queue; a play button or a song sets `source`, which the queue is filled from.
-- **Aria:** `station.py` asks the M1 Max for one new piece in each style (docs/ARIA.md) and `station.mjs` puts the newest 28 in
-  one file, `station.json`, in the same Blob store. `api/station.js` sends it. The notes are inside, so the whole station plays
-  offline and takes no downloads. They stay out of all songs, artists, genres and moods. A favorite is saved on the phone
-  (`lovedAria`), because the station moves on. One run costs one of the 2,000 monthly uploads.
 - **Queue:** `waiting` holds the songs someone queued. `place()` keeps them right after the current song in `queue`, which never
   holds a song twice. They outlast picking another song, but not reloading the page.
 - **YouTube links:** `build.py` takes the video id from a song's `source` in the library: the recording it was converted from.

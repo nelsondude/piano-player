@@ -4,11 +4,9 @@
 
 - `vp check` and `vp test` format, lint and test `web/`. The site stays plain files served as they are: its scripts share one scope and `sw.js` lists them by name, so a Vite build would mean rewriting them as modules and gain little.
 
-## 2026-12-28 — Aria writes music as a third mode
+## 2026-12-28 — Aria tried and removed
 
-- The rule-based composer often sounded robotic. Aria, a model trained on transcribed solo piano, continues the opening of a library piece instead. It runs on the M1 Max over one SSH connection: no server, port or login item. `aria/deploy.sh` sets it up and `aria/deploy.sh remove` deletes it.
-- Start simple: one take, no grammar or scoring layer. Sampling and endings were set from a comparison with the pianists' own continuations; the numbers are in docs/ARIA.md. Listening feedback decides whether more is needed.
-- Pieces are temporary. The app keeps them under the History limits; the website has one rolling file of 28.
+- Aria, a model that continues piano performances, ran on the M1 Max as a third mode in the Mac app and a station on the website. It came out the same day: the listener was not a fan. The code is in commit `c0ff2ea`.
 
 ## 2026-09-24 — Make the portable playback runtime independent of build paths
 

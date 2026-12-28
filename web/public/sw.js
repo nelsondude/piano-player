@@ -18,7 +18,6 @@ const SHELL = [
   '/icon.png',
   '/manifest.webmanifest',
   '/songs/catalog.json',
-  '/songs/station.json',
   '/songs/playlists.json',
   '/songs/curated.json',
 ];
