@@ -1,1 +1,9 @@
-{"name":"Piano radio","short_name":"Piano","start_url":"/","display":"standalone","background_color":"#141213","theme_color":"#141213","icons":[{"src":"/icon.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "Piano radio",
+  "short_name": "Piano",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141213",
+  "theme_color": "#141213",
+  "icons": [{ "src": "/icon.png", "sizes": "512x512", "type": "image/png" }]
+}

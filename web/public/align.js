@@ -37,8 +37,7 @@ function again() {
   save(levelKey(), level);
   const song = pending?.song ?? current?.song;
   if (aligning()) play(beats);
-  else if (song?.backing && band)
-    replay(); // heard in this song too
+  else if (song?.backing && band) replay(); // heard in this song too
   else prepare();
   showAlign();
 }

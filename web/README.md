@@ -29,15 +29,17 @@ site, put its id in `exclude.txt`.
 | `sw.js` | The service worker: opens the site without internet |
 | `mixer.js` | Adds up the virtual piano's notes, reverb and backing, in a worker |
 
-They are plain scripts that share one scope and load in that order; there is no build step. Format with
-`npx prettier@3 --print-width 120 --single-quote --arrow-parens avoid --write public/*.js public/style.css`.
+They are plain scripts that share one scope and load in that order; there is no build step.
+
+Checks use [Vite+](https://viteplus.dev/guide/), set up in `vite.config.ts`: `npm run check` (format and lint), `npm run format`, and
+`npm test` (the virtual piano's reverb).
 
 Browser tests, with the local preview running (`cd test && npm i` once):
 
     for t in browse play taps radio queue align offline virtual seek tone rhodes downloads; do node test/site.mjs $t mini; done      # also: se, chrome
 
 `downloads` proves the offline part by stopping the server: start `dev.mjs` yourself and pass its process id as `SERVER`.
-`WEBKIT` can name another WebKit build to run. `node test/mixer.mjs` checks the reverb by itself.
+`WEBKIT` can name another WebKit build to run.
 
 ## How it behaves
 

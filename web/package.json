@@ -3,9 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node dev.mjs"
+    "dev": "node dev.mjs",
+    "check": "vp check",
+    "format": "vp fmt",
+    "test": "vp test run"
   },
   "dependencies": {
     "@vercel/blob": "^3.0.0"
+  },
+  "devDependencies": {
+    "vite-plus": "^1.12.0"
   }
 }

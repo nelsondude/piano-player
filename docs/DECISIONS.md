@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-28 — The website uses Vite+ for checks, not for building
+
+- `vp check` and `vp test` format, lint and test `web/`. The site stays plain files served as they are: its scripts share one scope and `sw.js` lists them by name, so a Vite build would mean rewriting them as modules and gain little.
+
 ## 2026-09-24 — Make the portable playback runtime independent of build paths
 
 - A recipient's log showed `engine_missing` for the hidden `.venv/bin/python` path. The previous archive carried a virtual environment whose `pyvenv.cfg` named `/Applications/Piano Player.app` on the builder. Replacing that path with an unavailable one in an extracted copy reproduced a Python startup failure, while removing the hidden environment reproduced the app's exact missing-engine check.

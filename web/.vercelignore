@@ -2,6 +2,7 @@ node_modules
 .env*
 build.py
 dev.mjs
+vite.config.ts
 test
 exclude.txt
 README.md
