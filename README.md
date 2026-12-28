@@ -1,41 +1,23 @@
 # Piano Player
 
-Fresh, seeded neo-classical performances played through a real instrument plugin. The default configuration is your installed Kontakt 8 with NOIRE Felt, and the desktop app can switch to other installed VST3 instruments. No fallback sound engine is included.
+Piano music from performed notes, played on a real PianoDisc player piano, an instrument plug-in or a sampled piano.
+This repository holds **two separate apps** that share one MIDI library:
 
-It also plays a library of performed MIDI, drives a PianoDisc player piano, and has a phone player. See [How it works](#how-it-works).
+| | [Desktop app](#desktop-app) | [Web app, "Piano radio"](#web-app) |
+| --- | --- | --- |
+| What it is | Native macOS app and command line | Password-protected website for a phone |
+| Plays | New pieces it composes, and the library | The library only |
+| Sound comes from | Your VST3 plug-in (such as Noire), MIDI out, or a PianoDisc piano | A sampled piano or Rhodes, or a PianoDisc piano |
+| Backing tracks | Not yet | Yes |
+| Works offline | Yes | Yes, for downloaded songs |
+| Built with | SwiftUI and Metal, with a Python engine | Plain JavaScript on Vercel, no build step |
+| Code | `macos/`, `piano_player/` | `web/` |
+| Start it | `./player` | See [Web app](#web-app) |
 
-```sh
-./play
-```
+They don't talk to each other. `web/build.py` exports the library from the Mac to the website, and each app makes its own sound.
+The recordings-to-MIDI pipeline in `transcribe/` fills the library for both.
 
-This loads the saved local instrument, composes a new piece, renders and checks the audio, and plays it through the default speakers. Initial Kontakt loading takes roughly 30 seconds on this machine. Subsequent pieces render much faster than playback.
-
-```sh
-./play --forever                 # continuous new pieces in related keys
-./play --pieces 3                # finite connected session
-./play --style driving           # sustained forward motion
-./play --style spacious          # slower, longer phrases
-./play --style unfolding         # slow opening that gathers pace
-./play --style reverie --meter 3/4 --right-hand arpeggios
-./play render --seed 41          # seeded score + Noire WAV + performed MIDI + report
-./play verify --seed 100         # ten consecutive real audio renders and checks
-./play verify --style lyrical    # ten seeds within one character
-./play setup                     # choose another sound in the plugin editor
-```
-
-Requires `uv` and your licensed instrument plugin. Dependencies install through `uv run`. Run from any directory using the absolute path to `play`.
-
-The saved Kontakt state lives in `.local/noire.state` and stays out of Git. To configure another VST3 instrument from the command line, use `./play setup --plugin /path/to/Instrument.vst3 --state .local/other.state`, then pass the same plugin/state options to play. In the desktop app, use the **Instrument** selector: it discovers VST3 bundles in `/Library/Audio/Plug-Ins/VST3` and `~/Library/Audio/Plug-Ins/VST3`, including nested vendor folders. **Browse for VST3…** handles nonstandard locations. Compatible instrument plugins are supported through Pedalboard; effects that do not accept MIDI as instruments are rejected, and universal compatibility is not claimed. Plugin licenses and sample content are never copied into this repository.
-
-On first setup, load `/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki` and close the editor window to capture its state. If activation is requested, complete it through Native Instruments. Empty plugin state will fail the audio checks rather than silently substitute another piano.
-
-Explicit render/verify outputs stay under `renders/` (ignored by Git). Playback uses temporary current/next files and cleans them up; use `--keep` to retain a session. JSON records the original score/performance and the report records audio measurements plus plugin/state provenance. MIDI contains the performed timing in seconds, including rubato and sustain. `Ctrl-C` stops playback. `--gain 4` requests a +12 dB boost; offline renders reduce the whole file uniformly if needed for headroom, preserving relative dynamics.
-
-Composition plans the whole piece before realizing notes: question, partial answer, rising tension, retreat, a continuous expressive crest, release and changed return. A mode-native harmonic behavior connects the opening and later phrases through related chords, harmonic rhythm and bass movement. Seeded motifs, transformed phrases, contrasting textures, shared tempo movement, hand offsets and repedaling follow that plan. The default 48-bar form varies in pace between pieces. CLI continuous playback renders the next piece while a background audio writer plays the current one and mixes its opening under the previous piece's release tail. A slow render is reported rather than concealed.
-
-Verification checks real audio duration, activity, peak, velocity spread and structural correlation, bounded timing, sustain events, pitch/harmonic movement and distinct renders across seeds. These checks catch defects; they do not prove artistic quality or that a listener will mistake it for a pianist. See `docs/DECISIONS.md` for checkpoint evidence and current limitations.
-
-Musical profiles are `spacious`, `lyrical`, `flowing`, `driving`, and `unfolding`; `auto` varies them across consecutive pieces. Profiles change phrase length, accompaniment, texture, rubato and tempo trajectory. Themes are generated from a constrained idea grammar and developed through question/answer, sequence, fragmentation and return. Reference measurements and their limits are documented in `docs/audit/REFERENCE_AUDIT.md`. To exercise all five profiles through the actual plugin: `uv run python -m scripts.verify_styles --count 10`.
+**Contents:** [How it works](#how-it-works) · [Web app](#web-app) · [Desktop app](#desktop-app)
 
 ## How it works
 
@@ -58,14 +40,14 @@ flowchart LR
   BACK --> VP
 ```
 
-| Part | Code | More |
-| --- | --- | --- |
-| Composer and playback engine | `piano_player/` | [Decisions](docs/DECISIONS.md), [ADRs](docs/adr/) |
-| Native Mac app | `macos/` | [below](#native-macos-player) |
-| Recordings to MIDI | `transcribe/` | [transcribe/README.md](transcribe/README.md) |
-| Library | `piano_player/library.py` | [docs/LIBRARY.md](docs/LIBRARY.md) |
-| PianoDisc signal | `piano_player/pianodisc.py`, `web/public/encoder.js` | [docs/PIANODISC.md](docs/PIANODISC.md) |
-| Phone player, "Piano radio" | `web/` | [web/README.md](web/README.md) |
+| Part | Used by | Code | More |
+| --- | --- | --- | --- |
+| Composer and playback engine | Desktop | `piano_player/` | [Decisions](docs/DECISIONS.md), [ADRs](docs/adr/) |
+| Native Mac app | Desktop | `macos/` | [below](#native-macos-player) |
+| Recordings to MIDI | Both | `transcribe/` | [transcribe/README.md](transcribe/README.md) |
+| Library | Both | `piano_player/library.py` | [docs/LIBRARY.md](docs/LIBRARY.md) |
+| PianoDisc signal | Both, one version each | `piano_player/pianodisc.py`, `web/public/encoder.js` | [docs/PIANODISC.md](docs/PIANODISC.md) |
+| Phone player, "Piano radio" | Web | `web/` | [web/README.md](web/README.md) |
 
 ### We store notes, not recordings
 
@@ -106,6 +88,43 @@ Two pretrained models do the work, on an M1 Max reached over SSH. Nothing is tra
 Transcribed timing, velocity and pedal are estimates. The MAESTRO pieces are different: a Disklavier recorded the pianist's actual
 keys and pedal, so the library marks them as recorded on a real piano.
 
+### From a MIDI note to the PianoDisc sound
+
+The sound is not music. It is the MIDI data itself, sent as a buzz, much like an old dial-up modem. The piano's PianoDisc box
+listens to the buzz, reads the MIDI back out of it, and moves the keys. Here is middle C, struck at velocity 80:
+
+**1. The note is three numbers.** This is ordinary MIDI: "note on", which key, how hard.
+
+| | Note on | Key 60 (middle C) | Velocity 80 |
+| --- | --- | --- | --- |
+| As bits | `10010000` | `00111100` | `01010000` |
+
+**2. A 1 goes in front of each number**, so the piano can tell where it starts. `10010000` becomes `1 10010000`.
+
+**3. Each bit becomes a stretch of flat signal.** The signal is only ever high or low, and it flips after every bit. How long it
+waits before flipping is the bit: a **short** wait (5.5 samples, 0.12 ms) is 1, and a **long** wait (11 samples, 0.25 ms) is 0.
+The first number looks like this:
+
+```
+bit      1 1 0   0   1 0   0   0   0
+high     ┌─┐ ┌───┐   ┌─┐   ┌───┐   ┌───
+low     ─┘ └─┘   └───┘ └───┘   └───┘
+```
+
+**4. Those flips are the sound.** A speaker moves in and out with the signal, so flipping thousands of times a second is a tone:
+
+- No notes: all 0s, a steady whine at about 2,000 Hz.
+- A note: a mix of 0s and 1s, which flip up to twice as fast (about 4,000 Hz). It is heard as a tiny chirp in the whine.
+- A busy passage: many chirps in a row, a harsh buzz.
+
+The whole middle C takes 5.4 ms. Letting go of the key is a second message, the same but with velocity 0. The pedal has its own.
+Notes go one after another, so a ten-note chord is spread over about 33 ms.
+
+**5. The piano reverses it.** It times the gaps between flips, turns them back into bits and then MIDI, and strikes the key. The
+buzz is on the right channel only, which goes to the piano's decoder. The left channel goes to the speakers, so in normal use nobody hears the buzz.
+
+The buzz doesn't contain the sound of a piano, and its pitch has nothing to do with the note. The strings make the music.
+
 ### Reverse engineering the PianoDisc signal
 
 A PianoDisc system plays a real piano from ordinary stereo audio: music for the speakers on the left channel, and control data
@@ -128,7 +147,7 @@ middle C on   0x90  0x3C  velocity   three bytes, about 5 ms
 To check the reading, the decoded messages were encoded again. All 6,854 messages in a four-minute reference decoded identically, and the
 bursts matched symbol for symbol. The reference files are not in the repository.
 
-### Recreating the PianoDisc signal
+### Making the signal reliable
 
 `piano_player/pianodisc.py` is the encoder, with a matching decoder for tests. `web/public/encoder.js` is the same encoder in the browser.
 The Mac app streams it block by block; the web player renders a whole song to a WAV in a worker.
@@ -162,7 +181,7 @@ right channel   piano notes as PianoDisc data            →  keys and pedal
 
 At any speed other than 100%, the piano plays alone, because only notes can be respaced. The Mac app does not play backing tracks yet.
 
-### The virtual piano
+### The virtual piano (web app)
 
 For headphones, the web player renders the same notes on a sampled Yamaha C5 (Salamander Grand Piano) or a 1977 Rhodes.
 `virtual.js` picks a sample for each note and blends loudness between velocity layers; `mixer.js` adds them up with reverb and the backing track.
@@ -170,11 +189,11 @@ For headphones, the web player renders the same notes on a sampled Yamaha C5 (Sa
 The whole song is rendered to a WAV before it plays, instead of live, because a locked phone suspends live Web Audio. The mixer is
 plain arithmetic for a related reason: Safari's own sample players sometimes dropped audio, and this gives the same result every time.
 
-### The composer
+### The composer (desktop app)
 
 Original pieces use no ML model. They come from seeded rules: the whole piece is planned first (form, harmony, theme, one main climax,
 a changed return), and only then turned into notes with rubato, dynamics and pedalling. The same seed and settings give the same piece.
-The rest of this README is mostly about using it. `scripts/superhuman/` separately composes library pieces that no two hands could play.
+It runs in the desktop app only; see [Desktop app](#desktop-app) for using it. `scripts/superhuman/` separately composes library pieces that no two hands could play.
 
 ### What has not been proven
 
@@ -182,7 +201,59 @@ The checks confirm that signals decode, audio is present and timing holds. They 
 pieces stay unreviewed until someone listens. The PianoDisc output has played on a real piano with the right notes; see
 [the notes from that session](docs/LIBRARY.md#real-piano) about its pedal.
 
-## Right-hand ideas
+## Web app
+
+Piano radio plays the library from a phone, through headphones or to the piano over Bluetooth. It has playlists, a queue,
+backing tracks, speed control, and downloads for playing without internet. It does not compose new pieces.
+
+```sh
+uv run --no-sync python web/build.py          # export the library to the site; also uploads new backing tracks
+uv run --no-sync python web/piano.py          # once: build the sampled pianos
+cd web && npm i && npx vercel env pull        # once: access to backing track storage
+cd web && SITE_PASSWORD=test node dev.mjs     # preview at http://localhost:4173
+cd web && npx vercel deploy --prod            # publish
+```
+
+Setup, code layout and behavior are in [web/README.md](web/README.md).
+
+## Desktop app
+
+Fresh, seeded neo-classical performances played through a real instrument plugin. The default configuration is your installed Kontakt 8 with NOIRE Felt, and the desktop app can switch to other installed VST3 instruments. No fallback sound engine is included.
+
+```sh
+./play
+```
+
+This loads the saved local instrument, composes a new piece, renders and checks the audio, and plays it through the default speakers. Initial Kontakt loading takes roughly 30 seconds on this machine. Subsequent pieces render much faster than playback.
+
+```sh
+./play --forever                 # continuous new pieces in related keys
+./play --pieces 3                # finite connected session
+./play --style driving           # sustained forward motion
+./play --style spacious          # slower, longer phrases
+./play --style unfolding         # slow opening that gathers pace
+./play --style reverie --meter 3/4 --right-hand arpeggios
+./play render --seed 41          # seeded score + Noire WAV + performed MIDI + report
+./play verify --seed 100         # ten consecutive real audio renders and checks
+./play verify --style lyrical    # ten seeds within one character
+./play setup                     # choose another sound in the plugin editor
+```
+
+Requires `uv` and your licensed instrument plugin. Dependencies install through `uv run`. Run from any directory using the absolute path to `play`.
+
+The saved Kontakt state lives in `.local/noire.state` and stays out of Git. To configure another VST3 instrument from the command line, use `./play setup --plugin /path/to/Instrument.vst3 --state .local/other.state`, then pass the same plugin/state options to play. In the desktop app, use the **Instrument** selector: it discovers VST3 bundles in `/Library/Audio/Plug-Ins/VST3` and `~/Library/Audio/Plug-Ins/VST3`, including nested vendor folders. **Browse for VST3…** handles nonstandard locations. Compatible instrument plugins are supported through Pedalboard; effects that do not accept MIDI as instruments are rejected, and universal compatibility is not claimed. Plugin licenses and sample content are never copied into this repository.
+
+On first setup, load `/Users/Shared/Noire Library/Instruments/NOIRE Felt.nki` and close the editor window to capture its state. If activation is requested, complete it through Native Instruments. Empty plugin state will fail the audio checks rather than silently substitute another piano.
+
+Explicit render/verify outputs stay under `renders/` (ignored by Git). Playback uses temporary current/next files and cleans them up; use `--keep` to retain a session. JSON records the original score/performance and the report records audio measurements plus plugin/state provenance. MIDI contains the performed timing in seconds, including rubato and sustain. `Ctrl-C` stops playback. `--gain 4` requests a +12 dB boost; offline renders reduce the whole file uniformly if needed for headroom, preserving relative dynamics.
+
+Composition plans the whole piece before realizing notes: question, partial answer, rising tension, retreat, a continuous expressive crest, release and changed return. A mode-native harmonic behavior connects the opening and later phrases through related chords, harmonic rhythm and bass movement. Seeded motifs, transformed phrases, contrasting textures, shared tempo movement, hand offsets and repedaling follow that plan. The default 48-bar form varies in pace between pieces. CLI continuous playback renders the next piece while a background audio writer plays the current one and mixes its opening under the previous piece's release tail. A slow render is reported rather than concealed.
+
+Verification checks real audio duration, activity, peak, velocity spread and structural correlation, bounded timing, sustain events, pitch/harmonic movement and distinct renders across seeds. These checks catch defects; they do not prove artistic quality or that a listener will mistake it for a pianist. See `docs/DECISIONS.md` for checkpoint evidence and current limitations.
+
+Musical profiles are `spacious`, `lyrical`, `flowing`, `driving`, and `unfolding`; `auto` varies them across consecutive pieces. Profiles change phrase length, accompaniment, texture, rubato and tempo trajectory. Themes are generated from a constrained idea grammar and developed through question/answer, sequence, fragmentation and return. Reference measurements and their limits are documented in `docs/audit/REFERENCE_AUDIT.md`. To exercise all five profiles through the actual plugin: `uv run python -m scripts.verify_styles --count 10`.
+
+### Right-hand ideas
 
 **Right-hand idea** chooses what carries the tune: **Auto**, **Melodic line**,
 **Arpeggios**, **Voiced chords**, or **Held top note**. Every character supports
@@ -217,7 +288,7 @@ over one harmony, sustain it across the next, then resolve down by step.
 CLI: `./play --right-hand chords --chord-shape thumb-dyad --meter 3/4`.
 Python: `customization={'right_hand':'chords','chord_shape':'thumb-dyad'}`.
 
-## Native macOS player
+### Native macOS player
 
 ```sh
 ./player
@@ -235,7 +306,7 @@ Playback follows the current macOS default output, including headphones, AirPods
 
 The playback engine is bundled inside the app, while each Mac keeps its instrument configuration under `~/Library/Application Support/Piano Player`. The app doesn't need the project in Documents at playback time. Neither your plugin nor its sample library is copied. Re-run `./player` with the app closed to deploy code/configuration changes. `./player --build-only` builds/installs without opening it.
 
-### Install on another Mac
+#### Install on another Mac
 
 Download **Piano-Player-macos.zip** from the repository's Releases page, unzip it, and drag **Piano Player.app** into `/Applications`. The first launch may require right-clicking the app and choosing **Open**, because release builds are ad-hoc signed rather than notarized. The other Mac must be running macOS 13+ and use the same processor architecture as the release build. It must also have a compatible VST3 instrument installed and licensed (or use **Output → MIDI**). The app will create its own local instrument settings; plugins, licenses, samples, and saved Kontakt patches are intentionally not distributed.
 
@@ -255,7 +326,7 @@ Choose **Expression** for phrase breathing, and personalize any character with *
 
 The composer also uses sparse inner-voice replies, brief prepared suspensions and occasional closing ornaments. See [musical devices and evidence](docs/MUSICAL_INTEREST.md).
 
-### Song blueprints
+#### Song blueprints
 
 Blueprints choose the large-scale structure; `--style` still chooses how the piano realizes it.
 
@@ -268,7 +339,7 @@ Use `--blueprint auto` for reproducible selection across the library. Omission r
 
 Verify with `uv run python -m unittest discover -s tests -q`, `uv run python -m scripts.audit_blueprints --output docs/audit/blueprints.json`, and `uv run python -m scripts.verify_blueprints`. The last command renders the saved user-owned Noire state and creates anonymous opening/middle/ending excerpts in ignored `renders/blueprints/blind/`. Technical variety is not a claim of artistic improvement.
 
-### Expression
+#### Expression
 
 Choose **Auto · each piece** for automatic variety, or **Restrained**, **Natural** (default), or **Expansive** in the native player to control phrase speedups, slowdowns and dynamic swells together. The character and blueprint shape the response; important endings breathe more than ordinary phrases. Stop playback to change Expression, then Play. Your choice is saved and continues across songs. Pace still controls overall speed; Touch controls attack weight.
 
