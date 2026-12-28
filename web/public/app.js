@@ -212,11 +212,20 @@ Promise.all([
   fetch('/songs/curated.json')
     .then(r => r.json())
     .catch(() => ({})),
+  fetch('/songs/station.json')
+    .then(r => r.json())
+    .catch(() => []),
   idleReady,
   shelfReady,
 ])
-  .then(([all, links, chosen]) => {
-    songs = all;
+  .then(([all, links, chosen, station]) => {
+    const favorites = saved('lovedAria', []).filter(s => !station.some(t => t.id === s.id));
+    songs = [...all, ...station, ...favorites];
+    for (const s of songs)
+      if (s.aria)
+        Object.defineProperty(s, 'events', {
+          value: PianoSignal.parse(Uint8Array.from(atob(s.data), c => c.charCodeAt(0))),
+        });
     spotify = links;
     picks = chosen;
     for (const s of songs) s.key = plain(`${s.title} ${s.composer}`);

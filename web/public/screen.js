@@ -121,7 +121,7 @@ function showDownloads() {
   const list = view && view !== 'artists' ? songsIn({ id: view }) : [],
     here = list.filter(kept).length,
     all = !!list.length && list.every(s => wanted.has(s.id));
-  $('keep').hidden = !list.length || !globalThis.caches;
+  $('keep').hidden = !list.some(s => !s.aria) || !globalThis.caches;
   $('keep').setAttribute('aria-pressed', all);
   $('keep').setAttribute('aria-label', `${all ? 'Remove download of' : 'Download'} ${$('name').textContent}`);
   $('kept').textContent = !all ? '' : here < list.length ? ` · ${here} downloaded` : ' · Downloaded';
@@ -157,6 +157,10 @@ const DOWN = 'M11 4h2v8.200l3.300-3.300 1.400 1.400L12 16l-5.700-5.700 1.400-1.4
 function love(id) {
   loved.has(id) ? loved.delete(id) : loved.add(id);
   save('loved', [...loved]);
+  save(
+    'lovedAria', // the station moves on, so favorites stay on this phone
+    songs.filter(s => s.aria && loved.has(s.id)),
+  );
   if (view === 'loved') list();
   else if (!view) home();
   for (const li of $('list').children) if (li.dataset.id === id) heart(li.lastChild, id);

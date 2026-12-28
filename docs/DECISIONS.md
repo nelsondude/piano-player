@@ -4,6 +4,12 @@
 
 - `vp check` and `vp test` format, lint and test `web/`. The site stays plain files served as they are: its scripts share one scope and `sw.js` lists them by name, so a Vite build would mean rewriting them as modules and gain little.
 
+## 2026-12-28 — Aria writes music as a third mode
+
+- The rule-based composer often sounded robotic. Aria, a model trained on transcribed solo piano, continues the opening of a library piece instead. It runs on the M1 Max over one SSH connection: no server, port or login item. `aria/deploy.sh` sets it up and `aria/deploy.sh remove` deletes it.
+- Start simple: one take, no grammar or scoring layer. Sampling and endings were set from a comparison with the pianists' own continuations; the numbers are in docs/ARIA.md. Listening feedback decides whether more is needed.
+- Pieces are temporary. The app keeps them under the History limits; the website has one rolling file of 28.
+
 ## 2026-09-24 — Make the portable playback runtime independent of build paths
 
 - A recipient's log showed `engine_missing` for the hidden `.venv/bin/python` path. The previous archive carried a virtual environment whose `pyvenv.cfg` named `/Applications/Piano Player.app` on the builder. Replacing that path with an unavailable one in an extracted copy reproduced a Python startup failure, while removing the hidden environment reproduced the app's exact missing-engine check.

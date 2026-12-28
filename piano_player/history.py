@@ -48,7 +48,7 @@ class PieceHistory:
             piece, settings = payload["piece"], tuple(payload["settings"])
         except (OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
             raise ValueError("That piece is no longer available") from exc
-        if not isinstance(piece, dict) or len(settings) not in (5, 6, 7, 8):
+        if not isinstance(piece, dict) or (len(settings) not in (5, 6, 7, 8) and settings[:1] != ('aria',)):
             raise ValueError("That piece could not be replayed")
         return piece, settings
 

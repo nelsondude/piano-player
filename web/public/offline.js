@@ -4,7 +4,8 @@ const SHELF = 'downloads',
   shelf = () => globalThis.caches?.open(SHELF);
 const notesOf = song => `/songs/${encodeURIComponent(song.id)}.notes?v=${song.notes ?? 1}`,
   bandOf = song => `/songs/${encodeURIComponent(song.id)}.band?v=${song.backing}`,
-  filesOf = song => (song.backing ? [notesOf(song), bandOf(song)] : [notesOf(song)]);
+  // Pieces by Aria carry their notes, and the site's own copy of the station keeps them.
+  filesOf = song => (song.aria ? [] : song.backing ? [notesOf(song), bandOf(song)] : [notesOf(song)]);
 const pathOf = url => new URL(url, location).pathname,
   addressOf = url => pathOf(url) + new URL(url, location).search;
 const wanted = new Set(saved('wanted', [])); // ids of the songs the listener asked to keep
