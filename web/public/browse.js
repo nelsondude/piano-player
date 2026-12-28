@@ -250,7 +250,7 @@ function route() {
             ['short', 'Shortest'],
             ['long', 'Longest'],
           ];
-  $('brand').hidden = $('peoplerow').hidden = !!view;
+  $('brand').hidden = $('peoplerow').hidden = $('add').hidden = !!view;
   $('head').hidden = $('sort').hidden = !view;
   $('find').hidden = kind === 'song';
   $('start').hidden = view === 'artists';

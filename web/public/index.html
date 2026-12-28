@@ -30,6 +30,7 @@
   <ul id="rows"></ul>
   <ul id="list"></ul>
   <div id="more"></div>
+  <button id="add">Add songs from YouTube</button>
 </main>
 
 <section id="now" aria-label="Now playing">
@@ -45,12 +46,14 @@
     <button id="play" aria-label="Play" disabled><svg viewBox="0 0 24 24"><path class="glyph" d="M8 4.5v15l12-7.5z"/></svg></button>
     <button id="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5v14l9.5-7z"/></svg></button>
   </div>
-  <label class="loud"><span>Softer</span><input id="loud" type="range" min="0.2" max="1" step="0.05" value="1" aria-label="How firmly the piano plays"><span>Louder</span></label>
-  <label class="loud"><span>Speed</span><input id="speed" type="range" min="0.5" max="2" step="0.05" value="1" autocomplete="off" aria-label="Speed"><span id="speedvalue">100%</span></label>
+  <div id="hear" class="split" role="group" aria-label="What to hear" hidden>
+    <button value="both">Both</button><button value="piano">Piano</button><button value="backing">Backing</button>
+  </div>
+  <label id="pianorow" class="loud"><span>Piano</span><input id="loud" type="range" min="0.2" max="1" step="0.05" value="1" aria-label="Piano volume"><span id="loudvalue">100%</span></label>
   <label id="backing" class="loud" hidden><span>Backing</span><input id="bandlevel" type="range" min="0.05" max="1" step="0.05" value="1" aria-label="Backing track volume"><span id="bandvalue">100%</span></label>
+  <label class="loud"><span>Speed</span><input id="speed" type="range" min="0.5" max="2" step="0.05" value="1" autocomplete="off" aria-label="Speed"><span id="speedvalue">100%</span></label>
   <div class="options">
     <button id="shuffle" aria-pressed="true">Shuffle</button>
-    <button id="band" aria-pressed="true" hidden>Backing track</button>
     <button id="sound">PianoDisc</button>
     <button id="alignsong" hidden>Line up speakers</button>
     <button id="love" aria-pressed="false" disabled>Favorite</button>
@@ -81,7 +84,7 @@
   <ol>
     <li>In your phone’s Bluetooth settings, connect to <b>B06+</b>.</li>
     <li>Turn on Do Not Disturb, so alerts don’t mix into the music.</li>
-    <li>Set the phone’s volume to about three quarters and leave it there. Use <b>Softer / Louder</b> in the player instead.</li>
+    <li>Set the phone’s volume to about three quarters and leave it there. Use the <b>Piano</b> slider in the player instead.</li>
     <li>Press <b>Test the piano</b>. Three notes should play and ring together.</li>
   </ol>
   <p>A harsh buzz means the sound is coming from the phone’s speaker, not the piano. Press pause and check Bluetooth.</p>
@@ -120,6 +123,15 @@
     <input id="level" type="range" min="0.05" max="1" step="0.05" value="1"></label>
   <div class="buttons"><button id="aligndone">Done</button></div>
 </dialog>
+<dialog id="adder" aria-labelledby="addtitle">
+  <h2 id="addtitle">Add songs</h2>
+  <label for="links">YouTube links, one on each line. Videos with chapters and playlists become a song for each part.</label>
+  <textarea id="links" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"></textarea>
+  <button id="findsongs" class="main">Find songs</button>
+  <p id="addstate" role="status"></p>
+  <div id="requests"></div>
+  <div class="buttons"><button id="adddone">Done</button></div>
+</dialog>
 <audio id="audio" preload="auto"></audio>
 <script src="/encoder.js"></script>
 <script src="/links.js"></script>
@@ -130,6 +142,7 @@
 <script src="/screen.js"></script>
 <script src="/browse.js"></script>
 <script src="/align.js"></script>
+<script src="/add.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

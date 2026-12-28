@@ -66,12 +66,8 @@ function show() {
   $('share').hidden = !real;
   follow();
   buttons();
-  $('band').hidden = !song?.backing;
   $('alignsong').hidden = !song?.backing || virtual();
-  $('backing').hidden = !song?.backing || !band || speed !== 1;
-  $('band').textContent = song?.part ? `Backing: ${song.part.toLowerCase()}` : 'Backing track';
-  $('band').disabled = speed !== 1;
-  $('band').setAttribute('aria-pressed', band && speed === 1);
+  showMixer();
   $('videolink').hidden = !song?.youtube;
   $('videolink').href = `https://www.youtube.com/watch?v=${song?.youtube}`;
   $('songlink').hidden = !song?.spotify;
@@ -93,6 +89,21 @@ function show() {
   }
   lit = { index: 0, time: 0, keys: new Map(), last: -1 };
   tick();
+}
+// The piano and the backing, each with its loudness, and which of them to hear.
+function showMixer() {
+  const { backing, part = 'Backing' } = current?.song ?? {},
+    both = !!backing && speed === 1; // at another speed the piano plays alone
+  $('hear').hidden = !backing;
+  for (const b of $('hear').children) {
+    b.disabled = !both;
+    b.setAttribute('aria-pressed', b.value === (both ? hear : 'piano'));
+  }
+  $('hear').lastElementChild.textContent = $('backing').firstElementChild.textContent = part;
+  $('backing').hidden = !both || hear === 'piano';
+  $('pianorow').hidden = both && hear === 'backing';
+  $('loudvalue').textContent = `${Math.round($('loud').value * 100)}%`;
+  paint($('loud'));
 }
 // PianoDisc or the virtual piano, and what each needs.
 function showOutput() {

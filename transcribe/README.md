@@ -15,9 +15,15 @@ A song goes: playlist → YouTube recording → M1 Max downloads and converts it
 | M1 Max | `worker.py` | Downloads, and converts with Transkun (`model.py`) |
 | M1 Max | `split.py` | For lists marked `split`: separates the piano and keeps the rest as a backing track |
 | MacBook | `helper.py` | Optional second converter. Downloads nothing itself |
+| MacBook | `adder.py` | Behind "Add songs from YouTube" on the website. `service.sh install` or `remove` |
 | MacBook | `sync.sh` | Every ten minutes: `collect.py`, `web/build.py`, and publishing |
 
 To add songs from any link or description, an agent follows `.codex/skills/add-music/SKILL.md`.
+
+**From the website:** paste YouTube links under "Add songs from YouTube". `adder.py` looks them up, Claude on the M1 Max tidies the names and spots
+duplicates (it has no tools, and without it the names are YouTube's), you check them, and the songs are converted, collected and published. It runs on
+the MacBook, which must be awake, and only devices on Tailscale reach it. It publishes `web/` as it is on disk, unfinished changes included.
+Requests are in `.local/transcribe/requests/`, and the log is `.local/transcribe/adder.log`.
 
 ```sh
 zsh transcribe/deploy.sh
@@ -39,6 +45,9 @@ For songs that are already converted, `split` keeps the notes when the recording
 
 **A singer and a piano:** when six short samples hold a voice and piano and under 5% of anything else, the whole song is split by a dedicated
 vocal model (Becruily Deux) instead of the six-stem one. `sampled` in `meta/ID.json` shows what the samples held.
+
+**Backing tracks are stereo**, with one gain for the whole song. `split.py widen` makes older mono ones again from the kept recordings, without
+touching the notes; it skips stereo ones, so it can be stopped and started. The mono originals are in `accomp-mono-backup/` on the M1 Max.
 
 **Known solo piano:** give a song `"solo": true` in its list to skip splitting. Live recordings need it, as applause can pass for drums.
 To correct a song that got a backing track by mistake, add it, delete the song from `meta/`, `midi/` and `accomp/` on the M1 Max, and convert again.

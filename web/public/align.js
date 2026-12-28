@@ -6,14 +6,21 @@ const beats = (() => {
   // A piano note and a woodblock click on every beat, for a minute. It starts again by itself.
   const count = 25,
     events = [],
-    clicks = new Float32Array(((count + 1) * BEAT * 44100) / 1000);
+    click = new Int16Array(((count + 1) * BEAT * 44100) / 1000);
   for (let i = 0; i < count; i++) {
     events.push(i ? BEAT - 250 : 1000, 72, 70, 250, 72, 0);
     const first = Math.round((1 + (i * BEAT) / 1000) * 44100);
     for (let k = 0; k < 4400; k++)
-      clicks[first + k] = 0.6 * Math.sin((2 * Math.PI * 1100 * k) / 44100) * Math.exp(-k / 700) * Math.min(1, k / 30);
+      click[first + k] = 19660 * Math.sin((2 * Math.PI * 1100 * k) / 44100) * Math.exp(-k / 700) * Math.min(1, k / 30);
   }
-  return { id: 'test', title: 'Lining up', composer: 'Piano and speakers', seconds: 61, events, clicks };
+  return {
+    id: 'test',
+    title: 'Lining up',
+    composer: 'Piano and speakers',
+    seconds: 61,
+    events,
+    clicks: [click, click],
+  };
 })();
 let stride = 160, // ms the next answer moves the speakers. Halves each time the answer flips
   heard = 0, // the last answer: 1 speakers first, -1 piano first
@@ -37,7 +44,7 @@ function again() {
   save(levelKey(), level);
   const song = pending?.song ?? current?.song;
   if (aligning()) play(beats);
-  else if (song?.backing && band) replay(); // heard in this song too
+  else if (song?.backing && hear !== 'piano') replay(); // heard in this song too
   else prepare();
   showAlign();
 }

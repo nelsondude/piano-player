@@ -46,28 +46,40 @@ async function backingBytes(song) {
 }
 async function backingFor(song, rate) {
   if (song.clicks) return { backing: song.clicks, shift, level };
-  if (!band || rate !== 1) return null; // at another speed the piano plays alone
+  if (hear === 'piano' || rate !== 1) return null; // at another speed the piano plays alone
   const data = await backingBytes(song).catch(() => null); // the piano plays on its own if this won't load
   if (!data) return null;
   if (decoded?.id !== song.id) {
     // kept for the latest song, so pausing and seeking stay quick
     const size = new DataView(data).getUint32(0, true),
       head = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, size)));
-    const all = new Float32Array(Math.ceil(head.seconds * 44100)),
+    // 16-bit, because a long song would take twice the memory otherwise.
+    const all = [0, 1].map(() => new Int16Array(Math.ceil(head.seconds * 44100))),
       fade = Math.round(head.overlap * 2 * 44100);
     let offset = 4 + size;
     for (const [k, bytes] of head.sizes.entries()) {
-      const x = (await decoder.decodeAudioData(data.slice(offset, (offset += bytes)))).getChannelData(0);
+      const sound = await decoder.decodeAudioData(data.slice(offset, (offset += bytes)));
       const begin = Math.round(Math.max(0, k * head.part - head.overlap) * 44100),
-        end = Math.min(x.length, Math.round(((k + 1) * head.part + head.overlap) * 44100) - begin, all.length - begin);
+        end = Math.min(
+          sound.length,
+          Math.round(((k + 1) * head.part + head.overlap) * 44100) - begin,
+          all[0].length - begin,
+        );
       const out = k < head.sizes.length - 1 ? end - fade : end;
-      for (let i = 0; i < end; i++)
-        all[begin + i] += x[i] * (k && i < fade ? i / fade : 1) * (i >= out ? (end - i) / fade : 1);
+      for (const [c, side] of all.entries()) {
+        const x = sound.getChannelData(Math.min(c, sound.numberOfChannels - 1));
+        for (let i = 0; i < end; i++) {
+          const v = x[i] * 32767 * (k && i < fade ? i / fade : 1) * (i >= out ? (end - i) / fade : 1);
+          side[begin + i] = Math.max(-32767, Math.min(32767, side[begin + i] + v));
+        }
+      }
     }
     decoded = { id: song.id, all };
   }
   return { backing: decoded.all, shift, level };
 }
+// The notes to play with it: none when only the backing is wanted, and it is there.
+const notesWith = (song, events, more) => (hear === 'backing' && song.backing && more?.backing ? [] : events);
 function swap(url, loop = false) {
   const old = audio.src;
   audio.loop = loop;
@@ -105,6 +117,8 @@ async function tape(song, events, rate, more) {
     pcm = await VirtualPiano.render(
       {
         events,
+        mute: hear === 'backing' && !!backing, // then it is heard as recorded, without our reverb
+        share: song.share,
         loud,
         speed: rate,
         seconds: song.seconds,
@@ -158,17 +172,19 @@ async function play(song, from = 0, tries = 0) {
       if (mine !== turn) return;
       if (moving && playing) from = position();
       url = await cut(pcm, from, rate);
-    } else
+    } else {
+      const more = await backingFor(song, rate);
       url = await urgent({
-        events,
+        events: notesWith(song, events, more),
         from,
         release,
         loud,
         speed: rate,
         lead: LEAD,
         seconds: song.seconds,
-        ...(await backingFor(song, rate)),
+        ...more,
       });
+    }
     if (mine !== turn) return URL.revokeObjectURL(url);
     start(song, events, from, url, rate);
   } catch (error) {
@@ -330,8 +346,8 @@ function step(by, tries = 0) {
 }
 const mixNow = () =>
   (virtual()
-    ? [output, loud, level, band, speed, wet, decay, timbre, instrument, electric() && sway]
-    : [output, loud, shift, level, band, speed]
+    ? [output, loud, level, hear, speed, wet, decay, timbre, instrument, electric() && sway]
+    : [output, loud, shift, level, hear, speed]
   ).join(); // what a prepared song depends on
 async function prepare() {
   if (current?.song === beats) return next();
@@ -346,21 +362,22 @@ async function prepare() {
     mix = mixNow();
   try {
     const events = await eventsFor(song),
+      more = virtual() ? null : await backingFor(song, rate),
       url = virtual()
         ? await cut(await tape(song, events, rate, { alive: () => mine === prepare.turn }), 0, rate)
         : await ahead({
-            events,
+            events: notesWith(song, events, more),
             loud: firmness,
             speed: rate,
             lead: LEAD,
             seconds: song.seconds,
-            ...(await backingFor(song, rate)),
+            ...more,
           });
     if (mine === prepare.turn) ready = { song, events, url, mix, rate };
     else URL.revokeObjectURL(url);
     for (let i = 2; i < 10 && mine === prepare.turn; i++) {
       await eventsFor(upcoming(i));
-      if (i < 5 && band) await backingBytes(upcoming(i)).catch(() => {});
+      if (i < 5 && hear !== 'piano') await backingBytes(upcoming(i)).catch(() => {});
     } // keeps going if the internet drops
   } catch {}
 }

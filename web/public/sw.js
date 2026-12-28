@@ -14,6 +14,7 @@ const SHELL = [
   '/screen.js',
   '/browse.js',
   '/align.js',
+  '/add.js',
   '/app.js',
   '/mixer.js',
   '/icon.png',

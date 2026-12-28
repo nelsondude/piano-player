@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import time
 
 from worker import ROOT, audio, bad, jobs, midi
@@ -59,12 +60,16 @@ def sample(source, length, target):
 
 
 def accompany(stems, target):
-    """Everything but the piano, mono for the left channel, at -18 LUFS."""
+    """Everything but the piano, in stereo as recorded, at -18 LUFS. One gain for the whole song, so its dynamics stay."""
     others = [path for name, path in stems.items() if name != 'piano']
     part = target.with_suffix('.part.m4a')
-    run('ffmpeg', '-y', '-v', 'error', *(x for path in others for x in ('-i', path)), '-filter_complex',
-        f'amix=inputs={len(others)}:normalize=0,loudnorm=I=-18:TP=-2,aformat=channel_layouts=mono,aresample=44100',
-        '-c:a', 'aac_at', '-b:a', '96k', '-movflags', '+faststart', part)
+    inputs = [x for path in others for x in ('-i', path)]
+    mix = f'amix=inputs={len(others)}:normalize=0,aformat=channel_layouts=stereo'
+    heard = run('ffmpeg', '-hide_banner', '-nostats', *inputs, '-filter_complex', mix + ',ebur128', '-f', 'null', '-', errors=True)
+    gain = -18 - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', heard)[-1])
+    run('ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex',
+        f'{mix},volume={gain:.2f}dB,alimiter=limit=0.8:level=0:latency=1,aresample=44100',
+        '-c:a', 'aac_at', '-b:a', '160k', '-movflags', '+faststart', part)
     part.rename(target)
 
 
@@ -117,6 +122,27 @@ def process(job):
     log('OK', kind, job['title'], share['piano'], round(piano, 2))
 
 
+def channels(path):
+    return int(run('ffprobe', '-v', 'error', '-show_entries', 'stream=channels', '-of', 'csv=p=0', path).strip().strip(','))
+
+
+def widen(only=()):
+    """Make the mono backing tracks of before again, in stereo. The notes stay. Can be stopped and started at any time."""
+    for old in sorted((ROOT / 'accomp').glob('*.m4a')):
+        video = old.stem
+        if video.endswith('.part') or only and video not in only or channels(old) == 2:
+            continue
+        try:
+            sampled = json.loads((ROOT / f'meta/{video}.json').read_text()).get('sampled')
+            duet = bool(sampled) and voice_and_piano(sampled)
+            stems, *_ = separate(audio(video), ROOT / f'stems/{video}', VOICE if duet else (MODEL,))
+            accompany(stems, old)
+            log('OK stereo', video)
+        except Exception as error:
+            log('FAIL stereo', video, str(error).replace('\n', ' ')[-160:])
+        shutil.rmtree(ROOT / f'stems/{video}', ignore_errors=True)
+
+
 def main():
     for folder in ('accomp', 'meta', 'stems', 'bad'):
         (ROOT / folder).mkdir(exist_ok=True)
@@ -139,4 +165,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    widen(sys.argv[2:]) if sys.argv[1:2] == ['widen'] else main()

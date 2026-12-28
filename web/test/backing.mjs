@@ -17,7 +17,7 @@ await page.waitForSelector('#home .row');
 await page.fill('#search', query);
 await page.click('#list .song');
 await page.waitForFunction(() => playing, null, { timeout: 30000 });
-console.log(await page.evaluate(() => [current.song.title, 'backing:', !!current.song.backing, 'button shown:', !$('band').hidden].join(' ')));
+console.log(await page.evaluate(() => [current.song.title, 'backing:', !!current.song.backing, 'button shown:', !$('hear').hidden].join(' ')));
 const audio = await page.evaluate(async () => {
   const bytes = new Uint8Array(await (await fetch(live)).arrayBuffer());
   let text = '';

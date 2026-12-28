@@ -93,15 +93,15 @@ $('people').onchange = () => {
   fill(current?.song.id === 'test' ? null : current?.song); // the song playing now may finish
   route();
 };
-$('band').onclick = () => {
-  band = !band;
-  save('band', band);
-  $('band').setAttribute('aria-pressed', band);
-  $('backing').hidden = !band || speed !== 1;
-  if ((pending?.song ?? current?.song)?.backing) replay();
-  else prepare();
-};
-$('band').setAttribute('aria-pressed', band);
+for (const b of $('hear').children)
+  b.onclick = () => {
+    if (b.value === hear) return;
+    hear = b.value;
+    save('band', hear !== 'piano');
+    showMixer();
+    if ((pending?.song ?? current?.song)?.backing) replay();
+    else prepare();
+  };
 $('share').onclick = async () => {
   const { id, title, composer } = current.song,
     url = new URL(linkTo({ id: 'song:' + id }), location.origin).href;
@@ -130,8 +130,8 @@ $('seek').onchange = () => {
   }
 };
 $('loud').value = loud;
-paint($('loud'));
-$('loud').oninput = () => paint($('loud'));
+showMixer();
+$('loud').oninput = showMixer;
 $('loud').onchange = () => {
   loud = Number($('loud').value);
   save('loud', loud);

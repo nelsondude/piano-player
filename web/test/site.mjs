@@ -468,7 +468,28 @@ const tests = {
     assert.ok(dragged > 0.4 && Math.abs(louder[0] / quarter[0] / (dragged / 0.25) - 1) < 0.05, `${quarter} then ${louder} at ${dragged}`);
     await slide('level', 0.25);
     await page.click('#aligndone');
-    await page.evaluate(() => $('band').click());
+    const change = async act => {
+      await act();
+      const was = await page.evaluate(() => live);
+      await page.evaluate(() => play(current.song, 0));             // the whole song, to compare
+      await page.waitForFunction(was => playing && live !== was && audio.src === live, was);
+    };
+    const signal = () => page.evaluate(async () => {                // [speakers, turns of the piano's signal: 1 / 22 when idle]
+      const x = new Int16Array(await (await fetch(live)).arrayBuffer(), 44);
+      let sum = 0, turns = 0;
+      for (let i = 0; i < x.length; i += 2) { sum += x[i] * x[i]; if (i && x[i + 1] * x[i - 1] < 0) turns++; }
+      return [Math.sqrt(sum / x.length), turns / x.length];
+    });
+    await change(() => {});
+    const mixed = await signal();
+    await change(() => slide('loud', 0.4));
+    const soft = await signal();
+    assert.ok(Math.abs(soft[0] / mixed[0] - 1) < 0.05, `the piano slider leaves the speakers alone: ${mixed} then ${soft}`);
+    await change(() => page.evaluate(() => $('hear').children[2].click()));
+    const alone = await signal();
+    assert.ok(alone[0] > 0 && Math.abs(alone[1] - 1 / 22) < 0.0005 && soft[1] < 0.04, `the backing alone sends the piano no notes: ${soft} then ${alone}`);
+    await change(() => slide('loud', 1));
+    await page.evaluate(() => $('hear').children[1].click());
     assert.equal(await page.evaluate(() => $('backing').hidden), true, 'no slider without the backing track');
     await page.reload();
     await page.waitForSelector('#home .row');
@@ -522,12 +543,36 @@ Object.assign(tests, {
     assert.ok(left > 300 && right > 300 && top < 32700, `both ears, no clipping: ${left} ${right} ${top}`);
     assert.equal(await page.isVisible('#alignsong'), false);
     let was = await page.evaluate(() => live);
-    await page.evaluate(() => $('band').click());                   // the backing track goes, the piano stays, in place
+    await page.evaluate(() => $('hear').children[1].click());                   // the backing track goes, the piano stays, in place
     const before = (await now()).ms;
     await remade(was);
     const after = (await now()).ms;
     assert.ok(after >= before - 300 && after < before + 8000, `carries on: ${before} then ${after}`);
     assert.ok((await loudness())[0] < left, 'without the backing');
+    // The two faders move one side each, and either can be heard alone.
+    const mix = async change => {
+      was = await page.evaluate(() => live);
+      await page.evaluate(change);
+      await remade(was);
+      await page.evaluate(() => play(current.song, 0));               // the whole song, to compare
+      await until(() => !pending && playing && current.from === 0 && audio.src === live, 'from the start');
+      const [l, r] = await loudness();
+      return Math.hypot(l, r);
+    };
+    const piano = await mix(() => play(current.song, 0));      // only the piano, since above
+    const solo = await mix(() => $('hear').children[2].click());
+    assert.ok(solo > 100 && Math.abs(solo - piano) > 1, `only the backing: ${solo}, only the piano: ${piano}`);
+    assert.equal(await page.isVisible('#pianorow'), false);
+    const both = await mix(() => $('hear').children[0].click());
+    assert.ok(Math.abs(both / piano - 1) < 0.2, `as loud together as the piano alone: ${both} and ${piano}`);
+    const share = await page.evaluate(() => Math.min(0.9, Math.max(0.25, current.song.share)));
+    assert.ok(Math.abs((solo / piano) ** 2 - (1 - share)) < 0.2, `balanced as recorded: ${solo} of ${piano}, piano ${share}`);
+    await slide('loud', 0.5);
+    const softer = await mix(() => $('hear').children[2].click());
+    assert.ok(Math.abs(softer / solo - 1) < 0.01, 'the piano slider leaves the backing alone');
+    const half = await mix(() => $('hear').children[1].click());
+    assert.ok(Math.abs(half / piano - 0.5) < 0.03, `half the piano: ${piano} then ${half}`);
+    await slide('loud', 1);
     was = await page.evaluate(() => live);
     await slide('wet', 0.8);
     await remade(was);
@@ -551,7 +596,7 @@ Object.assign(tests, {
     assert.equal(await page.evaluate(() => current.lead), 1.3);
     await page.reload();
     await page.waitForSelector('#home .row');
-    assert.deepEqual(await page.evaluate(() => [output, wet, band]), ['disc', 0.8, false]);
+    assert.deepEqual(await page.evaluate(() => [output, wet, hear]), ['disc', 0.8, 'piano']);
   },
   async tone() {                                                    // felt to bright: only the color changes, not the loudness
     await useVirtual();

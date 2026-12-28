@@ -856,3 +856,83 @@ dialog h3 {
   color: var(--black);
   font-weight: 600;
 }
+
+/* add songs */
+#add,
+#adder .main,
+#requests button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: none;
+  font-weight: 600;
+}
+#add {
+  margin-top: 28px;
+}
+#adder textarea,
+#adder li input:not([type]),
+#adder label input {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  background: var(--black);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+#adder textarea {
+  resize: vertical;
+}
+#adder .main {
+  background: var(--felt);
+  border-color: var(--felt);
+  margin-top: 8px;
+}
+#requests section {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+}
+#requests ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#requests li {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  justify-content: space-between;
+  margin: 14px 0;
+}
+#requests li div {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+#requests [type='checkbox'] {
+  width: 24px;
+  height: 24px;
+  margin-top: 10px;
+  accent-color: var(--felt);
+}
+#requests .have {
+  color: var(--ivory);
+}
+#requests .fresh {
+  color: inherit;
+}
+#requests small {
+  overflow-wrap: anywhere;
+}
+#requests .bad {
+  color: #ff9c9c;
+  overflow-wrap: anywhere;
+}
+#requests section > button + button {
+  margin-top: 8px;
+}

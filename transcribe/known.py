@@ -42,20 +42,36 @@ def same(title, other):
     return len(a & b) >= .6 * min(len(a), len(b))
 
 
+def sources():
+    """{address of a recording: library id}"""
+    return {e['source']: e['id'] for e in json.loads((LIBRARY / 'manifest.json').read_text()) if e.get('source')}
+
+
+def shelf(leave=None):
+    """(title, composer, about, id) of every song in the library, and of those listed but not yet converted."""
+    manifest = json.loads((LIBRARY / 'manifest.json').read_text())
+    library = [(e['title'], e['composer'], f"{e['duration']:.0f}s, {e.get('performer') or e.get('playlist') or e['method']}", e['id'])
+               for e in manifest]
+    have = {e.get('source', '').partition('watch?v=')[2] for e in manifest}
+    return library + [(title, composer, 'listed in ' + file.name, video) for file in sorted((LIBRARY / 'jobs').glob('*.json'))
+                      if file.name != 'lists.json' and file != leave for title, composer, video in read(file)
+                      if video not in have]
+
+
+def similar(title, composer, shelf):
+    """What is on the shelf that may be this song."""
+    full = words(f'{title} {composer}')
+    return [item for item in shelf if same(title, item[0])
+            or words(item[1]) & words(composer) and len(full & words(f'{item[0]} {item[1]}')) >= 3]
+
+
 def main(path):
     path = Path(path).resolve()
-    library = [(e['title'], e['composer'], f"{e['duration']:.0f}s, {e.get('performer') or e.get('playlist') or e['method']}", e['id'])
-               for e in json.loads((LIBRARY / 'manifest.json').read_text())]
-    have = {e.get('source', '').partition('watch?v=')[2] for e in json.loads((LIBRARY / 'manifest.json').read_text())}
-    queued = [(title, composer, 'listed in ' + file.name, video) for file in sorted((LIBRARY / 'jobs').glob('*.json'))
-              if file.name != 'lists.json' and file != path for title, composer, video in read(file)
-              if video not in have]
+    everything = shelf(leave=path)
     for title, composer, _ in read(path):
         print(f'{title} | {composer}')
-        full = f'{title} {composer}'
-        for other, maker, about, name in library + queued:
-            if same(title, other) or words(maker) & words(composer) and len(words(full) & words(f'{other} {maker}')) >= 3:
-                print(f'    {other} | {maker} | {about} | {name}')
+        for item in similar(title, composer, everything):
+            print('    ' + ' | '.join(item))
 
 
 if __name__ == '__main__':

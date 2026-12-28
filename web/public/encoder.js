@@ -28,7 +28,7 @@
 
   // speed: 1 as played, 0.5 half as fast. `from` and `seconds` are always times in the song as played.
   // It moves the notes only, so a backing needs speed 1.
-  // backing: mono samples at 44.1 kHz. shift: ms to delay them, to line the speakers up with the keys.
+  // backing: 16-bit samples at 44.1 kHz, [left, right]. The speakers get them as one. shift: ms to delay them, to line the speakers up with the keys.
   // level: how loud they are.
   // release: keys to lift first. lead: seconds of idle carrier so the piano can lock on before `from` (ms).
   function encode({
@@ -127,10 +127,13 @@
     if (backing) {
       const skip = Math.round((from / 1000 - lead - shift / 1000) * RATE),
         first = Math.max(0, Math.round(lead * RATE), -skip);
-      const gain = Math.max(0.1, loud) * level * 32767,
-        last = Math.min(frames, backing.length - skip);
+      const [left, right] = backing,
+        last = Math.min(frames, left.length - skip);
       for (let i = first; i < last; i++)
-        out[2 * i] = Math.max(-32767, Math.min(32767, backing[i + skip] * gain * Math.min(1, (i - first) / 882)));
+        out[2 * i] = Math.max(
+          -32767,
+          Math.min(32767, ((left[i + skip] + right[i + skip]) / 2) * level * Math.min(1, (i - first) / 882)),
+        );
     }
     return buffer;
   }

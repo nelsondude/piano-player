@@ -26,6 +26,7 @@ site, put its id in `exclude.txt`.
 | `screen.js` | The player on screen, the keyboard, and the lock screen |
 | `browse.js` | Home, artists, and the songs of a collection |
 | `align.js` | Lining up the speakers with the piano |
+| `add.js` | "Add songs from YouTube", which talks to `transcribe/adder.py` |
 | `app.js` | Controls and starting up |
 | `sw.js` | The service worker: opens the site without internet |
 | `mixer.js` | Adds up the virtual piano's notes, reverb and backing, in a worker |
@@ -48,7 +49,11 @@ Browser tests, with the local preview running (`cd test && npm i` once):
   songs are transcriptions of commercial recordings, so keep the site for family.
 - **Signal:** `public/encoder.js` ports `piano_player/pianodisc.py`. Run `web/test/check_signal.py 0 1` after changing it.
 - **Pausing, skipping and seeking** first send key and pedal releases, so nothing stays held down on the piano.
-- **Backing** (shown while a song's backing track is on) sets the speaker volume alone; it is the same `level` as in Line up the speakers.
+- **Piano and Backing** are two separate sliders; the phone or Mac sets the overall volume. **Both / Piano / Backing** (`hear`) picks what is heard. The backing alone is the
+  raw track, without our reverb. A solo backing isn't remembered after a reload, and songs without a backing always play the piano. `level` is also in Line up the speakers.
+- **Balance on the virtual piano:** `share`, the piano's part of the sound in the recording, comes from the stems (`library/balance.json`). `balance()` in `virtual.js` measures
+  the notes and the backing and matches it, within 25 to 90% piano, as loud together as the piano alone. The backing also gets half as much of the piano's reverb (`SHARE`),
+  so both sound in one room. PianoDisc has no such balance: there the speakers' volume sets it.
 - **Speed** (50 to 200%; from 300% the busiest songs arrive over 0.1 s late) respaces the notes inside the signal; the audio's own playback rate must stay at 1 or the piano can't read
   it. At another speed the backing track is left out. Positions are always in song time, as played.
   It stays for the next songs and goes back to normal on reload.
@@ -67,7 +72,7 @@ Browser tests, with the local preview running (`cd test && npm i` once):
   deploy shows at once. `offline.js` keeps `.notes`, `.band` and piano samples in the `downloads` cache. `wanted` is what
   the listener asked for, `stored` what is here. Both addresses carry a version (`?v=`), so a changed song is fetched again on
   the next visit. Songs that aren't on the phone are dimmed and passed over. A Home Screen app and Safari don't share downloads.
-- **Softer / Louder** changes strike velocity. The phone's own volume sets the signal level and should stay put.
+- **The Piano slider** changes strike velocity on PianoDisc, never the pedal, and plain volume on the virtual piano. For PianoDisc the phone's own volume sets the signal level and should stay put.
 - **Browsing:** the address after `#` is the screen: empty for home, `artists`, or a collection such as `genre:jazz`,
   `list:<playlist>`, `artist:<name>`, `mood:calm`, `loved`, `captured`, `backed`, `downloaded` or `all`, or one song, `song:<id>`. Browsing
   never changes the queue; a play button or a song sets `source`, which the queue is filled from.
@@ -86,8 +91,8 @@ Browser tests, with the local preview running (`cd test && npm i` once):
   swaps in the next song, already encoded, during the last half second of the current one, so the audio never ends.
   If the next song isn't ready, an idle signal repeats until it is.
 - **Accompaniment:** songs that aren't piano alone have an `.m4a` of everything but the piano (`library/accompaniment/`,
-  listed in `accompaniment.json`). `build.py` packs it into 20-second parts, because Safari decodes long files very slowly. The browser puts it on the left channel. **Backing track** in the player turns it off,
-  and **Line up the speakers** (in the player and under "Connect piano") plays a note and a click together and asks which came first, then saves the delay (`shift`) and speaker volume (`level`) on that phone. Use plain AAC: HE-AAC decodes 46-68 ms late.
+  listed in `accompaniment.json`). `build.py` packs it into 20-second parts, because Safari decodes long files very slowly. It is stereo, at 80 kbps; 128 adds little below 16 kHz and would not fit the free storage.
+  For PianoDisc the browser makes it mono, on the left channel. **Line up the speakers** (in the player and under "Connect piano") plays a note and a click together and asks which came first, then saves the delay (`shift`) and speaker volume (`level`) on that phone. Use plain AAC: HE-AAC decodes 46-68 ms late.
 - **Backing track storage:** packed tracks (`web/backing/`) live in a private Vercel Blob store, `piano-backing`, because a
   free deployment may not pass 100 MB. `build.py` runs `upload.mjs`, which sends new and changed ones and notes them in
   `backing/uploaded.json`. `api/band.js` checks the password cookie and sends the file. Free each month: 1 GB stored, 10 GB

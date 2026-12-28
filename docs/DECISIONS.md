@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-12-28 — Backing tracks in stereo, balanced as recorded
+
+- The listener heard piano and backing "in different spaces". Causes, measured on *The Edge of Glory*: the stems were made mono twice; one-pass `loudnorm` flattened the voice (loudness range 6.6 instead of 9.2 LU); only the piano got reverb; and the voice sat 7 dB under the piano, where the recording has it 5 dB over. Nothing removed reverb on purpose, and nothing does now.
+- One fixed level can't fix the balance: over 12 songs it was off by -10 to +13 dB. The piano's share of the recording, known from the stems, now sets it for each song.
+- Backing tracks stay at 80 kbps, now stereo. Everything up to 16 kHz survives, and 128 kbps would pass the free 1 GB.
+- Piano and backing have separate sliders, and either can be heard alone. The virtual piano's slider is plain volume, so it doesn't change the tone; Felt / Bright does that.
+- Pasted YouTube links are handled by a small service on the MacBook, not by an agent with tools, because video texts come from strangers.
+
 ## 2026-12-28 — Songs from chaptered videos, singers with piano, and Rousseau
 
 - The `add-music` skill (`.codex/skills/add-music/`) is the one way to add songs from a link, playlist or description. `transcribe/youtube.py` makes one song per chapter, `transcribe/known.py` finds songs already here, and `transcribe/swap.py` moves an entry to another recording, keeping its id, favorites and playlist places.

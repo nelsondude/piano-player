@@ -5,7 +5,7 @@
 const VirtualPiano = (() => {
   const RATE = 44100,
     MASTER = 0.8, // loud pieces just reach full scale
-    BACKING = 0.5,
+    SHARE = 0.5, // of the reverb for the backing, so that it sounds in the same room as the piano
     ROOM = 300e6; // bytes of decoded samples to keep
   const between = (x, xs, ys) => {
     let i = 1;
@@ -97,7 +97,7 @@ const VirtualPiano = (() => {
 
   // ---- what sounds when
   // Turns the events into sounds: { at, end, fade, name, part, rate, gain }, in seconds of the finished audio.
-  function score({ events, loud = 1, speed = 1, seconds = 0, timbre = 0 }, { files, dampers }) {
+  function score({ events, speed = 1, seconds = 0, timbre = 0 }, { files, dampers }) {
     const felt = Math.max(0, -timbre);
     const sounds = [],
       held = new Map(), // key to its sound, while the key is down
@@ -162,7 +162,7 @@ const VirtualPiano = (() => {
         const before = held.get(midi) ?? ringing.get(midi);
         if (before) damp(before, at, 0.12); // the hammer meets a string that is still moving
         ringing.delete(midi);
-        strike(at, midi, PianoSignal.soften(value, loud));
+        strike(at, midi, value);
       } else if (held.has(midi)) {
         const sound = held.get(midi);
         held.delete(midi);
@@ -180,6 +180,18 @@ const VirtualPiano = (() => {
       needs[s.id] = Math.max(needs[s.id] ?? 0, (s.over - s.at) * s.rate + 0.1);
     }
     return { sounds: sounds.sort((a, b) => a.at - b.at), needs, length };
+  }
+
+  // How much to turn the piano and the backing up or down, to balance them as in the recording, where the piano was `share`
+  // of the sound. Together they are as loud as the piano alone. It stays within limits, so neither is ever lost.
+  async function balance(sounds, frames, backing, share = 0.5) {
+    const { power } = await ask('power', { sounds, frames }),
+      piano = Math.min(0.9, Math.max(0.25, share));
+    let sum = 0,
+      count = 0;
+    for (const x of backing) for (let i = 0; i < x.length; i += 7, count++) sum += (x[i] / 32768) ** 2;
+    if (!sum || !power) return { piano: 1, others: 0.5 };
+    return { piano: Math.sqrt(piano), others: Math.min(2, MASTER * Math.sqrt(((1 - piano) * power * count) / sum)) };
   }
 
   // ---- rendering
@@ -209,9 +221,9 @@ const VirtualPiano = (() => {
     };
     const kit = await samples(song.instrument ?? 'piano');
     const notes = score(song, kit),
-      { wet = 0, decay = 2, backing = null, level = 1, loud = 1, timbre = 0, sway = 0 } = song;
-    const total = notes.length + 1.6 + (wet ? decay * 0.7 : 0), // the last notes die away, and the end is silent
-      volume = Math.max(0.1, loud) * level * BACKING;
+      { decay = 2, backing = null, level = 1, loud = 1, timbre = 0, sway = 0, share, mute = false } = song,
+      wet = mute ? 0 : (song.wet ?? 0);
+    const total = notes.length + 1.6 + (wet ? decay * 0.7 : 0); // the last notes die away, and the end is silent
     const needed = Object.entries(notes.needs);
     let got = 0;
     await Promise.all(
@@ -225,11 +237,28 @@ const VirtualPiano = (() => {
       me = String(++number),
       parts = [];
     const sounds = notes.sounds.map(s => ({ ...s, id: `${kit.kind}/${s.id}` }));
+    const gains = backing ? await balance(sounds, frames, backing, share) : { piano: 1, others: 0 },
+      volume = level * gains.others,
+      master = MASTER * loud * gains.piano;
     try {
-      const { step } = await ask('open', { job: me, sounds, frames, master: MASTER, timbre, wet, decay, sway });
+      const { step } = await ask('open', {
+        job: me,
+        sounds: mute ? [] : sounds,
+        frames,
+        master,
+        timbre,
+        wet,
+        decay,
+        sway,
+      });
       for (let first = 0; first < frames; first += step) {
         await pause();
-        const { pcm } = await ask('block', { job: me, volume, backing: backing?.slice(first, first + step) });
+        const { pcm } = await ask('block', {
+          job: me,
+          volume,
+          share: SHARE,
+          backing: backing?.map(x => x.slice(first, first + step)),
+        });
         parts.push(new Blob([pcm]));
         for (const f of job.progress) f(0.4 + 0.6 * Math.min(1, (first + step) / frames));
       }

@@ -36,7 +36,7 @@ let shuffle = saved('shuffle', true),
   source = saved('source', { id: 'all' }),
   loud = saved('loud', 1),
   shift = saved('shift', 0), // ms the speakers are held back, to match the piano
-  band = saved('band', true),
+  hear = saved('band', true) ? 'both' : 'piano', // or 'backing'. Of a song that has one. A solo backing is not saved
   speed = 1; // 1 as played. Not saved, so a reload is back to normal
 let output = saved('output', 'disc'), // 'disc' sends the PianoDisc signal, 'virtual' plays the virtual piano
   instrument = saved('instrument', 'piano'), // or 'rhodes', an electric piano
@@ -47,7 +47,7 @@ let output = saved('output', 'disc'), // 'disc' sends the PianoDisc signal, 'vir
 const virtual = () => output === 'virtual',
   electric = () => instrument === 'rhodes',
   levelKey = () => (virtual() ? 'mix' : 'level'); // the backing's volume is set apart for each
-let level = saved(levelKey(), 1); // how loud the speakers are
+let level = saved(levelKey(), 1); // how loud the backing is
 const loved = new Set(saved('loved', []));
 let people = saved('people', false); // leave out the songs Piano Player wrote itself
 

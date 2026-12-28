@@ -9,6 +9,7 @@ import shutil
 import subprocess
 
 from piano_player import library
+import youtube
 
 WORK = Path(__file__).resolve().parents[1] / '.local/transcribe'
 DETAILS = ('genre', 'album', 'performer', 'playlist', 'playlist_position')
@@ -53,16 +54,14 @@ def main():
     lengths_file = library.ROOT / 'accompaniment.json'
     lengths = json.loads(lengths_file.read_text()) if lengths_file.exists() else {}
     (library.ROOT / 'accompaniment').mkdir(exist_ok=True)
-    playlists, mostly = {}, {}
+    playlists, mostly, balance = {}, {}, {}
     sources = {entry.get('source'): entry['id'] for entry in library.load_manifest()}
     names = [file for file in sorted((library.ROOT / 'jobs').glob('*.json')) if file.name != 'lists.json']
     for job in [job for file in names for job in json.loads(file.read_text())]:
         midi, others = WORK / f"midi/{job['id']}.mid", WORK / f"accomp/{job['id']}.m4a"
         if not midi.exists():
             continue
-        source = 'https://www.youtube.com/watch?v=' + job.get('video', job['id'])
-        if 'start' in job:                          # cut from a longer video
-            source += f"&t={int(job['start'])}"
+        source = youtube.source(job)
         about = WORK / f"meta/{job['id']}.json"
         about = json.loads(about.read_text()) if about.exists() else {}
         backed = others.exists() and about.get('kind') != 'solo'
@@ -79,11 +78,14 @@ def main():
         if job.get('playlist'):
             playlists.setdefault(job['playlist'], {})[entry['id']] = job['playlist_position']
         if backed:
+            if 'piano' in about.get('energy', {}):
+                balance[entry['id']] = round(about['energy']['piano'], 3)
             parts = {name: part for name, part in about.get('energy', {}).items() if name != 'piano'}
             if parts and max(parts.values()) > .9 * sum(parts.values()):
                 mostly[entry['id']] = max(parts, key=parts.get)
-        if backed and entry['id'] not in lengths:
-            shutil.copyfile(others, library.ROOT / f"accompaniment/{entry['id']}.m4a")
+        track = library.ROOT / f"accompaniment/{entry['id']}.m4a"
+        if backed and (entry['id'] not in lengths or others.stat().st_mtime > track.stat().st_mtime):   # new, or made again
+            shutil.copyfile(others, track)
             lengths[entry['id']] = seconds(others)
         if new:
             print('+', entry['composer'], '|', entry['title'], '|', *entry['check']['warnings'])
@@ -92,6 +94,7 @@ def main():
         playlists[name] = {piece: place for place, piece in enumerate(picks['songs'], 1)}
     write('playlists.json', playlists)
     write('accompaniment.json', lengths)
+    write('balance.json', balance)              # the piano's share of the sound in the recording
     write('backing.json', mostly)               # what is heard, where it is one thing: bass, drums, vocals, guitar or other
     print(len(library.load_manifest()), 'in the library')
 

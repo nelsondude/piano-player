@@ -31,15 +31,26 @@ def songs(about):
                  end=c['end_time'], **names(c['title'], channel), performer=channel) for c in chapters]
 
 
-def main(url, target, order=''):
-    if Path(target).exists():
-        raise SystemExit(f'{target} already exists')
+def source(song):
+    """The address a library entry keeps of its recording."""
+    return ('https://www.youtube.com/watch?v=' + song.get('video', song['id'])
+            + (f"&t={int(song['start'])}" if 'start' in song else ''))
+
+
+def lookup(url):
+    """What YouTube says of a link."""
     # A watch link often carries an endless radio playlist, so only a playlist's own page counts as one.
     command = ['piano-library/.venv/bin/yt-dlp', '--no-warnings', '--no-playlist', '--flat-playlist', '-J', url]
     result = subprocess.run(['ssh', 'm1max', shlex.join(command)], capture_output=True, text=True)
     if result.returncode:
-        raise SystemExit(result.stderr.strip())
-    about = json.loads(result.stdout)
+        raise RuntimeError(result.stderr.strip())
+    return json.loads(result.stdout)
+
+
+def main(url, target, order=''):
+    if Path(target).exists():
+        raise SystemExit(f'{target} already exists')
+    about = lookup(url)
     found = songs(about)
     if order == 'composer-first':
         for song in found:

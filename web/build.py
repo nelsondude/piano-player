@@ -25,19 +25,26 @@ PART, OVERLAP = 20, 0.05        # seconds
 PARTS = {'bass': 'Bass', 'drums': 'Drums', 'vocals': 'Voice', 'guitar': 'Guitar'}     # a backing track that is only this
 LIMIT = 900e6                   # bytes of backing tracks; Vercel Blob is free up to 1 GB
 
+def channels(source):
+    """2, or 1 for a track not yet made again by `split.py widen`."""
+    return int(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=channels', '-of', 'csv=p=0', source],
+                              capture_output=True, text=True, check=True).stdout.strip().strip(','))
+
+
 def pack(source, length, target):
     """Cut accompaniment into overlapping AAC parts in one file: a header size, a JSON header, then the parts.
 
     Safari's decoder slows down sharply with length, so the player decodes the parts one by one and crossfades them.
     """
     parts = []
+    mono = channels(source) == 1
     with tempfile.TemporaryDirectory() as folder:
         piece = Path(folder) / 'part.m4a'
         for start in range(0, max(1, round(length + .49)), PART):
             begin = max(0, start - OVERLAP)
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', source, '-af',
                             f'atrim={begin}:{start + PART + OVERLAP},asetpts=PTS-STARTPTS,alimiter=limit=0.8:level=0',
-                            '-ac', '1', '-ar', '44100', '-c:a', 'aac_at', '-b:a', '48k', piece], check=True)
+                            '-ar', '44100', '-c:a', 'aac_at', '-b:a', '48k' if mono else '80k', piece], check=True)
             parts.append(piece.read_bytes())
     header = json.dumps(dict(part=PART, overlap=OVERLAP, seconds=length, sizes=[len(p) for p in parts])).encode()
     temporary = target.with_suffix('.tmp')
@@ -87,6 +94,10 @@ def main():
         mostly = json.loads((library.ROOT / 'backing.json').read_text())
     except FileNotFoundError:
         mostly = {}
+    try:                                        # {piece id: the piano's share of the sound}
+        balance = json.loads((library.ROOT / 'balance.json').read_text())
+    except FileNotFoundError:
+        balance = {}
     try:                                        # {playlist name: {id, tracks: [Spotify id by position]}}
         spotify = json.loads((library.ROOT / 'spotify.json').read_text())
     except FileNotFoundError:
@@ -114,8 +125,10 @@ def main():
             catalog[-1]['youtube'] = video
         if 'Disklavier' in (entry.get('method') or ''):  # keys and pedal captured as played, not estimated
             catalog[-1]['captured'] = True
-        if (length := backing.get(entry['id'])):        # other instruments, for the left channel
+        if (length := backing.get(entry['id'])):        # other instruments
             catalog[-1].update(backing=True, seconds=round(max(piece['duration'], length), 1))
+            if entry['id'] in balance:
+                catalog[-1]['share'] = balance[entry['id']]
             if name := PARTS.get(mostly.get(entry['id'])):
                 catalog[-1]['part'] = name
     room = LIMIT
@@ -123,7 +136,7 @@ def main():
     tracks = library.ROOT / 'accompaniment'
     for song in sorted((s for s in catalog if s.get('backing')), key=lambda s: (tracks / f"{s['id']}.m4a").stat().st_mtime):
         source, packed = tracks / f"{song['id']}.m4a", packs / f"{song['id']}.band"
-        room -= backing[song['id']] * 6600      # what a packed second takes, at most
+        room -= backing[song['id']] * 10700     # what a packed second takes in stereo, at most
         if room < 0:                            # newest last, so what is already published stays
             del song['backing']
             left_out.append(song['title'])
