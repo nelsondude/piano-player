@@ -5,6 +5,7 @@
 - The listener heard piano and backing "in different spaces". Causes, measured on *The Edge of Glory*: the stems were made mono twice; one-pass `loudnorm` flattened the voice (loudness range 6.6 instead of 9.2 LU); only the piano got reverb; and the voice sat 7 dB under the piano, where the recording has it 5 dB over. Nothing removed reverb on purpose, and nothing does now.
 - One fixed level can't fix the balance: over 12 songs it was off by -10 to +13 dB. The piano's share of the recording, known from the stems, now sets it for each song.
 - Backing tracks stay at 80 kbps, now stereo. Everything up to 16 kHz survives, and 128 kbps would pass the free 1 GB.
+- The backing has its own reverb slider, 5% to begin with. Half the piano's reverb was too much on a live recording, which has a room already.
 - Piano and backing have separate sliders, and either can be heard alone. The virtual piano's slider is plain volume, so it doesn't change the tone; Felt / Bright does that.
 - Pasted YouTube links are handled by a small service on the MacBook, not by an agent with tools, because video texts come from strangers.
 
@@ -12,7 +13,7 @@
 
 - The `add-music` skill (`.codex/skills/add-music/`) is the one way to add songs from a link, playlist or description. `transcribe/youtube.py` makes one song per chapter, `transcribe/known.py` finds songs already here, and `transcribe/swap.py` moves an entry to another recording, keeping its id, favorites and playlist places.
 - Each long video gets its own playlist in the video's order. Songs already in the library are not added twice; the playlist points at the existing version.
-- Songs with only a singer and a piano are separated with Becruily's Deux vocal model instead of six stems. A six-stem sample decides which songs qualify. Overlap 2 takes about 4 minutes a song; overlap 8 took about 15. Songs with another instrument are dropped (Olivia Dean's *Carmen* has a bass, Billy Joel's *And So It Goes* a soft pitched layer); applause is not a reason to drop one.
+- Songs with only a singer and a piano are separated with Becruily's Deux vocal model instead of six stems. A six-stem sample decides which songs qualify. Overlap 2 takes about 4 minutes a song; overlap 8 took about 15, and is what the listener prefers, so it is used since the end of that day. Songs with another instrument are dropped (Olivia Dean's *Carmen* has a bass, Billy Joel's *And So It Goes* a soft pitched layer); applause is not a reason to drop one.
 - A job marked `solo` skips separation. Applause on Arabesque No. 1 had been taken for a backing track.
 - The listener prefers Rousseau's recordings. Eleven songs by other pianists were swapped for Rousseau's versions, and the nine songs made from files on this Mac now come from YouTube performances.
 

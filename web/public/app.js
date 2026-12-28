@@ -130,6 +130,7 @@ $('seek').onchange = () => {
   }
 };
 $('loud').value = loud;
+$('air').value = air;
 showMixer();
 $('loud').oninput = showMixer;
 $('loud').onchange = () => {
@@ -163,10 +164,12 @@ for (const [id, set] of [
   ['sway', v => save('sway', (sway = v))],
   ['wet', v => save('wet', (wet = v))],
   ['decay', v => save('decay', (decay = v))],
+  ['air', v => save('air', (air = v))],
 ]) {
   $(id).oninput = () => {
     paint($(id));
     showReverb();
+    showMixer();
   };
   $(id).onchange = () => {
     set(Number($(id).value));

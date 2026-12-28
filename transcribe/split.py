@@ -12,7 +12,7 @@ from worker import ROOT, audio, bad, jobs, midi
 
 SEPARATOR = Path.home() / '.local/share/uv/tools/audio-separator/bin/audio-separator'
 MODEL, MODELS = 'BS-Rofo-SW-Fixed.ckpt', Path.home() / 'models/uvr-flat'
-VOICE = 'becruily_deux.ckpt', '--mdxc_overlap', 2, '--use_soundfile'     # cleaner than six stems for a singer and a piano
+VOICE = 'becruily_deux.ckpt', '--mdxc_overlap', 8, '--use_soundfile'     # for a singer and a piano. The listener prefers overlap 8
 RATE = 22050
 os.environ['PYTORCH_ENABLE_MPS_FALLBACK'] = '1'
 
@@ -127,10 +127,11 @@ def channels(path):
 
 
 def widen(only=()):
-    """Make the mono backing tracks of before again, in stereo. The notes stay. Can be stopped and started at any time."""
+    """Make the mono backing tracks of before again, in stereo, or the named ones whatever they are. The notes stay.
+    Can be stopped and started at any time."""
     for old in sorted((ROOT / 'accomp').glob('*.m4a')):
         video = old.stem
-        if video.endswith('.part') or only and video not in only or channels(old) == 2:
+        if video.endswith('.part') or (video not in only if only else channels(old) == 2):
             continue
         try:
             sampled = json.loads((ROOT / f'meta/{video}.json').read_text()).get('sampled')

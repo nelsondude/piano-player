@@ -49,11 +49,11 @@ Browser tests, with the local preview running (`cd test && npm i` once):
   songs are transcriptions of commercial recordings, so keep the site for family.
 - **Signal:** `public/encoder.js` ports `piano_player/pianodisc.py`. Run `web/test/check_signal.py 0 1` after changing it.
 - **Pausing, skipping and seeking** first send key and pedal releases, so nothing stays held down on the piano.
-- **Piano and Backing** are two separate sliders; the phone or Mac sets the overall volume. **Both / Piano / Backing** (`hear`) picks what is heard. The backing alone is the
-  raw track, without our reverb. A solo backing isn't remembered after a reload, and songs without a backing always play the piano. `level` is also in Line up the speakers.
+- **Piano and Backing** are two separate sliders; the phone or Mac sets the overall volume. **Both / Piano / Backing** (`hear`) picks what is heard. With its reverb off, the backing alone is the
+  raw track. A solo backing isn't remembered after a reload, and songs without a backing always play the piano. `level` is also in Line up the speakers.
 - **Balance on the virtual piano:** `share`, the piano's part of the sound in the recording, comes from the stems (`library/balance.json`). `balance()` in `virtual.js` measures
-  the notes and the backing and matches it, within 25 to 90% piano, as loud together as the piano alone. The backing also gets half as much of the piano's reverb (`SHARE`),
-  so both sound in one room. PianoDisc has no such balance: there the speakers' volume sets it.
+  the notes and the backing and matches it, within 25 to 90% piano, as loud together as the piano alone. The backing has its own reverb slider (`air`), in the same room as
+  the piano's (`wet`). It starts low, because the recording has a room already. PianoDisc has no such balance: there the speakers' volume sets it.
 - **Speed** (50 to 200%; from 300% the busiest songs arrive over 0.1 s late) respaces the notes inside the signal; the audio's own playback rate must stay at 1 or the piano can't read
   it. At another speed the backing track is left out. Positions are always in song time, as played.
   It stays for the next songs and goes back to normal on reload.

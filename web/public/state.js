@@ -43,7 +43,8 @@ let output = saved('output', 'disc'), // 'disc' sends the PianoDisc signal, 'vir
   sway = saved('sway', 0.4), // the electric piano's tremolo, from side to side
   timbre = saved('timbre', 0), // its tone: -1 felt, 0 as recorded, 1 bright
   wet = saved('wet', 0.25), // how much reverb the virtual piano has
-  decay = saved('decay', 2); // and how long it lasts, in seconds
+  decay = saved('decay', 2), // and how long it lasts, in seconds
+  air = saved('air', 0.05); // how much of it the backing gets, which has the room it was recorded in already
 const virtual = () => output === 'virtual',
   electric = () => instrument === 'rhodes',
   levelKey = () => (virtual() ? 'mix' : 'level'); // the backing's volume is set apart for each

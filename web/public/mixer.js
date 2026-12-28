@@ -205,10 +205,25 @@ function shelf(frequency, gain) {
 const curb = x => (Math.abs(x) < 0.7 ? x : Math.sign(x) * (0.7 + 0.29 * Math.tanh((Math.abs(x) - 0.7) / 0.29)));
 
 // ---- a song, block by block
-function open({ job, sounds, frames, master, timbre, wet, decay, sway }) {
-  const step = wet ? halls(decay).step : 4 * RATE,
+// wet and air: how much reverb the notes and the backing get.
+function open({ job, sounds, frames, master, timbre, wet, air = 0, decay, sway }) {
+  const step = wet || air ? halls(decay).step : 4 * RATE,
     tone = timbre && (timbre < 0 ? shelf(1100, 20 * timbre) : shelf(2200, 8 * timbre));
-  jobs.set(job, { sounds, frames, master, tone, wet, decay, sway, first: 0, step, playing: [], next: 0, rest: null });
+  jobs.set(job, {
+    sounds,
+    frames,
+    master,
+    tone,
+    wet,
+    air,
+    decay,
+    sway,
+    first: 0,
+    step,
+    playing: [],
+    next: 0,
+    rest: null,
+  });
   return { step };
 }
 // The average power of the notes, from a few seconds here and there: enough to set a balance by.
@@ -224,10 +239,10 @@ function power({ sounds, frames }) {
   }
   return { power: sum / (parts * size * 2) };
 }
-// backing: 16-bit [left, right] of this block, already with a room of its own, so it gets `share` as much of this one.
-function block({ job, backing, volume, share = 0 }) {
+// backing: 16-bit [left, right] of this block.
+function block({ job, backing, volume }) {
   const song = jobs.get(job),
-    { sounds, frames, first, wet, sway } = song,
+    { sounds, frames, first, wet, air, sway } = song,
     size = Math.min(song.step, frames - first),
     dry = [new Float32Array(size), new Float32Array(size)];
   while (song.next < sounds.length && sounds[song.next].at * RATE < first + size)
@@ -242,8 +257,8 @@ function block({ job, backing, volume, share = 0 }) {
   }
   const other = [0, 1].map(c => backing && Float32Array.from(backing[c], x => (x / 32768) * volume));
   let answer = null;
-  if (wet) {
-    const sent = backing ? dry.map((x, c) => x.map((v, i) => v + (other[c][i] ?? 0) * share)) : dry;
+  if (wet || air) {
+    const sent = dry.map((x, c) => x.map((v, i) => v * wet + (other[c]?.[i] ?? 0) * air));
     answer = echo(sent, song.decay);
     song.rest?.forEach((before, c) => {
       for (let i = 0; i < before.length; i++) answer[c][i] += before[i];
@@ -253,7 +268,7 @@ function block({ job, backing, volume, share = 0 }) {
   const pcm = new Int16Array(size * 2);
   for (const c of [0, 1])
     for (let i = 0; i < size; i++) {
-      const x = dry[c][i] + (answer ? answer[c][i] * wet : 0) + (other[c]?.[i] ?? 0);
+      const x = dry[c][i] + (answer ? answer[c][i] : 0) + (other[c]?.[i] ?? 0);
       pcm[2 * i + c] = curb(x * Math.min(1, (frames - first - i) / (RATE * 0.8))) * 32767; // ends in silence
     }
   song.first += size;

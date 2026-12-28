@@ -5,7 +5,6 @@
 const VirtualPiano = (() => {
   const RATE = 44100,
     MASTER = 0.8, // loud pieces just reach full scale
-    SHARE = 0.5, // of the reverb for the backing, so that it sounds in the same room as the piano
     ROOM = 300e6; // bytes of decoded samples to keep
   const between = (x, xs, ys) => {
     let i = 1;
@@ -222,8 +221,9 @@ const VirtualPiano = (() => {
     const kit = await samples(song.instrument ?? 'piano');
     const notes = score(song, kit),
       { decay = 2, backing = null, level = 1, loud = 1, timbre = 0, sway = 0, share, mute = false } = song,
-      wet = mute ? 0 : (song.wet ?? 0);
-    const total = notes.length + 1.6 + (wet ? decay * 0.7 : 0); // the last notes die away, and the end is silent
+      wet = mute ? 0 : (song.wet ?? 0),
+      air = backing ? (song.air ?? 0) : 0; // the backing's own reverb
+    const total = notes.length + 1.6 + (wet || air ? decay * 0.7 : 0); // the last notes die away, and the end is silent
     const needed = Object.entries(notes.needs);
     let got = 0;
     await Promise.all(
@@ -248,6 +248,7 @@ const VirtualPiano = (() => {
         master,
         timbre,
         wet,
+        air,
         decay,
         sway,
       });
@@ -256,7 +257,6 @@ const VirtualPiano = (() => {
         const { pcm } = await ask('block', {
           job: me,
           volume,
-          share: SHARE,
           backing: backing?.map(x => x.slice(first, first + step)),
         });
         parts.push(new Blob([pcm]));

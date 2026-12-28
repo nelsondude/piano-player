@@ -572,6 +572,15 @@ Object.assign(tests, {
     assert.ok(Math.abs(softer / solo - 1) < 0.01, 'the piano slider leaves the backing alone');
     const half = await mix(() => $('hear').children[1].click());
     assert.ok(Math.abs(half / piano - 0.5) < 0.03, `half the piano: ${piano} then ${half}`);
+    // The backing's reverb is its own: it changes the backing, and not the piano alone.
+    await page.evaluate(() => { $('air').value = 1; $('air').onchange(); });
+    const roomy = await mix(() => $('hear').children[2].click());
+    assert.ok(roomy / solo > 1.1, `reverb on the backing: ${solo} then ${roomy}`);
+    const dry = await mix(() => { $('air').value = 0; $('air').onchange(); });
+    assert.ok(dry < roomy && Math.abs(dry / solo - 1) < 0.05, `and off: ${dry}`);
+    assert.equal(await page.textContent('#airvalue'), 'Off');
+    await mix(() => $('hear').children[1].click());
+    assert.equal(await page.isVisible('#airrow'), false, 'no slider without the backing');
     await slide('loud', 1);
     was = await page.evaluate(() => live);
     await slide('wet', 0.8);

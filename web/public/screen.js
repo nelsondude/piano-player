@@ -101,6 +101,10 @@ function showMixer() {
   }
   $('hear').lastElementChild.textContent = $('backing').firstElementChild.textContent = part;
   $('backing').hidden = !both || hear === 'piano';
+  $('airrow').hidden = $('backing').hidden || !virtual();
+  $('airrow').firstElementChild.textContent = `${part} reverb`;
+  $('airvalue').textContent = $('air').value > 0 ? `${Math.round($('air').value * 100)}%` : 'Off';
+  paint($('air'));
   $('pianorow').hidden = both && hear === 'backing';
   $('loudvalue').textContent = `${Math.round($('loud').value * 100)}%`;
   paint($('loud'));
@@ -120,6 +124,7 @@ function showOutput() {
   $('connect').textContent = virtual() ? 'Virtual piano' : 'Connect piano';
   $('sound').textContent = virtual() ? 'Virtual piano' : 'PianoDisc';
   showReverb();
+  showMixer();
   showDownloads();
 }
 function showReverb() {

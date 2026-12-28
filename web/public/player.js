@@ -117,7 +117,7 @@ async function tape(song, events, rate, more) {
     pcm = await VirtualPiano.render(
       {
         events,
-        mute: hear === 'backing' && !!backing, // then it is heard as recorded, without our reverb
+        mute: hear === 'backing' && !!backing, // heard alone
         share: song.share,
         loud,
         speed: rate,
@@ -125,6 +125,7 @@ async function tape(song, events, rate, more) {
         backing,
         level,
         wet,
+        air,
         decay,
         timbre,
         instrument,
@@ -346,7 +347,7 @@ function step(by, tries = 0) {
 }
 const mixNow = () =>
   (virtual()
-    ? [output, loud, level, hear, speed, wet, decay, timbre, instrument, electric() && sway]
+    ? [output, loud, level, hear, speed, wet, air, decay, timbre, instrument, electric() && sway]
     : [output, loud, shift, level, hear, speed]
   ).join(); // what a prepared song depends on
 async function prepare() {
