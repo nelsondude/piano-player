@@ -105,6 +105,7 @@ function home() {
       link('performers', performers().length),
       row('captured', songsIn({ id: 'captured' }).length),
       row('backed', songsIn({ id: 'backed' }).length),
+      ...(songs.some(kinds.pasted) ? [row('pasted', songsIn({ id: 'pasted' }).length)] : []),
     ),
     ...(tags().length
       ? [
@@ -267,11 +268,16 @@ function route() {
                 ['', 'Playlist order'],
                 ['title', 'Title'],
               ]
-            : [['', 'Title']]),
+            : kind === 'pasted'
+              ? [
+                  ['', 'Newest added'],
+                  ['title', 'Title'],
+                ]
+              : [['', 'Title']]),
           ...(kind === 'artist' ? [] : [['artist', 'Artist']]),
           ['short', 'Shortest'],
           ['long', 'Longest'],
-          ['new', 'Newest added'],
+          ...(kind === 'pasted' ? [] : [['new', 'Newest added']]),
           ['old', 'Oldest added'],
         ];
   $('brand').hidden = $('peoplerow').hidden = $('add').hidden = !!view;

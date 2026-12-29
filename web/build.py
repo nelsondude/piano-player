@@ -15,10 +15,12 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+sys.path[:0] = [str(HERE.parent), str(HERE.parent / 'transcribe')]
 from piano_player import library                             # noqa: E402
 from piano_player.pianodisc import NOTE_ON, message_bytes   # noqa: E402
 from piano_player.render import messages                    # noqa: E402
+
+import youtube                                              # noqa: E402
 
 PEDAL = 64 + 128
 
@@ -53,6 +55,11 @@ def pack(source, length, target):
     temporary.replace(target)
 
 
+def pasted():
+    """The recordings that came through the site's "Add songs from YouTube". Their lists stay when a request is cleared."""
+    return {youtube.source(song) for file in (library.ROOT / 'jobs').glob('web-*.json') for song in json.loads(file.read_text())}
+
+
 def events(piece):
     flat, last = [], 0
     for message in messages(piece):
@@ -82,7 +89,7 @@ def main():
     songs.mkdir(parents=True, exist_ok=True)
     packs.mkdir(exist_ok=True)
     skip = {line.split('#')[0].strip() for line in (HERE / 'exclude.txt').read_text().splitlines()} - {''}
-    catalog, about = [], {}
+    catalog, about, boxed = [], {}, pasted()
     try:                                        # {playlist name: {piece id: position}}
         playlists = json.loads((library.ROOT / 'playlists.json').read_text())
     except FileNotFoundError:
@@ -132,6 +139,8 @@ def main():
         video = (entry.get('source') or '').partition('youtube.com/watch?v=')[2]
         if video:                               # the recording the notes came from
             catalog[-1]['youtube'] = video
+        if entry.get('source') in boxed:
+            catalog[-1]['pasted'] = True
         if 'Disklavier' in (entry.get('method') or ''):  # keys and pedal captured as played, not estimated
             catalog[-1]['captured'] = True
         if (length := backing.get(entry['id'])):        # other instruments

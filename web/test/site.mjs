@@ -125,6 +125,12 @@ const tests = {
     assert.ok(newest[0] > newest.at(-1) && newest.every(Boolean));
     await back();
 
+    await open('Added from YouTube');                               // newest first, without asking the helper
+    assert.deepEqual(await page.evaluate(() => [...$('list').children].map(li => li.dataset.id)),
+      await page.evaluate(() => songs.filter(s => s.pasted).sort((a, b) => b.added - a.added).map(s => s.id)));
+    assert.ok((await now()).songs > 0);
+    await back();
+
     await page.fill('#search', 'chopin');
     const found = await now();
     assert.ok(found.songs > 0);

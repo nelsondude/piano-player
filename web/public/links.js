@@ -36,7 +36,7 @@ function pasted(text) {
   return song ? linkTo({ id: 'song:' + song[1] }) : link.hash;
 }
 // The id as the catalog spells it, also when a link differs in accents or capitals. Null if there is no such thing.
-const alone = ['', 'artists', 'performers', 'all', 'loved', 'captured', 'backed', 'downloaded'];
+const alone = ['', 'artists', 'performers', 'all', 'loved', 'captured', 'backed', 'pasted', 'downloaded'];
 // Several people are written with commas between them, and each has a view.
 const each = names => (names ? names.split(', ') : []);
 const tag = s => (s.backing ? (s.part ?? 'Backing') : ''); // what plays besides the piano, as a song's row shows it

@@ -106,6 +106,8 @@ def process(job):
     sampled = None
     if job.get('solo'):                 # known to be piano alone, whatever the stems say
         only_piano, share, others, piano = True, {'piano': 1.0}, 0.0, 1.0
+    elif job.get('voice'):              # asked for: only the voice becomes the backing, whatever else plays
+        duet = True
     elif length > 90:
         clip = ROOT / f'stems/{video}-sample.wav'
         sample(source, length, clip)
@@ -122,6 +124,7 @@ def process(job):
         kind = 'no piano'
     else:
         kind = 'with accompaniment'
+    if kind == 'with accompaniment' and job.get('backing', True):
         level = accompany(stems, ROOT / f'accomp/{video}.m4a')
         if audible(ROOT / f'accomp/{video}.m4a'):
             made(video, 'backing', **separation(model), level=level)
@@ -151,8 +154,9 @@ def widen(only=()):
         if video.endswith('.part') or (video not in only if only else channels(old) == 2):
             continue
         try:
-            sampled = json.loads((ROOT / f'meta/{video}.json').read_text()).get('sampled')
-            duet = bool(sampled) and voice_and_piano(sampled)
+            about = json.loads((ROOT / f'meta/{video}.json').read_text())
+            sampled = about.get('sampled')
+            duet = set(about['energy']) == {'piano', 'vocals'} or bool(sampled) and voice_and_piano(sampled)
             model = VOICE if duet else (MODEL,)
             stems, *_ = separate(audio(video), ROOT / f'stems/{video}', model)
             made(video, 'backing', level=accompany(stems, old), **separation(model))

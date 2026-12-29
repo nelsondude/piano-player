@@ -75,7 +75,7 @@ Browser tests, with the local preview running (`cd test && npm i` once):
   the next visit. Songs that aren't on the phone are dimmed and passed over. A Home Screen app and Safari don't share downloads.
 - **The Piano slider** changes strike velocity on PianoDisc, never the pedal, and plain volume on the virtual piano. For PianoDisc the phone's own volume sets the signal level and should stay put.
 - **Browsing:** the address after `#` is the screen: empty for home, `artists`, `performers`, or a collection such as `genre:jazz`,
-  `list:<playlist>`, `artist:<name>`, `performer:<name>`, `mood:calm`, `with:Voice` (or `Bass`, `Drums`, `Backing`), `loved`, `captured`, `backed`, `downloaded` or `all`, or one song, `song:<id>`. Browsing
+  `list:<playlist>`, `artist:<name>`, `performer:<name>`, `mood:calm`, `with:Voice` (or `Bass`, `Drums`, `Backing`), `loved`, `captured`, `backed`, `pasted` (came through *Add songs from YouTube*), `downloaded` or `all`, or one song, `song:<id>`. Browsing
   never changes the queue; a play button or a song sets `source`, which the queue is filled from.
 - **Links:** search, mood and order follow a `?`, as in `#genre:jazz?q=blue&mood=calm&sort=short` (`sort` is `title`, `artist`, `new`, `old`, `short` or
   `long`). They change the address in place; moving to another view adds to the history. The open player on a phone has the address of

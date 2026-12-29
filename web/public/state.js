@@ -62,6 +62,7 @@ const kinds = {
   loved: s => loved.has(s.id),
   captured: s => !!s.captured,
   backed: s => !!s.backing,
+  pasted: s => !!s.pasted, // came through "Add songs from YouTube"
   downloaded: s => wanted.has(s.id),
   mood: (s, name) => s.mood === name,
   with: (s, name) => tag(s) === name, // 'Voice', 'Bass', 'Drums', 'Guitar', or 'Backing' for several instruments
@@ -88,7 +89,8 @@ const guest = s => (s.performer !== s.composer && s.performer) || '',
 function songsIn({ id, mood, sort }) {
   const [kind, name] = split(id),
     found = offered().filter(s => kinds[kind]?.(s, name) && (!mood || s.mood === mood));
-  return found.sort(orders[sort] ?? (kind === 'list' ? (a, b) => a.lists[name] - b.lists[name] : orders.title));
+  const usual = kind === 'pasted' ? orders.new : orders.title;
+  return found.sort(orders[sort] ?? (kind === 'list' ? (a, b) => a.lists[name] - b.lists[name] : usual));
 }
 function nameOf(id) {
   const [kind, name] = split(id);
@@ -97,6 +99,7 @@ function nameOf(id) {
     loved: 'Favorites',
     captured: 'Recorded on a real piano',
     backed: 'With a backing track',
+    pasted: 'Added from YouTube',
     downloaded: 'Downloaded',
   };
   if (kind in fixed) return fixed[kind];

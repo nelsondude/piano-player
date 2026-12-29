@@ -48,6 +48,9 @@ vocal model (Becruily Deux) instead of the six-stem one. `sampled` in `meta/ID.j
 
 Every such song joins the playlist *Voice and Piano* by itself, after the hand-picked ones: `"duets": true` in `library/curated.json`.
 
+**Choosing yourself:** `"voice": true` in a song's list uses the vocal model whatever else plays, so only the voice becomes the backing and the notes
+come from all the rest. `"backing": false` still takes the notes from the piano stem, but makes no backing track.
+
 **Backing tracks are stereo**, with one gain for the whole song. `split.py widen` makes older mono ones again from the kept recordings, without
 touching the notes; it skips stereo ones, so it can be stopped and started. The mono originals are in `accomp-mono-backup/` on the M1 Max.
 
