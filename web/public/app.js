@@ -103,10 +103,10 @@ for (const b of $('hear').children)
     else prepare();
   };
 $('share').onclick = async () => {
-  const { id, title, composer } = current.song,
-    url = new URL(linkTo({ id: 'song:' + id }), location.origin).href;
+  const { id, title } = current.song,
+    url = `${location.origin}/song/${id}`; // Messages shows the song's name and picture for it, see middleware.js
   try {
-    if (navigator.share) return await navigator.share({ title: `${title} · ${composer}`, url });
+    if (navigator.share) return await navigator.share({ title: `${title} · ${credit(current.song)}`, url });
     await navigator.clipboard.writeText(url);
     $('share').textContent = 'Link copied';
     setTimeout(() => ($('share').textContent = 'Share song'), 2000);
@@ -195,7 +195,11 @@ for (const event of ['online', 'offline'])
     check();
   });
 showOutput();
-$('search').oninput = refine;
+$('search').oninput = () => {
+  const link = pasted($('search').value);
+  if (link === null) refine();
+  else visit(link);
+};
 $('test').onclick = () =>
   play({ id: 'test', title: 'Piano test', composer: 'Three notes, ringing together', seconds: 6 });
 cache.set(
@@ -258,7 +262,7 @@ Promise.all([
     songs = all;
     spotify = links;
     picks = chosen;
-    for (const s of songs) s.key = plain(`${s.title} ${s.composer}`);
+    for (const s of songs) s.key = plain(`${s.title} ${s.composer} ${guest(s)}`);
     showOutput();
     if (!songsIn(source).length) source = { id: 'all' };
     route();

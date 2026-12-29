@@ -17,7 +17,7 @@ const types = {
 };
 createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${port}`),
-    open = /^\/(icon\.png|manifest\.webmanifest)$/.test(url.pathname);
+    open = /^\/(icon\.png|preview\.png|manifest\.webmanifest)$/.test(url.pathname);
   const chunks = [];
   for await (const c of req) chunks.push(c);
   const reply = open

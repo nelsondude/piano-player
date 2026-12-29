@@ -65,7 +65,7 @@ def main(source, target):
                      or search(f"{title} {artist} {track['album'] or ''} topic", artist, core, track['seconds'], used))
             if video:
                 used.add(video)
-                jobs.append(dict(id=video, title=title, composer=track['artist'], album=track['album'],
+                jobs.append(dict(id=video, title=title, composer=track['artist'], performer=track['artist'], album=track['album'],
                                  playlist=playlist['name'], playlist_position=position))
                 save()
             else:

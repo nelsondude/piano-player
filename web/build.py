@@ -116,6 +116,7 @@ def main():
         if entry.get('playlist'):
             lists.setdefault(entry['playlist'], entry['playlist_position'])
         catalog.append(dict(id=entry['id'], title=entry['title'], composer=entry['composer'],
+                            **({'performer': entry['performer']} if entry.get('performer') else {}),
                             seconds=round(piece['duration'], 1), notes=hashlib.sha256(notes).hexdigest()[:8], **library.browse(entry), **({'lists': lists} if lists else {})))
         for name, position in lists.items():
             if name in spotify:

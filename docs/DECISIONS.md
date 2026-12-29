@@ -1978,3 +1978,14 @@ leaving 91. The listener wants bright or warm holiday music, not brooding minor-
 Views, single songs, search, mood and order are in the website's address, all after the `#`. Paths or a plain `?` would reload the page and
 stop the music whenever a link is opened where something is playing. A song link opens a page for that song and never plays by itself.
 Settings stay on the phone.
+
+## 2026-12-28 — A performer for every song, and links that preview
+
+The library keeps the artist (`composer`) and the `performer` apart for every song from YouTube, 1,872 of 1,958. The 58 Disklavier recordings
+(MAESTRO doesn't name its pianists) and the 28 generated pieces have none. Songs from Spotify lists and jazz albums took the credited artist as
+performer. 34 well-known songs that were filed under the pianist covering them moved to the original artist, and channel names were reduced to the
+person where that was clear. Ids stay as they were, so favorites and old links work. Jazz standards stay under the pianist. The names before this are
+in `.local/before-performers`.
+
+Shared songs use a path, `/song/<id>`, because Messages never sees what follows a `#`. It leads on to the view after the `#`. iOS has no way to open
+a link in a Home Screen web app, so that would take a native app.

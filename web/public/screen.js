@@ -31,7 +31,7 @@ function next() {
         go = document.createElement('button');
       go.append(
         Object.assign(document.createElement('b'), { textContent: song.title }),
-        make('small', { textContent: (waiting.includes(song) ? 'Queued · ' : '') + song.composer }),
+        make('small', { textContent: (waiting.includes(song) ? 'Queued · ' : '') + credit(song) }),
       );
       go.onclick = () => {
         at = queue.indexOf(song);
@@ -56,13 +56,23 @@ function naming(a, text, id) {
   if (id) a.href = linkTo({ id });
   else a.removeAttribute('href');
 }
+// Names with commas between them, each leading to its view.
+function linked(names, kind) {
+  return each(names).flatMap((name, i) => {
+    const a = make('a');
+    naming(a, name, kind && kind + name);
+    return i ? [', ', a] : [a];
+  });
+}
 function show() {
   const song = current?.song;
   const real = song && song.id !== 'test';
   $('minititle').textContent = song?.title ?? 'Choose some music';
   naming($('title').firstChild, $('minititle').textContent, real && 'song:' + song.id);
   $('mini').hidden = !song && !pending;
-  naming($('composer').firstChild, song?.composer || '\u00a0', real && song.composer && 'artist:' + song.composer);
+  $('composer').replaceChildren(...linked(song?.composer || '\u00a0', real && 'artist:'));
+  $('performer').hidden = !real || !guest(song);
+  $('performer').replaceChildren('Performed by ', ...linked(guest(song ?? {}), 'performer:'));
   $('share').hidden = !real;
   follow();
   buttons();
@@ -81,7 +91,7 @@ function show() {
   if ('mediaSession' in navigator && song) {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: song.title,
-      artist: song.composer,
+      artist: credit(song),
       album: 'Piano radio',
       artwork: [{ src: '/icon.png', sizes: '512x512', type: 'image/png' }],
     });

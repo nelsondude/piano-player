@@ -36,8 +36,9 @@ function review(request) {
     rows = request.songs.map(song => {
       const on = make('input', { type: 'checkbox', checked: song.add, ariaLabel: `Add ${song.title}` }),
         title = field('Title', song.title),
-        composer = field('Artist or composer', song.composer);
-      const about = [song.seconds && clock(song.end ? song.end - song.start : song.seconds), song.performer];
+        composer = field('Artist or composer', song.composer),
+        performer = field('Performer', song.performer ?? '');
+      const seconds = song.end ? song.end - song.start : song.seconds;
       const li = make(
         'li',
         {},
@@ -46,8 +47,9 @@ function review(request) {
           'div',
           {},
           title,
-          composer,
-          make('small', { textContent: about.filter(Boolean).join(' · ') }),
+          make('label', {}, 'Artist or composer', composer),
+          make('label', {}, 'Performed by', performer),
+          ...(seconds ? [make('small', { textContent: clock(seconds) })] : []),
           ...(song.known
             ? [
                 make('small', {
@@ -67,7 +69,7 @@ function review(request) {
         ),
       );
       on.onchange = () => count();
-      return { li, song, on, title, composer };
+      return { li, song, on, title, composer, performer };
     });
   const send = make('button', { className: 'main' }),
     count = () => {
@@ -78,7 +80,13 @@ function review(request) {
   send.onclick = () =>
     tell(send, '/add', {
       id: request.id,
-      songs: rows.map(r => ({ id: r.song.id, add: r.on.checked, title: r.title.value, composer: r.composer.value })),
+      songs: rows.map(r => ({
+        id: r.song.id,
+        add: r.on.checked,
+        title: r.title.value,
+        composer: r.composer.value,
+        performer: r.performer.value,
+      })),
       playlists: Object.fromEntries(Object.entries(several).map(([from, name]) => [from, name.value.trim()])),
     });
   count();

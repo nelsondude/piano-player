@@ -73,8 +73,8 @@ Browser tests, with the local preview running (`cd test && npm i` once):
   the listener asked for, `stored` what is here. Both addresses carry a version (`?v=`), so a changed song is fetched again on
   the next visit. Songs that aren't on the phone are dimmed and passed over. A Home Screen app and Safari don't share downloads.
 - **The Piano slider** changes strike velocity on PianoDisc, never the pedal, and plain volume on the virtual piano. For PianoDisc the phone's own volume sets the signal level and should stay put.
-- **Browsing:** the address after `#` is the screen: empty for home, `artists`, or a collection such as `genre:jazz`,
-  `list:<playlist>`, `artist:<name>`, `mood:calm`, `loved`, `captured`, `backed`, `downloaded` or `all`, or one song, `song:<id>`. Browsing
+- **Browsing:** the address after `#` is the screen: empty for home, `artists`, `performers`, or a collection such as `genre:jazz`,
+  `list:<playlist>`, `artist:<name>`, `performer:<name>`, `mood:calm`, `loved`, `captured`, `backed`, `downloaded` or `all`, or one song, `song:<id>`. Browsing
   never changes the queue; a play button or a song sets `source`, which the queue is filled from.
 - **Links:** search, mood and order follow a `?`, as in `#genre:jazz?q=blue&mood=calm&sort=short` (`sort` is `title`, `artist`, `short` or
   `long`). They change the address in place; moving to another view adds to the history. The open player on a phone has the address of
@@ -85,6 +85,12 @@ Browser tests, with the local preview running (`cd test && npm i` once):
   `songs` stays complete, so downloads of hidden songs are kept.
 - **Queue:** `waiting` holds the songs someone queued. `place()` keeps them right after the current song in `queue`, which never
   holds a song twice. They outlast picking another song, but not reloading the page.
+- **Sharing:** *Share song* gives `/song/<id>`, which `middleware.js` answers. With the password cookie it leads to the song's view. Without it,
+  it is the password page with the song's title, artist, performer and YouTube picture in its Open Graph tags, for the preview in Messages. Nothing
+  else shows without the password. An iPhone opens links in Safari, never in the app on the Home Screen, so a link pasted into the app's search
+  opens there instead.
+- **Artist and performer:** `composer` is who a song is known by or who wrote it, `performer` who plays or sings on the recording. Several names
+  are separated by commas, and each has its own view. The performer is shown where it differs from the artist.
 - **YouTube links:** `build.py` takes the video id from a song's `source` in the library: the recording it was converted from.
 - **Spotify links:** `library/spotify.json` holds each playlist’s Spotify id and its track ids by position.
 - **Playing in the background:** a locked phone suspends a page whose audio has ended. `advance()` in `public/player.js`

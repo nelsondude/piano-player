@@ -66,7 +66,8 @@ const kinds = {
   mood: (s, name) => s.mood === name,
   genre: (s, name) => s.genre === name,
   list: (s, name) => name in (s.lists ?? {}),
-  artist: (s, name) => s.composer === name,
+  artist: (s, name) => each(s.composer).includes(name), // who a song is known by, or who wrote it
+  performer: (s, name) => each(s.performer).includes(name), // who plays or sings on this recording
   song: (s, name) => s.id === name,
 };
 // No YouTube link is not a sign of a generated song: the Disklavier recordings have none either.
@@ -78,6 +79,9 @@ const orders = {
   short: (a, b) => a.seconds - b.seconds,
   long: (a, b) => b.seconds - a.seconds,
 }; // the catalog is in title order
+// The performer, where that is not the artist.
+const guest = s => (s.performer !== s.composer && s.performer) || '',
+  credit = s => [s.composer, guest(s)].filter(Boolean).join(' · ');
 function songsIn({ id, mood, sort }) {
   const [kind, name] = split(id),
     found = offered().filter(s => kinds[kind]?.(s, name) && (!mood || s.mood === mood));
@@ -94,7 +98,7 @@ function nameOf(id) {
   };
   if (kind in fixed) return fixed[kind];
   if (kind === 'song') return songs.find(s => s.id === name)?.title ?? '';
-  if (kind === 'artist') return name;
+  if (kind === 'artist' || kind === 'performer') return name;
   if (kind === 'list') return name.replace(/^Study Music 100$/, 'Study Music').split(' - ')[0];
   return name === 'film and tv' ? 'Film and TV' : name[0].toUpperCase() + name.slice(1);
 }

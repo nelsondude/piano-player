@@ -18,7 +18,9 @@ Scripts, queueing and YouTube limits are described in `transcribe/README.md`. Ru
 | A description | Choose the songs yourself, guided by the user's taste in memory and `library/curated.json`. Write `library/wanted/NAME.txt`, a line each: `title \| composer \| hint`. |
 | Audio or MIDI files | `uv run python -m piano_player.library add` after step 2. Steps 3 and 4 don't apply. |
 
-Correct every title and composer: the piece's usual name, and who wrote it. The pianist goes in `performer`. If a YouTube list
+Correct every title and composer: the piece's usual name, and who wrote it. Who plays or sings goes in `performer`, on every song, with commas between
+several people. `youtube.py` guesses the channel, so correct it where the channel only posts other people's recordings. Spotify credits classical
+music as `composer, player`: split those. If a YouTube list
 comes out swapped, delete it and run `youtube.py` again with `composer-first` at the end. Compare each length with the real piece: a chapter of a few seconds is a mistake in the
 video's track list, so leave it out and tell the user.
 

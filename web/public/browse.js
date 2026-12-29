@@ -1,6 +1,6 @@
 // Home, artists, and the songs of a collection.
 'use strict';
-// links.js reads and writes the address of what is on screen: nothing for home, 'artists', or a collection. A song
+// links.js reads and writes the address of what is on screen: nothing for home, 'artists', 'performers', or a collection. A song
 // is a collection of one. Looking around never changes what is playing. Only a play button or a song does.
 let view = '',
   mood = '',
@@ -25,7 +25,8 @@ function tally(of) {
   for (const s of offered()) for (const key of of(s)) sizes.set(key, (sizes.get(key) ?? 0) + 1);
   return [...sizes];
 }
-const artists = () => tally(s => [s.composer]),
+const artists = () => tally(namesIn.artist),
+  performers = () => tally(namesIn.performer),
   genres = () =>
     tally(s => [s.genre]).sort(
       (a, b) => (b[0] === 'holiday' && inSeason) - (a[0] === 'holiday' && inSeason) || b[1] - a[1],
@@ -52,12 +53,14 @@ function row(id, size, main, about = '') {
   start.onclick = () => begin({ id });
   return make('li', { className: 'row' }, open, start);
 }
+const labelOf = id => ({ artist: 'Artist', performer: 'Performer', list: 'Playlist', genre: 'Genre' })[split(id)[0]];
+const folk = { artists: 'Artists', performers: 'Performers' }; // the views that list people
 function link(id, size) {
   const a = make(
     'a',
     { className: 'open', href: linkTo({ id }) },
-    make('b', { textContent: id === 'artists' ? 'Artists' : nameOf(id) }),
-    make('small', { textContent: id === 'artists' ? `${size} artists` : songCount(size) }),
+    make('b', { textContent: folk[id] ?? nameOf(id) }),
+    make('small', { textContent: folk[id] ? `${size} ${id}` : songCount(size) }),
     icon('M8.5 5 7 6.5 12.500 12 7 17.500 8.500 19l7-7z'),
   );
   return make('li', { className: 'row' }, a);
@@ -97,6 +100,7 @@ function home() {
       row('loved', songsIn({ id: 'loved' }).length),
       ...(wanted.size ? [row('downloaded', songsIn({ id: 'downloaded' }).length)] : []),
       link('artists', artists().length),
+      link('performers', performers().length),
       row('captured', songsIn({ id: 'captured' }).length),
       row('backed', songsIn({ id: 'backed' }).length),
     ),
@@ -110,13 +114,16 @@ function home() {
 // What else there is around a song: its artist, playlists and genre.
 function around(song) {
   const rows = [
-    'artist:' + song.composer,
+    ...each(song.composer).map(n => 'artist:' + n),
+    ...each(guest(song))
+      .filter(n => !each(song.composer).includes(n))
+      .map(n => 'performer:' + n),
     ...Object.keys(song.lists ?? {}).map(n => 'list:' + n),
     'genre:' + song.genre,
   ]
     .map(id => [id, songsIn({ id }).length])
     .filter(([, size]) => size > 1)
-    .map(([id, size]) => row(id, size, false, { artist: 'Artist', list: 'Playlist', genre: 'Genre' }[split(id)[0]]));
+    .map(([id, size]) => row(id, size, false, labelOf(id)));
   return rows.length ? [section('More like this', make('ul', {}, ...rows))] : [];
 }
 function choose(song) {
@@ -131,7 +138,7 @@ function choose(song) {
 function list() {
   const words = plain($('search').value).split(/\s+/).filter(Boolean),
     has = text => words.every(w => text.includes(w));
-  const collection = view && view !== 'artists',
+  const collection = view && !folk[view],
     all = collection ? songsIn({ id: view }) : offered(),
     searching = words.length > 0;
   const found = collection
@@ -140,12 +147,13 @@ function list() {
       ? offered().filter(s => has(s.key))
       : [];
   const [kind, name] = split(view);
+  const known = new Set(artists().map(([n]) => n)); // found as artists, so not again as performers
   let rows = [];
-  if (view === 'artists')
-    rows = artists()
+  if (folk[view])
+    rows = (view === 'artists' ? artists() : performers())
       .filter(([name]) => has(plain(name)))
       .sort((a, b) => (sort === 'title' ? by(a[0], b[0]) : b[1] - a[1] || by(a[0], b[0])))
-      .map(([name, size]) => link('artist:' + name, size));
+      .map(([name, size]) => link(view.slice(0, -1) + ':' + name, size));
   else if (!view && searching)
     rows = [
       ...playlists().map(([n, size]) => ['list:' + n, size]),
@@ -153,17 +161,20 @@ function list() {
       ...artists()
         .sort((a, b) => b[1] - a[1])
         .map(([n, size]) => ['artist:' + n, size]),
+      ...performers()
+        .filter(([n]) => !known.has(n))
+        .sort((a, b) => b[1] - a[1])
+        .map(([n, size]) => ['performer:' + n, size]),
     ]
       .filter(([id]) => has(plain(nameOf(id))))
       .slice(0, 4)
-      .map(([id, size]) => row(id, size));
+      .map(([id, size]) => row(id, size, false, labelOf(id)));
   $('home').hidden = !!view || searching;
-  $('count').textContent =
-    view === 'artists'
-      ? `${rows.length} ${rows.length === 1 ? 'artist' : 'artists'}`
-      : kind === 'song'
-        ? found[0].composer
-        : songCount(found.length);
+  $('count').textContent = folk[view]
+    ? `${rows.length} ${rows.length === 1 ? view.slice(0, -1) : view}`
+    : kind === 'song'
+      ? credit(found[0])
+      : songCount(found.length);
   $('more').replaceChildren(...(kind === 'song' ? around(found[0]) : []));
   $('start').disabled = !found.length;
   for (const b of $('moods').children) {
@@ -197,7 +208,7 @@ function list() {
         go.append(make(tag, { textContent: text }));
       go.children[1].append(
         make('time', { textContent: clock(song.seconds) }),
-        make('span', { textContent: song.composer }),
+        make('span', { textContent: credit(song) }),
       );
       if (song.backing) go.children[1].append(make('i', { textContent: song.part ?? 'Backing' }));
       go.onclick = () => choose(song);
@@ -225,7 +236,7 @@ function route() {
   onScreen = asked();
   const link = readLink(onScreen),
     id = findId(link.id, songs),
-    some = ['', 'artists', 'loved', 'downloaded'].includes(id) || (id && songsIn({ id }).length);
+    some = ['', 'artists', 'performers', 'loved', 'downloaded'].includes(id) || (id && songsIn({ id }).length);
   view = some ? id : '';
   missing = some
     ? ''
@@ -233,36 +244,35 @@ function route() {
       ? 'That link leads to music Piano Player generated. Turn off Only real pianists to see it.'
       : 'That link leads to something that isn’t here any more.';
   const [kind] = split(view),
-    ways =
-      view === 'artists'
-        ? [
-            ['', 'Most songs'],
-            ['title', 'A to Z'],
-          ]
-        : [
-            ...(kind === 'list'
-              ? [
-                  ['', 'Playlist order'],
-                  ['title', 'Title'],
-                ]
-              : [['', 'Title']]),
-            ...(kind === 'artist' ? [] : [['artist', 'Artist']]),
-            ['short', 'Shortest'],
-            ['long', 'Longest'],
-          ];
+    ways = folk[view]
+      ? [
+          ['', 'Most songs'],
+          ['title', 'A to Z'],
+        ]
+      : [
+          ...(kind === 'list'
+            ? [
+                ['', 'Playlist order'],
+                ['title', 'Title'],
+              ]
+            : [['', 'Title']]),
+          ...(kind === 'artist' ? [] : [['artist', 'Artist']]),
+          ['short', 'Shortest'],
+          ['long', 'Longest'],
+        ];
   $('brand').hidden = $('peoplerow').hidden = $('add').hidden = !!view;
   $('head').hidden = $('sort').hidden = !view;
   $('find').hidden = kind === 'song';
-  $('start').hidden = view === 'artists';
-  $('moods').hidden = !view || view === 'artists' || kind === 'mood' || kind === 'song';
+  $('start').hidden = !!folk[view];
+  $('moods').hidden = !view || !!folk[view] || kind === 'mood' || kind === 'song';
   mood = !$('moods').hidden && [...$('moods').children].some(b => b.value === link.mood) ? link.mood : '';
   sort = view && ways.some(([value]) => value === link.sort) ? link.sort : '';
   $('sort').replaceChildren(...ways.map(([value, text]) => make('option', { value, textContent: text })));
   $('sort').value = sort;
   $('search').value = some && kind !== 'song' ? link.words : '';
-  $('search').placeholder = !view ? 'Search songs and artists' : view === 'artists' ? 'Search artists' : 'Search here';
+  $('search').placeholder = !view ? 'Search songs and artists' : folk[view] ? `Search ${view}` : 'Search here';
   $('search').setAttribute('aria-label', $('search').placeholder);
-  $('name').textContent = view === 'artists' ? 'Artists' : view ? nameOf(view) : '';
+  $('name').textContent = folk[view] ?? (view ? nameOf(view) : '');
   $('start').setAttribute('aria-label', `Play ${$('name').textContent}`);
   showPageTitle();
   const onSpotify = kind === 'list' && spotify[split(view)[1]];

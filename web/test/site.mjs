@@ -118,7 +118,7 @@ const tests = {
     await wait(200);
     assert.equal(await page.inputValue('#search'), 'chopin');
     assert.equal((await now()).queue, calm.songs, 'looking around leaves the queue alone');
-    await page.fill('#search', 'zzz');
+    await page.fill('#search', 'zzzz');
     assert.match(await page.textContent('#note'), /Nothing matches/);
     await page.fill('#search', '');
 
@@ -186,7 +186,7 @@ const tests = {
     assert.equal((await now()).view, 'artist:Piano Player');
 
     // A song's link shows it without playing; pressing play carries on with its genre.
-    const [one, two] = await page.evaluate(() => songs.filter(s => s.genre === 'jazz' && s.lists && s.seconds > 60 && artists().find(([n]) => n === s.composer)[1] > 1).map(s => ({ id: s.id, title: s.title, composer: s.composer })));
+    const [one, two] = await page.evaluate(() => songs.filter(s => s.genre === 'jazz' && s.lists && s.seconds > 60 && !s.composer.includes(',') && artists().find(([n]) => n === s.composer)[1] > 1).map(s => ({ id: s.id, title: s.title, composer: s.composer })));
     const link = '#song:' + one.id;
     await visitAs(link);
     assert.deepEqual([await page.textContent('#name'), await page.textContent('#count'), (await now()).sound], [one.title, one.composer, 'none']);
@@ -241,7 +241,14 @@ const tests = {
 
     // The copied link.
     await page.evaluate(() => { window.sent = null; Object.defineProperty(navigator, 'share', { configurable: true, value: async x => (window.sent = x) }); $('share').click(); });
-    assert.match(await page.evaluate(() => sent.url), /\/#song:[\w-]+$/);
+    assert.match(await page.evaluate(() => sent.url), /\/song\/[\w-]+$/);
+    const sent = await page.evaluate(() => sent.url);
+    await page.goto(sent);
+    await loaded();
+    assert.equal((await now()).view, 'song:' + sent.split('/').pop());
+    await visitAs('');
+    await page.fill('#search', sent);                               // pasted into the app
+    assert.equal((await now()).view, 'song:' + sent.split('/').pop());
 
     // Before signing in: the password page passes the link on, also after a wrong password.
     await context.clearCookies();
@@ -254,6 +261,22 @@ const tests = {
     }
     await loaded();
     assert.deepEqual([(await now()).view, await page.evaluate(() => sort)], ['artist:Frédéric Chopin', 'long']);
+
+    // A shared song says what it is without the password, and opens after it.
+    await context.clearCookies();
+    await page.goto(url + '/song/goo-goo-dolls-iris');
+    assert.equal(await page.getAttribute('meta[property="og:title"]', 'content'), 'Iris · Goo Goo Dolls · Matt Hansen');
+    assert.match(await page.getAttribute('meta[property="og:image"]', 'content'), /ytimg|preview\.png/);
+    await page.fill('#p', process.env.SITE_PASSWORD ?? 'test-pass');
+    await page.click('button');
+    await page.waitForLoadState();
+    await loaded();
+    assert.equal((await now()).view, 'song:goo-goo-dolls-iris');
+
+    // The performer has a view apart from the artist.
+    await visitAs('#performer:Matt%20Hansen');
+    assert.ok((await now()).songs >= 2);
+    assert.equal((await visitAs('#artist:Goo%20Goo%20Dolls')).songs, 1);
 
     // Without internet.
     if (process.env.SERVER) {

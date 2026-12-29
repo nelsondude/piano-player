@@ -27,11 +27,22 @@ function readLink(hash) {
   } catch {} // not one of ours, so nothing will be found under it
   return { id, words: more.get('q') ?? '', mood: more.get('mood') ?? '', sort: more.get('sort') ?? '' };
 }
+// The view a pasted link to this site leads to, or null for any other text. An iPhone opens links in Safari, never in
+// the app on the Home Screen, so pasting one into the search is how it gets there.
+function pasted(text) {
+  const link = URL.parse?.(text.trim());
+  if (link?.origin !== location.origin) return null;
+  const song = link.pathname.match(/^\/song\/([\w-]+)$/);
+  return song ? linkTo({ id: 'song:' + song[1] }) : link.hash;
+}
 // The id as the catalog spells it, also when a link differs in accents or capitals. Null if there is no such thing.
-const alone = ['', 'artists', 'all', 'loved', 'captured', 'backed', 'downloaded'];
+const alone = ['', 'artists', 'performers', 'all', 'loved', 'captured', 'backed', 'downloaded'];
+// Several people are written with commas between them, and each has a view.
+const each = names => (names ? names.split(', ') : []);
 const namesIn = {
   song: s => [s.id],
-  artist: s => [s.composer],
+  artist: s => each(s.composer),
+  performer: s => each(s.performer),
   list: s => Object.keys(s.lists ?? {}),
   genre: s => [s.genre],
   mood: s => [s.mood],
