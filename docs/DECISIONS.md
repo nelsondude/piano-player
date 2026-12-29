@@ -2005,3 +2005,13 @@ The voice and the band are kept apart, so either can be left out on the site.
 
 Two rows of buttons, Both / Piano / Backing and All / Voice / Band, confused the listener. One row replaced them the same day: Piano, Voice and Band,
 each on or off.
+
+## 2026-12-29 — Cloudflare R2, if backing tracks outgrow Vercel Blob
+
+Not needed yet: 734 MB of the 900 MB that `web/build.py` allows (`LIMIT`; Vercel Blob is free to 1 GB). Past it, the build leaves the newest backing
+tracks off the site and names them. Move when that happens, or if 80 kbps is ever heard as a problem.
+
+- R2's free plan holds 10 GB and doesn't charge for downloads. Vercel's allows 10 GB of downloads a month, and going over either limit blocks Blob for 30 days.
+- All 280 tracks at 160 kbps, the library's own quality, would be about 1.4 GB. They would also take twice the phone data and offline space.
+- The listener makes the Cloudflare account, a private bucket and its key. The code to change is `web/upload.mjs`, `web/api/band.js`, and `LIMIT` and the
+  bit rate in `web/build.py`. Songs stay behind the site's password. Keep the Vercel copy until the new one works.
