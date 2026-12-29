@@ -39,6 +39,7 @@ function pasted(text) {
 const alone = ['', 'artists', 'performers', 'all', 'loved', 'captured', 'backed', 'downloaded'];
 // Several people are written with commas between them, and each has a view.
 const each = names => (names ? names.split(', ') : []);
+const tag = s => (s.backing ? (s.part ?? 'Backing') : ''); // what plays besides the piano, as a song's row shows it
 const namesIn = {
   song: s => [s.id],
   artist: s => each(s.composer),
@@ -46,6 +47,7 @@ const namesIn = {
   list: s => Object.keys(s.lists ?? {}),
   genre: s => [s.genre],
   mood: s => [s.mood],
+  with: s => [tag(s)].filter(Boolean),
 };
 function findId(id, songs) {
   if (alone.includes(id)) return id;

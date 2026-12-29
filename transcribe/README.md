@@ -46,6 +46,8 @@ For songs that are already converted, `split` keeps the notes when the recording
 **A singer and a piano:** when six short samples hold a voice and piano and under 5% of anything else, the whole song is split by a dedicated
 vocal model (Becruily Deux) instead of the six-stem one. `sampled` in `meta/ID.json` shows what the samples held.
 
+Every such song joins the playlist *Voice and Piano* by itself, after the hand-picked ones: `"duets": true` in `library/curated.json`.
+
 **Backing tracks are stereo**, with one gain for the whole song. `split.py widen` makes older mono ones again from the kept recordings, without
 touching the notes; it skips stereo ones, so it can be stopped and started. The mono originals are in `accomp-mono-backup/` on the M1 Max.
 

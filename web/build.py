@@ -8,6 +8,7 @@ the key and velocity are one byte each, and the milliseconds use 7 bits a byte, 
 """
 import hashlib
 import json
+from datetime import datetime
 from pathlib import Path
 import subprocess
 import sys
@@ -81,7 +82,7 @@ def main():
     songs.mkdir(parents=True, exist_ok=True)
     packs.mkdir(exist_ok=True)
     skip = {line.split('#')[0].strip() for line in (HERE / 'exclude.txt').read_text().splitlines()} - {''}
-    catalog = []
+    catalog, about = [], {}
     try:                                        # {playlist name: {piece id: position}}
         playlists = json.loads((library.ROOT / 'playlists.json').read_text())
     except FileNotFoundError:
@@ -98,6 +99,10 @@ def main():
         balance = json.loads((library.ROOT / 'balance.json').read_text())
     except FileNotFoundError:
         balance = {}
+    try:                                        # {piece id: {part: how it was made}}
+        made = json.loads((library.ROOT / 'made.json').read_text())
+    except FileNotFoundError:
+        made = {}
     try:                                        # {playlist name: {id, tracks: [Spotify id by position]}}
         spotify = json.loads((library.ROOT / 'spotify.json').read_text())
     except FileNotFoundError:
@@ -112,11 +117,14 @@ def main():
         piece = library.playable(entry, switch_pedal=True)
         notes = compact(events(piece))
         (songs / f"{entry['id']}.notes").write_bytes(notes)
+        about[entry['id']] = dict(count=entry['check']['facts']['notes'], **({'album': entry['album']} if entry.get('album') else {}),
+                                  **(made.get(entry['id']) or {'method': entry['method'][0].upper() + entry['method'][1:]}))
         lists = {name: order[entry['id']] for name, order in playlists.items() if entry['id'] in order}
         if entry.get('playlist'):
             lists.setdefault(entry['playlist'], entry['playlist_position'])
         catalog.append(dict(id=entry['id'], title=entry['title'], composer=entry['composer'],
                             **({'performer': entry['performer']} if entry.get('performer') else {}),
+                            added=int(datetime.fromisoformat(entry['added']).timestamp()),
                             seconds=round(piece['duration'], 1), notes=hashlib.sha256(notes).hexdigest()[:8], **library.browse(entry), **({'lists': lists} if lists else {})))
         for name, position in lists.items():
             if name in spotify:
@@ -161,9 +169,10 @@ def main():
             song['backing'] = version
     catalog.sort(key=lambda s: (s['title'].casefold(), s['composer'].casefold()))
     (songs / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, separators=(',', ':')))
+    (songs / 'about.json').write_text(json.dumps(about, ensure_ascii=False, separators=(',', ':')))
     (songs / 'playlists.json').write_text(json.dumps({name: p['id'] for name, p in spotify.items()}, ensure_ascii=False))
     (songs / 'curated.json').write_text(json.dumps(curated, ensure_ascii=False, separators=(',', ':')))
-    keep = {f"{s['id']}.notes" for s in catalog} | {'catalog.json', 'playlists.json', 'curated.json'}
+    keep = {f"{s['id']}.notes" for s in catalog} | {'catalog.json', 'about.json', 'playlists.json', 'curated.json'}
     for stale in [*songs.glob('*.json'), *songs.glob('*.notes')]:
         if stale.name not in keep:
             stale.unlink()

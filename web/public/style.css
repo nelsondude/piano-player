@@ -944,3 +944,70 @@ dialog h3 {
 #requests section > button + button {
   margin-top: 8px;
 }
+
+/* A song's details, on its page and in the player */
+#more > details {
+  margin-top: 20px;
+}
+#about {
+  margin-top: 24px;
+  text-align: left;
+}
+details {
+  border-block: 1px solid var(--line);
+}
+details details {
+  border-block: 1px solid var(--line);
+  border-bottom: 0;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: var(--chevron) center/contain no-repeat;
+}
+details[open] > summary::after {
+  rotate: 180deg;
+}
+details p,
+details h4 {
+  margin: 0 0 8px;
+  color: var(--dim);
+  font-size: 15px;
+}
+details h4 {
+  color: inherit;
+}
+dl {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+dl > div {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 12px;
+  padding: 3px 0;
+}
+dt {
+  color: var(--dim);
+}
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+dd a {
+  color: inherit;
+  text-underline-offset: 4px;
+}

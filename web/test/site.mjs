@@ -1,5 +1,5 @@
 // Drives the real site in a browser, muted. Start `SITE_PASSWORD=test-pass node dev.mjs` first, then:
-//   node test/site.mjs people|browse|links|play|taps|radio|queue|speed|align|offline|virtual|seek|tone|rhodes|downloads  mini|se|chrome
+//   node test/site.mjs people|browse|about|links|play|taps|radio|queue|speed|align|offline|virtual|seek|tone|rhodes|downloads  mini|se|chrome
 import assert from 'node:assert/strict';
 import { chromium, webkit, devices } from 'playwright-core';
 
@@ -108,6 +108,21 @@ const tests = {
 
     await open('Recorded on a real piano');
     assert.ok((await now()).songs >= 58);
+    await back();
+
+    await page.click('#home .tiles a:has-text("Voice")');            // by what plays with the piano
+    const sung = await now();
+    assert.ok(sung.view === 'with:Voice' && sung.songs > 0);
+    assert.equal(await page.locator('#list li i:text-is("Voice")').count(), sung.songs, 'as their tags say');
+    assert.equal(await page.locator('#list li[data-id=coldplay-yellow]').count(), 1);
+    await back();
+
+    await page.evaluate(() => go('all'));                           // by when songs were added
+    const order = async value => { await page.selectOption('#sort', value); return page.evaluate(() => [...$('list').children].map(li => songs.find(s => s.id === li.dataset.id).added)); };
+    const newest = await order('new'), oldest = await order('old');
+    assert.deepEqual(newest, [...newest].sort((a, b) => b - a));
+    assert.deepEqual(oldest, [...newest].reverse());
+    assert.ok(newest[0] > newest.at(-1) && newest.every(Boolean));
     await back();
 
     await page.fill('#search', 'chopin');
@@ -285,6 +300,45 @@ const tests = {
       await goOffline();
       assert.equal((await visitAs(link)).view, 'song:' + one.id);
     }
+  },
+  async about() {
+    const text = where => page.textContent(where);
+    const openFold = async (where, title) => { await page.click(`${where} summary:has-text("${title}")`); };
+    const asked = [];
+    page.on('request', r => r.url().endsWith('/about.json') && asked.push(r.url()));
+    await page.evaluate(() => go('song:coldplay-yellow'));
+    assert.equal(await page.locator('#more dl').count(), 0, 'closed at first');
+    await openFold('#more', 'About this recording');
+    await page.waitForSelector('#more dl');
+    assert.match(await text('#more'), /Matt Hansen, Alex Wilke.*Notes played770/);
+    assert.doesNotMatch(await text('#more'), /Transkun|transkun/, 'the settings wait for a second tap');
+    await openFold('#more', 'How it was made');
+    await page.waitForSelector('#more details details dl');
+    assert.match(await text('#more'), /transkun 2.*Becruily Deux \(voice and piano\), overlap 8.*-18 LUFS/);
+    if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+
+    await page.click('#list .song');                                // the player has them too, and keeps them open while it plays
+    await playing();
+    await page.evaluate(() => { if (!playerOpen()) openPlayer(); });
+    await wait(500);
+    await openFold('#about', 'About this recording');
+    await page.waitForSelector('#about dl');
+    await page.evaluate(() => show());
+    assert.ok(await page.locator('#about dl').isVisible());
+    if (process.env.SHOT) await page.locator('#about').scrollIntoViewIfNeeded().then(() => page.screenshot({ path: process.env.SHOT.replace('.png', '-player.png') }));
+    await page.evaluate(() => $('next').click());
+    await until(() => playing && current.song.id !== 'coldplay-yellow', 'the next song');
+    assert.equal(await page.locator('#about dl').count(), 0, 'closed again for another song');
+
+    for (const [id, how] of [[await page.evaluate(() => songs.find(s => s.captured).id), /Disklavier/], [await page.evaluate(() => songs.find(generated).id), /Composed by code/]]) {
+      await page.evaluate(id => { reveal(false); go('song:' + id); }, id);
+      await openFold('#more', 'About this recording');
+      await openFold('#more', 'How it was made');
+      await until(() => document.querySelector('#more details details').childElementCount > 1, 'how it was made');
+      assert.match(await text('#more'), how);
+    }
+    assert.equal((await now()).wide, 0);
+    if (phone) assert.ok(asked.length <= 1, 'fetched once');
   },
   async play() {
     await page.click('#home .go:not(.quiet)');

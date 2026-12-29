@@ -31,6 +31,7 @@ const artists = () => tally(namesIn.artist),
     tally(s => [s.genre]).sort(
       (a, b) => (b[0] === 'holiday' && inSeason) - (a[0] === 'holiday' && inSeason) || b[1] - a[1],
     );
+const tags = () => tally(namesIn.with).sort((a, b) => (a[0] === 'Backing') - (b[0] === 'Backing') || b[1] - a[1]);
 const playlists = () =>
   tally(s => Object.keys(s.lists ?? {})).sort((a, b) => by(nameOf('list:' + a[0]), nameOf('list:' + b[0])));
 function begin(from) {
@@ -53,7 +54,8 @@ function row(id, size, main, about = '') {
   start.onclick = () => begin({ id });
   return make('li', { className: 'row' }, open, start);
 }
-const labelOf = id => ({ artist: 'Artist', performer: 'Performer', list: 'Playlist', genre: 'Genre' })[split(id)[0]];
+const labelOf = id =>
+  ({ artist: 'Artist', performer: 'Performer', list: 'Playlist', genre: 'Genre', with: 'Piano with' })[split(id)[0]];
 const folk = { artists: 'Artists', performers: 'Performers' }; // the views that list people
 function link(id, size) {
   const a = make(
@@ -104,6 +106,14 @@ function home() {
       row('captured', songsIn({ id: 'captured' }).length),
       row('backed', songsIn({ id: 'backed' }).length),
     ),
+    ...(tags().length
+      ? [
+          section(
+            'Piano with',
+            make('div', { className: 'tiles' }, ...tags().map(([name, size]) => tile('with:' + name, size))),
+          ),
+        ]
+      : []),
     ...(lists.length
       ? [section('Playlists', make('ul', {}, ...lists.map(([name, size]) => row('list:' + name, size))))]
       : []),
@@ -119,6 +129,7 @@ function around(song) {
       .filter(n => !each(song.composer).includes(n))
       .map(n => 'performer:' + n),
     ...Object.keys(song.lists ?? {}).map(n => 'list:' + n),
+    ...namesIn.with(song).map(n => 'with:' + n),
     'genre:' + song.genre,
   ]
     .map(id => [id, songsIn({ id }).length])
@@ -158,6 +169,7 @@ function list() {
     rows = [
       ...playlists().map(([n, size]) => ['list:' + n, size]),
       ...genres().map(([n, size]) => ['genre:' + n, size]),
+      ...tags().map(([n, size]) => ['with:' + n, size]),
       ...artists()
         .sort((a, b) => b[1] - a[1])
         .map(([n, size]) => ['artist:' + n, size]),
@@ -175,7 +187,7 @@ function list() {
     : kind === 'song'
       ? credit(found[0])
       : songCount(found.length);
-  $('more').replaceChildren(...(kind === 'song' ? around(found[0]) : []));
+  $('more').replaceChildren(...(kind === 'song' ? [about(found[0]), ...around(found[0])] : []));
   $('start').disabled = !found.length;
   for (const b of $('moods').children) {
     b.setAttribute('aria-pressed', b.value === mood);
@@ -210,7 +222,7 @@ function list() {
         make('time', { textContent: clock(song.seconds) }),
         make('span', { textContent: credit(song) }),
       );
-      if (song.backing) go.children[1].append(make('i', { textContent: song.part ?? 'Backing' }));
+      if (song.backing) go.children[1].append(make('i', { textContent: tag(song) }));
       go.onclick = () => choose(song);
       const remark = kind === 'list' && picks[name]?.songs[song.id];
       if (remark) go.append(make('p', { textContent: remark }));
@@ -259,6 +271,8 @@ function route() {
           ...(kind === 'artist' ? [] : [['artist', 'Artist']]),
           ['short', 'Shortest'],
           ['long', 'Longest'],
+          ['new', 'Newest added'],
+          ['old', 'Oldest added'],
         ];
   $('brand').hidden = $('peoplerow').hidden = $('add').hidden = !!view;
   $('head').hidden = $('sort').hidden = !view;

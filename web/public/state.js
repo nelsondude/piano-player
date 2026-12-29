@@ -64,6 +64,7 @@ const kinds = {
   backed: s => !!s.backing,
   downloaded: s => wanted.has(s.id),
   mood: (s, name) => s.mood === name,
+  with: (s, name) => tag(s) === name, // 'Voice', 'Bass', 'Drums', 'Guitar', or 'Backing' for several instruments
   genre: (s, name) => s.genre === name,
   list: (s, name) => name in (s.lists ?? {}),
   artist: (s, name) => each(s.composer).includes(name), // who a song is known by, or who wrote it
@@ -78,6 +79,8 @@ const orders = {
   artist: (a, b) => by(a.composer, b.composer),
   short: (a, b) => a.seconds - b.seconds,
   long: (a, b) => b.seconds - a.seconds,
+  new: (a, b) => b.added - a.added,
+  old: (a, b) => a.added - b.added,
 }; // the catalog is in title order
 // The performer, where that is not the artist.
 const guest = s => (s.performer !== s.composer && s.performer) || '',
@@ -98,7 +101,7 @@ function nameOf(id) {
   };
   if (kind in fixed) return fixed[kind];
   if (kind === 'song') return songs.find(s => s.id === name)?.title ?? '';
-  if (kind === 'artist' || kind === 'performer') return name;
+  if (['artist', 'performer', 'with'].includes(kind)) return name;
   if (kind === 'list') return name.replace(/^Study Music 100$/, 'Study Music').split(' - ')[0];
   return name === 'film and tv' ? 'Film and TV' : name[0].toUpperCase() + name.slice(1);
 }

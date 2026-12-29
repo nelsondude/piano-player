@@ -65,7 +65,7 @@ def main():
     lengths_file = library.ROOT / 'accompaniment.json'
     lengths = json.loads(lengths_file.read_text()) if lengths_file.exists() else {}
     (library.ROOT / 'accompaniment').mkdir(exist_ok=True)
-    playlists, mostly, balance = {}, {}, {}
+    playlists, mostly, balance, duets = {}, {}, {}, []
     sources = {entry.get('source'): entry['id'] for entry in library.load_manifest()}
     names = [file for file in sorted((library.ROOT / 'jobs').glob('*.json')) if file.name != 'lists.json']
     for job in [job for file in names for job in json.loads(file.read_text())]:
@@ -94,7 +94,9 @@ def main():
             if 'piano' in about.get('energy', {}):
                 balance[entry['id']] = round(about['energy']['piano'], 3)
             parts = {name: part for name, part in about.get('energy', {}).items() if name != 'piano'}
-            if parts and max(parts.values()) > .9 * sum(parts.values()):
+            if set(parts) == {'vocals'}:        # split by the model for one singer and one piano
+                duets.append(entry['id'])
+            if parts and max(parts.values()) > .88 * sum(parts.values()):
                 mostly[entry['id']] = max(parts, key=parts.get)
         track = library.ROOT / f"accompaniment/{entry['id']}.m4a"
         if backed and (entry['id'] not in lengths or others.stat().st_mtime > track.stat().st_mtime):   # new, or made again
@@ -102,9 +104,9 @@ def main():
             lengths[entry['id']] = seconds(others)
         if new:
             print('+', entry['composer'], '|', entry['title'], '|', *entry['check']['warnings'])
-    chosen = library.ROOT / 'curated.json'      # hand-picked playlists: {name: {about, songs: {piece id: note}}}
+    chosen = library.ROOT / 'curated.json'      # hand-picked playlists: {name: {about, songs: {piece id: note}, duets}}
     for name, picks in (json.loads(chosen.read_text()) if chosen.exists() else {}).items():
-        playlists[name] = {piece: place for place, piece in enumerate(picks['songs'], 1)}
+        playlists[name] = {piece: place for place, piece in enumerate(dict.fromkeys([*picks['songs'], *(duets if picks.get('duets') else [])]), 1)}
     write('playlists.json', playlists)
     write('accompaniment.json', lengths)
     write('made.json', made)                    # the models and settings behind a song's notes and backing

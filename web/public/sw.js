@@ -13,6 +13,7 @@ const SHELL = [
   '/virtual.js',
   '/screen.js',
   '/browse.js',
+  '/about.js',
   '/align.js',
   '/add.js',
   '/app.js',
@@ -20,6 +21,7 @@ const SHELL = [
   '/icon.png',
   '/manifest.webmanifest',
   '/songs/catalog.json',
+  '/songs/about.json',
   '/songs/playlists.json',
   '/songs/curated.json',
 ];

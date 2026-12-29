@@ -25,6 +25,7 @@ site, put its id in `exclude.txt`.
 | `player.js` | Getting songs ready, playing, pausing, and the queue |
 | `screen.js` | The player on screen, the keyboard, and the lock screen |
 | `browse.js` | Home, artists, and the songs of a collection |
+| `about.js` | A song's details, opened in steps |
 | `align.js` | Lining up the speakers with the piano |
 | `add.js` | "Add songs from YouTube", which talks to `transcribe/adder.py` |
 | `app.js` | Controls and starting up |
@@ -38,7 +39,7 @@ Checks use [Vite+](https://viteplus.dev/guide/), set up in `vite.config.ts`: `np
 
 Browser tests, with the local preview running (`cd test && npm i` once):
 
-    for t in people browse links play taps radio queue align offline virtual seek tone rhodes downloads; do node test/site.mjs $t mini; done      # also: se, chrome
+    for t in people browse about links play taps radio queue align offline virtual seek tone rhodes downloads; do node test/site.mjs $t mini; done      # also: se, chrome
 
 `downloads` proves the offline part by stopping the server: start `dev.mjs` yourself and pass its process id as `SERVER`.
 `WEBKIT` can name another WebKit build to run.
@@ -74,9 +75,9 @@ Browser tests, with the local preview running (`cd test && npm i` once):
   the next visit. Songs that aren't on the phone are dimmed and passed over. A Home Screen app and Safari don't share downloads.
 - **The Piano slider** changes strike velocity on PianoDisc, never the pedal, and plain volume on the virtual piano. For PianoDisc the phone's own volume sets the signal level and should stay put.
 - **Browsing:** the address after `#` is the screen: empty for home, `artists`, `performers`, or a collection such as `genre:jazz`,
-  `list:<playlist>`, `artist:<name>`, `performer:<name>`, `mood:calm`, `loved`, `captured`, `backed`, `downloaded` or `all`, or one song, `song:<id>`. Browsing
+  `list:<playlist>`, `artist:<name>`, `performer:<name>`, `mood:calm`, `with:Voice` (or `Bass`, `Drums`, `Backing`), `loved`, `captured`, `backed`, `downloaded` or `all`, or one song, `song:<id>`. Browsing
   never changes the queue; a play button or a song sets `source`, which the queue is filled from.
-- **Links:** search, mood and order follow a `?`, as in `#genre:jazz?q=blue&mood=calm&sort=short` (`sort` is `title`, `artist`, `short` or
+- **Links:** search, mood and order follow a `?`, as in `#genre:jazz?q=blue&mood=calm&sort=short` (`sort` is `title`, `artist`, `new`, `old`, `short` or
   `long`). They change the address in place; moving to another view adds to the history. The open player on a phone has the address of
   the song that is on, and its title, artist and "Up next from" lead to their views. A link never starts or stops music. Names match without
   accents or capitals, and one that is gone opens home and says so. The password page passes the link on. It all stays after the `#`, so

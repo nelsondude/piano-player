@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 import csv
 import hashlib
 import io
@@ -255,7 +256,8 @@ def register(midi_path, title, composer, *, root=ROOT, **details):
     root.mkdir(parents=True, exist_ok=True)
     (root / f'{identity}.mid').write_bytes(data)
     entry = dict(id=identity, title=title, composer=composer, file=f'{identity}.mid', sha256=digest,
-                 duration=round(piece['duration'], 2), **details, check=check(piece), reviewed=False)
+                 duration=round(piece['duration'], 2), **details, check=check(piece), reviewed=False,
+                 added=datetime.now(timezone.utc).isoformat(timespec='seconds'))
     entry.update(browse(entry))
     _save_manifest(sorted(entries + [entry], key=lambda e: (e['composer'], e['title'])), root)
     return entry, True

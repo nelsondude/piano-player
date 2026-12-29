@@ -74,6 +74,7 @@ function show() {
   $('performer').hidden = !real || !guest(song);
   $('performer').replaceChildren('Performed by ', ...linked(guest(song ?? {}), 'performer:'));
   $('share').hidden = !real;
+  showAbout(real ? song : null);
   follow();
   buttons();
   $('alignsong').hidden = !song?.backing || virtual();
