@@ -101,14 +101,21 @@ function show() {
   lit = { index: 0, time: 0, keys: new Map(), last: -1 };
   tick();
 }
-// The piano and the backing, each with its loudness, and which of them to hear.
+// What is heard of a song with a backing: the piano, and the voice, the band or an undivided backing.
+const audible = song => [
+  ...(hear === 'backing' ? [] : ['piano']),
+  ...(hear === 'piano' ? [] : !song.voice ? ['backing'] : parts === 'all' ? ['voice', 'band'] : [parts]),
+];
+// A button for each of these, and the loudness of the piano and of the backing.
 function showMixer() {
-  const { backing, part = 'Backing' } = current?.song ?? {},
+  const { backing, voice, part = 'Backing' } = current?.song ?? {},
+    on = backing ? audible(current.song) : [],
     both = !!backing && speed === 1; // at another speed the piano plays alone
   $('hear').hidden = !backing;
   for (const b of $('hear').children) {
+    b.hidden = b.value !== 'piano' && !!voice === (b.value === 'backing');
     b.disabled = !both;
-    b.setAttribute('aria-pressed', b.value === (both ? hear : 'piano'));
+    b.setAttribute('aria-pressed', both ? on.includes(b.value) : b.value === 'piano');
   }
   $('hear').lastElementChild.textContent = $('backing').firstElementChild.textContent = part;
   $('backing').hidden = !both || hear === 'piano';

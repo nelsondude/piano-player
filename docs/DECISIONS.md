@@ -1995,3 +1995,13 @@ a link in a Home Screen web app, so that would take a native app.
 `library/made.json` holds the date, model, settings and version behind each song's notes, and behind its backing, which can come from another run.
 The M1 Max adds a line to `made.jsonl` as each step finishes, and `collect.py` sums it up. It is apart from the manifest, so nothing that plays music
 reads it. For 249 older songs it isn't known whether the notes were heard from the recording or a stem, so `heard` is left out.
+
+## 2026-12-29 — The voice first, then the band
+
+Songs with a singer and more than a piano are split twice: Becruily Deux takes the voice, then the six-stem model splits the rest. The listener
+compared both on Adele's *Make You Feel My Love* and preferred it. With Deux alone, strings were written down as piano notes. It adds about a
+quarter to the time Deux takes. The 20 older songs of this kind were made again; how they were before is in `before-two-step/` on the M1 Max.
+The voice and the band are kept apart, so either can be left out on the site.
+
+Two rows of buttons, Both / Piano / Backing and All / Voice / Band, confused the listener. One row replaced them the same day: Piano, Voice and Band,
+each on or off.

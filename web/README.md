@@ -39,7 +39,7 @@ Checks use [Vite+](https://viteplus.dev/guide/), set up in `vite.config.ts`: `np
 
 Browser tests, with the local preview running (`cd test && npm i` once):
 
-    for t in people browse about links play taps radio queue align offline virtual seek tone rhodes downloads; do node test/site.mjs $t mini; done      # also: se, chrome
+    for t in people browse about links play taps radio queue align offline parts virtual seek tone rhodes downloads; do node test/site.mjs $t mini; done      # also: se, chrome
 
 `downloads` proves the offline part by stopping the server: start `dev.mjs` yourself and pass its process id as `SERVER`.
 `WEBKIT` can name another WebKit build to run.
@@ -50,8 +50,11 @@ Browser tests, with the local preview running (`cd test && npm i` once):
   songs are transcriptions of commercial recordings, so keep the site for family.
 - **Signal:** `public/encoder.js` ports `piano_player/pianodisc.py`. Run `web/test/check_signal.py 0 1` after changing it.
 - **Pausing, skipping and seeking** first send key and pedal releases, so nothing stays held down on the piano.
-- **Piano and Backing** are two separate sliders; the phone or Mac sets the overall volume. **Both / Piano / Backing** (`hear`) picks what is heard. With its reverb off, the backing alone is the
+- **Piano and Backing** are two separate sliders; the phone or Mac sets the overall volume. A button turns each part on or off
+  (`audible()`): **Piano** and **Backing**, or **Piano**, **Voice** and **Band** for songs that have both apart (`voice` in the catalog: the voice's share
+  of the backing, from `library/voices.json`). The last one on stays on. `hear` and `parts` hold the choice. With its reverb off, the backing alone is the
   raw track. A solo backing isn't remembered after a reload, and songs without a backing always play the piano. `level` is also in Line up the speakers.
+  One `.band` file holds the voice and the band, and only the ones wanted are decoded. Each is as loud as in the whole.
 - **Balance on the virtual piano:** `share`, the piano's part of the sound in the recording, comes from the stems (`library/balance.json`). `balance()` in `virtual.js` measures
   the notes and the backing and matches it, within 25 to 90% piano, as loud together as the piano alone. The backing has its own reverb slider (`air`), in the same room as
   the piano's (`wet`). It starts low, because the recording has a room already. PianoDisc has no such balance: there the speakers' volume sets it.

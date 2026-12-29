@@ -47,8 +47,8 @@
     <button id="play" aria-label="Play" disabled><svg viewBox="0 0 24 24"><path class="glyph" d="M8 4.5v15l12-7.5z"/></svg></button>
     <button id="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5v14l9.5-7z"/></svg></button>
   </div>
-  <div id="hear" class="split" role="group" aria-label="What to hear" hidden>
-    <button value="both">Both</button><button value="piano">Piano</button><button value="backing">Backing</button>
+  <div id="hear" class="toggles" role="group" aria-label="What to hear" hidden>
+    <button value="piano">Piano</button><button value="voice">Voice</button><button value="band">Band</button><button value="backing">Backing</button>
   </div>
   <label id="pianorow" class="loud"><span>Piano</span><input id="loud" type="range" min="0.2" max="1" step="0.05" value="1" aria-label="Piano volume"><span id="loudvalue">100%</span></label>
   <label id="backing" class="loud" hidden><span>Backing</span><input id="bandlevel" type="range" min="0.05" max="1" step="0.05" value="1" aria-label="Backing track volume"><span id="bandvalue">100%</span></label>

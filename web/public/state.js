@@ -37,6 +37,7 @@ let shuffle = saved('shuffle', true),
   loud = saved('loud', 1),
   shift = saved('shift', 0), // ms the speakers are held back, to match the piano
   hear = saved('band', true) ? 'both' : 'piano', // or 'backing'. Of a song that has one. A solo backing is not saved
+  parts = saved('parts', 'all'), // of a backing with both: 'all', 'voice' or 'band'
   speed = 1; // 1 as played. Not saved, so a reload is back to normal
 let output = saved('output', 'disc'), // 'disc' sends the PianoDisc signal, 'virtual' plays the virtual piano
   instrument = saved('instrument', 'piano'), // or 'rhodes', an electric piano

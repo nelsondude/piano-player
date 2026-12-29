@@ -61,11 +61,13 @@ def main():
     copy('meta', '*.part.json')                 # first, so that a song's notes are never older than what is said of them
     copy('midi', '*.part.mid')
     copy('accomp', '*.part.m4a')
+    copy('apart', '*.part.m4a')
     how, made = recipes(), {}
     lengths_file = library.ROOT / 'accompaniment.json'
     lengths = json.loads(lengths_file.read_text()) if lengths_file.exists() else {}
     (library.ROOT / 'accompaniment').mkdir(exist_ok=True)
-    playlists, mostly, balance, duets = {}, {}, {}, []
+    (library.ROOT / 'apart').mkdir(exist_ok=True)
+    playlists, mostly, balance, voices, duets = {}, {}, {}, {}, []
     sources = {entry.get('source'): entry['id'] for entry in library.load_manifest()}
     names = [file for file in sorted((library.ROOT / 'jobs').glob('*.json')) if file.name != 'lists.json']
     for job in [job for file in names for job in json.loads(file.read_text())]:
@@ -94,8 +96,16 @@ def main():
             if 'piano' in about.get('energy', {}):
                 balance[entry['id']] = round(about['energy']['piano'], 3)
             parts = {name: part for name, part in about.get('energy', {}).items() if name != 'piano'}
-            if set(parts) == {'vocals'}:        # split by the model for one singer and one piano
+            apart = 'leftover' in parts         # the voice was taken first, and the rest split after it
+            voice, band = parts.get('vocals', 0) + parts.pop('leftover', 0), sum(p for name, p in parts.items() if name != 'vocals')
+            if set(parts) == {'vocals'} or apart and band < .05:        # one singer and one piano
                 duets.append(entry['id'])
+            elif apart and voice > .02:
+                voices[entry['id']] = round(voice / (voice + band), 3)
+                for part in ('voice', 'band'):
+                    made_there, kept = WORK / f"apart/{job['id']}.{part}.m4a", library.ROOT / f"apart/{entry['id']}.{part}.m4a"
+                    if not kept.exists() or made_there.stat().st_mtime > kept.stat().st_mtime:
+                        shutil.copyfile(made_there, kept)
             if parts and max(parts.values()) > .88 * sum(parts.values()):
                 mostly[entry['id']] = max(parts, key=parts.get)
         track = library.ROOT / f"accompaniment/{entry['id']}.m4a"
@@ -111,6 +121,7 @@ def main():
     write('accompaniment.json', lengths)
     write('made.json', made)                    # the models and settings behind a song's notes and backing
     write('balance.json', balance)              # the piano's share of the sound in the recording
+    write('voices.json', voices)                # the voice's share of the backing, where the voice and the band are also apart
     write('backing.json', mostly)               # what is heard, where it is one thing: bass, drums, vocals, guitar or other
     print(len(library.load_manifest()), 'in the library')
 

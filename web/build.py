@@ -6,6 +6,7 @@ Each song is the exact message stream the Mac app sends to PianoDisc:
 milliseconds since the previous event, key and velocity for each, where key 64+128 is the pedal. In a .notes file
 the key and velocity are one byte each, and the milliseconds use 7 bits a byte, with the top bit set when more follow.
 """
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from datetime import datetime
@@ -34,22 +35,27 @@ def channels(source):
                               capture_output=True, text=True, check=True).stdout.strip().strip(','))
 
 
-def pack(source, length, target):
+def pack(sources, length, target):
     """Cut accompaniment into overlapping AAC parts in one file: a header size, a JSON header, then the parts.
+    `sources` is the whole of it, or the voice and the band, which the player can play apart.
 
     Safari's decoder slows down sharply with length, so the player decodes the parts one by one and crossfades them.
     """
-    parts = []
-    mono = channels(source) == 1
+    tracks = []
     with tempfile.TemporaryDirectory() as folder:
         piece = Path(folder) / 'part.m4a'
-        for start in range(0, max(1, round(length + .49)), PART):
-            begin = max(0, start - OVERLAP)
-            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', source, '-af',
-                            f'atrim={begin}:{start + PART + OVERLAP},asetpts=PTS-STARTPTS,alimiter=limit=0.8:level=0',
-                            '-ar', '44100', '-c:a', 'aac_at', '-b:a', '48k' if mono else '80k', piece], check=True)
-            parts.append(piece.read_bytes())
-    header = json.dumps(dict(part=PART, overlap=OVERLAP, seconds=length, sizes=[len(p) for p in parts])).encode()
+        for source in sources:
+            tracks.append([])
+            mono = channels(source) == 1
+            for start in range(0, max(1, round(length + .49)), PART):
+                begin = max(0, start - OVERLAP)
+                subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', source, '-af',
+                                f'atrim={begin}:{start + PART + OVERLAP},asetpts=PTS-STARTPTS,alimiter=limit=0.8:level=0',
+                                '-ar', '44100', '-c:a', 'aac_at', '-b:a', '48k' if mono else '80k', piece], check=True)
+                tracks[-1].append(piece.read_bytes())
+    sizes = [[len(p) for p in parts] for parts in tracks]
+    header = json.dumps(dict(part=PART, overlap=OVERLAP, seconds=length, sizes=sizes[0], **({'band': sizes[1]} if sizes[1:] else {}))).encode()
+    parts = sum(tracks, [])
     temporary = target.with_suffix('.tmp')
     temporary.write_bytes(len(header).to_bytes(4, 'little') + header + b''.join(parts))
     temporary.replace(target)
@@ -106,6 +112,10 @@ def main():
         balance = json.loads((library.ROOT / 'balance.json').read_text())
     except FileNotFoundError:
         balance = {}
+    try:                                        # {piece id: the voice's share of the backing, where it is also saved apart}
+        voices = json.loads((library.ROOT / 'voices.json').read_text())
+    except FileNotFoundError:
+        voices = {}
     try:                                        # {piece id: {part: how it was made}}
         made = json.loads((library.ROOT / 'made.json').read_text())
     except FileNotFoundError:
@@ -147,20 +157,25 @@ def main():
             catalog[-1].update(backing=True, seconds=round(max(piece['duration'], length), 1))
             if entry['id'] in balance:
                 catalog[-1]['share'] = balance[entry['id']]
+            if entry['id'] in voices:
+                catalog[-1]['voice'] = voices[entry['id']]
             if name := PARTS.get(mostly.get(entry['id'])):
                 catalog[-1]['part'] = name
     room = LIMIT
-    left_out = []
+    left_out, waiting = [], []
     tracks = library.ROOT / 'accompaniment'
     for song in sorted((s for s in catalog if s.get('backing')), key=lambda s: (tracks / f"{s['id']}.m4a").stat().st_mtime):
-        source, packed = tracks / f"{song['id']}.m4a", packs / f"{song['id']}.band"
-        room -= backing[song['id']] * 10700     # what a packed second takes in stereo, at most
+        packed = packs / f"{song['id']}.band"
+        sources = [library.ROOT / f"apart/{song['id']}.{part}.m4a" for part in ('voice', 'band')] if song.get('voice') else [tracks / f"{song['id']}.m4a"]
+        room -= backing[song['id']] * 10700 * len(sources)      # what a packed second takes in stereo, at most
         if room < 0:                            # newest last, so what is already published stays
             del song['backing']
             left_out.append(song['title'])
             continue
-        if not packed.exists() or packed.stat().st_mtime < source.stat().st_mtime:
-            pack(source, backing[song['id']], packed)
+        if not packed.exists() or packed.stat().st_mtime < max(source.stat().st_mtime for source in sources):
+            waiting.append((sources, backing[song['id']], packed))
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(lambda job: pack(*job), waiting))
     keep = {f"{s['id']}.band" for s in catalog if s.get('backing')}
     for stale in packs.glob('*.band'):
         if stale.name not in keep:

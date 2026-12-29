@@ -41,9 +41,12 @@ function fold(title, fill) {
 const MODELS = { becruily_deux: 'Becruily Deux (voice and piano)', 'BS-Rofo-SW-Fixed': 'BS-Roformer SW (six stems)' };
 function separation({ separated, separator }) {
   if (!separated) return '';
-  const model = separated.split('.ckpt')[0],
-    overlap = separated.match(/overlap (\d+)/)?.[1];
-  return [MODELS[model] ?? model, overlap && `overlap ${overlap}`, separator].filter(Boolean).join(', ');
+  const models = separated.split(' then ').map(step => {
+    const model = step.split('.ckpt')[0],
+      overlap = step.match(/overlap (\d+)/)?.[1];
+    return (MODELS[model] ?? model) + (overlap ? `, overlap ${overlap}` : '');
+  });
+  return [models.join(', then '), separator].filter(Boolean).join(', ');
 }
 const day = date => new Date(date).toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 function making({ method, notes, backing }) {

@@ -82,8 +82,8 @@ const explain = error =>
       : 'Downloads carry on when you’re back on the internet.';
 
 // ---- songs
-// About how much a song takes: its notes, and 10 KB for every second of backing track.
-const sizeOf = list => list.reduce((sum, s) => sum + 9000 + (s.backing ? s.seconds * 10400 : 0), 0);
+// About how much a song takes: its notes, and 10 KB for every second of backing track, or twice that with the voice apart.
+const sizeOf = list => list.reduce((sum, s) => sum + 9000 + (s.backing ? s.seconds * 10400 * (s.voice ? 2 : 1) : 0), 0);
 const megabytes = n => `${Math.max(1, Math.round(n / 1e6)).toLocaleString('en')} MB`;
 function download(list) {
   const need = list.filter(s => !kept(s));

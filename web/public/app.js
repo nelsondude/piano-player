@@ -95,11 +95,17 @@ $('people').onchange = () => {
 };
 for (const b of $('hear').children)
   b.onclick = () => {
-    if (b.value === hear) return;
-    hear = b.value;
+    const { song } = current,
+      on = new Set(audible(song));
+    if (!on.delete(b.value)) on.add(b.value);
+    if (!on.size) return; // the last one stays on
+    const rest = [...on].filter(name => name !== 'piano');
+    hear = !rest.length ? 'piano' : on.has('piano') ? 'both' : 'backing';
+    if (song.voice && rest.length) parts = rest.length > 1 ? 'all' : rest[0];
     save('band', hear !== 'piano');
+    save('parts', parts);
     showMixer();
-    if ((pending?.song ?? current?.song)?.backing) replay();
+    if ((pending?.song ?? song).backing) replay();
     else prepare();
   };
 $('share').onclick = async () => {

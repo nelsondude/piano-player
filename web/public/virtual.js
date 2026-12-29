@@ -183,14 +183,18 @@ const VirtualPiano = (() => {
 
   // How much to turn the piano and the backing up or down, to balance them as in the recording, where the piano was `share`
   // of the sound. Together they are as loud as the piano alone. It stays within limits, so neither is ever lost.
-  async function balance(sounds, frames, backing, share = 0.5) {
+  // portion: how much of the whole backing's sound this is, so the voice alone is as loud as it is with the band.
+  async function balance(sounds, frames, backing, share = 0.5, portion = 1) {
     const { power } = await ask('power', { sounds, frames }),
       piano = Math.min(0.9, Math.max(0.25, share));
     let sum = 0,
       count = 0;
     for (const x of backing) for (let i = 0; i < x.length; i += 7, count++) sum += (x[i] / 32768) ** 2;
     if (!sum || !power) return { piano: 1, others: 0.5 };
-    return { piano: Math.sqrt(piano), others: Math.min(2, MASTER * Math.sqrt(((1 - piano) * power * count) / sum)) };
+    return {
+      piano: Math.sqrt(piano),
+      others: Math.min(2, MASTER * Math.sqrt(((1 - piano) * power * count * portion) / sum)),
+    };
   }
 
   // ---- rendering
@@ -220,7 +224,7 @@ const VirtualPiano = (() => {
     };
     const kit = await samples(song.instrument ?? 'piano');
     const notes = score(song, kit),
-      { decay = 2, backing = null, level = 1, loud = 1, timbre = 0, sway = 0, share, mute = false } = song,
+      { decay = 2, backing = null, level = 1, loud = 1, timbre = 0, sway = 0, share, portion, mute = false } = song,
       wet = mute ? 0 : (song.wet ?? 0),
       air = backing ? (song.air ?? 0) : 0; // the backing's own reverb
     const total = notes.length + 1.6 + (wet || air ? decay * 0.7 : 0); // the last notes die away, and the end is silent
@@ -237,7 +241,7 @@ const VirtualPiano = (() => {
       me = String(++number),
       parts = [];
     const sounds = notes.sounds.map(s => ({ ...s, id: `${kit.kind}/${s.id}` }));
-    const gains = backing ? await balance(sounds, frames, backing, share) : { piano: 1, others: 0 },
+    const gains = backing ? await balance(sounds, frames, backing, share, portion) : { piano: 1, others: 0 },
       volume = level * gains.others,
       master = MASTER * loud * gains.piano;
     try {

@@ -262,6 +262,24 @@ header h1 {
 .split :focus-visible {
   outline-offset: -4px;
 }
+/* Apart from each other, unlike .split, because each is on or off by itself. */
+.toggles {
+  display: flex;
+  gap: 8px;
+}
+.toggles button {
+  flex: 1;
+  min-height: 46px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: none;
+}
+.toggles [aria-pressed='true'] {
+  background: var(--ivory);
+  color: var(--black);
+  font-weight: 600;
+}
 #moods {
   margin-top: 8px;
 }

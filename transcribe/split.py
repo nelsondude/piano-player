@@ -14,6 +14,7 @@ from worker import ROOT, audio, bad, jobs, made, midi, noted
 SEPARATOR = Path.home() / '.local/share/uv/tools/audio-separator/bin/audio-separator'
 MODEL, MODELS = 'BS-Rofo-SW-Fixed.ckpt', Path.home() / 'models/uvr-flat'
 VOICE = 'becruily_deux.ckpt', '--mdxc_overlap', 8, '--use_soundfile'     # for a singer and a piano. The listener prefers overlap 8
+BOTH = *VOICE, 'then', MODEL                                             # for a singer with a band: the voice first, then the rest
 LOUD, LIMIT, BITS = -18, .8, '160k'       # of a backing track: LUFS, peak and AAC bit rate
 RATE = 22050
 os.environ['PYTORCH_ENABLE_MPS_FALLBACK'] = '1'
@@ -49,13 +50,26 @@ def loudness(path):
     return (samples[:len(samples) // step * step].reshape(-1, step).astype(float) ** 2).mean(1)
 
 
-def separate(source, folder, model=(MODEL,)):
-    """The stems, each one's share of the sound, how often others are heard, and how often the piano is."""
+def extract(source, folder, model):
+    """{name: file} of what one model finds."""
     shutil.rmtree(folder, ignore_errors=True)
     run(SEPARATOR, source, '--model_filename', *model, '--model_file_dir', MODELS, '--output_dir', folder, '--output_format', 'FLAC')
     stems = {re.search(r'\((\w+)\)', path.name)[1].lower(): path for path in folder.glob('*.flac')}
     if 'instrumental' in stems:         # what is left without the voice is the piano
         stems['piano'] = stems.pop('instrumental')
+    return stems
+
+
+def separate(source, folder, model=(MODEL,)):
+    """The stems, each one's share of the sound, how often others are heard, and how often the piano is."""
+    if model == BOTH:
+        voice = extract(source, folder, VOICE)
+        rest = voice['piano'].rename(folder / 'rest.flac')      # stems are known by the brackets in their names
+        stems = extract(rest, folder / 'rest', (MODEL,))
+        stems['leftover'] = stems.pop('vocals')                 # what the first model missed stays in the backing
+        stems['vocals'] = voice['vocals']
+    else:
+        stems = extract(source, folder, model)
     power = {name: loudness(path) for name, path in stems.items()}
     total = sum(power.values())
     share = {name: round(float(p.sum() / total.sum()), 4) for name, p in power.items()}
@@ -71,18 +85,32 @@ def sample(source, length, target):
     run('ffmpeg', '-y', '-v', 'error', *cuts, '-filter_complex', 'concat=n=6:v=0:a=1', target)
 
 
-def accompany(stems, target):
-    """Everything but the piano, in stereo as recorded, at one loudness. One gain for the whole song, so its dynamics stay."""
-    others = [path for name, path in stems.items() if name != 'piano']
+def mixed(paths, end):
+    """ffmpeg arguments that add files up in stereo and then apply `end`."""
+    return [*(x for path in paths for x in ('-i', path)), '-filter_complex',
+            f'amix=inputs={len(paths)}:normalize=0,aformat=channel_layouts=stereo,{end}']
+
+
+def save(paths, gain, target):
     part = target.with_suffix('.part.m4a')
-    inputs = [x for path in others for x in ('-i', path)]
-    mix = f'amix=inputs={len(others)}:normalize=0,aformat=channel_layouts=stereo'
-    heard = run('ffmpeg', '-hide_banner', '-nostats', *inputs, '-filter_complex', mix + ',ebur128', '-f', 'null', '-', errors=True)
-    gain = LOUD - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', heard)[-1])
-    run('ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex',
-        f'{mix},volume={gain:.2f}dB,alimiter=limit={LIMIT}:level=0:latency=1,aresample=44100',
+    run('ffmpeg', '-y', '-v', 'error', *mixed(paths, f'volume={gain:.2f}dB,alimiter=limit={LIMIT}:level=0:latency=1,aresample=44100'),
         '-c:a', 'aac_at', '-b:a', BITS, '-movflags', '+faststart', part)
     part.rename(target)
+
+
+def accompany(stems, target):
+    """Everything but the piano, in stereo as recorded, at one loudness. One gain for the whole song, so its dynamics stay.
+    The voice and the band are also saved apart, at the same gain, when the voice was taken first and there is a band."""
+    others = {name: path for name, path in stems.items() if name != 'piano'}
+    heard = run('ffmpeg', '-hide_banner', '-nostats', *mixed(others.values(), 'ebur128'), '-f', 'null', '-', errors=True)
+    gain = LOUD - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', heard)[-1])
+    save(others.values(), gain, target)
+    voice = [path for name, path in others.items() if name in ('vocals', 'leftover')]
+    band = [path for path in others.values() if path not in voice]
+    if 'leftover' in others:
+        (ROOT / 'apart').mkdir(exist_ok=True)
+        save(voice, gain, ROOT / f'apart/{target.stem}.voice.m4a')
+        save(band, gain, ROOT / f'apart/{target.stem}.band.m4a')
     return f'{LOUD} LUFS, limit {LIMIT}, stereo AAC {BITS}'
 
 
@@ -100,14 +128,12 @@ def voice_and_piano(share):
 
 def process(job):
     video = job['id']
-    source, folder = audio(video), ROOT / f'stems/{video}'
+    source, folder = audio(video), ROOT / f'stems/{video}-song'       # not the folder of `widen`, which may run meanwhile
     length = float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', source))
     only_piano = duet = False
     sampled = None
     if job.get('solo'):                 # known to be piano alone, whatever the stems say
         only_piano, share, others, piano = True, {'piano': 1.0}, 0.0, 1.0
-    elif job.get('voice'):              # asked for: only the voice becomes the backing, whatever else plays
-        duet = True
     elif length > 90:
         clip = ROOT / f'stems/{video}-sample.wav'
         sample(source, length, clip)
@@ -115,7 +141,7 @@ def process(job):
         clip.unlink()
         only_piano = share['piano'] > .99 and others < .03
         duet, sampled = voice_and_piano(share), share
-    model = VOICE if duet else (MODEL,)
+    model = VOICE if duet else BOTH if sampled and sampled['vocals'] > .05 or job.get('voice') else (MODEL,)
     if not only_piano:
         stems, share, others, piano = separate(source, folder, model)
     if share['piano'] > .95 and not duet:            # traces of others are mostly the piano itself, and cost it notes
@@ -156,8 +182,8 @@ def widen(only=()):
         try:
             about = json.loads((ROOT / f'meta/{video}.json').read_text())
             sampled = about.get('sampled')
-            duet = set(about['energy']) == {'piano', 'vocals'} or bool(sampled) and voice_and_piano(sampled)
-            model = VOICE if duet else (MODEL,)
+            duet = bool(sampled) and voice_and_piano(sampled)
+            model = BOTH if 'leftover' in about['energy'] else VOICE if duet else (MODEL,)
             stems, *_ = separate(audio(video), ROOT / f'stems/{video}', model)
             made(video, 'backing', level=accompany(stems, old), **separation(model))
             log('OK stereo', video)

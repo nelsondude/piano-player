@@ -13,7 +13,7 @@ A song goes: playlist → YouTube recording → M1 Max downloads and converts it
 | MacBook | `deploy.sh` | Copies scripts and lists to the M1 Max |
 | M1 Max | `run.sh` | Runs everything below until it is done |
 | M1 Max | `worker.py` | Downloads, and converts with Transkun (`model.py`) |
-| M1 Max | `split.py` | For lists marked `split`: separates the piano and keeps the rest as a backing track |
+| M1 Max | `split.py` | For lists marked `split`: separates the piano and keeps the rest as a backing track, a voice also apart |
 | MacBook | `helper.py` | Optional second converter. Downloads nothing itself |
 | MacBook | `adder.py` | Behind "Add songs from YouTube" on the website. `service.sh install` or `remove` |
 | MacBook | `sync.sh` | Every ten minutes: `collect.py`, `web/build.py`, and publishing |
@@ -48,8 +48,13 @@ vocal model (Becruily Deux) instead of the six-stem one. `sampled` in `meta/ID.j
 
 Every such song joins the playlist *Voice and Piano* by itself, after the hand-picked ones: `"duets": true` in `library/curated.json`.
 
-**Choosing yourself:** `"voice": true` in a song's list uses the vocal model whatever else plays, so only the voice becomes the backing and the notes
-come from all the rest. `"backing": false` still takes the notes from the piano stem, but makes no backing track.
+**A singer with a band:** when the samples hold a voice and more than 5% of other instruments, the vocal model takes the voice out first, and the
+six-stem model splits what is left. The voice sounds its best that way, and the notes come from the piano alone. It takes about five times as long as
+six stems. Besides the whole backing, the voice and the band are saved apart (`apart/`), which `collect.py` lists in `library/voices.json` for
+the site's **Voice / Band** choice.
+
+**Choosing yourself:** `"voice": true` in a song's list does the same where the samples miss the singer. `"backing": false` takes the notes from the
+piano stem, but makes no backing track.
 
 **Backing tracks are stereo**, with one gain for the whole song. `split.py widen` makes older mono ones again from the kept recordings, without
 touching the notes; it skips stereo ones, so it can be stopped and started. The mono originals are in `accomp-mono-backup/` on the M1 Max.

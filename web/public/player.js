@@ -44,28 +44,32 @@ async function backingBytes(song) {
   }
   return bytes.get(song.id);
 }
-async function backingFor(song, rate) {
-  if (song.clicks) return { backing: song.clicks, shift, level };
-  if (hear === 'piano' || rate !== 1) return null; // at another speed the piano plays alone
-  const data = await backingBytes(song).catch(() => null); // the piano plays on its own if this won't load
-  if (!data) return null;
-  if (decoded?.id !== song.id) {
-    // kept for the latest song, so pausing and seeking stay quick
-    const size = new DataView(data).getUint32(0, true),
-      head = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, size)));
-    // 16-bit, because a long song would take twice the memory otherwise.
-    const all = [0, 1].map(() => new Int16Array(Math.ceil(head.seconds * 44100))),
-      fade = Math.round(head.overlap * 2 * 44100);
-    let offset = 4 + size;
-    for (const [k, bytes] of head.sizes.entries()) {
-      const sound = await decoder.decodeAudioData(data.slice(offset, (offset += bytes)));
+// 'all' of a backing, or only its 'voice' or 'band' where it has them apart: song.voice is the voice's part of the sound.
+const partsOf = song => (song.voice ? parts : 'all'),
+  portion = song => ({ all: 1, voice: song.voice, band: 1 - song.voice })[partsOf(song)];
+// One file holds a backing in short pieces, all of the first track and then all of the second. build.py writes it.
+async function decode(data, wanted) {
+  const size = new DataView(data).getUint32(0, true),
+    head = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, size)));
+  // 16-bit, because a long song would take twice the memory otherwise.
+  const all = [0, 1].map(() => new Int16Array(Math.ceil(head.seconds * 44100))),
+    fade = Math.round(head.overlap * 2 * 44100);
+  let offset = 4 + size;
+  for (const [name, sizes] of [
+    ['voice', head.sizes], // or the whole backing
+    ['band', head.band ?? []],
+  ])
+    for (const [k, bytes] of sizes.entries()) {
+      const piece = [offset, (offset += bytes)];
+      if (wanted !== 'all' && wanted !== name) continue;
+      const sound = await decoder.decodeAudioData(data.slice(...piece));
       const begin = Math.round(Math.max(0, k * head.part - head.overlap) * 44100),
         end = Math.min(
           sound.length,
           Math.round(((k + 1) * head.part + head.overlap) * 44100) - begin,
           all[0].length - begin,
         );
-      const out = k < head.sizes.length - 1 ? end - fade : end;
+      const out = k < sizes.length - 1 ? end - fade : end;
       for (const [c, side] of all.entries()) {
         const x = sound.getChannelData(Math.min(c, sound.numberOfChannels - 1));
         for (let i = 0; i < end; i++) {
@@ -74,8 +78,16 @@ async function backingFor(song, rate) {
         }
       }
     }
-    decoded = { id: song.id, all };
-  }
+  return all;
+}
+async function backingFor(song, rate) {
+  if (song.clicks) return { backing: song.clicks, shift, level };
+  if (hear === 'piano' || rate !== 1) return null; // at another speed the piano plays alone
+  const data = await backingBytes(song).catch(() => null); // the piano plays on its own if this won't load
+  if (!data) return null;
+  const wanted = partsOf(song),
+    key = song.id + wanted;
+  if (decoded?.key !== key) decoded = { key, all: await decode(data, wanted) }; // the latest, so pausing and seeking stay quick
   return { backing: decoded.all, shift, level };
 }
 // The notes to play with it: none when only the backing is wanted, and it is there.
@@ -119,6 +131,7 @@ async function tape(song, events, rate, more) {
         events,
         mute: hear === 'backing' && !!backing, // heard alone
         share: song.share,
+        portion: portion(song),
         loud,
         speed: rate,
         seconds: song.seconds,
@@ -347,8 +360,8 @@ function step(by, tries = 0) {
 }
 const mixNow = () =>
   (virtual()
-    ? [output, loud, level, hear, speed, wet, air, decay, timbre, instrument, electric() && sway]
-    : [output, loud, shift, level, hear, speed]
+    ? [output, loud, level, hear, parts, speed, wet, air, decay, timbre, instrument, electric() && sway]
+    : [output, loud, shift, level, hear, parts, speed]
   ).join(); // what a prepared song depends on
 async function prepare() {
   if (current?.song === beats) return next();
