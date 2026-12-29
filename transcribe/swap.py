@@ -7,6 +7,7 @@ arrive with collect.py, once the video has been converted. Add it to a list if n
 """
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 
@@ -32,7 +33,8 @@ def main(piece, video, performer):
         if found:
             file.write_text(json.dumps(jobs, ensure_ascii=False, indent=1))
             listed.append(file.name)
-    entry.update(source=YOUTUBE + video, performer=performer, method='transkun', license='personal use only')
+    clip = re.fullmatch(r'(.{11})_(\d+)-\d+', video)        # part of a video, whose list also needs `video`, `start` and `end`
+    entry.update(source=YOUTUBE + (f'{clip[1]}&t={clip[2]}' if clip else video), performer=performer, method='transkun', license='personal use only')
     library._save_manifest(entries, library.ROOT)
     print(piece, '->', video, 'in', ', '.join(listed) or 'no list')
 
