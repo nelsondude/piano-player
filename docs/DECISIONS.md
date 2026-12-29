@@ -1989,3 +1989,9 @@ in `.local/before-performers`.
 
 Shared songs use a path, `/song/<id>`, because Messages never sees what follows a `#`. It leads on to the view after the `#`. iOS has no way to open
 a link in a Home Screen web app, so that would take a native app.
+
+## 2026-12-28 — A record of how each song was made
+
+`library/made.json` holds the date, model, settings and version behind each song's notes, and behind its backing, which can come from another run.
+The M1 Max adds a line to `made.jsonl` as each step finishes, and `collect.py` sums it up. It is apart from the manifest, so nothing that plays music
+reads it. For 249 older songs it isn't known whether the notes were heard from the recording or a stem, so `heard` is left out.

@@ -1,4 +1,5 @@
 """On the M1 Max, for lists marked 'split': separate the piano, convert it, and keep everything else as accompaniment."""
+from functools import cache
 import json
 import os
 from pathlib import Path
@@ -8,11 +9,12 @@ import subprocess
 import sys
 import time
 
-from worker import ROOT, audio, bad, jobs, midi
+from worker import ROOT, audio, bad, jobs, made, midi, noted
 
 SEPARATOR = Path.home() / '.local/share/uv/tools/audio-separator/bin/audio-separator'
 MODEL, MODELS = 'BS-Rofo-SW-Fixed.ckpt', Path.home() / 'models/uvr-flat'
 VOICE = 'becruily_deux.ckpt', '--mdxc_overlap', 8, '--use_soundfile'     # for a singer and a piano. The listener prefers overlap 8
+LOUD, LIMIT, BITS = -18, .8, '160k'       # of a backing track: LUFS, peak and AAC bit rate
 RATE = 22050
 os.environ['PYTORCH_ENABLE_MPS_FALLBACK'] = '1'
 
@@ -26,6 +28,16 @@ def run(*command, errors=False):
     if result.returncode:
         raise RuntimeError((result.stderr or result.stdout).strip()[-200:])
     return result.stderr if errors else result.stdout
+
+
+@cache
+def separator():
+    return run(SEPARATOR, '--version').strip()
+
+
+def separation(model):
+    """How the stems were made, for made.jsonl: the model with its settings, and the program."""
+    return dict(separated=' '.join(map(str, model)), separator=separator())
 
 
 def loudness(path):
@@ -60,17 +72,18 @@ def sample(source, length, target):
 
 
 def accompany(stems, target):
-    """Everything but the piano, in stereo as recorded, at -18 LUFS. One gain for the whole song, so its dynamics stay."""
+    """Everything but the piano, in stereo as recorded, at one loudness. One gain for the whole song, so its dynamics stay."""
     others = [path for name, path in stems.items() if name != 'piano']
     part = target.with_suffix('.part.m4a')
     inputs = [x for path in others for x in ('-i', path)]
     mix = f'amix=inputs={len(others)}:normalize=0,aformat=channel_layouts=stereo'
     heard = run('ffmpeg', '-hide_banner', '-nostats', *inputs, '-filter_complex', mix + ',ebur128', '-f', 'null', '-', errors=True)
-    gain = -18 - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', heard)[-1])
+    gain = LOUD - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', heard)[-1])
     run('ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex',
-        f'{mix},volume={gain:.2f}dB,alimiter=limit=0.8:level=0:latency=1,aresample=44100',
-        '-c:a', 'aac_at', '-b:a', '160k', '-movflags', '+faststart', part)
+        f'{mix},volume={gain:.2f}dB,alimiter=limit={LIMIT}:level=0:latency=1,aresample=44100',
+        '-c:a', 'aac_at', '-b:a', BITS, '-movflags', '+faststart', part)
     part.rename(target)
+    return f'{LOUD} LUFS, limit {LIMIT}, stereo AAC {BITS}'
 
 
 def audible(path):
@@ -100,22 +113,26 @@ def process(job):
         clip.unlink()
         only_piano = share['piano'] > .99 and others < .03
         duet, sampled = voice_and_piano(share), share
+    model = VOICE if duet else (MODEL,)
     if not only_piano:
-        stems, share, others, piano = separate(source, folder, VOICE if duet else (MODEL,))
+        stems, share, others, piano = separate(source, folder, model)
     if share['piano'] > .95 and not duet:            # traces of others are mostly the piano itself, and cost it notes
         kind = 'solo'
     elif share['piano'] < .03 and piano < .15:
         kind = 'no piano'
     else:
         kind = 'with accompaniment'
-        accompany(stems, ROOT / f'accomp/{video}.m4a')
-        if not audible(ROOT / f'accomp/{video}.m4a'):
+        level = accompany(stems, ROOT / f'accomp/{video}.m4a')
+        if audible(ROOT / f'accomp/{video}.m4a'):
+            made(video, 'backing', **separation(model), level=level)
+        else:
             (ROOT / f'accomp/{video}.m4a').unlink()
             kind = 'solo'
     if kind == 'with accompaniment' or kind == 'solo' and not midi(video).exists():
         part = ROOT / f'midi/{video}.part.mid'
         run(ROOT / '.venv/bin/transkun', source if kind == 'solo' else stems['piano'], part, '--device', 'mps')
         part.rename(midi(video))
+        noted(video, 'recording') if kind == 'solo' else noted(video, 'piano stem', **separation(model))
     (ROOT / f'meta/{video}.json').write_text(json.dumps(
         dict(kind=kind, energy=share, sampled=sampled, often=round(others, 3), piano_heard=round(piano, 3))))
     shutil.rmtree(folder, ignore_errors=True)
@@ -136,8 +153,9 @@ def widen(only=()):
         try:
             sampled = json.loads((ROOT / f'meta/{video}.json').read_text()).get('sampled')
             duet = bool(sampled) and voice_and_piano(sampled)
-            stems, *_ = separate(audio(video), ROOT / f'stems/{video}', VOICE if duet else (MODEL,))
-            accompany(stems, old)
+            model = VOICE if duet else (MODEL,)
+            stems, *_ = separate(audio(video), ROOT / f'stems/{video}', model)
+            made(video, 'backing', level=accompany(stems, old), **separation(model))
             log('OK stereo', video)
         except Exception as error:
             log('FAIL stereo', video, str(error).replace('\n', ' ')[-160:])

@@ -7,6 +7,7 @@
 lists.json maps each song list to 'piano' (convert as it is) or 'split' (split.py handles it), in working order.
 """
 import fcntl
+from importlib.metadata import version
 import json
 import os
 from pathlib import Path
@@ -44,6 +45,17 @@ def midi(video): return ROOT / f'midi/{video}.mid'
 def audio(video): return ROOT / f'audio/{video}.wav'
 def bad(video): return ROOT / f'bad/{video}'
 def claim(video): return ROOT / f'claims/{video}'
+
+
+def made(video, part, **how):
+    """Note in made.jsonl how a song's 'notes' or 'backing' came about. The last line for each counts."""
+    line = json.dumps(dict(id=video, part=part, at=time.strftime('%Y-%m-%d'), **how), ensure_ascii=False)
+    with open(ROOT / 'made.jsonl', 'a') as file:
+        file.write(line + '\n')
+
+
+def noted(video, heard, **how):
+    made(video, 'notes', model='transkun ' + version('transkun'), heard=heard, **how)
 
 
 def claimed(video):
@@ -163,6 +175,7 @@ def convert():
                 begun = time.time()
                 try:
                     transcribe(audio(video), midi(video))
+                    noted(video, 'recording')
                     log('OK', name, job['title'], f'({time.time() - begun:.0f}s)')
                 except Exception as error:
                     bad(video).touch()
@@ -192,6 +205,7 @@ def give():
 def take(video):
     if not midi(video).exists():
         (ROOT / f'claims/{video}.mid').rename(midi(video))
+        noted(video, 'recording')
     name, title = next(((name, job['title']) for _, name, job in jobs() if job['id'] == video), ('?', video))
     log('OK', name, title, '(MacBook)')
     for suffix in ('', '.flac', '.mid'):

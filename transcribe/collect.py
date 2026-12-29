@@ -20,6 +20,16 @@ def copy(folder, partial):
     subprocess.run(['rsync', '-a', f'--exclude={partial}', f'm1max:piano-library/{folder}/', str(WORK / folder)], check=True)
 
 
+def recipes():
+    """How each recording's notes and backing were made, from the M1 Max's running log: {song: {part: how}}"""
+    subprocess.run(['rsync', '-a', 'm1max:piano-library/made.jsonl', str(WORK)], check=True)
+    found = {}
+    for line in (WORK / 'made.jsonl').read_text().splitlines():
+        how = json.loads(line)
+        found.setdefault(how.pop('id'), {})[how.pop('part')] = how
+    return found
+
+
 def seconds(path):
     return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
                                 capture_output=True, text=True, check=True).stdout)
@@ -51,6 +61,7 @@ def main():
     copy('meta', '*.part.json')                 # first, so that a song's notes are never older than what is said of them
     copy('midi', '*.part.mid')
     copy('accomp', '*.part.m4a')
+    how, made = recipes(), {}
     lengths_file = library.ROOT / 'accompaniment.json'
     lengths = json.loads(lengths_file.read_text()) if lengths_file.exists() else {}
     (library.ROOT / 'accompaniment').mkdir(exist_ok=True)
@@ -75,6 +86,8 @@ def main():
         entry, new = library.register(midi, job['title'], job['composer'], method='transkun', license='personal use only',
                                       source=source,
                                       **{key: job[key] for key in DETAILS if job.get(key)})
+        if entry.get('source') == source and job['id'] in how:
+            made[entry['id']] = {part: about for part, about in how[job['id']].items() if part == 'notes' or backed}
         if job.get('playlist'):
             playlists.setdefault(job['playlist'], {})[entry['id']] = job['playlist_position']
         if backed:
@@ -94,6 +107,7 @@ def main():
         playlists[name] = {piece: place for place, piece in enumerate(picks['songs'], 1)}
     write('playlists.json', playlists)
     write('accompaniment.json', lengths)
+    write('made.json', made)                    # the models and settings behind a song's notes and backing
     write('balance.json', balance)              # the piano's share of the sound in the recording
     write('backing.json', mostly)               # what is heard, where it is one thing: bass, drums, vocals, guitar or other
     print(len(library.load_manifest()), 'in the library')

@@ -49,6 +49,10 @@ vocal model (Becruily Deux) instead of the six-stem one. `sampled` in `meta/ID.j
 **Backing tracks are stereo**, with one gain for the whole song. `split.py widen` makes older mono ones again from the kept recordings, without
 touching the notes; it skips stereo ones, so it can be stopped and started. The mono originals are in `accomp-mono-backup/` on the M1 Max.
 
+**How a song was made:** each step adds a line to `made.jsonl` on the M1 Max: the date, the model with its settings and version, whether the
+notes were heard from the `recording` or the `piano stem`, and the backing's loudness and bit rate. The last line for a part counts. `collect.py` turns
+it into `library/made.json`, by library id. Songs from before 2026-12-28 were filled in from files, logs and Git (`filled`); a missing `heard` is unknown.
+
 **Known solo piano:** give a song `"solo": true` in its list to skip splitting. Live recordings need it, as applause can pass for drums.
 To correct a song that got a backing track by mistake, add it, delete the song from `meta/`, `midi/` and `accomp/` on the M1 Max, and convert again.
 
