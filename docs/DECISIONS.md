@@ -2019,6 +2019,7 @@ tracks off the site and names them. Move when that happens, or if 80 kbps is eve
 ## 2026-12-30 — A code for each person, and favorites in Turso
 
 Favorites were only in each browser. Now each person can have a code, made with `web/people.mjs`, and their favorites follow them. Codes are typed
-rather than sent as links, because an iPhone opens links in Safari, which shares no sign-in with the Home Screen app. The family password still works.
+rather than sent as links, because an iPhone opens links in Safari, which shares no sign-in with the Home Screen app. The family password was turned
+off the same day, once everyone had a code; `SITE_PASSWORD` only signs cookies now.
 Turso, because the listener uses it already; the database is this project's own. It holds only people and favorites. Songs stay files, published with
 the site, so they load without a database and play offline.

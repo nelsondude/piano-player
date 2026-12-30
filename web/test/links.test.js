@@ -71,13 +71,11 @@ test('names are found as the catalog spells them', () => {
   for (const [id, found] of Object.entries(all)) assert.equal(findId(id, songs), found, id);
 });
 
-test('the password page passes the link on', async () => {
+test('the code page passes the link on', async () => {
   process.env.SITE_PASSWORD = 'test';
   const ask = async body =>
     middleware(new Request('https://site/login', { method: 'POST', body: new URLSearchParams({ password: body }) }));
   const wrong = await ask('nope');
   assert.equal(wrong.status, 401);
   assert.match(await wrong.text(), /action = '\/login' \+ location\.hash/);
-  // A redirect without a # of its own keeps the one it was asked with.
-  assert.equal((await ask('test')).headers.get('location'), '/');
 });

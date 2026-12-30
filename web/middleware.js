@@ -1,16 +1,16 @@
-// Every file needs the family password or a person's code. Set SITE_PASSWORD in the Vercel project.
-import { familyCookie, signIn, signOut, visitor } from './access.js';
+// Every file needs a person's code. Set SITE_PASSWORD, which signs the cookies, in the Vercel project.
+import { catalogKey, signIn, signOut, visitor } from './access.js';
 
 export const config = { matcher: '/((?!icon\\.png|preview\\.png|manifest\\.webmanifest).*)' };
 
 const escape = text => text.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-// A shared link is /song/<id>, because Messages can't see what is after a #. Without the password it still tells the
+// A shared link is /song/<id>, because Messages can't see what is after a #. Without a code it still tells the
 // song's name and picture, for the preview, and nothing else of the site.
 let catalog;
 async function songAt(url) {
   const id = url.pathname.match(/^\/song\/([\w-]+)$/)?.[1];
   if (!id) return;
-  catalog ??= fetch(new URL('/songs/catalog.json', url), { headers: { cookie: await familyCookie() } }).then(
+  catalog ??= fetch(new URL('/songs/catalog.json', url), { headers: { 'x-catalog': await catalogKey() } }).then(
     async r => {
       if (!r.ok) throw Error(`The catalog answered ${r.status}`);
       return new Map((await r.json()).map(song => [song.id, song]));
@@ -50,7 +50,7 @@ const page = (message, status, about = '', to = '') =>
 form{width:min(320px,calc(100vw - 40px));display:grid;gap:14px}h1{font:500 34px/1.1 Georgia,serif;margin:0}p{margin:0;color:#ff9c9c}
 input,button{font:inherit;padding:13px 14px;border-radius:10px;border:1px solid #57504f;background:#1f1c1d;color:inherit}
 button{background:#b3202f;border:0;color:#fff;font-weight:600;cursor:pointer}:focus-visible{outline:3px solid #f6f0e4;outline-offset:2px}</style>
-<form method="post" action="/login${to}"><h1>Piano radio</h1><label for="p">Your code, or the family password</label>
+<form method="post" action="/login${to}"><h1>Piano radio</h1><label for="p">Your code</label>
 <input id="p" name="password" type="password" autocomplete="current-password" required autofocus>${message ? `<p role="alert">${message}</p>` : ''}<button>Open</button></form>
 <script>if (location.hash) document.forms[0].action = '/login' + location.hash</script></html>`,
     { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } },
@@ -67,7 +67,9 @@ export default async function middleware(request) {
     const given = String((await request.formData()).get('password') ?? '').trim();
     try {
       const cookie = await signIn(request, given);
-      return cookie ? leave('/', cookie) : page('That didn’t work. Check it and try again.', 401);
+      return cookie
+        ? leave('/', cookie)
+        : page('That code didn’t work. The old family password doesn’t open the site any more.', 401);
     } catch (error) {
       console.error(error);
       return page('Codes can’t be checked right now. Try again in a minute.', 503);
@@ -75,6 +77,8 @@ export default async function middleware(request) {
   }
   if (url.pathname === '/logout' && request.method === 'POST')
     return new Response(null, { status: 204, headers: { 'set-cookie': signOut(request) } });
+  const key = request.headers.get('x-catalog');
+  if (key && url.pathname === '/songs/catalog.json' && key === (await catalogKey())) return;
   const entered = await visitor(request);
   if (url.pathname.startsWith('/song/')) {
     const song = await songAt(url),

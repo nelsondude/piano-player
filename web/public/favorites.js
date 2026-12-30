@@ -1,9 +1,8 @@
-// Favorites. They are kept on this device, and for someone who signed in with a code of their own, in their account too.
+// Favorites. They are kept on this device, and in the account of whoever signed in.
 // A change counts here at once and is sent when there is internet. Hearts from before signing in join the account.
 'use strict';
 const EMPTY = { owner: null, name: '', changes: {} }; // changes: song id to true or false, still to be sent
 const account = () => ({ ...EMPTY, ...saved('account', EMPTY) }); // read each time: another tab may have changed it
-let signedIn = null; // whether a code was used. null until the site has said
 let syncing = null,
   another = false;
 
@@ -15,10 +14,8 @@ function showLoved() {
   for (const li of $('list').children) heart(li.lastChild, li.dataset.id);
 }
 function showAccount() {
-  const { owner, name } = account(),
-    on = signedIn ?? !!owner;
-  $('signedin').hidden = !on;
-  $('signin').hidden = signedIn !== false;
+  const { owner, name } = account();
+  $('signedin').hidden = !owner;
   $('who').textContent = name;
 }
 function love(id) {
@@ -28,17 +25,16 @@ function love(id) {
   save('loved', [...loved]);
   if (mine.owner) save('account', { ...mine, changes: { ...mine.changes, [id]: on } });
   showLoved();
-  if (signedIn) sync();
+  if (mine.owner) sync();
 }
 async function askAccount(options) {
   const reply = await fetch('/api/favorites', { cache: 'no-store', signal: AbortSignal.timeout(10000), ...options });
+  if (reply.status === 401 && !want) location.reload(); // signed out, so to the page that asks for a code. Music may finish
   if (!reply.ok) throw Error(`Favorites answered ${reply.status}`);
   return reply.json();
 }
 async function exchange() {
   let theirs = await askAccount();
-  signedIn = !!theirs.id;
-  if (!signedIn) return;
   let mine = account();
   if (mine.owner !== theirs.id) {
     // Hearts without an owner are this person's. Those of someone else who was signed in here are not.

@@ -53,15 +53,14 @@ Browser tests, with the local preview running (`cd test && npm i` once):
 
 ## How it behaves
 
-- **Private:** `middleware.js` puts every file behind the family password, `SITE_PASSWORD` in the Vercel project, or a person's own code. Most
+- **Private:** `middleware.js` puts every file behind a person's own code. `SITE_PASSWORD` in the Vercel project signs the cookies; it was once the family's password. Most
   songs are transcriptions of commercial recordings, so keep the site for family.
 - **People:** `node people.mjs add "Name"` makes someone a code, `node people.mjs` lists everyone, and `rename` and `remove` do what they say. It needs
   `TURSO_DATABASE_URL` in `.env.local` (`npx vercel env pull`) and `TURSO_AUTH_TOKEN` in `.env.turso`, because Vercel keeps the token secret. Codes are written to `.local/people.txt`; the database has only
   hashes. Adding someone again gives a new code and signs out their devices. Removing takes up to a minute. No deploy is needed for any of it.
   Changing `SITE_PASSWORD` signs everyone out, but codes stay the same.
-- **Favorites:** kept in `loved` on the device, and for someone signed in with a code, in Turso too. Changes wait in `account.changes` until there is internet.
+- **Favorites:** kept in `loved` on the device, and in Turso for the person signed in. Changes wait in `account.changes` until there is internet.
   Hearts from before signing in join the account; those of someone else who was signed in on the device don't. If Turso is away, the music still plays.
-  With the family password, favorites stay on the device.
 - **Signal:** `public/encoder.js` ports `piano_player/pianodisc.py`. Run `web/test/check_signal.py 0 1` after changing it.
 - **Pausing, skipping and seeking** first send key and pedal releases, so nothing stays held down on the piano.
 - **Piano and Backing** are two separate sliders; the phone or Mac sets the overall volume. A button turns each part on or off
@@ -97,15 +96,15 @@ Browser tests, with the local preview running (`cd test && npm i` once):
 - **Links:** search, mood and order follow a `?`, as in `#genre:jazz?q=blue&mood=calm&sort=short` (`sort` is `title`, `artist`, `new`, `old`, `short` or
   `long`). They change the address in place; moving to another view adds to the history. The open player on a phone has the address of
   the song that is on, and its title, artist and "Up next from" lead to their views. A link never starts or stops music. Names match without
-  accents or capitals, and one that is gone opens home and says so. The password page passes the link on. It all stays after the `#`, so
+  accents or capitals, and one that is gone opens home and says so. The code page passes the link on. It all stays after the `#`, so
   opening a link doesn't reload the page. `loved` and `downloaded` show those of whoever opens them; settings are not in links.
 - **Only real pianists:** the switch on home hides songs credited to Piano Player, everywhere. `offered()` is the list to show;
   `songs` stays complete, so downloads of hidden songs are kept.
 - **Queue:** `waiting` holds the songs someone queued. `place()` keeps them right after the current song in `queue`, which never
   holds a song twice. They outlast picking another song, but not reloading the page.
-- **Sharing:** *Share song* gives `/song/<id>`, which `middleware.js` answers. With the password cookie it leads to the song's view. Without it,
-  it is the password page with the song's title, artist, performer and YouTube picture in its Open Graph tags, for the preview in Messages. Nothing
-  else shows without the password. An iPhone opens links in Safari, never in the app on the Home Screen, so a link pasted into the app's search
+- **Sharing:** *Share song* gives `/song/<id>`, which `middleware.js` answers. For someone signed in it leads to the song's view. Without it,
+  it is the code page with the song's title, artist, performer and YouTube picture in its Open Graph tags, for the preview in Messages. Nothing
+  else shows without a code. An iPhone opens links in Safari, never in the app on the Home Screen, so a link pasted into the app's search
   opens there instead.
 - **Artist and performer:** `composer` is who a song is known by or who wrote it, `performer` who plays or sings on the recording. Several names
   are separated by commas, and each has its own view. The performer is shown where it differs from the artist.
@@ -119,7 +118,7 @@ Browser tests, with the local preview running (`cd test && npm i` once):
   For PianoDisc the browser makes it mono, on the left channel. **Line up the speakers** (in the player and under "Connect piano") plays a note and a click together and asks which came first, then saves the delay (`shift`) and speaker volume (`level`) on that phone. Use plain AAC: HE-AAC decodes 46-68 ms late.
 - **Backing track storage:** packed tracks (`web/backing/`) live in a private Vercel Blob store, `piano-backing`, because a
   free deployment may not pass 100 MB. `build.py` runs `upload.mjs`, which sends new and changed ones and notes them in
-  `backing/uploaded.json`. `api/band.js` checks the password cookie and sends the file. Free each month: 1 GB stored, 10 GB
+  `backing/uploaded.json`. `api/band.js` checks the cookie and sends the file. Free each month: 1 GB stored, 10 GB
   downloaded (about 5,000 plays), 2,000 uploads. Going over costs nothing but locks the store for 30 days; songs then
   play piano only. `LIMIT` in `build.py` stops at 900 MB and leaves the newest tracks off.
 - **Hand-picked playlists:** `library/curated.json` holds `{name: {about, songs: {piece id: note}}}`, in order. They come first on the

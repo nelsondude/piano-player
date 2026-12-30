@@ -4,7 +4,8 @@ import { visitor } from '../access.js';
 
 export async function GET(request) {
   // Checked here as well as in middleware.js, next to the file itself.
-  if (!process.env.SITE_PASSWORD || !(await visitor(request))) return new Response('Password needed.', { status: 401 });
+  if (!process.env.SITE_PASSWORD || !(await visitor(request)))
+    return new Response('Sign in with your code.', { status: 401 });
   const id = new URL(request.url).searchParams.get('id') ?? '';
   if (!/^[\w.-]+$/.test(id)) return new Response('Not found', { status: 404 });
   const file = await get(`${id}.band`, { access: 'private', token: process.env.BLOB_READ_WRITE_TOKEN });

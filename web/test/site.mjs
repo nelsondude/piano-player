@@ -316,7 +316,7 @@ const tests = {
       await p.waitForSelector('#home .row');
       await settled(p);
     };
-    const settled = p => p.waitForFunction(() => signedIn !== null && !syncing && !Object.keys(account().changes).length);
+    const settled = p => p.waitForFunction(() => account().owner && !syncing && !Object.keys(account().changes).length);
     const hearts = p => p.evaluate(() => [...loved].sort());
     const tap = (p, i) => p.evaluate(i => { love(songs[i].id); return songs[i].id; }, i);
     const phone2 = async () => {
@@ -327,15 +327,16 @@ const tests = {
       return p;
     };
     await settled(page);
-    assert.ok(await page.isVisible('#signin') && !(await page.isVisible('#signedin')), 'the family password has no account');
+    const before = p => p.evaluate(() => save('account', EMPTY));   // as a device from when favorites had no account
+    await before(page);
     const early = [await tap(page, 0), await tap(page, 1)].sort();
-    await page.click('#signin a');
     await as(page, codes.ann);
     assert.deepEqual(await hearts(page), early, 'hearts from before signing in stay');
     assert.equal(await page.textContent('#who'), 'Ann');
 
     const second = await phone2();
-    await as(second, 'test-pass');
+    await as(second, process.env.SITE_PASSWORD ?? 'test-pass');
+    await before(second);
     const own = await tap(second, 2);
     await as(second, codes.ann.toLowerCase());
     const joined = [...early, own].sort();
@@ -370,6 +371,9 @@ const tests = {
     await page.waitForSelector('#p');
     await as(page, codes.bob);
     assert.deepEqual(await hearts(page), []);
+    await second.context().clearCookies();                          // signed out elsewhere: an open page asks for a code
+    await second.evaluate(() => { sync(); }).catch(() => {});
+    await second.waitForSelector('#p');
     await second.close();
   },
   async about() {

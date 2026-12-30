@@ -903,9 +903,8 @@ dialog h3 {
   color: var(--dim);
   text-align: center;
 }
-#account a,
 #signout {
-  display: inline-block;
+  margin-left: 14px;
   padding: 12px 0;
   border: 0;
   background: none;
@@ -913,9 +912,6 @@ dialog h3 {
   font: inherit;
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-#signout {
-  margin-left: 14px;
 }
 #adder textarea,
 #adder li input:not([type]),

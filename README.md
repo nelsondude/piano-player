@@ -5,7 +5,7 @@ This repository holds **two separate apps** that share one MIDI library:
 
 | | [Desktop app](#desktop-app) | [Web app, "Piano radio"](#web-app) |
 | --- | --- | --- |
-| What it is | Native macOS app and command line | Password-protected website for a phone |
+| What it is | Native macOS app and command line | Private website for a phone, a code for each person |
 | Plays | New pieces it composes, and the library | The library only |
 | Sound comes from | Your VST3 plug-in (such as Noire), MIDI out, or a PianoDisc piano | A sampled piano or Rhodes, or a PianoDisc piano |
 | Backing tracks | Not yet | Yes |

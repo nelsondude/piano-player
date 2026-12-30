@@ -1,5 +1,5 @@
-// Who may enter: anyone with the family password, or a person with a code of their own (people.mjs makes those).
-// Both leave a cookie. A person's names them, so the site can keep their favorites.
+// Who may enter: a person with a code of their own (people.mjs makes those). It leaves a cookie that names them, signed
+// with SITE_PASSWORD. That was once a password for the whole family, and opens nothing now.
 import { database } from './database.js';
 
 const YEAR = 31536000,
@@ -17,8 +17,8 @@ async function sign(text) {
   );
   return hex(await crypto.subtle.sign('HMAC', key, bytes(text)));
 }
-const familyValue = () => sign('piano-radio-v1');
-export const familyCookie = async () => `piano=${await familyValue()}`;
+// The middleware reads the song list with this, for the preview of a shared song. It opens nothing else.
+export const catalogKey = () => sign('catalog');
 
 // Codes are long and random, so a plain hash is enough. Capitals, spaces and dashes don't matter.
 export const hashCode = async code =>
@@ -35,10 +35,8 @@ async function people(latest) {
   return known;
 }
 
-// The value for the cookie, or nothing if neither the password nor a code fits.
+// The value for the cookie, or nothing if it is nobody's code.
 async function enter(given) {
-  const family = await familyValue();
-  if (given && (await sign(given)) === (await sign(process.env.SITE_PASSWORD))) return family;
   const code = await hashCode(given),
     person = (await people(true)).find(p => p.code === code);
   if (!person) return;
@@ -53,11 +51,10 @@ export async function signIn(request, given) {
 }
 export const signOut = request => cookie(request, '', 0);
 
-// Who is asking: nobody (null), someone with the family password ({}), or a person ({ id, name }).
+// Who is asking: a person ({ id, name }), or nobody we know (null).
 export async function visitor(request) {
   const value = (request.headers.get('cookie') ?? '').match(/(?:^|;\s*)piano=([^;]*)/)?.[1];
   if (!value) return null;
-  if (value === (await familyValue())) return {};
   const [id, code, signature] = value.split('.');
   if (!signature || signature !== (await sign(`${id}.${code}`))) return null;
   try {

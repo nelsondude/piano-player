@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createClient } from '@libsql/client';
 import { beforeAll, test } from 'vite-plus/test';
-import { hashCode } from '../access.js';
+import { catalogKey, hashCode } from '../access.js';
 import { GET, POST } from '../api/favorites.js';
 import { SCHEMA, useDatabase } from '../database.js';
 import middleware from '../middleware.js';
@@ -23,6 +23,8 @@ const signIn = async password => {
   const reply = await middleware(
     new Request('https://site/login', { method: 'POST', body: new URLSearchParams({ password }) }),
   );
+  // A redirect without a # of its own keeps the one it was asked with.
+  if (reply.status === 303) assert.equal(reply.headers.get('location'), '/');
   return { status: reply.status, cookie: reply.headers.get('set-cookie')?.split(';')[0] };
 };
 const enter = cookie => middleware(new Request('https://site/', { headers: { cookie } }));
@@ -40,11 +42,21 @@ test('each person has their own favorites', async () => {
   assert.deepEqual(await read(bob), { id: 'bob', name: 'bob', songs: [] });
 });
 
-test('the family password opens the site, without an account', async () => {
-  const { cookie } = await signIn('test');
-  assert.equal(await enter(cookie), undefined);
-  assert.deepEqual(await read(cookie), {});
-  assert.equal((await change(cookie, { add: ['one'] })).status, 401);
+test('the old family password opens nothing, on a new device or one that used it', async () => {
+  assert.equal((await signIn('test')).status, 401);
+  const key = await crypto.subtle.importKey('raw', Buffer.from('test'), { name: 'HMAC', hash: 'SHA-256' }, false, [
+    'sign',
+  ]);
+  const old = Buffer.from(await crypto.subtle.sign('HMAC', key, Buffer.from('piano-radio-v1'))).toString('hex');
+  assert.equal((await enter(`piano=${old}`)).status, 401);
+});
+
+test('the key to the song list opens only that', async () => {
+  const ask = async (path, key) =>
+    middleware(new Request('https://site' + path, { headers: { 'x-catalog': key ?? (await catalogKey()) } }));
+  assert.equal(await ask('/songs/catalog.json'), undefined);
+  assert.equal((await ask('/songs/catalog.json', 'wrong')).status, 401);
+  assert.equal((await ask('/')).status, 401);
 });
 
 test('nothing opens for a wrong code, or a cookie someone changed', async () => {
@@ -73,7 +85,6 @@ test('the music plays on while the database is away, and a removed person is out
     useDatabase({ execute: () => Promise.reject(Error('away')) });
     assert.equal(await enter(cookie), undefined);
     assert.equal((await signIn('AAAA-BBBB-CCCC')).status, 503);
-    assert.equal((await signIn('test')).status, 303, 'the family password needs no database');
     useDatabase(db);
     await db.execute("delete from people where id = 'bob'");
     assert.equal((await enter(cookie)).status, 401);
