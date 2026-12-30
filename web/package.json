@@ -9,6 +9,7 @@
     "test": "vp test run"
   },
   "dependencies": {
+    "@libsql/client": "^0.18.0",
     "@vercel/blob": "^3.0.0"
   },
   "devDependencies": {

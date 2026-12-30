@@ -898,6 +898,25 @@ dialog h3 {
 #add {
   margin-top: 28px;
 }
+#account p {
+  margin: 14px 0 0;
+  color: var(--dim);
+  text-align: center;
+}
+#account a,
+#signout {
+  display: inline-block;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#signout {
+  margin-left: 14px;
+}
 #adder textarea,
 #adder li input:not([type]),
 #adder label input {

@@ -16,6 +16,7 @@ const SHELL = [
   '/about.js',
   '/align.js',
   '/add.js',
+  '/favorites.js',
   '/app.js',
   '/mixer.js',
   '/icon.png',

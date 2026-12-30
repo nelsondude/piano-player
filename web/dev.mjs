@@ -1,11 +1,19 @@
 // Local preview that runs the real middleware:  SITE_PASSWORD=test node dev.mjs
+// People and favorites are in a file of its own, never the real database. To add someone to it:
+//   TURSO_DATABASE_URL=file:../.local/dev.db CODES=../.local/dev-people.txt node people.mjs add "Name"
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { basename, extname, join, normalize } from 'node:path';
+import { createClient } from '@libsql/client';
+import { SCHEMA, useDatabase } from './database.js';
+import * as favorites from './api/favorites.js';
 import middleware from './middleware.js';
 
 const root = new URL('./public', import.meta.url).pathname,
   port = Number(process.env.PORT ?? 4173);
+process.env.TURSO_DATABASE_URL =
+  process.env.DEV_DATABASE ?? `file:${new URL('../.local/dev.db', import.meta.url).pathname}`;
+await useDatabase(createClient({ url: process.env.TURSO_DATABASE_URL })).batch(SCHEMA, 'write');
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
@@ -20,15 +28,14 @@ createServer(async (req, res) => {
     open = /^\/(icon\.png|preview\.png|manifest\.webmanifest)$/.test(url.pathname);
   const chunks = [];
   for await (const c of req) chunks.push(c);
-  const reply = open
-    ? undefined
-    : await middleware(
-        new Request(url, {
-          method: req.method,
-          headers: req.headers,
-          body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks),
-        }),
-      );
+  const request = () =>
+    new Request(url, {
+      method: req.method,
+      headers: req.headers,
+      body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks),
+    });
+  let reply = open ? undefined : await middleware(request());
+  if (!reply && url.pathname === '/api/favorites') reply = await favorites[req.method](request());
   if (reply) {
     res.writeHead(reply.status, Object.fromEntries(reply.headers));
     return res.end(await reply.text());

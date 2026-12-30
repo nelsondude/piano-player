@@ -280,7 +280,7 @@ function route() {
           ...(kind === 'pasted' ? [] : [['new', 'Newest added']]),
           ['old', 'Oldest added'],
         ];
-  $('brand').hidden = $('peoplerow').hidden = $('add').hidden = !!view;
+  $('brand').hidden = $('peoplerow').hidden = $('add').hidden = $('account').hidden = !!view;
   $('head').hidden = $('sort').hidden = !view;
   $('find').hidden = kind === 'song';
   $('start').hidden = !!folk[view];

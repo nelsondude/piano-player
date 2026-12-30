@@ -28,14 +28,18 @@ site, put its id in `exclude.txt`.
 | `about.js` | A song's details, opened in steps |
 | `align.js` | Lining up the speakers with the piano |
 | `add.js` | "Add songs from YouTube", which talks to `transcribe/adder.py` |
+| `favorites.js` | Favorites, and keeping them in the account of whoever signed in |
 | `app.js` | Controls and starting up |
 | `sw.js` | The service worker: opens the site without internet |
 | `mixer.js` | Adds up the virtual piano's notes, reverb and backing, in a worker |
 
-They are plain scripts that share one scope and load in that order; there is no build step.
+They are plain scripts that share one scope and load in that order; there is no build step. A name defined in two of them silently
+replaces the first, so `npm test` checks for that.
+
+On the server, `access.js` decides who may enter, `middleware.js` asks it for every file, and `database.js` opens Turso.
 
 Checks use [Vite+](https://viteplus.dev/guide/), set up in `vite.config.ts`: `npm run check` (format and lint), `npm run format`, and
-`npm test` (the virtual piano's reverb, and links).
+`npm test` (the virtual piano's reverb, links, codes and favorites).
 
 Browser tests, with the local preview running (`cd test && npm i` once):
 
@@ -44,10 +48,20 @@ Browser tests, with the local preview running (`cd test && npm i` once):
 `downloads` proves the offline part by stopping the server: start `dev.mjs` yourself and pass its process id as `SERVER`.
 `WEBKIT` can name another WebKit build to run.
 
+`favorites` needs two people without favorites, named Ann and Bob, in the preview's own database, and their codes in `CODES=ann=…,bob=…`.
+`dev.mjs` says how to add them.
+
 ## How it behaves
 
-- **Private:** `middleware.js` puts every file behind one password, `SITE_PASSWORD` in the Vercel project. Most
+- **Private:** `middleware.js` puts every file behind the family password, `SITE_PASSWORD` in the Vercel project, or a person's own code. Most
   songs are transcriptions of commercial recordings, so keep the site for family.
+- **People:** `node people.mjs add "Name"` makes someone a code, `node people.mjs` lists everyone, and `rename` and `remove` do what they say. It needs
+  `TURSO_DATABASE_URL` in `.env.local` (`npx vercel env pull`) and `TURSO_AUTH_TOKEN` in `.env.turso`, because Vercel keeps the token secret. Codes are written to `.local/people.txt`; the database has only
+  hashes. Adding someone again gives a new code and signs out their devices. Removing takes up to a minute. No deploy is needed for any of it.
+  Changing `SITE_PASSWORD` signs everyone out, but codes stay the same.
+- **Favorites:** kept in `loved` on the device, and for someone signed in with a code, in Turso too. Changes wait in `account.changes` until there is internet.
+  Hearts from before signing in join the account; those of someone else who was signed in on the device don't. If Turso is away, the music still plays.
+  With the family password, favorites stay on the device.
 - **Signal:** `public/encoder.js` ports `piano_player/pianodisc.py`. Run `web/test/check_signal.py 0 1` after changing it.
 - **Pausing, skipping and seeking** first send key and pedal releases, so nothing stays held down on the piano.
 - **Piano and Backing** are two separate sliders; the phone or Mac sets the overall volume. A button turns each part on or off
@@ -84,7 +98,7 @@ Browser tests, with the local preview running (`cd test && npm i` once):
   `long`). They change the address in place; moving to another view adds to the history. The open player on a phone has the address of
   the song that is on, and its title, artist and "Up next from" lead to their views. A link never starts or stops music. Names match without
   accents or capitals, and one that is gone opens home and says so. The password page passes the link on. It all stays after the `#`, so
-  opening a link doesn't reload the page. `loved` and `downloaded` show what is on the phone that opens them; settings are not in links.
+  opening a link doesn't reload the page. `loved` and `downloaded` show those of whoever opens them; settings are not in links.
 - **Only real pianists:** the switch on home hides songs credited to Piano Player, everywhere. `offered()` is the list to show;
   `songs` stays complete, so downloads of hidden songs are kept.
 - **Queue:** `waiting` holds the songs someone queued. `place()` keeps them right after the current song in `queue`, which never

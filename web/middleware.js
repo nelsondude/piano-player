@@ -1,21 +1,21 @@
-// One shared family password guards every file. Set SITE_PASSWORD in the Vercel project.
-import { allowed, token } from './password.js';
+// Every file needs the family password or a person's code. Set SITE_PASSWORD in the Vercel project.
+import { familyCookie, signIn, signOut, visitor } from './access.js';
 
 export const config = { matcher: '/((?!icon\\.png|preview\\.png|manifest\\.webmanifest).*)' };
-
-const YEAR = 31536000;
 
 const escape = text => text.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 // A shared link is /song/<id>, because Messages can't see what is after a #. Without the password it still tells the
 // song's name and picture, for the preview, and nothing else of the site.
 let catalog;
-async function songAt(url, expected) {
+async function songAt(url) {
   const id = url.pathname.match(/^\/song\/([\w-]+)$/)?.[1];
   if (!id) return;
-  catalog ??= fetch(new URL('/songs/catalog.json', url), { headers: { cookie: `piano=${expected}` } }).then(async r => {
-    if (!r.ok) throw Error(`The catalog answered ${r.status}`);
-    return new Map((await r.json()).map(song => [song.id, song]));
-  });
+  catalog ??= fetch(new URL('/songs/catalog.json', url), { headers: { cookie: await familyCookie() } }).then(
+    async r => {
+      if (!r.ok) throw Error(`The catalog answered ${r.status}`);
+      return new Map((await r.json()).map(song => [song.id, song]));
+    },
+  );
   try {
     return (await catalog).get(id);
   } catch (error) {
@@ -50,32 +50,34 @@ const page = (message, status, about = '', to = '') =>
 form{width:min(320px,calc(100vw - 40px));display:grid;gap:14px}h1{font:500 34px/1.1 Georgia,serif;margin:0}p{margin:0;color:#ff9c9c}
 input,button{font:inherit;padding:13px 14px;border-radius:10px;border:1px solid #57504f;background:#1f1c1d;color:inherit}
 button{background:#b3202f;border:0;color:#fff;font-weight:600;cursor:pointer}:focus-visible{outline:3px solid #f6f0e4;outline-offset:2px}</style>
-<form method="post" action="/login${to}"><h1>Piano radio</h1><label for="p">Family password</label>
+<form method="post" action="/login${to}"><h1>Piano radio</h1><label for="p">Your code, or the family password</label>
 <input id="p" name="password" type="password" autocomplete="current-password" required autofocus>${message ? `<p role="alert">${message}</p>` : ''}<button>Open</button></form>
 <script>if (location.hash) document.forms[0].action = '/login' + location.hash</script></html>`,
     { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } },
   );
 
+const leave = (to, setCookie) =>
+  new Response(null, { status: 303, headers: { location: to, 'cache-control': 'no-store', 'set-cookie': setCookie } });
+
 export default async function middleware(request) {
-  const password = process.env.SITE_PASSWORD;
-  if (!password) return new Response('SITE_PASSWORD is not set.', { status: 503 });
-  const expected = await token(password);
+  if (!process.env.SITE_PASSWORD) return new Response('SITE_PASSWORD is not set.', { status: 503 });
   const url = new URL(request.url);
-  if (url.pathname === '/login' && request.method === 'POST') {
+  if (url.pathname === '/login') {
+    if (request.method !== 'POST') return page('', 200);
     const given = String((await request.formData()).get('password') ?? '').trim();
-    if ((await token(given || ' ')) !== expected) return page('That password didn’t work.', 401);
-    return new Response(null, {
-      status: 303,
-      headers: {
-        location: '/',
-        'cache-control': 'no-store',
-        'set-cookie': `piano=${expected}; Path=/; Max-Age=${YEAR}; HttpOnly; SameSite=Lax${url.protocol === 'https:' ? '; Secure' : ''}`,
-      },
-    });
+    try {
+      const cookie = await signIn(request, given);
+      return cookie ? leave('/', cookie) : page('That didn’t work. Check it and try again.', 401);
+    } catch (error) {
+      console.error(error);
+      return page('Codes can’t be checked right now. Try again in a minute.', 503);
+    }
   }
-  const entered = allowed(request, expected);
+  if (url.pathname === '/logout' && request.method === 'POST')
+    return new Response(null, { status: 204, headers: { 'set-cookie': signOut(request) } });
+  const entered = await visitor(request);
   if (url.pathname.startsWith('/song/')) {
-    const song = await songAt(url, expected),
+    const song = await songAt(url),
       to = song ? `#song:${song.id}` : '';
     if (entered)
       return new Response(null, { status: 302, headers: { location: '/' + to, 'cache-control': 'no-store' } });

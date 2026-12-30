@@ -200,14 +200,6 @@ function saving(li) {
 const DOWN = 'M11 4h2v8.200l3.300-3.300 1.400 1.400L12 16l-5.700-5.700 1.400-1.400 3.300 3.300zM5 18h14v2H5z',
   DONE =
     'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-1.500 13.200L6.800 12.500l1.400-1.400 2.300 2.300 5.300-5.300 1.400 1.400z';
-function love(id) {
-  loved.has(id) ? loved.delete(id) : loved.add(id);
-  save('loved', [...loved]);
-  if (view === 'loved') list();
-  else if (!view) home();
-  for (const li of $('list').children) if (li.dataset.id === id) heart(li.lastChild, id);
-  $('love').setAttribute('aria-pressed', loved.has(current?.song.id));
-}
 function queued(button, id) {
   const on = waiting.some(s => s.id === id);
   if (button.getAttribute('aria-pressed') !== String(on))

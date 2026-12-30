@@ -1,5 +1,5 @@
 // Drives the real site in a browser, muted. Start `SITE_PASSWORD=test-pass node dev.mjs` first, then:
-//   node test/site.mjs people|browse|about|links|play|taps|radio|queue|speed|align|offline|parts|virtual|seek|tone|rhodes|downloads  mini|se|chrome
+//   node test/site.mjs people|browse|favorites|about|links|play|taps|radio|queue|speed|align|offline|parts|virtual|seek|tone|rhodes|downloads  mini|se|chrome
 import assert from 'node:assert/strict';
 import { chromium, webkit, devices } from 'playwright-core';
 
@@ -306,6 +306,71 @@ const tests = {
       await goOffline();
       assert.equal((await visitAs(link)).view, 'song:' + one.id);
     }
+  },
+  async favorites() {                                               // needs Ann and Bob: see "favorites" in web/README.md
+    const codes = Object.fromEntries(process.env.CODES.split(',').map(pair => pair.split('=')));
+    const as = async (p, code) => {
+      await p.goto(url + '/login');
+      await p.fill('#p', code);
+      await p.click('button');
+      await p.waitForSelector('#home .row');
+      await settled(p);
+    };
+    const settled = p => p.waitForFunction(() => signedIn !== null && !syncing && !Object.keys(account().changes).length);
+    const hearts = p => p.evaluate(() => [...loved].sort());
+    const tap = (p, i) => p.evaluate(i => { love(songs[i].id); return songs[i].id; }, i);
+    const phone2 = async () => {
+      const other = await browser.newContext(screens[screen]);
+      await other.addInitScript(() => { try { localStorage.opened = 'true'; } catch {} });
+      const p = await other.newPage();
+      p.on('pageerror', error => errors.push(error.message));
+      return p;
+    };
+    await settled(page);
+    assert.ok(await page.isVisible('#signin') && !(await page.isVisible('#signedin')), 'the family password has no account');
+    const early = [await tap(page, 0), await tap(page, 1)].sort();
+    await page.click('#signin a');
+    await as(page, codes.ann);
+    assert.deepEqual(await hearts(page), early, 'hearts from before signing in stay');
+    assert.equal(await page.textContent('#who'), 'Ann');
+
+    const second = await phone2();
+    await as(second, 'test-pass');
+    const own = await tap(second, 2);
+    await as(second, codes.ann.toLowerCase());
+    const joined = [...early, own].sort();
+    assert.deepEqual(await hearts(second), joined, 'both devices add up');
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await page.waitForFunction(() => loved.size === 3);
+
+    await second.context().setOffline(true);
+    await tap(second, 0);
+    const late = await tap(second, 3);
+    await second.waitForFunction(() => !syncing);
+    assert.equal(await second.evaluate(() => Object.keys(account().changes).length), 2, 'waiting to be sent');
+    await tap(page, 4);
+    await settled(page);
+    await second.context().setOffline(false);
+    await second.evaluate(() => sync());
+    await settled(second);
+    await page.reload();
+    await page.waitForSelector('#home .row');
+    await settled(page);
+    assert.deepEqual(await hearts(page), await hearts(second), 'the same after being offline');
+    assert.ok((await hearts(page)).includes(late) && (await hearts(page)).length === 4);
+    await page.evaluate(() => go('loved'));
+    assert.equal((await now()).songs, 4);
+    await back();
+
+    await page.locator('#account').scrollIntoViewIfNeeded();
+    if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+    await as(second, codes.bob);                                    // straight over, without signing out
+    assert.deepEqual(await hearts(second), [], 'hearts of one person never reach another');
+    await page.click('#signout');
+    await page.waitForSelector('#p');
+    await as(page, codes.bob);
+    assert.deepEqual(await hearts(page), []);
+    await second.close();
   },
   async about() {
     const text = where => page.textContent(where);

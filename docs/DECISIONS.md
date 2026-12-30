@@ -2015,3 +2015,10 @@ tracks off the site and names them. Move when that happens, or if 80 kbps is eve
 - All 280 tracks at 160 kbps, the library's own quality, would be about 1.4 GB. They would also take twice the phone data and offline space.
 - The listener makes the Cloudflare account, a private bucket and its key. The code to change is `web/upload.mjs`, `web/api/band.js`, and `LIMIT` and the
   bit rate in `web/build.py`. Songs stay behind the site's password. Keep the Vercel copy until the new one works.
+
+## 2026-12-30 — A code for each person, and favorites in Turso
+
+Favorites were only in each browser. Now each person can have a code, made with `web/people.mjs`, and their favorites follow them. Codes are typed
+rather than sent as links, because an iPhone opens links in Safari, which shares no sign-in with the Home Screen app. The family password still works.
+Turso, because the listener uses it already; the database is this project's own. It holds only people and favorites. Songs stay files, published with
+the site, so they load without a database and play offline.
