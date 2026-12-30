@@ -2023,3 +2023,9 @@ rather than sent as links, because an iPhone opens links in Safari, which shares
 off the same day, once everyone had a code; `SITE_PASSWORD` only signs cookies now.
 Turso, because the listener uses it already; the database is this project's own. It holds only people and favorites. Songs stay files, published with
 the site, so they load without a database and play offline.
+
+## 2026-12-30 — Pushing to main publishes the site, from this Mac
+
+A pre-push hook runs the usual deploy, so main and the live site match. Vercel's own GitHub connection must stay off: songs and piano sounds aren't
+in Git, and the repository is public, so a build from GitHub would publish a site without music. The other way was to keep those files in Vercel Blob
+and fetch them in each build. That would work from any machine, but it's a bigger change and would bring Blob to about 810 MB of its free 1 GB.

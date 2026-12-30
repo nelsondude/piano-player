@@ -8,7 +8,11 @@ piano's samples, but no recordings of songs. Both work without internet once dow
     uv run --no-sync python web/piano.py            # once: the virtual piano's samples, web/public/piano and rhodes (not in Git)
     cd web && npm i && npx vercel env pull          # once, for the backing track storage
     cd web && SITE_PASSWORD=test node dev.mjs       # local preview at http://localhost:4173
-    cd web && npx vercel deploy --prod              # publish
+    git config core.hooksPath scripts/git-hooks     # once: pushing to main also publishes the site
+    cd web && npx vercel deploy --prod              # publish without a push, such as after adding songs
+
+Pushing to main publishes from this Mac first, and pushes only if that worked (`scripts/git-hooks/pre-push`). It uploads the
+files as they are on disk, uncommitted changes included. `git push --no-verify` skips it.
 
 To add music: add pieces to the library (docs/LIBRARY.md), run `build.py`, deploy. To leave a song off the
 site, put its id in `exclude.txt`.

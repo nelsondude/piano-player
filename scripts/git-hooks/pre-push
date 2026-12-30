@@ -1,0 +1,26 @@
+#!/bin/zsh
+# Pushing to main also publishes the website, from this Mac, because its songs and piano sounds aren't in Git.
+# The site goes first: if it can't be published, nothing is pushed. To push without publishing: git push --no-verify
+# Turn on once per clone: git config core.hooksPath scripts/git-hooks
+stop() { print -u2 "Not pushed: $1"; exit 1 }
+
+pushed= before=
+while read -r _ sha ref old; do
+  [[ $ref == refs/heads/main ]] && pushed=$sha before=$old
+done
+[[ -n $pushed ]] || exit 0
+
+[[ $pushed == $(git rev-parse HEAD) ]] || stop "the site is published from the files here, so check out the commit you're pushing to main."
+# All zeros means main isn't on GitHub yet.
+[[ $before != *[^0]* ]] || git merge-base --is-ancestor $before $pushed 2>/dev/null || stop "main on GitHub has commits that aren't here. Pull first."
+cd "$(git rev-parse --show-toplevel)/web" || exit 1
+[[ -f .vercel/project.json ]] || stop "web/ isn't linked to Vercel here. Run: cd web && npx vercel link"
+# Publishing without these would take the music off the site.
+for folder in songs piano rhodes; do
+  [[ -n $(ls public/$folder 2>/dev/null) ]] || stop "web/public/$folder is missing. See web/README.md to build it."
+done
+[[ -z $(git status --porcelain .) ]] || print -u2 "Note: web/ has uncommitted changes, and they'll be published too."
+
+print -u2 "Publishing the website…"
+unset GIT_DIR
+npx --yes vercel@latest deploy --prod --yes </dev/null >&2 || stop "the website didn't publish."

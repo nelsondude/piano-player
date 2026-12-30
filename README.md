@@ -211,7 +211,8 @@ uv run --no-sync python web/build.py          # export the library to the site; 
 uv run --no-sync python web/piano.py          # once: build the sampled pianos
 cd web && npm i && npx vercel env pull        # once: access to backing track storage
 cd web && SITE_PASSWORD=test node dev.mjs     # preview at http://localhost:4173
-cd web && npx vercel deploy --prod            # publish
+git config core.hooksPath scripts/git-hooks   # once: pushing to main also publishes the site
+cd web && npx vercel deploy --prod            # publish without a push, such as after adding songs
 ```
 
 Setup, code layout and behavior are in [web/README.md](web/README.md).
